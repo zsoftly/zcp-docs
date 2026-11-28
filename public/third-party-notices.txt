@@ -55,7 +55,8 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 
 ------------------------------------------------------------------------------
-3. Simple Icons (X, YouTube, Reddit and Slack marks in the bottom bar)
+3. Simple Icons (Facebook, Instagram, X, YouTube, Reddit and Slack marks in the
+   bottom bar)
 ------------------------------------------------------------------------------
 Source: https://simpleicons.org, distributed under CC0 1.0 Universal
 (https://creativecommons.org/publicdomain/zero/1.0/legalcode).
