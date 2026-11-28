@@ -11,8 +11,6 @@
   "zs.footer.contact": "Contact us",
   "zs.footer.console": "Console",
   "zs.footer.status": "System status",
-  "zs.footer.statusBadgeAlt": "ZCP system status",
-  "zs.footer.build": "Built",
   "zs.footer.platforms": "Platforms",
   "zs.footer.support": "Support",
   "zs.footer.resources": "Resources",
@@ -122,5 +120,16 @@
   "zs.footer.privacyChoices": "Privacy choices",
   "zs.toc.collapse": "Collapse “On this page”",
   "zs.toc.expand": "Expand “On this page”",
-  "zs.tree.toggle": "Show or hide {{label}}"
+  "zs.tree.toggle": "Show or hide {{label}}",
+  "zs.footbar.label": "Site footer",
+  "zs.footbar.legal": "Legal and console links",
+  "zs.footbar.social": "ZSoftly on social media",
+  "zs.footbar.copyright": "© {{year}} ZSoftly Technologies Inc. All rights reserved.",
+  "zs.footbar.privacy": "Privacy Policy",
+  "zs.footbar.terms": "Terms of Use",
+  "zs.footbar.thirdParty": "Third-party notices",
+  "zs.footbar.statusOperational": "Operational",
+  "zs.footbar.statusDegraded": "Degraded",
+  "zs.footbar.statusOffline": "Offline",
+  "zs.footbar.statusUnavailable": "Status unavailable"
 }

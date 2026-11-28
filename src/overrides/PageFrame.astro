@@ -8,6 +8,7 @@ import { getActiveNotice } from '../data/notices';
 import { promoBar } from '../data/promo';
 import ConsentBanner from './ConsentBanner.astro';
 import AskDocs from './AskDocs.astro';
+import FootBar from '../components/FootBar.astro';
 
 const notice = getActiveNotice();
 const localePrefix = localePathPrefix(Astro.locals.starlightRoute.locale);
@@ -174,6 +175,7 @@ const noticeHref = notice?.path ? `${localePrefix}/${notice.path}` : undefined;
 }
 <ConsentBanner />
 <AskDocs />
+<FootBar />
 
 <div
   id="sidebar-resizer"

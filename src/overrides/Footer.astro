@@ -1,12 +1,11 @@
 ---
 import type { Props } from '@astrojs/starlight/props';
 import Default from '@astrojs/starlight/components/Footer.astro';
-import { footerColumns, STATUS_PAGE_URL } from '../data/footer';
+import { footerColumns } from '../data/footer';
 import { localePathPrefix } from '../data/site';
 
 const locale = Astro.locals.starlightRoute.locale;
 const localePrefix = localePathPrefix(locale);
-const buildDate = new Date().toISOString().slice(0, 10);
 
 const columns = footerColumns.map((column, index) => ({
   id: `site-footer-col-${index}`,
@@ -17,19 +16,6 @@ const columns = footerColumns.map((column, index) => ({
     external: link.kind === 'external',
   })),
 }));
-
-// The same page in each locale. Starlight serves a fallback page under /fr/
-// for every page without a translation, so both targets always exist.
-const basePath = Astro.url.pathname.replace(/^\/fr(?=\/|$)/, '') || '/';
-const languages = [
-  { label: 'English', lang: 'en', href: basePath, current: localePrefix === '' },
-  {
-    label: 'Français',
-    lang: 'fr',
-    href: `${localePathPrefix('fr')}${basePath}`,
-    current: localePrefix !== '',
-  },
-];
 ---
 
 <Default {...Astro.props} />
@@ -59,70 +45,6 @@ const languages = [
       ))
     }
   </nav>
-
-  <div class="site-footer__bar">
-    <p class="site-footer__copy">
-      © {new Date().getFullYear()} ZSoftly Technologies Inc.
-      <span class="site-footer__version">{Astro.locals.t('zs.footer.build')} {buildDate}</span>
-    </p>
-    <div class="site-footer__meta">
-      <a
-        data-status-badge-link
-        hidden
-        class="site-footer__status"
-        href={STATUS_PAGE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img data-status-badge alt={Astro.locals.t('zs.footer.statusBadgeAlt')} height="20" />
-      </a>
-      <button type="button" class="site-footer__privacy" data-zs-consent-open>
-        {Astro.locals.t('zs.footer.privacyChoices')}
-      </button>
-      <nav class="site-footer__langs" aria-label={Astro.locals.t('zs.header.languageNav')}>
-        {
-          languages.map((language) => (
-            <a
-              href={language.href}
-              lang={language.lang}
-              hreflang={language.lang}
-              aria-current={language.current ? 'true' : undefined}
-            >
-              {language.label}
-            </a>
-          ))
-        }
-      </nav>
-    </div>
-  </div>
-  <script is:inline>
-    (function () {
-      const BADGE_URL =
-        'https://status.zcp.zsoftly.ca/api/status-page/badge/e6c6cd2d-5290-4091-a150-2d046be03d75?token=';
-
-      function initStatusBadge() {
-        const token = (window.__ZCP_ENV || {}).statusBadgeToken;
-        if (!token) return;
-        const link = document.querySelector('[data-status-badge-link]');
-        const img = document.querySelector('[data-status-badge]');
-        if (!link || !img || link.dataset.statusBadgeReady === 'true') return;
-        img.src = BADGE_URL + encodeURIComponent(token);
-        link.hidden = false;
-        link.dataset.statusBadgeReady = 'true';
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initStatusBadge, { once: true });
-      } else {
-        initStatusBadge();
-      }
-
-      if (!window.__zcpStatusBadgeBound) {
-        window.__zcpStatusBadgeBound = true;
-        document.addEventListener('astro:page-load', initStatusBadge);
-      }
-    })();
-  </script>
 </div>
 
 <style>
@@ -195,80 +117,5 @@ const languages = [
   .site-footer a:focus-visible {
     outline: 2px solid var(--zi-focus);
     outline-offset: 2px;
-  }
-
-  .site-footer__bar {
-    align-items: center;
-    border-top: 1px solid var(--zi-line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--zi-space-3) var(--zi-space-6);
-    justify-content: space-between;
-    padding-top: var(--zi-space-4);
-  }
-
-  .site-footer__copy {
-    color: var(--zi-ink-faint);
-    font-size: 0.8125rem;
-    margin: 0;
-  }
-
-  /* Build stamp: telemetry label. */
-  .site-footer__version {
-    color: var(--zi-ink-faint);
-    font-family: var(--zi-font-mono);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    margin-inline-start: var(--zi-space-3);
-    text-transform: uppercase;
-  }
-
-  .site-footer__meta {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--zi-space-4);
-  }
-
-  .site-footer__status {
-    display: inline-flex;
-  }
-
-  .site-footer__status[hidden] {
-    display: none;
-  }
-
-  /* Reopens the consent banner. It lives here, not as a floating button, so it never covers
-     the sidebar or the page. */
-  .site-footer__privacy {
-    background: none;
-    border: 0;
-    color: var(--zi-ink-muted);
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.8125rem;
-    padding: 0;
-  }
-
-  .site-footer__privacy:hover {
-    color: var(--zi-ink);
-    text-decoration: underline;
-  }
-
-  .site-footer__langs {
-    display: flex;
-    gap: var(--zi-space-3);
-    font-family: var(--zi-font-mono);
-  }
-
-  .site-footer__langs a {
-    font-size: 0.8125rem;
-  }
-
-  .site-footer__langs a[aria-current='true'] {
-    color: var(--zi-ink);
-    font-weight: 500;
   }
 </style>

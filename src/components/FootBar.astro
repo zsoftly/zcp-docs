@@ -1,0 +1,174 @@
+---
+// The permanent bottom bar, the same as the ZCP console footer (zcp-cmp-core,
+// console-shell/console-footer.tsx): logo, copyright, legal and console links, Privacy choices,
+// third-party notices, the live platform status and the social links. It is pinned to the
+// bottom of the window beside the sidebar and has the same height as the sidebar's foot row, so
+// the two top lines always line up. Styles: "Bottom bar" in src/styles/custom.css.
+import { cloudUrl, COMMUNITY_SLACK_URL, websiteUrl } from '../data/site';
+import { STATUS_PAGE_URL } from '../data/footer';
+
+const t = Astro.locals.t;
+const year = new Date().getFullYear();
+
+const links = [
+  { label: t('zs.footbar.privacy'), href: `${websiteUrl}/legal/privacy` },
+  { label: t('zs.footbar.terms'), href: `${websiteUrl}/legal/terms` },
+  { label: t('zs.footer.console'), href: cloudUrl },
+];
+
+const social = [
+  {
+    key: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/zsoftly-technologies',
+  },
+  { key: 'github', label: 'GitHub', href: 'https://github.com/zsoftly' },
+  { key: 'x', label: 'X', href: 'https://x.com/ZSoftlyTI' },
+  { key: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@zsoftly' },
+  { key: 'reddit', label: 'Reddit', href: 'https://www.reddit.com/r/ZSoftly/' },
+  { key: 'slack', label: 'Slack', href: COMMUNITY_SLACK_URL },
+] as const;
+
+// Brand marks: LinkedIn and GitHub outlines (Lucide, ISC), X, YouTube, Reddit and Slack
+// (Simple Icons, CC0). The same shapes as the console footer.
+const filled: Record<string, string> = {
+  x: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
+  youtube:
+    'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+  reddit:
+    'M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z',
+  slack:
+    'M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z',
+};
+
+const statusLabels = {
+  Operational: t('zs.footbar.statusOperational'),
+  Degraded: t('zs.footbar.statusDegraded'),
+  Offline: t('zs.footbar.statusOffline'),
+  unavailable: t('zs.footbar.statusUnavailable'),
+};
+---
+
+<footer class="zs-footbar" aria-label={t('zs.footbar.label')}>
+  <div class="zs-footbar__primary">
+    <span class="zs-footbar__brand">
+      <img class="zs-footbar__logo-light" src="/zsoftly-logo-black.svg" alt="ZSoftly" />
+      <img class="zs-footbar__logo-dark" src="/zsoftly-logo-white.svg" alt="" />
+    </span>
+    <p>{t('zs.footbar.copyright', { year })}</p>
+    <nav aria-label={t('zs.footbar.legal')}>
+      {
+        links.map((link) => (
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        ))
+      }
+      <button type="button" class="zs-footbar__link" data-zs-consent-open>
+        {t('zs.footer.privacyChoices')}
+      </button>
+      <a href="/third-party-notices.txt">{t('zs.footbar.thirdParty')}</a>
+    </nav>
+    <a
+      class="zs-footbar__status"
+      href={STATUS_PAGE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={t('zs.footer.status')}
+      data-zs-status
+      data-labels={JSON.stringify(statusLabels)}
+    >
+      <i aria-hidden="true"></i>
+      <span role="status" aria-live="polite">{statusLabels.unavailable}</span>
+    </a>
+  </div>
+  <nav class="zs-footbar__social" aria-label={t('zs.footbar.social')}>
+    {
+      social.map((item) => (
+        <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label}>
+          {item.key === 'linkedin' ? (
+            <svg
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect height="12" width="4" x="2" y="9" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          ) : item.key === 'github' ? (
+            <svg
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+          ) : (
+            <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+              <path d={filled[item.key]} />
+            </svg>
+          )}
+        </a>
+      ))
+    }
+  </nav>
+</footer>
+
+<script>
+  // Live platform status, read from the public status page API the console footer uses
+  // (allowed by the docs Content-Security-Policy). Refreshed every minute; on any failure the
+  // label falls back to "Status unavailable" with a grey dot.
+  const OVERVIEW_URL =
+    'https://status.zcp.zsoftly.ca/status-page-api/overview/e6c6cd2d-5290-4091-a150-2d046be03d75';
+  const link = document.querySelector<HTMLElement>('[data-zs-status]');
+  const dot = link?.querySelector<HTMLElement>('i');
+  const label = link?.querySelector<HTMLElement>('span');
+
+  type Labels = Record<'Operational' | 'Degraded' | 'Offline' | 'unavailable', string>;
+  const labels: Labels = JSON.parse(link?.dataset.labels ?? '{}');
+
+  const show = (name: keyof Labels, color?: string) => {
+    if (!label || !dot) return;
+    label.textContent = labels[name] ?? labels.unavailable;
+    dot.style.backgroundColor = color ?? '';
+    link?.setAttribute('aria-label', `${link.title}: ${label.textContent}`);
+  };
+
+  const refresh = async () => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(OVERVIEW_URL, {
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      const overall = (await response.json())?.overallStatus;
+      const name = typeof overall?.name === 'string' ? overall.name.trim() : '';
+      const color = typeof overall?.color?.value === 'string' ? overall.color.value.trim() : '';
+      const known = name === 'Operational' || name === 'Degraded' || name === 'Offline';
+      if (known && /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color)) show(name, color);
+      else show('unavailable');
+    } catch {
+      show('unavailable');
+    } finally {
+      window.clearTimeout(timer);
+    }
+  };
+
+  if (link) {
+    void refresh();
+    window.setInterval(refresh, 60_000);
+  }
+</script>
