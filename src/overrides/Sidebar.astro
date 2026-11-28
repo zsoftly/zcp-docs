@@ -1,7 +1,7 @@
 ---
 // Docs sidebar in the ZCP console's shape (zcp-cmp-core, console-shell/sidebar-nav.tsx):
 // quick search and Docs home on top, small muted group labels, one row per section with an
-// icon and a chevron, the section's pages beside a thin guide, the support links at the foot
+// icon and a chevron, the section's pages beside a thin guide, the Support link at the foot
 // and a control that folds the sidebar into a compact icon rail. While folded, hovering or
 // focusing the rail floats the full sidebar over the page without moving the content, the same
 // preview the console draws. Every list here is the shared NavTree, as is "On this page".
@@ -11,8 +11,7 @@ import NavIcon from '../components/NavIcon.astro';
 import NavTree from '../components/NavTree.astro';
 import { buildNavGroups, NAV_GROUP_LABEL_KEYS } from '../data/sidebar-nav';
 import type { TreeItem } from '../lib/nav-tree';
-import { cloudUrl, localePathPrefix, websiteUrl } from '../data/site';
-import { STATUS_PAGE_URL } from '../data/footer';
+import { localePathPrefix, websiteUrl } from '../data/site';
 
 const t = Astro.locals.t;
 const { sidebar, siteTitleHref, locale } = Astro.locals.starlightRoute;
@@ -29,8 +28,6 @@ const home: TreeItem[] = [
 
 const utilities: TreeItem[] = [
   { label: t('zs.footer.support'), href: `${websiteUrl}/contact`, icon: 'support', external: true },
-  { label: t('zs.footer.status'), href: STATUS_PAGE_URL, icon: 'status', external: true },
-  { label: t('zs.header.openConsole'), href: cloudUrl, icon: 'cloud', external: true },
 ];
 ---
 

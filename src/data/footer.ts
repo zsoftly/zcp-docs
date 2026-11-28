@@ -1,4 +1,4 @@
-import { CLOUD_LOGIN_URL, CLOUD_REGISTER_URL, cloudUrl, FDE_PAGE_URL, websiteUrl } from './site';
+import { CLOUD_REGISTER_URL, FDE_PAGE_URL, websiteUrl } from './site';
 
 export const DOCS_REPO_URL = 'https://github.com/zsoftly/zcp-docs';
 export const DOCS_FEEDBACK_URL = `${DOCS_REPO_URL}/issues/new?labels=feedback&title=Feedback+on+docs`;
@@ -28,7 +28,10 @@ export interface FooterColumn {
 
 /**
  * The four footer columns. Add, remove or reorder links here rather than in
- * `src/overrides/Footer.astro`.
+ * `src/overrides/Footer.astro`. A link appears in one place only: the header
+ * holds Open console, the sidebar foot holds Support (contact), and the
+ * bottom bar (src/components/FootBar.astro) holds the legal links, system
+ * status and the social links, including GitHub. Do not repeat those here.
  */
 export const footerColumns: FooterColumn[] = [
   {
@@ -48,15 +51,12 @@ export const footerColumns: FooterColumn[] = [
         kind: 'external',
       },
       { labelKey: 'zs.footer.createAccount', href: CLOUD_REGISTER_URL, kind: 'external' },
-      { labelKey: 'zs.footer.logIn', href: CLOUD_LOGIN_URL, kind: 'external' },
     ],
   },
   {
     headingKey: 'zs.footer.support',
     links: [
       { labelKey: 'zs.footer.community', href: '/community/', kind: 'docs' },
-      { labelKey: 'zs.footer.status', href: STATUS_PAGE_URL, kind: 'external' },
-      { labelKey: 'zs.footer.contact', href: `${websiteUrl}/contact`, kind: 'external' },
       { labelKey: 'zs.toc.feedback', href: DOCS_FEEDBACK_URL, kind: 'external' },
     ],
   },
@@ -68,7 +68,6 @@ export const footerColumns: FooterColumn[] = [
       { labelKey: 'zs.footer.cli', href: '/public-cloud/cli/installation/', kind: 'docs' },
       { labelKey: 'zs.footer.api', href: '/public-cloud/api/authentication/', kind: 'docs' },
       { labelKey: 'zs.footer.sitemap', href: '/sitemap/', kind: 'site' },
-      { labelKey: 'zs.footer.github', href: DOCS_REPO_URL, kind: 'external' },
     ],
   },
   {
@@ -83,7 +82,6 @@ export const footerColumns: FooterColumn[] = [
         kind: 'external',
       },
       { labelKey: 'zs.footer.compare', href: `${websiteUrl}/compare`, kind: 'external' },
-      { labelKey: 'zs.footer.console', href: cloudUrl, kind: 'external' },
     ],
   },
 ];

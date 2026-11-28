@@ -1,10 +1,10 @@
 ---
 // The permanent bottom bar, the same as the ZCP console footer (zcp-cmp-core,
-// console-shell/console-footer.tsx): logo, copyright, legal and console links, Privacy choices,
+// console-shell/console-footer.tsx): logo, copyright, legal links, Privacy choices,
 // third-party notices, the live platform status and the social links. It is pinned to the
 // bottom of the window beside the sidebar and has the same height as the sidebar's foot row, so
 // the two top lines always line up. Styles: "Bottom bar" in src/styles/custom.css.
-import { cloudUrl, COMMUNITY_SLACK_URL, websiteUrl } from '../data/site';
+import { COMMUNITY_SLACK_URL, websiteUrl } from '../data/site';
 import { STATUS_PAGE_URL } from '../data/footer';
 
 const t = Astro.locals.t;
@@ -13,7 +13,6 @@ const year = new Date().getFullYear();
 const links = [
   { label: t('zs.footbar.privacy'), href: `${websiteUrl}/legal/privacy` },
   { label: t('zs.footbar.terms'), href: `${websiteUrl}/legal/terms` },
-  { label: t('zs.footer.console'), href: cloudUrl },
 ];
 
 const social = [
