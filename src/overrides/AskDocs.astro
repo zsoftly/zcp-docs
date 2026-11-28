@@ -212,7 +212,10 @@ const t = Astro.locals.t;
 <style>
   .zs-ask-docs-btn {
     position: fixed;
-    inset-block-end: max(var(--zi-space-6), env(safe-area-inset-bottom, 0px));
+    /* Above the pinned bottom bar (FootBar) on wide screens. */
+    inset-block-end: calc(
+      max(var(--zi-space-6), env(safe-area-inset-bottom, 0px)) + var(--zs-footbar-offset, 0px)
+    );
     inset-inline-end: var(--zi-space-6);
     z-index: calc(var(--zi-layer-float) - 1);
     display: inline-flex;

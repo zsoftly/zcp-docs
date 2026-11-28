@@ -120,3 +120,15 @@
 
   color-scheme: dark;
 }
+
+/* ── Fluid layout widths ────────────────────────────────────── */
+/* Page widths grow with the screen instead of stopping at a fixed cap, so a
+   wide monitor is not left with empty bands. Each is a clamp: a floor for
+   standard laptops, a share of the window in between, and a ceiling that
+   keeps lines and cards readable on very wide screens. Used by custom.css. */
+:root {
+  /* Full-width pages without a sidebar, such as the home page. */
+  --zi-page-max: clamp(67.5rem, 88vw, 112rem);
+  /* The article column of a docs page: text, screenshots, callouts, pager. */
+  --zi-content-max: clamp(52.5rem, 46vw, 60rem);
+}
