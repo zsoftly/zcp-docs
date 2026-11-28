@@ -49,24 +49,32 @@ const isSplashPage = Astro.locals.starlightRoute.entry?.data.template === 'splas
       d.head.appendChild(s);
     }
 
-    function startClarity(advertisingConsent) {
-      if (!e.clarityProjectId) return;
-      w.clarity =
-        w.clarity ||
-        function () {
-          (w.clarity.q = w.clarity.q || []).push(arguments);
-        };
-      w.clarity('consentv2', {
-        ad_Storage: advertisingConsent ? 'granted' : 'denied',
-        analytics_Storage: 'granted',
-      });
-      if (w.__zsoftlyClarityLoaded) return;
-      w.__zsoftlyClarityLoaded = true;
-      loadScript(
-        'zsoftly-clarity-script',
-        'https://www.clarity.ms/tag/' + encodeURIComponent(e.clarityProjectId),
-        { async: true }
-      );
+    // Matomo (self-hosted, analytics.zsoftly.ca) runs only with analytics consent.
+    // requireConsent keeps it silent until setConsentGiven; withdrawing calls
+    // forgetConsentGiven, which deletes Matomo's cookies and stops tracking.
+    var matomoStarted = false;
+
+    function startMatomo() {
+      if (!e.matomoUrl || !e.matomoSiteId) return;
+      var paq = (w._paq = w._paq || []);
+      if (!matomoStarted) {
+        matomoStarted = true;
+        var base = e.matomoUrl.replace(/\/?$/, '/');
+        paq.push(['requireConsent']);
+        paq.push(['setTrackerUrl', base + 'matomo.php']);
+        paq.push(['setSiteId', String(e.matomoSiteId)]);
+        paq.push(['enableLinkTracking']);
+        paq.push(['setConsentGiven']);
+        paq.push(['trackPageView']);
+        loadScript('zsoftly-matomo-script', base + 'matomo.js', { async: true });
+        return;
+      }
+      paq.push(['setConsentGiven']);
+    }
+
+    function stopMatomo() {
+      if (!matomoStarted || !w._paq) return;
+      w._paq.push(['forgetConsentGiven']);
     }
 
     // Reddit advertising consent is a state machine, not a load/unload toggle.
@@ -101,15 +109,6 @@ const isSplashPage = Astro.locals.starlightRoute.entry?.data.template === 'splas
       if (script) script.remove();
     }
 
-    function stopClarity() {
-      if (w.clarity) {
-        w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-        w.clarity('consent', false);
-      }
-      removeScript('zsoftly-clarity-script');
-      w.__zsoftlyClarityLoaded = false;
-    }
-
     function clearRedditCookies() {
       var parts = w.location.hostname.split('.');
       var scopes = [''];
@@ -135,8 +134,8 @@ const isSplashPage = Astro.locals.starlightRoute.entry?.data.template === 'splas
       var analyticsConsent = consent && consent.analytics === true;
       var advertisingConsent = consent && consent.advertising === true;
 
-      if (analyticsConsent) startClarity(advertisingConsent);
-      else stopClarity();
+      if (analyticsConsent) startMatomo();
+      else stopMatomo();
 
       if (advertisingConsent) startRedditPixel();
       else stopRedditPixel();
