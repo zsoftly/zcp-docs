@@ -3,14 +3,7 @@ title: Create Kubernetes Cluster
 sidebar_position: 1
 ---
 
-import {
-  defaultVersion,
-  kubernetesLifecycles,
-  legacyVersionsList,
-  newClusterVersionsList,
-  supportedMinorsList,
-  supportedMinorsPlain,
-} from '../../../../data/kubernetes-versions';
+import { kubernetesLifecycles } from '../../../../data/kubernetes-versions';
 
 Managed Kubernetes on ZSoftly Public Cloud gives you a standard, upstream Kubernetes cluster without
 operating the control plane yourself. Provision it from the portal, scale on demand, and connect
@@ -19,9 +12,9 @@ proprietary operators, so what you build here runs anywhere.
 
 ## Supported versions
 
-ZCP supports Kubernetes {supportedMinorsList()}. New clusters can choose {newClusterVersionsList()}.
-A cluster created on an earlier patch release, such as {legacyVersionsList()}, currently stays on
-that version until you upgrade it. A future ZCP lifecycle notice may require an upgrade.
+The console lists the available Kubernetes versions when you create a cluster. No version is
+preselected, so you choose one. A running cluster stays on its version until you upgrade it. ZCP
+announces any required upgrade in a lifecycle notice.
 
 Upgrade a running cluster one minor version at a time, or apply a patch within the same minor
 version. Do this in place from the [Cluster Overview](/public-cloud/kubernetes/cluster-overview).
@@ -38,9 +31,7 @@ Match your `kubectl` client to the cluster's minor version. See
   <tbody>
     <tr>
       <td>Kubernetes</td>
-      <td>
-        {supportedMinorsPlain()} (default for new clusters: {defaultVersion.version})
-      </td>
+      <td>Listed in the console when you create a cluster</td>
     </tr>
     <tr>
       <td>Distribution</td>
@@ -80,28 +71,9 @@ maintenance period. See the Kubernetes
   </tbody>
 </table>
 
-Kubernetes 1.33 reached end of life on June 28, 2026, and 1.32 on February 28, 2026. See the
-[Kubernetes release history](https://kubernetes.io/releases/) for older minor lines.
-
-ZCP plans to retain three recent supported minor lines. The proposed December 2026 transition would
-retire 1.34 from the standard offering and set 1.35 as the minimum supported version. The rolling
-minimum advances as newer ZCP minor lines are adopted and announced.
-
-Upgrade before Kubernetes 1.34 reaches end of life on October 27, 2026. Do not wait for the proposed
-transition.
-
-If the proposal takes effect, clusters below the minimum would need an upgrade or a separately
-agreed paid enhanced-support arrangement. Without such an agreement, ZCP plans automatic upgrades
-after an announced cutoff. The cutoff, scope, eligibility, pricing, notice period, and service terms
-have not been announced. An enhanced-support arrangement does not by itself guarantee security
-backports.
-
-:::caution
-
-This lifecycle transition is proposed, not a current retirement policy. ZCP has not retired 1.34 or
-changed the default version for new clusters.
-
-:::
+Find your cluster's minor line in the table above. Upgrade before the line reaches its upstream end
+of life. See the [Kubernetes release history](https://kubernetes.io/releases/) for older minor
+lines.
 
 ## What you get
 
