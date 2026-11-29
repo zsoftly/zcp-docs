@@ -946,6 +946,46 @@ body {
   :root {
     --zs-footbar-offset: var(--zs-footbar-h);
   }
+
+  /* One line, always. The parts keep their natural width so an overflow shows in the
+     bar's scrollWidth; the FootBar script then raises data-fit until it fits, and each
+     item with data-zs-fit at or below that step folds away. */
+  .zs-footbar {
+    white-space: nowrap;
+  }
+
+  .zs-footbar__primary,
+  .zs-footbar__primary nav {
+    flex-wrap: nowrap;
+  }
+
+  .zs-footbar__primary,
+  .zs-footbar__social {
+    flex-shrink: 0;
+  }
+
+  .zs-footbar:is([data-fit='1'], [data-fit='2'], [data-fit='3'], [data-fit='4'], [data-fit='5'])
+    [data-zs-fit='1'],
+  .zs-footbar:is([data-fit='2'], [data-fit='3'], [data-fit='4'], [data-fit='5'])
+    [data-zs-fit='2'],
+  .zs-footbar:is([data-fit='4'], [data-fit='5']) [data-zs-fit='4'],
+  .zs-footbar[data-fit='5'] [data-zs-fit='5'] {
+    display: none !important;
+  }
+
+  /* The status label leaves the line but stays readable to screen readers (the link's
+     aria-label carries it too), and the coloured dot remains. */
+  .zs-footbar:is([data-fit='3'], [data-fit='4'], [data-fit='5']) [data-zs-fit='3'] {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  .zs-footbar:is([data-fit='3'], [data-fit='4'], [data-fit='5']) .zs-footbar__status i {
+    margin-inline-end: 0;
+  }
 }
 
 @media (max-width: 49.999rem) {
