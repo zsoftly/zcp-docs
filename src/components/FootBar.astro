@@ -3,7 +3,9 @@
 // console-shell/console-footer.tsx): logo, copyright, legal links, Privacy choices,
 // third-party notices, the live platform status and the social links. It is pinned to the
 // bottom of the window beside the sidebar and has the same height as the sidebar's foot row, so
-// the two top lines always line up. Styles: "Bottom bar" in src/styles/custom.css.
+// the two top lines always line up. The bar keeps to one line: when its items do not fit, the
+// script below folds the lowest-priority ones first (see data-zs-fit). Styles: "Bottom bar" in
+// src/styles/custom.css.
 import { COMMUNITY_SLACK_URL, websiteUrl } from '../data/site';
 import { STATUS_PAGE_URL } from '../data/footer';
 
@@ -64,7 +66,10 @@ const statusLabels = {
       <img class="zs-footbar__logo-light" src="/zsoftly-logo-black.svg" alt="ZSoftly" />
       <img class="zs-footbar__logo-dark" src="/zsoftly-logo-white.svg" alt="" />
     </span>
-    <p>{t('zs.footbar.copyright', { year })}</p>
+    <p data-zs-fit="2">
+      {t('zs.footbar.copyright', { year })}
+      <span data-zs-fit="1">{t('zs.footbar.rights')}</span>
+    </p>
     <nav aria-label={t('zs.footbar.legal')}>
       {
         links.map((link) => (
@@ -76,7 +81,7 @@ const statusLabels = {
       <button type="button" class="zs-footbar__link" data-zs-consent-open>
         {t('zs.footer.privacyChoices')}
       </button>
-      <a href="/third-party-notices.txt">{t('zs.footbar.thirdParty')}</a>
+      <a href="/third-party-notices.txt" data-zs-fit="4">{t('zs.footbar.thirdParty')}</a>
     </nav>
     <a
       class="zs-footbar__status"
@@ -88,10 +93,10 @@ const statusLabels = {
       data-labels={JSON.stringify(statusLabels)}
     >
       <i aria-hidden="true"></i>
-      <span role="status" aria-live="polite">{statusLabels.unavailable}</span>
+      <span role="status" aria-live="polite" data-zs-fit="3">{statusLabels.unavailable}</span>
     </a>
   </div>
-  <nav class="zs-footbar__social" aria-label={t('zs.footbar.social')}>
+  <nav class="zs-footbar__social" aria-label={t('zs.footbar.social')} data-zs-fit="5">
     {
       social.map((item) => (
         <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label}>
@@ -151,6 +156,7 @@ const statusLabels = {
     label.textContent = labels[name] ?? labels.unavailable;
     dot.style.backgroundColor = color ?? '';
     link?.setAttribute('aria-label', `${link.title}: ${label.textContent}`);
+    fit();
   };
 
   const refresh = async () => {
@@ -175,6 +181,26 @@ const statusLabels = {
       window.clearTimeout(timer);
     }
   };
+
+  // One line at any width and in any language. Items carry data-zs-fit="<step>"; while the
+  // bar overflows, the step rises by one and CSS folds every item at or below it. The order:
+  // 1 "All rights reserved", 2 the copyright, 3 the status label (the dot stays), 4 third-party
+  // notices, 5 the social links. On narrow screens the bar wraps instead and nothing folds.
+  const bar = document.querySelector<HTMLElement>('.zs-footbar');
+  const MAX_FIT_STEP = 5;
+  function fit() {
+    if (!bar) return;
+    let step = 0;
+    bar.dataset.fit = '0';
+    while (step < MAX_FIT_STEP && bar.scrollWidth > bar.clientWidth + 1) {
+      step += 1;
+      bar.dataset.fit = String(step);
+    }
+  }
+  if (bar) {
+    new ResizeObserver(() => fit()).observe(bar);
+    void document.fonts?.ready.then(fit);
+  }
 
   if (link) {
     void refresh();
