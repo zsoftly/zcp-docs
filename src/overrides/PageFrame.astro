@@ -1,12 +1,12 @@
 ---
 // PageFrame override: adds the site-wide promo bar (while src/data/promo.ts has it active)
-// and the notice bar above Starlight's fixed nav header, plus the consent banner and Ask Docs.
+// and the notice bar above Starlight's fixed nav header, plus the Privacy choices panel and Ask Docs.
 import Default from '@astrojs/starlight/components/PageFrame.astro';
 import type { Props } from '@astrojs/starlight/props';
 import { CLOUD_REGISTER_URL, localePathPrefix } from '../data/site';
 import { getActiveNotice } from '../data/notices';
 import { promoBar } from '../data/promo';
-import ConsentBanner from './ConsentBanner.astro';
+import PrivacyChoices from './PrivacyChoices.astro';
 import AskDocs from './AskDocs.astro';
 import FootBar from '../components/FootBar.astro';
 
@@ -173,7 +173,7 @@ const noticeHref = notice?.path ? `${localePrefix}/${notice.path}` : undefined;
      isolation: isolate, so a fixed element inside it can never rise above the
      sidebar or header, whatever its z-index. */
 }
-<ConsentBanner />
+<PrivacyChoices />
 <AskDocs />
 <FootBar />
 

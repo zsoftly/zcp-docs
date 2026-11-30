@@ -5,5 +5,4 @@ window.__ZCP_ENV = {
   statusBadgeToken: '',
   matomoUrl: '',
   matomoSiteId: '',
-  redditPixelId: '',
 };

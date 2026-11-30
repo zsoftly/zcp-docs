@@ -242,9 +242,9 @@ const t = Astro.locals.t;
     outline: 2px solid var(--zi-focus);
     outline-offset: 2px;
   }
-  /* On phones the consent banner spans the bottom edge. Step aside while it is open. */
+  /* On phones the Privacy choices panel spans the bottom edge. Step aside while it is open. */
   @media (max-width: 50rem) {
-    :global(body:has(#zsoftly-consent-banner:not([hidden]))) .zs-ask-docs-btn {
+    :global(body:has(#zsoftly-privacy-choices:not([hidden]))) .zs-ask-docs-btn {
       display: none;
     }
   }

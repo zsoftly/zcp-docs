@@ -100,6 +100,9 @@ jobs:
       - name: '05: Test OneUptime notice integration'
         run: pnpm test:oneuptime-notices
 
+      - name: '05a: Test Matomo tracking script'
+        run: pnpm test:tracking
+
       - name: '06: Build'
         run: pnpm build
 

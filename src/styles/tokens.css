@@ -87,7 +87,7 @@
   --zi-radius-lg: 10px;
 
   /* Layering: one level for everything that floats over the page frame
-     (consent banner and its settings button). It sits above the sidebar,
+     (the Privacy choices panel and the Ask Docs button). It sits above the sidebar,
      header and resize handles. Menus inside the header stack within the
      header, and the search dialog and mobile menu use the browser top layer. */
   --zi-layer-float: 300;
