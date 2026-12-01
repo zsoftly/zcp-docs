@@ -16,7 +16,10 @@
     "test:ai-readable": "node --test src/integrations/ai-readable-content.test.mjs",
     "test:reported-links": "node --test src/content/docs/reported-link-regressions.test.mjs",
     "test:oneuptime-notices": "node --test src/data/oneuptime-notices.test.mjs",
-    "test:tracking": "node --test src/overrides/tracking-script.test.mjs"
+    "test:tracking": "node --test src/overrides/tracking-script.test.mjs",
+    "test:software-guides": "node --test scripts/sync-software-guides.test.mjs",
+    "sync:software-guides": "node scripts/sync-software-guides.mjs",
+    "check:software-guides": "node scripts/sync-software-guides.mjs --check"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

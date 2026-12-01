@@ -67,6 +67,8 @@ Guides in [docs/](./docs/):
 - [release-process.md](./docs/release-process.md): branch naming, commit format, local validation,
   the PR
 - [launch-checklist.md](./docs/launch-checklist.md): content and quality checks before publishing
+- [software-guides.md](./docs/software-guides.md): how the Software section is synced from the
+  product repositories
 
 ## License
 

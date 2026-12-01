@@ -125,6 +125,11 @@ const frSidebarLabels = {
   Billing: 'Facturation',
   Troubleshooting: 'Dépannage',
   'Detach/Delete Blocked by Snapshot': 'Détachement/suppression bloqués par un instantané',
+  // BEGIN GENERATED software-fr-labels (scripts/sync-software-guides.mjs). Do not edit by hand.
+  Admins: 'Administrateurs',
+  Agents: 'Agents',
+  Software: 'Logiciels',
+  // END GENERATED software-fr-labels
 };
 
 /**
@@ -743,6 +748,376 @@ export default defineConfig({
             },
           ],
         },
+
+        // ── Software ───────────────────────────────────────────
+        // Product guides synced from their source repositories. See docs/software-guides.md.
+        // BEGIN GENERATED software-sidebar (scripts/sync-software-guides.mjs). Do not edit by hand.
+        {
+          label: 'Software',
+          collapsed: true,
+          items: [
+            { label: 'Overview', slug: 'software' },
+            {
+              label: 'NorthStar',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'software/northstar' },
+                {
+                  label: 'Users',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/northstar/users' },
+                    { label: 'Create an issue', slug: 'software/northstar/users/create-an-issue' },
+                    {
+                      label: 'Projects and boards',
+                      slug: 'software/northstar/users/projects-and-boards',
+                    },
+                    {
+                      label: 'Views and filters',
+                      slug: 'software/northstar/users/views-and-filters',
+                    },
+                    {
+                      label: 'Work on an issue',
+                      slug: 'software/northstar/users/work-on-an-issue',
+                    },
+                    {
+                      label: 'Backlog and sprints',
+                      slug: 'software/northstar/users/backlog-and-sprints',
+                    },
+                    {
+                      label: 'Teams, release trains and program increments',
+                      slug: 'software/northstar/users/teams-trains-and-pis',
+                    },
+                    {
+                      label: 'Roadmap and epics',
+                      slug: 'software/northstar/users/roadmap-and-epics',
+                    },
+                    { label: 'Releases', slug: 'software/northstar/users/releases' },
+                    { label: 'Recurring tasks', slug: 'software/northstar/users/recurring-tasks' },
+                    {
+                      label: 'My Work and To Do',
+                      slug: 'software/northstar/users/my-work-and-to-do',
+                    },
+                    {
+                      label: 'Dashboards and reports',
+                      slug: 'software/northstar/users/dashboards-and-reports',
+                    },
+                    { label: 'Retrospectives', slug: 'software/northstar/users/retrospectives' },
+                    {
+                      label: 'OKRs, portfolio, risks, meetings, documents and timesheets',
+                      slug: 'software/northstar/users/leadership',
+                    },
+                    { label: 'Notifications', slug: 'software/northstar/users/notifications' },
+                    {
+                      label: 'Roles and permissions',
+                      slug: 'software/northstar/users/roles-and-permissions',
+                    },
+                  ],
+                },
+                {
+                  label: 'Admins',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/northstar/admins' },
+                    { label: 'Board roles', slug: 'software/northstar/admins/board-roles' },
+                    {
+                      label: 'Project settings',
+                      slug: 'software/northstar/admins/project-settings',
+                    },
+                    { label: 'Work types', slug: 'software/northstar/admins/work-types' },
+                    {
+                      label: 'Release settings',
+                      slug: 'software/northstar/admins/release-settings',
+                    },
+                    { label: 'GitHub sync', slug: 'software/northstar/admins/github-sync' },
+                    { label: 'Audit log', slug: 'software/northstar/admins/audit-log' },
+                    {
+                      label: 'Running NorthStar yourself',
+                      collapsed: true,
+                      items: [
+                        { label: 'Overview', slug: 'software/northstar/admins/operators' },
+                        { label: 'Install', slug: 'software/northstar/admins/operators/install' },
+                        {
+                          label: 'Configure',
+                          slug: 'software/northstar/admins/operators/configure',
+                        },
+                        {
+                          label: 'GitHub sync',
+                          slug: 'software/northstar/admins/operators/github-sync',
+                        },
+                        {
+                          label: 'Notifications',
+                          slug: 'software/northstar/admins/operators/notifications',
+                        },
+                        {
+                          label: 'Upgrade, back up and restore',
+                          slug: 'software/northstar/admins/operators/upgrade-back-up-and-restore',
+                        },
+                        {
+                          label: 'NorthStar ITSM',
+                          slug: 'software/northstar/admins/operators/northstar-itsm',
+                        },
+                        {
+                          label: 'AI agents',
+                          slug: 'software/northstar/admins/operators/ai-agents',
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              label: 'NorthStar ITSM',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'software/northstar-itsm' },
+                {
+                  label: 'Users',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/northstar-itsm/users' },
+                    {
+                      label: 'Raise a request',
+                      slug: 'software/northstar-itsm/users/raise-a-request',
+                    },
+                    {
+                      label: 'Track your requests',
+                      slug: 'software/northstar-itsm/users/track-your-requests',
+                    },
+                  ],
+                },
+                {
+                  label: 'Agents',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/northstar-itsm/agents' },
+                    {
+                      label: 'Work the queue',
+                      slug: 'software/northstar-itsm/agents/work-the-queue',
+                    },
+                    {
+                      label: 'Work a ticket',
+                      slug: 'software/northstar-itsm/agents/work-a-ticket',
+                    },
+                    {
+                      label: 'Service requests and response times',
+                      slug: 'software/northstar-itsm/agents/service-requests-and-slas',
+                    },
+                    {
+                      label: 'Approve requests',
+                      slug: 'software/northstar-itsm/agents/approve-requests',
+                    },
+                    {
+                      label: 'Change management',
+                      collapsed: true,
+                      items: [
+                        { label: 'Overview', slug: 'software/northstar-itsm/agents/change' },
+                        {
+                          label: 'Change risk and approval',
+                          slug: 'software/northstar-itsm/agents/change/risk-and-approval',
+                        },
+                        {
+                          label: 'Change calendar',
+                          slug: 'software/northstar-itsm/agents/change/change-calendar',
+                        },
+                      ],
+                    },
+                    {
+                      label: 'Channels',
+                      collapsed: true,
+                      items: [
+                        { label: 'Overview', slug: 'software/northstar-itsm/agents/channels' },
+                        {
+                          label: 'Requests by email',
+                          slug: 'software/northstar-itsm/agents/channels/requests-by-email',
+                        },
+                      ],
+                    },
+                    {
+                      label: 'Incident management',
+                      collapsed: true,
+                      items: [
+                        { label: 'Overview', slug: 'software/northstar-itsm/agents/incident' },
+                        {
+                          label: 'Severity',
+                          slug: 'software/northstar-itsm/agents/incident/severity',
+                        },
+                        {
+                          label: 'Major incidents and post-incident reviews',
+                          slug: 'software/northstar-itsm/agents/incident/major-incidents-and-reviews',
+                        },
+                        {
+                          label: 'Problems',
+                          slug: 'software/northstar-itsm/agents/incident/problems',
+                        },
+                      ],
+                    },
+                    {
+                      label: 'Knowledge base',
+                      collapsed: true,
+                      items: [
+                        { label: 'Overview', slug: 'software/northstar-itsm/agents/knowledge' },
+                        {
+                          label: 'Find an answer',
+                          slug: 'software/northstar-itsm/agents/knowledge/find-an-answer',
+                        },
+                        {
+                          label: 'Publish an article',
+                          slug: 'software/northstar-itsm/agents/knowledge/publish-an-article',
+                        },
+                      ],
+                    },
+                    {
+                      label: 'On-call',
+                      collapsed: true,
+                      items: [
+                        { label: 'Overview', slug: 'software/northstar-itsm/agents/oncall' },
+                        {
+                          label: 'See who is on call',
+                          slug: 'software/northstar-itsm/agents/oncall/see-who-is-on-call',
+                        },
+                        {
+                          label: 'Pages and escalation',
+                          slug: 'software/northstar-itsm/agents/oncall/pages-and-escalation',
+                        },
+                      ],
+                    },
+                    { label: 'Reports', slug: 'software/northstar-itsm/agents/reports' },
+                    {
+                      label: 'Services and configuration items',
+                      slug: 'software/northstar-itsm/agents/services',
+                    },
+                  ],
+                },
+                {
+                  label: 'Admins',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/northstar-itsm/admins' },
+                    { label: 'Modules', slug: 'software/northstar-itsm/admins/modules' },
+                    { label: 'Roles', slug: 'software/northstar-itsm/admins/roles' },
+                    {
+                      label: 'Request types and approvers',
+                      slug: 'software/northstar-itsm/admins/request-types-and-approvers',
+                    },
+                    {
+                      label: 'Response-time alerts',
+                      slug: 'software/northstar-itsm/admins/response-time-alerts',
+                    },
+                    {
+                      label: 'Automation and workflows',
+                      slug: 'software/northstar-itsm/admins/automation-and-workflows',
+                    },
+                    {
+                      label: 'Data retention',
+                      slug: 'software/northstar-itsm/admins/data-retention',
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              label: 'ZSoftly Chat',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'software/chat' },
+                {
+                  label: 'Users',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/chat/users' },
+                    { label: 'Layout and display', slug: 'software/chat/users/layout-and-display' },
+                    { label: 'Conversations', slug: 'software/chat/users/conversations' },
+                    { label: 'Mentions', slug: 'software/chat/users/mentions' },
+                    { label: 'Huddles', slug: 'software/chat/users/huddles' },
+                    {
+                      label: 'Meetings and meeting notes',
+                      slug: 'software/chat/users/meetings-and-meeting-notes',
+                    },
+                    { label: 'Notes', slug: 'software/chat/users/notes' },
+                    {
+                      label: 'Notifications and sounds',
+                      slug: 'software/chat/users/notifications-and-sounds',
+                    },
+                    {
+                      label: 'Status, availability and remote work',
+                      slug: 'software/chat/users/status-and-remote-work',
+                    },
+                    { label: 'Install the app', slug: 'software/chat/users/install-the-app' },
+                  ],
+                },
+                {
+                  label: 'Admins',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/chat/admins' },
+                    {
+                      label: 'User groups and broadcast mentions',
+                      slug: 'software/chat/admins/user-groups-and-mentions',
+                    },
+                    { label: 'Apps and alerts', slug: 'software/chat/admins/apps-and-alerts' },
+                  ],
+                },
+              ],
+            },
+            {
+              label: 'ZSoftly Workspace',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'software/workspace' },
+                {
+                  label: 'Users',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/workspace/users' },
+                    {
+                      label: 'Connect your Hub account',
+                      slug: 'software/workspace/users/connect-your-hub-account',
+                    },
+                    { label: 'The inbox', slug: 'software/workspace/users/the-inbox' },
+                    {
+                      label: 'Search and link previews',
+                      slug: 'software/workspace/users/search-and-link-previews',
+                    },
+                    { label: 'ZSoftly Meet', slug: 'software/workspace/users/zsoftly-meet' },
+                    {
+                      label: 'Mail, Calendar and documents',
+                      slug: 'software/workspace/users/mail-calendar-and-documents',
+                    },
+                  ],
+                },
+                {
+                  label: 'Admins',
+                  collapsed: true,
+                  items: [{ label: 'Overview', slug: 'software/workspace/admins' }],
+                },
+              ],
+            },
+            {
+              label: 'ZSoftly CRM',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'software/crm' },
+                {
+                  label: 'Users',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/crm/users' },
+                    { label: 'Work with leads', slug: 'software/crm/users/work-with-leads' },
+                    { label: 'Work with deals', slug: 'software/crm/users/work-with-deals' },
+                  ],
+                },
+                {
+                  label: 'Admins',
+                  collapsed: true,
+                  items: [{ label: 'Overview', slug: 'software/crm/admins' }],
+                },
+              ],
+            },
+          ],
+        },
+        // END GENERATED software-sidebar
 
         // ── Billing ────────────────────────────────────────────
         {

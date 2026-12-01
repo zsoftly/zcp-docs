@@ -12,7 +12,8 @@ import { sidebarToTree, type SidebarEntry, type TreeItem } from '../lib/nav-tree
  * hold for every locale even though Starlight translates the labels.
  */
 
-export type NavGroupId = 'start' | 'learn' | 'developer' | 'zcp' | 'zpcp' | 'zcs' | 'help';
+export type NavGroupId =
+  'start' | 'learn' | 'developer' | 'zcp' | 'zpcp' | 'zcs' | 'software' | 'help';
 
 export const NAV_GROUP_ORDER: NavGroupId[] = [
   'start',
@@ -21,6 +22,7 @@ export const NAV_GROUP_ORDER: NavGroupId[] = [
   'zcp',
   'zpcp',
   'zcs',
+  'software',
   'help',
 ];
 
@@ -31,6 +33,7 @@ export const NAV_GROUP_LABEL_KEYS: Partial<Record<NavGroupId, string>> = {
   zcp: 'zs.sidebar.group.zcp',
   zpcp: 'zs.sidebar.group.zpcp',
   zcs: 'zs.sidebar.group.zcs',
+  software: 'zs.sidebar.group.software',
   help: 'zs.sidebar.group.help',
 };
 
@@ -53,6 +56,7 @@ const TOP_LEVEL_RULES: TopLevelRule[] = [
   { prefix: '/public-cloud/', group: 'zcp', expand: true },
   { prefix: '/private-cloud/', group: 'zpcp', expand: true },
   { prefix: '/cloud-storage/', group: 'zcs', expand: true },
+  { prefix: '/software/', group: 'software', expand: true },
 ];
 
 // Section icons, longest prefix first. Same icons as the console where the area matches.
@@ -84,6 +88,13 @@ const ICON_RULES: [string, NavIconName][] = [
   ['/cloud-storage/overview', 'overview'],
   ['/cloud-storage/getting-started', 'start'],
   ['/cloud-storage/reference', 'reference'],
+  // Software: one row per product, after the section overview at /software/ itself.
+  ['/software/northstar', 'components'],
+  ['/software/chat', 'components'],
+  ['/software/workspace', 'components'],
+  ['/software/crm', 'components'],
+  ['/software/hub', 'components'],
+  ['/software/', 'overview'],
 ];
 
 export interface NavGroup {
