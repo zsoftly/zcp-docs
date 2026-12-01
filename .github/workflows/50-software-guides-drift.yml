@@ -1,0 +1,80 @@
+name: '50: Software guides drift check'
+
+# scripts/sync-software-guides.mjs generates the Software section (src/content/docs/software/ and
+# its French markers) from guides in two private repositories. This job regenerates
+# the pages from the current source and fails when the committed pages differ. It never writes or
+# commits anything: to fix drift, run the sync and open a pull request.
+#
+# The source repositories are private, so the PR workflow (00: CI) cannot reach them. This job
+# needs the repository secret SOFTWARE_GUIDES_READ_TOKEN: a fine-grained token with read-only
+# Contents access to zsoftly/zs-northstar and zsoftly/zs-crm. See docs/software-guides.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays 11:23 UTC.
+    - cron: '23 11 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  drift:
+    name: Drift check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_READ_TOKEN: ${{ secrets.SOFTWARE_GUIDES_READ_TOKEN != '' }}
+    steps:
+      - name: '00: Require the read token'
+        if: env.HAS_READ_TOKEN != 'true'
+        run: |
+          echo "[ERROR] The SOFTWARE_GUIDES_READ_TOKEN secret is not set."
+          echo "[INFO] An admin must add it before this check runs. See docs/software-guides.md."
+          exit 1
+
+      - name: '01: Checkout'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: '02: Checkout zs-northstar guides'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: zsoftly/zs-northstar
+          ref: zsoftly
+          path: .sources/zs-northstar
+          token: ${{ secrets.SOFTWARE_GUIDES_READ_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: |
+            docs/guides
+            itsm/docs/guides
+
+      - name: '03: Checkout zs-crm guides'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: zsoftly/zs-crm
+          ref: main
+          path: .sources/zs-crm
+          token: ${{ secrets.SOFTWARE_GUIDES_READ_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: |
+            docs/guides
+            docs/release-notes
+            workspace/docs/guides
+
+      - name: '04: Setup Node.js'
+        uses: ./.github/actions/setup-node
+
+      - name: '05: Check generated pages against the source guides'
+        env:
+          ZS_NORTHSTAR_DIR: ${{ github.workspace }}/.sources/zs-northstar
+          ZS_CRM_DIR: ${{ github.workspace }}/.sources/zs-crm
+        run: pnpm check:software-guides

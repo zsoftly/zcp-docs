@@ -103,6 +103,9 @@ jobs:
       - name: '05a: Test Matomo tracking script'
         run: pnpm test:tracking
 
+      - name: '05b: Test the Software guides sync'
+        run: pnpm test:software-guides
+
       - name: '06: Build'
         run: pnpm build
 
