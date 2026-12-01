@@ -34,134 +34,93 @@ const isSplashPage = Astro.locals.starlightRoute.entry?.data.template === 'splas
 <!-- Per-host runtime config: sets window.__ZCP_ENV. Served by the reverse proxy, not built in. -->
 <script is:inline src="/config.js"></script>
 
-<!-- Optional analytics and advertising scripts start only after visitor consent. -->
+<!--
+  Matomo is cookieless audience measurement, so it needs no consent banner. It runs on
+  every page unless the visitor opts out: Analytics off in Privacy choices, Do Not Track,
+  or Global Privacy Control. PrivacyChoices.astro is the opt-out switch.
+-->
 <script is:inline>
   (function (w, d) {
     var e = w.__ZCP_ENV || {};
-    var consentKey = 'zsoftly-optional-consent-v2';
+    var n = w.navigator || {};
+    var choiceKey = 'zsoftly-optional-consent-v2';
 
-    function loadScript(id, src, options) {
-      if (d.getElementById(id)) return;
+    // Browser privacy signals. Either one keeps Matomo off. PrivacyChoices reads this
+    // object to show the switch locked off and say why.
+    var gpc = n.globalPrivacyControl === true;
+    var dnt = n.doNotTrack === '1' || w.doNotTrack === '1';
+    w.__zsoftlyPrivacySignals = { gpc: gpc, dnt: dnt, analyticsBlocked: gpc || dnt };
+
+    // The Reddit pixel was removed, and Matomo used consent cookies before it went
+    // cookieless. Clear what they left behind (_rdt_*, _pk_*, mtm_*). Once cleared there
+    // is nothing left to match, so later page loads change nothing.
+    var parts = w.location.hostname.split('.');
+    var scopes = [''];
+    for (var i = 0; i < parts.length - 1; i++) {
+      scopes.push('; domain=.' + parts.slice(i).join('.'));
+    }
+    d.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name.indexOf('_rdt_') !== 0 && name.indexOf('_pk_') !== 0 && name.indexOf('mtm_') !== 0)
+        return;
+      scopes.forEach(function (scope) {
+        d.cookie = name + '=; Max-Age=0; path=/' + scope;
+      });
+    });
+
+    // Matomo (self-hosted, analytics.zsoftly.ca). disableCookies comes before every other
+    // tracker call, there is no User ID, and the server anonymises two bytes of the IP.
+    // States: off (not loaded), on (tracking), paused (opted out on this page).
+    var matomoState = 'off';
+
+    function startMatomo() {
+      // A visitor who opts out and back in on the same page is counted again from the
+      // next page load, so the paused tracker never needs a consent cookie to resume.
+      if (!e.matomoUrl || !e.matomoSiteId || matomoState !== 'off') return;
+      matomoState = 'on';
+      var paq = (w._paq = w._paq || []);
+      var base = e.matomoUrl.replace(/\/?$/, '/');
+      paq.push(['disableCookies']);
+      paq.push(['setDoNotTrack', true]);
+      paq.push(['setTrackerUrl', base + 'matomo.php']);
+      paq.push(['setSiteId', String(e.matomoSiteId)]);
+      paq.push(['trackPageView']);
+      paq.push(['enableLinkTracking']);
+      if (d.getElementById('zsoftly-matomo-script')) return;
       var s = d.createElement('script');
-      s.id = id;
-      s.src = src;
-      if (options && options.async) s.async = true;
+      s.id = 'zsoftly-matomo-script';
+      s.async = true;
+      s.src = base + 'matomo.js';
       d.head.appendChild(s);
     }
 
-    // Matomo (self-hosted, analytics.zsoftly.ca) runs only with analytics consent.
-    // requireConsent keeps it silent until setConsentGiven; withdrawing calls
-    // forgetConsentGiven, which deletes Matomo's cookies and stops tracking.
-    var matomoStarted = false;
-
-    function startMatomo() {
-      if (!e.matomoUrl || !e.matomoSiteId) return;
-      var paq = (w._paq = w._paq || []);
-      if (!matomoStarted) {
-        matomoStarted = true;
-        var base = e.matomoUrl.replace(/\/?$/, '/');
-        paq.push(['requireConsent']);
-        paq.push(['setTrackerUrl', base + 'matomo.php']);
-        paq.push(['setSiteId', String(e.matomoSiteId)]);
-        paq.push(['enableLinkTracking']);
-        paq.push(['setConsentGiven']);
-        paq.push(['trackPageView']);
-        loadScript('zsoftly-matomo-script', base + 'matomo.js', { async: true });
-        return;
-      }
-      paq.push(['setConsentGiven']);
-    }
-
     function stopMatomo() {
-      if (!matomoStarted || !w._paq) return;
-      w._paq.push(['forgetConsentGiven']);
+      if (matomoState !== 'on') return;
+      // matomo.js cannot be unloaded. requireConsent, with no consent ever given, stops
+      // it sending anything more and writes no cookie. Later pages do not load it.
+      matomoState = 'paused';
+      w._paq.push(['requireConsent']);
     }
 
-    // Reddit advertising consent is a state machine, not a load/unload toggle.
-    // pixel.js cannot be unloaded once it has executed, and removing the script
-    // tag leaves window.rdt and any prior initialization in place:
-    //   unknown -> granted: load the pixel, initialize once, send one PageVisit
-    //   granted -> denied:  make rdt inert and drop the first-party pixel cookie
-    //   denied  -> granted: this page view was already counted, so do not
-    //                       initialize or send PageVisit a second time
-    var redditConsent = 'unknown';
-
-    function startRedditPixel() {
-      if (!e.redditPixelId || redditConsent === 'granted') return;
-      redditConsent = 'granted';
-      if (!w.rdt) {
-        var p = (w.rdt = function () {
-          p.sendEvent ? p.sendEvent.apply(p, arguments) : p.callQueue.push(arguments);
-        });
-        p.callQueue = [];
-        loadScript('zsoftly-reddit-pixel-script', 'https://www.redditstatic.com/ads/pixel.js', {
-          async: true,
-        });
-      }
-      if (w.__zsoftlyRedditPixelInitialized) return;
-      w.__zsoftlyRedditPixelInitialized = true;
-      w.rdt('init', e.redditPixelId);
-      w.rdt('track', 'PageVisit');
-    }
-
-    function removeScript(id) {
-      var script = d.getElementById(id);
-      if (script) script.remove();
-    }
-
-    function clearRedditCookies() {
-      var parts = w.location.hostname.split('.');
-      var scopes = [''];
-      for (var i = 0; i < parts.length - 1; i++) {
-        scopes.push('; domain=.' + parts.slice(i).join('.'));
-      }
-      scopes.forEach(function (scope) {
-        d.cookie = '_rdt_uuid=; Max-Age=0; path=/' + scope;
-      });
-    }
-
-    function stopRedditPixel() {
-      removeScript('zsoftly-reddit-pixel-script');
-      if (redditConsent === 'granted') {
-        // The tag is gone but pixel.js is still resident, so make rdt inert.
-        w.rdt = function () {};
-      }
-      redditConsent = 'denied';
-      clearRedditCookies();
-    }
-
-    w.__zsoftlyApplyConsent = function (consent) {
-      var analyticsConsent = consent && consent.analytics === true;
-      var advertisingConsent = consent && consent.advertising === true;
-
-      if (analyticsConsent) startMatomo();
+    // choice is the stored choice, or null when the visitor has not chosen. Analytics is
+    // on unless the stored choice says analytics: false.
+    w.__zsoftlyApplyPrivacyChoice = function (choice) {
+      if (!(gpc || dnt) && !(choice && choice.analytics === false)) startMatomo();
       else stopMatomo();
-
-      if (advertisingConsent) startRedditPixel();
-      else stopRedditPixel();
     };
 
-    w.__zsoftlyWithdrawOptionalTracking = function () {
-      w.__zsoftlyApplyConsent({ analytics: false, advertising: false });
-    };
-
+    var storedChoice = null;
     try {
-      var storedConsent = w.localStorage.getItem(consentKey);
-      if (!storedConsent) {
-        var legacyConsent = w.localStorage.getItem('zsoftly-optional-consent-v1');
-        if (legacyConsent === 'granted' || legacyConsent === 'denied') {
-          storedConsent = JSON.stringify({
-            analytics: legacyConsent === 'granted',
-            advertising: legacyConsent === 'granted',
-          });
-        }
+      var raw = w.localStorage.getItem(choiceKey);
+      if (!raw && w.localStorage.getItem('zsoftly-optional-consent-v1') === 'denied') {
+        raw = '{"analytics":false}';
       }
-      if (storedConsent) {
-        w.__zsoftlyApplyConsent(JSON.parse(storedConsent));
-      }
+      if (raw) storedChoice = JSON.parse(raw);
     } catch (_) {
-      // Do not start optional tracking when the visitor's consent state is unavailable.
+      // Without a readable choice, cookieless analytics runs.
+      storedChoice = null;
     }
+    w.__zsoftlyApplyPrivacyChoice(storedChoice);
   })(window, document);
 </script>
 

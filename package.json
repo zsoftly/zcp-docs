@@ -15,7 +15,8 @@
     "lint": "eslint src",
     "test:ai-readable": "node --test src/integrations/ai-readable-content.test.mjs",
     "test:reported-links": "node --test src/content/docs/reported-link-regressions.test.mjs",
-    "test:oneuptime-notices": "node --test src/data/oneuptime-notices.test.mjs"
+    "test:oneuptime-notices": "node --test src/data/oneuptime-notices.test.mjs",
+    "test:tracking": "node --test src/overrides/tracking-script.test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

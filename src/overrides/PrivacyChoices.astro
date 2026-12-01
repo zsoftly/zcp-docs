@@ -1,0 +1,272 @@
+---
+// Privacy choices panel. Closed by default: the docs site has no consent banner because its
+// only tracker, Matomo, is cookieless (see the tracking script in Head.astro). The footer's
+// Privacy choices button (FootBar.astro, data-zs-privacy-open) opens it, and its one switch
+// turns analytics off or back on. The choice is stored in localStorage.
+import { websiteUrl } from '../data/site';
+
+const isFrench = Astro.locals.starlightRoute.locale === 'fr';
+const copy = isFrench
+  ? {
+      title: 'Préférences de confidentialité',
+      description:
+        'Nous comptons les visites avec Matomo, que nous hébergeons au Canada. Il n’utilise aucun témoin, retire une partie de votre adresse IP et ne vous identifie pas. Consultez notre',
+      privacy: 'politique de confidentialité',
+      analytics: 'Analyse. Compte les visites sans témoin.',
+      gpc: 'Votre navigateur envoie Global Privacy Control, donc l’analyse reste désactivée.',
+      dnt: 'Votre navigateur envoie Do Not Track, donc l’analyse reste désactivée.',
+      done: 'Terminé',
+    }
+  : {
+      title: 'Privacy choices',
+      description:
+        'We count visits with Matomo, which we host in Canada. It sets no cookies, removes part of your IP address and does not identify you. Read our',
+      privacy: 'privacy policy',
+      analytics: 'Analytics. Counts visits without cookies.',
+      gpc: 'Your browser sends Global Privacy Control, so analytics stays off.',
+      dnt: 'Your browser sends Do Not Track, so analytics stays off.',
+      done: 'Done',
+    };
+---
+
+<div
+  id="zsoftly-privacy-choices"
+  hidden
+  role="dialog"
+  aria-labelledby="zsoftly-privacy-title"
+  aria-describedby="zsoftly-privacy-description"
+  data-gpc={copy.gpc}
+  data-dnt={copy.dnt}
+>
+  <h2 id="zsoftly-privacy-title">{copy.title}</h2>
+  <p id="zsoftly-privacy-description">
+    {copy.description}{' '}
+    <a href={`${websiteUrl}/legal/privacy`} target="_blank" rel="noopener noreferrer"
+      >{copy.privacy}</a
+    >.
+  </p>
+  <p id="zsoftly-privacy-signal" hidden></p>
+  <label class="zsoftly-privacy__choice">
+    <input id="zsoftly-privacy-analytics" type="checkbox" role="switch" />
+    <span class="zsoftly-privacy__switch" aria-hidden="true"><span></span></span>
+    <span>{copy.analytics}</span>
+  </label>
+  <div class="zsoftly-privacy__actions">
+    <button id="zsoftly-privacy-done" type="button">{copy.done}</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var panel = document.getElementById('zsoftly-privacy-choices');
+    var analytics = document.getElementById('zsoftly-privacy-analytics');
+    var done = document.getElementById('zsoftly-privacy-done');
+    var signalNote = document.getElementById('zsoftly-privacy-signal');
+    var choiceKey = 'zsoftly-optional-consent-v2';
+    // Set by the tracking script in Head.astro from Do Not Track and Global Privacy Control.
+    var signals = window.__zsoftlyPrivacySignals || {};
+    var opener = null;
+    if (!panel || !analytics) return;
+
+    function readStored() {
+      try {
+        var raw = window.localStorage.getItem(choiceKey);
+        if (!raw) {
+          return window.localStorage.getItem('zsoftly-optional-consent-v1') === 'denied'
+            ? { analytics: false }
+            : null;
+        }
+        var parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // A browser signal shows the switch off and locked, and is never stored as a choice.
+    function sync() {
+      var stored = readStored();
+      analytics.disabled = signals.analyticsBlocked === true;
+      analytics.checked = !analytics.disabled && !(stored && stored.analytics === false);
+      if (signalNote) {
+        var note = signals.gpc ? panel.dataset.gpc : signals.dnt ? panel.dataset.dnt : '';
+        signalNote.textContent = note || '';
+        signalNote.hidden = !note;
+      }
+    }
+
+    function open(trigger) {
+      opener = trigger || null;
+      sync();
+      panel.hidden = false;
+      (analytics.disabled ? done : analytics).focus();
+    }
+
+    function close() {
+      panel.hidden = true;
+      if (opener) opener.focus();
+      opener = null;
+    }
+
+    analytics.addEventListener('change', function () {
+      var choice = { analytics: analytics.checked };
+      try {
+        window.localStorage.setItem(choiceKey, JSON.stringify(choice));
+        window.localStorage.removeItem('zsoftly-optional-consent-v1');
+      } catch (_) {
+        // Without storage the choice applies to this page only.
+      }
+      if (window.__zsoftlyApplyPrivacyChoice) window.__zsoftlyApplyPrivacyChoice(choice);
+    });
+
+    if (done) done.addEventListener('click', close);
+    panel.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') close();
+    });
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var trigger = target.closest('[data-zs-privacy-open]');
+      if (trigger) open(trigger);
+    });
+  })();
+</script>
+
+<style>
+  #zsoftly-privacy-choices {
+    position: fixed;
+    inset-inline-start: 1rem;
+    bottom: 1rem;
+    z-index: var(--zi-layer-float);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: min(24rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-lg);
+    background: var(--zi-surface);
+    box-shadow: var(--zi-shadow-pop);
+  }
+
+  #zsoftly-privacy-choices[hidden] {
+    display: none;
+  }
+
+  #zsoftly-privacy-title {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: 1rem;
+  }
+
+  #zsoftly-privacy-description,
+  #zsoftly-privacy-signal {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  #zsoftly-privacy-description a {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+
+  .zsoftly-privacy__choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .zsoftly-privacy__choice:has(input:disabled) {
+    cursor: not-allowed;
+  }
+
+  .zsoftly-privacy__choice input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  .zsoftly-privacy__switch {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: 2.25rem;
+    height: 1.25rem;
+    padding: 0.125rem;
+    border: 1px solid var(--zi-line-control);
+    border-radius: 999px;
+    background: var(--zi-surface);
+    transition:
+      background 120ms ease,
+      border-color 120ms ease;
+  }
+
+  .zsoftly-privacy__switch span {
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--zi-line-control);
+    transition: transform 120ms ease;
+  }
+
+  .zsoftly-privacy__choice input:checked + .zsoftly-privacy__switch {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent);
+  }
+
+  .zsoftly-privacy__choice input:checked + .zsoftly-privacy__switch span {
+    background: var(--zi-on-accent);
+    transform: translateX(1rem);
+  }
+
+  .zsoftly-privacy__choice input:disabled + .zsoftly-privacy__switch {
+    opacity: 0.5;
+  }
+
+  .zsoftly-privacy__choice input:focus-visible + .zsoftly-privacy__switch {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
+  }
+
+  .zsoftly-privacy__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .zsoftly-privacy__actions button {
+    padding: 0.4rem var(--zi-space-3);
+    border: 1px solid var(--zi-accent);
+    border-radius: var(--zi-radius-md);
+    background: var(--zi-accent);
+    color: var(--zi-on-accent);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color var(--zi-transition);
+  }
+
+  .zsoftly-privacy__actions button:hover {
+    border-color: var(--zi-accent-hover);
+    background: var(--zi-accent-hover);
+  }
+
+  .zsoftly-privacy__actions button:focus-visible {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
+  }
+</style>
