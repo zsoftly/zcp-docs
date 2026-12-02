@@ -8,7 +8,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Where requests come from
+## Where Requests Come From
 
 **Channels** lists every way a request can reach your support team:
 

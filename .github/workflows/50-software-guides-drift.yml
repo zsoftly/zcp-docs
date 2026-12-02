@@ -7,7 +7,8 @@ name: '50: Software guides drift check'
 #
 # The source repositories are private, so the PR workflow (00: CI) cannot reach them. This job
 # needs the repository secret SOFTWARE_GUIDES_READ_TOKEN: a fine-grained token with read-only
-# Contents access to zsoftly/zs-northstar and zsoftly/zs-crm. See docs/software-guides.md.
+# Contents access to zsoftly/zs-northstar and zsoftly/zs-crm. See docs/software-guides.md. Until the
+# secret exists, the job skips its steps and passes with a notice.
 
 on:
   workflow_dispatch:
@@ -33,19 +34,25 @@ jobs:
     env:
       HAS_READ_TOKEN: ${{ secrets.SOFTWARE_GUIDES_READ_TOKEN != '' }}
     steps:
-      - name: '00: Require the read token'
-        if: env.HAS_READ_TOKEN != 'true'
+      # Without the token the job skips every step and stays green, with a notice on the run.
+      - name: '00: Look for the read token'
+        id: token
         run: |
-          echo "[ERROR] The SOFTWARE_GUIDES_READ_TOKEN secret is not set."
-          echo "[INFO] An admin must add it before this check runs. See docs/software-guides.md."
-          exit 1
+          if [ "$HAS_READ_TOKEN" = "true" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Drift check skipped::SOFTWARE_GUIDES_READ_TOKEN is not set. An admin must add it before this check runs. See docs/software-guides.md."
+          fi
 
       - name: '01: Checkout'
+        if: steps.token.outputs.present == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: '02: Checkout zs-northstar guides'
+        if: steps.token.outputs.present == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: zsoftly/zs-northstar
@@ -58,6 +65,7 @@ jobs:
             itsm/docs/guides
 
       - name: '03: Checkout zs-crm guides'
+        if: steps.token.outputs.present == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: zsoftly/zs-crm
@@ -71,9 +79,11 @@ jobs:
             workspace/docs/guides
 
       - name: '04: Setup Node.js'
+        if: steps.token.outputs.present == 'true'
         uses: ./.github/actions/setup-node
 
       - name: '05: Check generated pages against the source guides'
+        if: steps.token.outputs.present == 'true'
         env:
           ZS_NORTHSTAR_DIR: ${{ github.workspace }}/.sources/zs-northstar
           ZS_CRM_DIR: ${{ github.workspace }}/.sources/zs-crm

@@ -8,7 +8,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Start a retro
+## Start a Retro
 
 1. Open **Retrospectives** and select **New retro**.
 2. Choose a format:
@@ -20,7 +20,7 @@ lastUpdated: 2026-12-01
 
 The list shows each retro's board, date and how many actions are still open.
 
-## During the retro
+## During the Retro
 
 - Select **Add an item** under a column. **Ctrl+Enter** (⌘+Enter on a Mac) adds it.
 - Vote for the items that matter. Each person has one vote per item, and items are sorted by votes.
@@ -33,7 +33,7 @@ The list shows each retro's board, date and how many actions are still open.
 Under **Action items**, select **Create issue** to turn an action into a real issue on the board, or
 **Link issue** to link one that exists. Actions then get done like any other work.
 
-## Who can do what
+## Who Can Do What
 
 - Anyone who can see the board can read its retros.
 - People who can comment on the board can add items, edit or delete their own, and vote.

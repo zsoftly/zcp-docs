@@ -8,7 +8,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Impact, urgency and severity
+## Impact, Urgency and Severity
 
 You do not choose an incident's severity directly. You choose two things:
 
@@ -19,14 +19,14 @@ NorthStar ITSM looks up the severity in your organisation's severity rules, one 
 of impact and urgency. If no rule matches, the incident cannot be saved, and you see "Configure a
 severity rule for this impact and urgency."
 
-## Times to record
+## Times to Record
 
 - **Impact started at:** when users were first affected. Reports use it to measure the time to
   restore.
 - **Service restored at:** when the service worked again. It cannot be in the future. Once it is
   set, the incident counts as restored.
 
-## Who sets the rules
+## Who Sets the Rules
 
 Administrators maintain the severity rules. Agents can read them.
 

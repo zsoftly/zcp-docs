@@ -8,7 +8,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## What you are told about
+## What You Are Told About
 
 - **Task assigned to you:** when someone else assigns you a task.
 - **Task completed:** when a task you assigned or created moves to done, unless you completed it
@@ -16,13 +16,13 @@ lastUpdated: 2026-12-01
 - **Overdue:** once a day, for each open task assigned to you that is past its due date. NorthStar
   does not change the task's status.
 
-## Where notifications arrive
+## Where Notifications Arrive
 
 - In NorthStar's notifications.
 - By email, with the subject starting `[NorthStar]` and a link to open the task. Your organisation
   turns email on for everyone.
 - As a push notification on your phone, when your organisation set up push notifications.
 
-## Turn email off
+## Turn Email Off
 
 Press **⌘K**, then under preferences turn off **Email me about NorthStar notifications**.

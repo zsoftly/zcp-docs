@@ -11,6 +11,8 @@ import {
   convertAsides,
   parseFrontmatter,
   run,
+  titleCase,
+  titleCaseHeadings,
   transformBody,
 } from './sync-software-guides.mjs';
 
@@ -81,6 +83,64 @@ test('private addresses and internal host names are refused', () => {
   assert.doesNotThrow(() => checkForbidden('Open https://ntfy.example.ca', 'x.md'));
 });
 
+test('title case keeps product names, acronyms, code and hyphenated words right', () => {
+  const cases = [
+    ['Getting started with NorthStar ITSM', 'Getting Started With NorthStar ITSM'],
+    ['Service requests and SLAs', 'Service Requests and SLAs'],
+    ['Keep within the SLA', 'Keep Within the SLA'],
+    ['See who is on call', 'See Who Is on Call'],
+    ['On-call rotations and escalation', 'On-Call Rotations and Escalation'],
+    ['Pages for the on-call responder', 'Pages for the On-Call Responder'],
+    ['Connect to Wi-Fi', 'Connect to Wi-Fi'],
+    ['Use `zcp support` from the CLI', 'Use `zcp support` From the CLI'],
+    ['`bench` commands for a site', '`bench` Commands for a Site'],
+    ['Organisation: everyone can view', 'Organisation: Everyone Can View'],
+    ['Who may use @channel and @here', 'Who May Use @channel and @here'],
+    ['Sign in to the help center', 'Sign In to the Help Center'],
+    ['Turn it on for a board', 'Turn It On for a Board'],
+    ['Check in and out', 'Check In and Out'],
+    ['What a board role is', 'What a Board Role Is'],
+    ['Upgrade, back up and restore', 'Upgrade, Back Up and Restore'],
+    ['My Work and To Do', 'My Work and To Do'],
+    ['Post-incident reviews', 'Post-Incident Reviews'],
+    [
+      'Teams, release trains and program increments',
+      'Teams, Release Trains and Program Increments',
+    ],
+    ['Press ⌘K to search', 'Press ⌘K to Search'],
+    ['What NorthStar tells you about', 'What NorthStar Tells You About'],
+    ['Links (and what they open)', 'Links (and What They Open)'],
+    ['Explicit id {#keep-me}', 'Explicit Id {#keep-me}'],
+  ];
+  for (const [input, expected] of cases) assert.equal(titleCase(input), expected, input);
+});
+
+test('only body headings change case, prose and code stay', () => {
+  const out = titleCaseHeadings('## Work the queue\n\nwork the queue\n### Saved queues');
+  assert.equal(out, '## Work the Queue\n\nwork the queue\n### Saved Queues');
+  const body = transformBody('## Open a ticket\n\n```md\n## keep this\n```\n', {
+    from: 'agents/20-work.md',
+    resolveLink: () => undefined,
+    addImage: () => '',
+  });
+  assert.match(body, /^## Open a Ticket$/m);
+  assert.match(body, /^## keep this$/m);
+});
+
+test('framework names are refused on public pages, service desk is not', () => {
+  assert.throws(
+    () => checkForbidden('Runs on Frappe Framework 16', 'x.md'),
+    /framework product name/
+  );
+  assert.throws(() => checkForbidden('Install ERPNext first', 'x.md'), /framework product name/);
+  assert.throws(
+    () => checkForbidden('Open the Desk to change it', 'x.md'),
+    /framework product name/
+  );
+  assert.doesNotThrow(() => checkForbidden('Run a service desk. The Service Desk queue.', 'x.md'));
+  assert.doesNotThrow(() => checkForbidden('The old help desk and the Help Desk page.', 'x.md'));
+});
+
 test('a sync writes pages and markers, and --check catches a hand edit', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'software-guides-test-'));
   try {
@@ -89,7 +149,31 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
     const users = path.join(northstar, 'docs/guides/users');
     await mkdir(users, { recursive: true });
     await mkdir(path.join(northstar, 'itsm/docs/guides/admin/internal'), { recursive: true });
-    await mkdir(crm, { recursive: true });
+    await mkdir(path.join(crm, 'docs/release-notes'), { recursive: true });
+    await mkdir(path.join(northstar, 'docs/guides/operators'), { recursive: true });
+    await writeFile(
+      path.join(northstar, 'docs/guides/operators/10-install.md'),
+      guide(
+        { title: 'Install', product: 'northstar', audience: 'operators', order: 10 },
+        'Install Frappe and ERPNext first.'
+      )
+    );
+    await writeFile(
+      path.join(crm, 'docs/release-notes/v1.2.0.md'),
+      '# v1.2.0\n\n## What changed\n\n- The home page shows open tickets.\n'
+    );
+    await writeFile(
+      path.join(crm, 'docs/release-notes/v1.10.0.md'),
+      guide(
+        {
+          title: 'huddle recordings',
+          product: 'chat',
+          date: '2026-12-20',
+          summary: 'Record huddles.',
+        },
+        'Huddles record to the conversation.'
+      )
+    );
     await writeFile(
       path.join(users, '00-overview.md'),
       guide(
@@ -101,7 +185,7 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
       path.join(users, '10-create-an-issue.md'),
       guide(
         { title: 'Create an issue', product: 'northstar', audience: 'users', order: 10 },
-        'Back to [the overview](00-overview.md).'
+        'Back to [the overview](00-overview.md). Run it yourself: [Install](../operators/10-install.md).'
       )
     );
     await writeFile(
@@ -147,6 +231,10 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
     const config = await readFile(path.join(root, 'astro.config.mjs'), 'utf8');
     assert.match(config, /slug: "software\/northstar\/users\/create-an-issue"/);
     assert.match(config, /Software: "Logiciels"/);
+    assert.match(config, /"Release Notes": "Notes de version"/);
+    const newest = config.indexOf('slug: "changelog/chat-v1-10-0"');
+    const older = config.indexOf('slug: "changelog/hub-v1-2-0"');
+    assert.ok(newest > 0 && older > newest, 'release notes are listed newest version first');
     const frBlock = config.slice(
       config.indexOf('BEGIN GENERATED software-fr-labels'),
       config.indexOf('END GENERATED software-fr-labels')
@@ -154,13 +242,50 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
     assert.doesNotMatch(frBlock, /Overview/, 'labels defined outside the block are not repeated');
 
     const everything = (await readdir(path.join(root, EN_DIR), { recursive: true })).join('\n');
-    assert.doesNotMatch(everything, /internal|northstar-itsm/);
+    assert.doesNotMatch(everything, /internal|northstar-itsm|operators/);
+
+    const create = await readFile(
+      path.join(root, EN_DIR, 'northstar/users/create-an-issue.md'),
+      'utf8'
+    );
+    assert.match(create, /Run it yourself: Install\./, 'link to an excluded guide keeps its text');
+    assert.match(create, /^title: ["']Create an Issue["']$/m);
+
+    const hub = await readFile(path.join(root, 'src/content/docs/changelog/hub-v1-2-0.md'), 'utf8');
+    assert.match(hub, /^title: ["']Hub v1\.2\.0["']$/m);
+    assert.match(hub, /from zsoftly\/zs-crm docs\/release-notes\/v1\.2\.0\.md/);
+    assert.match(hub, /^## What Changed$/m);
+    assert.doesNotMatch(hub, /^# v1\.2\.0/m);
+    const chat = await readFile(
+      path.join(root, 'src/content/docs/changelog/chat-v1-10-0.md'),
+      'utf8'
+    );
+    assert.match(chat, /^title: ["']Chat v1\.10\.0: Huddle Recordings["']$/m);
+    assert.match(chat, /^lastUpdated: 2026-12-20$/m);
+    const chatFr = await readFile(
+      path.join(root, 'src/content/docs/fr/changelog/chat-v1-10-0.md'),
+      'utf8'
+    );
+    assert.match(chatFr, /\(\/changelog\/chat-v1-10-0\/\)/);
 
     await writeFile(
       path.join(root, EN_DIR, 'northstar/users/index.md'),
       `${overview}\nHand edit\n`
     );
     assert.equal(await run({ root, sourceDirs, check: true, log: quiet }), 1);
+
+    // A published guide that names the framework stops the sync and the check.
+    await writeFile(
+      path.join(users, '20-boards.md'),
+      guide(
+        { title: 'Boards', product: 'northstar', audience: 'users', order: 20 },
+        'Boards live in ERPNext.'
+      )
+    );
+    await assert.rejects(
+      run({ root, sourceDirs, check: true, log: quiet }),
+      /framework product name/
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

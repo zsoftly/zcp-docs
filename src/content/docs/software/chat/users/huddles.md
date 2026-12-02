@@ -10,7 +10,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Start or join
+## Start or Join
 
 - Select the headphones button in a channel or direct message header. While a huddle runs, it shows
   **Join**.
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-01
 Huddles are for staff who are members of the conversation. They are not available in threads or in
 archived channels.
 
-## In the huddle
+## In the Huddle
 
 - **Turn on microphone**, **Mute** and **Unmute**.
 - **Turn on camera** and **Turn off camera**.
@@ -39,12 +39,12 @@ huddle**; **Show huddle** brings it back.
 - When someone shares a screen, it is spotlighted for everyone else. Your own share is labelled
   **Your screen**.
 
-## Reactions and stickers
+## Reactions and Stickers
 
 Send one of six reactions, or a sticker: **Raise hand** or **Be right back**. Raised hands are
 listed in order, so the host knows who is next.
 
-## Invite and ring
+## Invite and Ring
 
 - Select **Invite people**, then **Everyone here** in a channel, or pick names, then **Invite**.
   Inviting more than 3 people asks first.
@@ -61,7 +61,7 @@ huddle**. It records audio only, in that person's browser, and saves the file pr
 conversation. Recording stops when that person leaves. People who join later are told that the
 huddle is being recorded before they join.
 
-## Annotate a shared screen
+## Annotate a Shared Screen
 
 Select **Annotate** on a shared screen to draw on it: pen, highlighter, arrow, line, rectangle,
 circle, text, laser pointer and eraser, with undo and redo. **More options** has colours, sizes and
@@ -70,7 +70,7 @@ circle, text, laser pointer and eraser, with undo and redo. **More options** has
 The presenter chooses **Who can draw**: everyone, approved people, or only the presenter. Others can
 **Request access**. The presenter can also pause drawing, hide marks or clear them.
 
-## Call settings
+## Call Settings
 
 - **Audio:** choose your microphone and speaker, **Test microphone**, **Play test sound**, and turn
   on noise suppression, echo cancellation and automatic volume where your browser supports them.
@@ -80,14 +80,14 @@ The presenter chooses **Who can draw**: everyone, approved people, or only the p
 
 Your choices are saved on each device; your own background picture follows you to every device.
 
-## If the connection drops
+## If the Connection Drops
 
 The huddle shows **Reconnecting…** and tries again. If it cannot reconnect, select **Rejoin**. You
 can be in a huddle in one window at a time; another window offers **Move the huddle here**.
 
 On an iPhone Home Screen app, choose **Continue in Safari** to keep the audio when the phone locks.
 
-## When the huddle ends
+## When the Huddle Ends
 
 When the last person leaves, Chat posts a summary: who started it, how long it lasted and who took
 part.

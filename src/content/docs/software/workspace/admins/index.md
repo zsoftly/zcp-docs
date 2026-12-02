@@ -8,7 +8,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## The Hub connection
+## The Hub Connection
 
 Workspace connects to the Hub as each person, never through a shared account. The Hub signs the
 person in and hands Workspace a token for that person only.
@@ -25,7 +25,7 @@ Workspace keeps one connection record per person, with the tokens encrypted. Adm
 that a person is connected and delete the record, which also revokes the token at the Hub. Nobody
 can read the tokens. A connection unused for 90 days is removed automatically.
 
-## If the connection is not set up
+## If the Connection Is Not Set Up
 
 If the Hub connection is not configured, Workspace still works. Chat and NorthStar simply show as
 not connected.

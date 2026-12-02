@@ -16,7 +16,7 @@ event, and **Copy ZSoftly Meet link** copies it.
 
 Participants show their Hub profile photos. Guests show initials.
 
-## Change the layout
+## Change the Layout
 
 Open the more-options menu in the toolbar and select **Change layout**:
 
@@ -31,7 +31,7 @@ choice is saved for you on this device.
 
 A shared screen is never cropped.
 
-## Pin someone
+## Pin Someone
 
 Pin a person from their tile, or from the **People** list, to keep them on the stage. In Spotlight,
 the person you pinned last is shown.

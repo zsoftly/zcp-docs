@@ -9,7 +9,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## What the reports show
+## What the Reports Show
 
 **Reports** shows four measures, month by month:
 
@@ -25,7 +25,7 @@ lastUpdated: 2026-12-01
 A dash means there were no qualifying records in that month. Time measures leave out records that
 are not finished yet.
 
-## Read the numbers
+## Read the Numbers
 
 - Each measure counts only the records you are allowed to see, so two people may see different
   numbers.
