@@ -27,6 +27,22 @@ automatiquement. OPNsense est l'exception basée sur FreeBSD et se configure dep
   </div>
 </div>
 
+<form class="mp-view-switch" aria-label="Affichage de la Marketplace">
+  <fieldset>
+    <legend>Affichage</legend>
+    <span class="mp-view-switch__options">
+      <label>
+        <input type="radio" name="marketplace-layout" value="grid" checked>
+        Grille
+      </label>
+      <label>
+        <input type="radio" name="marketplace-layout" value="list">
+        Liste
+      </label>
+    </span>
+  </fieldset>
+</form>
+
 <div class="mp-section">
 <div class="mp-cat-header">
   <div class="mp-cat-icon">

@@ -13,10 +13,7 @@ After a Marketplace app deploys successfully, ZCP sends a **Your application is 
 identifies the virtual machine and deployment date, and includes any values entered during
 deployment. An empty values table does not mean the deployment failed.
 
-![Sanitized MySQL deployment email showing the virtual machine, deployment date, and deployment values](../../../../assets/marketplace/mysql-deployment-email.webp)
-
-_Sanitized MySQL deployment email. The `additions` values are demo inputs, not credentials to
-reuse._
+[See the example email in the MySQL guide](/public-cloud/marketplace/mysql/#deployment-email).
 
 Follow the guide for the app you deployed to find its login details. Some apps require a first-login
 setup or store credentials in a different file.
@@ -44,6 +41,22 @@ Store credentials in a password manager and change any initial passwords after s
     <span class="mp-label">auto-configured</span>
   </div>
 </div>
+
+<form class="mp-view-switch" aria-label="Marketplace layout">
+  <fieldset>
+    <legend>View</legend>
+    <span class="mp-view-switch__options">
+      <label>
+        <input type="radio" name="marketplace-layout" value="grid" checked>
+        Grid
+      </label>
+      <label>
+        <input type="radio" name="marketplace-layout" value="list">
+        List
+      </label>
+    </span>
+  </fieldset>
+</form>
 
 <div class="mp-section">
 <div class="mp-cat-header">
