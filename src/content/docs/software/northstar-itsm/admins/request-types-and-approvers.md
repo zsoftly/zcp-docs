@@ -5,7 +5,7 @@ title: 'Request Types and Approvers'
 description: 'Set up the request types requesters see in the help center, and who approves them.'
 sidebar:
   order: 30
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-02
 ---
 
 ## What a Request Type Holds
@@ -20,8 +20,8 @@ lastUpdated: 2026-12-01
 - **Published:** only published request types appear.
 - **Approver role** and **Approver user:** who approves each request. If you set both, the approver
   must also hold the role.
-- **Service owner:** receives response-time alerts when nobody else is set to receive them. (owner:
-  confirm the meaning)
+- **Service owner:** gets the response-time alerts of a ticket when the ticket has no assignee and
+  its service team has no active member to alert.
 - **Service project:** the service team working these tickets.
 
 ## Templates
@@ -40,5 +40,5 @@ workflow rule with an approval role. See
 
 ## Coming: Approvals by Several Groups
 
-You will be able to require approval from several groups, for example Engineering and Security: any
-one group, all of them, or a number of them, at the same time or one after another.
+Approval by several groups is coming, for example Engineering and Security: any one group, all of
+them, or a number of them, at the same time or one after another.

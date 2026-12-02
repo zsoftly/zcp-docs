@@ -5,7 +5,7 @@ title: 'Approve Requests'
 description: 'Decide on the service requests waiting for your approval.'
 sidebar:
   order: 40
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-02
 ---
 
 ## Who Approves
@@ -33,8 +33,8 @@ to add a rule so a ticket cannot move on until it is approved.
 ## Coming: Approvals by Several Groups
 
 Approvals by more than one group are coming, for example Engineering and Security on the same
-request. You will be able to require any one group, all groups, or a number of them, and to ask them
-at the same time or one after another. This guide will be updated when it ships.
+request: any one group, all groups, or a number of them, asked at the same time or one after
+another. This guide will be updated when it ships.
 
 ## Related
 
