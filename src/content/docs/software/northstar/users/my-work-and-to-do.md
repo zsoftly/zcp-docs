@@ -19,8 +19,8 @@ lastUpdated: 2026-12-01
 
 ## To Do
 
-**To Do** lists everything assigned to you that is not done, across all projects, grouped by due
-date: **Overdue**, **Due today**, **This week**, **Later** and **No due date**.
+**To Do** lists everything assigned to you and not done, across all projects, grouped by due date:
+**Overdue**, **Due today**, **This week**, **Later** and **No due date**.
 
 Tick a task to complete it: it moves to its board's done column. Select its title to open it. When
 nothing is left, To Do says **All clear**.

@@ -173,9 +173,22 @@ export const FR_LABELS = {
   'Release Notes': 'Notes de version',
 };
 
-/** Never published: an `internal` folder, an excluded audience, or any `*-internal` audience. */
+/**
+ * File names never published, in any folder, compared case-insensitively. Acknowledgements are
+ * shown in the apps only, to signed-in users.
+ */
+export const EXCLUDED_FILES = ['acknowledgements.md'];
+
+const isExcludedFile = (relPath) =>
+  EXCLUDED_FILES.includes(path.posix.basename(relPath).toLowerCase());
+
+/**
+ * Never published: an excluded file name, an `internal` folder, an excluded audience, or any
+ * `*-internal` audience.
+ */
 export function isExcluded(relPath, audience) {
   return (
+    isExcludedFile(relPath) ||
     relPath.split('/').includes('internal') ||
     EXCLUDED_AUDIENCES.includes(audience) ||
     /-internal$/.test(audience ?? '')
@@ -189,6 +202,9 @@ const FORBIDDEN = [
     re: /\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b/,
   },
   { name: 'internal host name', re: /\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:internal|local|lan)\b/i },
+  // Internal ZCP names end in .zcp (siem.zcp, plt-np.yow.zcp). Public names continue after it
+  // (docs.zcp.zsoftly.ca), so a label after .zcp makes the name public.
+  { name: 'internal host name', re: /\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.zcp\b(?!\.[a-z0-9])/i },
   // The framework the products are built on is not product wording on public pages. "Desk" as a
   // product name, not "service desk" or "help desk".
   { name: 'framework product name', re: /\b(?:Frappe|ERPNext)\b/i },
@@ -528,6 +544,11 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
     const guides = [];
     const excluded = new Set();
     for (const rel of files) {
+      // Checked before reading: an excluded file need not be a guide at all.
+      if (isExcludedFile(rel)) {
+        excluded.add(rel);
+        continue;
+      }
       const text = await readFile(path.join(root, rel), 'utf8');
       const where = `${SOURCES[product.source].repo}:${product.dir}/${rel}`;
       const { data, body } = parseFrontmatter(text, where);
@@ -878,7 +899,9 @@ const compareVersions = (a, b) => {
  */
 export async function collectReleaseNotes(sourceDirs, products = PRODUCTS) {
   const dir = path.join(sourceDirs.crm, RELEASE_NOTES_DIR);
-  const files = (await walk(dir)).filter((file) => /^v\d+\.\d+\.\d+\.md$/.test(file));
+  const files = (await walk(dir)).filter(
+    (file) => /^v\d+\.\d+\.\d+\.md$/.test(file) && !isExcludedFile(file)
+  );
   const notes = [];
   for (const file of files) {
     const where = `${SOURCES.crm.repo}:${RELEASE_NOTES_DIR}/${file}`;

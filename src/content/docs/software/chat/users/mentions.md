@@ -20,14 +20,15 @@ Names match with or without accents.
 - **@here**: members who are active right now: seen in the last 5 minutes, not on Do not disturb,
   not on leave and not in quiet hours.
 - **@group**: the group's members who are also in the channel.
-- **@person**: that person.
+- **@person**: the person.
 
 ## Rules
 
 - Special mentions do not work in direct messages.
 - **@everyone** works only in the general channel.
-- Each channel decides who may use **@channel** and **@here**: everyone, channel admins only, or
-  nobody. If you are not allowed, Chat says a channel admin has limited who may.
+- Each channel decides who is allowed to use **@channel** and **@here**: everyone, channel admins
+  only, or nobody. If you are not allowed, Chat says a channel admin has restricted who is allowed
+  to.
 - Mentions inside a thread do not notify anyone. The composer reminds you.
 
 ## Before a Big Mention

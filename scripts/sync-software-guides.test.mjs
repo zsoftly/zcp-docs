@@ -9,6 +9,7 @@ import {
   FR_DIR,
   checkForbidden,
   convertAsides,
+  isExcluded,
   parseFrontmatter,
   run,
   titleCase,
@@ -77,9 +78,20 @@ test('links to unpublished guides keep their text, broken links fail', () => {
   );
 });
 
+test('acknowledgements files are excluded in any folder and letter case', () => {
+  assert.ok(isExcluded('users/ACKNOWLEDGEMENTS.md', 'users'));
+  assert.ok(isExcluded('Acknowledgements.md'));
+  assert.ok(!isExcluded('users/10-acknowledge-a-page.md', 'users'));
+});
+
 test('private addresses and internal host names are refused', () => {
   assert.throws(() => checkForbidden('Connect to 10.16.4.20', 'x.md'), /private IPv4/);
   assert.throws(() => checkForbidden('Open db1.corp.internal', 'x.md'), /internal host/);
+  assert.throws(() => checkForbidden('Sign in at auth.zcp first.', 'x.md'), /internal host/);
+  assert.throws(() => checkForbidden('See https://plt-np.yow.zcp/login', 'x.md'), /internal host/);
+  assert.throws(() => checkForbidden('Logs go to `SIEM.ZCP`', 'x.md'), /internal host/);
+  assert.doesNotThrow(() => checkForbidden('Read https://docs.zcp.zsoftly.ca/software/', 'x.md'));
+  assert.doesNotThrow(() => checkForbidden('Run `zcp support` or open the ZCP console.', 'x.md'));
   assert.doesNotThrow(() => checkForbidden('Open https://ntfy.example.ca', 'x.md'));
 });
 
@@ -158,6 +170,11 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
         'Install Frappe and ERPNext first.'
       )
     );
+    // Acknowledgements stay in the apps: never synced, whatever the folder or letter case.
+    const thanks = '# Acknowledgements\n\nThanks to the open-source projects we build on.\n';
+    await writeFile(path.join(northstar, 'docs/guides/users/ACKNOWLEDGEMENTS.md'), thanks);
+    await writeFile(path.join(northstar, 'docs/guides/acknowledgements.md'), thanks);
+    await writeFile(path.join(crm, 'docs/release-notes/ACKNOWLEDGEMENTS.md'), thanks);
     await writeFile(
       path.join(crm, 'docs/release-notes/v1.2.0.md'),
       '# v1.2.0\n\n## What changed\n\n- The home page shows open tickets.\n'
@@ -185,7 +202,8 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
       path.join(users, '10-create-an-issue.md'),
       guide(
         { title: 'Create an issue', product: 'northstar', audience: 'users', order: 10 },
-        'Back to [the overview](00-overview.md). Run it yourself: [Install](../operators/10-install.md).'
+        'Back to [the overview](00-overview.md). Run it yourself: [Install](../operators/10-install.md).' +
+          ' Credits: [thanks](ACKNOWLEDGEMENTS.md).'
       )
     );
     await writeFile(
@@ -242,13 +260,17 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
     assert.doesNotMatch(frBlock, /Overview/, 'labels defined outside the block are not repeated');
 
     const everything = (await readdir(path.join(root, EN_DIR), { recursive: true })).join('\n');
-    assert.doesNotMatch(everything, /internal|northstar-itsm|operators/);
+    assert.doesNotMatch(everything, /internal|northstar-itsm|operators|acknowledgements/i);
+    const changelog = (await readdir(path.join(root, 'src/content/docs/changelog'))).join('\n');
+    assert.doesNotMatch(changelog, /acknowledgements/i);
 
     const create = await readFile(
       path.join(root, EN_DIR, 'northstar/users/create-an-issue.md'),
       'utf8'
     );
     assert.match(create, /Run it yourself: Install\./, 'link to an excluded guide keeps its text');
+    assert.match(create, /Credits: thanks\./, 'link to acknowledgements keeps its text only');
+    assert.doesNotMatch(create, /Thanks to the open-source projects/);
     assert.match(create, /^title: ["']Create an Issue["']$/m);
 
     const hub = await readFile(path.join(root, 'src/content/docs/changelog/hub-v1-2-0.md'), 'utf8');

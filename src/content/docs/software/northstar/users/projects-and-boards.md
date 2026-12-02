@@ -11,7 +11,7 @@ lastUpdated: 2026-12-01
 ## Projects and Boards
 
 In NorthStar a project and its board are the same thing: a board holds a project's issues. **All
-projects** lists every board you can see, as cards or as a list.
+projects** lists every board you have access to, as cards or as a list.
 
 ## Create a Board
 
@@ -46,14 +46,14 @@ boards also have QA and Ready to deploy.
 
 ## Column Limits
 
-A column can have a limit. When the limit is enforced and the column is full, NorthStar refuses the
-move and says which column is full. Move a task out first.
+A column has an optional limit. When the limit is enforced and the column is full, NorthStar refuses
+the move and says which column is full. Move a task out first.
 
 ## Board Settings
 
 Select the gear on a board to open **Board settings**: the board's details, members, framework,
-statuses, milestones, custom fields and more. Only people whose board role allows it can change
-them. See [Roles and permissions](/software/northstar/users/roles-and-permissions/).
+statuses, milestones, custom fields and more. Only people whose board role allows it change them.
+See [Roles and permissions](/software/northstar/users/roles-and-permissions/).
 
 ## Related
 

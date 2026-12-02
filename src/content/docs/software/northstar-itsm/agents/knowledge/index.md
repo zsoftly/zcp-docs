@@ -16,8 +16,8 @@ The knowledge base holds two kinds of articles:
 - **Runbooks:** step-by-step instructions for the support team.
 - **FAQs:** answers to common questions.
 
-Each article is either **Internal**, for the support team only, or **Public**, which requesters can
-also find in the help center.
+Each article is either **Internal**, for the support team only, or **Public**, which requesters also
+find in the help center.
 
 ## Guides
 

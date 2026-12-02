@@ -10,13 +10,13 @@ lastUpdated: 2026-12-01
 
 ## Workflow Rules
 
-With **Service workflows** turned on, a ticket can move from one status to another only when a rule
+With **Service workflows** turned on, a ticket moves from one status to another only when a rule
 allows it. A rule says:
 
 - the **from** status and the **to** status,
 - the role allowed to make the move,
-- an optional condition: a field that must equal a value,
-- an optional approval role: the move needs an approval from that role first.
+- an optional condition: a field which must equal a value,
+- an optional approval role: the move needs an approval from the role first.
 
 A move with no matching rule fails with "This transition requires a matching rule and any configured
 approval."
@@ -27,9 +27,10 @@ A webhook action sends an event to another system over HTTPS.
 
 - Each action has a name, a URL and a signing secret. The receiver checks the signature to know the
   message came from you.
-- Each delivery carries an idempotency key, so the receiver can ignore a repeated message.
+- Each delivery carries an idempotency key, so the receiver recognises and ignores a repeated
+  message.
 - A delivery is **Pending**, then **Delivered**, or **Failed** after 3 attempts, or **Cancelled**.
-- Actions can only call public addresses.
+- Actions call only public addresses.
 
 ## Related
 

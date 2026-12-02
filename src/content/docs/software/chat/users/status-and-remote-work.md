@@ -31,7 +31,7 @@ days. **Clear temporary status** removes it. An expired status clears itself.
 ## Check In and Out
 
 Select **Check in** when you start work and **Check out** when you stop. Check-in needs an employee
-record with a shift that records attendance automatically; ask HR if you get an error.
+record with a shift recording attendance automatically. Ask HR if you get an error.
 
 ## Your Team
 

@@ -18,8 +18,8 @@ lastUpdated: 2026-12-01
   settings**.
 - Remote Work also has **Meet now**.
 
-Huddles are for staff who are members of the conversation. They are not available in threads or in
-archived channels.
+Huddles are for members of the conversation from your organisation. They are not available in
+threads or in archived channels.
 
 ## In the Huddle
 
@@ -29,7 +29,7 @@ archived channels.
 - **Leave huddle**.
 
 Change the window with **Expand huddle to full screen**, **Minimize huddle to a bar** or **Hide
-huddle**; **Show huddle** brings it back.
+huddle**. **Show huddle** brings it back.
 
 ## Layout
 
@@ -48,7 +48,7 @@ listed in order, so the host knows who is next.
 
 - Select **Invite people**, then **Everyone here** in a channel, or pick names, then **Invite**.
   Inviting more than 3 people asks first.
-- A huddle started in a direct or group conversation rings the others for 30 seconds. They can
+- A huddle started in a direct or group conversation rings the others for 30 seconds. They choose
   **Answer** or **Decline**. A missed call shows as a missed huddle.
 - A huddle started in a channel shows members a notice with **Join**.
 - People on Do not disturb, on leave, outside their working hours, or who muted the conversation get
@@ -56,10 +56,10 @@ listed in order, so the host knows who is next.
 
 ## Recording
 
-The person who started the huddle, a channel admin or an administrator can select **Record the
-huddle**. It records audio only, in that person's browser, and saves the file privately on the
-conversation. Recording stops when that person leaves. People who join later are told that the
-huddle is being recorded before they join.
+The person who started the huddle, a channel admin or an administrator is allowed to select **Record
+the huddle**. It records audio only, in the recording person's browser, and saves the file privately
+on the conversation. Recording stops when the recording person leaves. People joining later see a
+notice saying the huddle is being recorded before they join.
 
 ## Annotate a Shared Screen
 
@@ -67,8 +67,8 @@ Select **Annotate** on a shared screen to draw on it: pen, highlighter, arrow, l
 circle, text, laser pointer and eraser, with undo and redo. **More options** has colours, sizes and
 **Save PNG**.
 
-The presenter chooses **Who can draw**: everyone, approved people, or only the presenter. Others can
-**Request access**. The presenter can also pause drawing, hide marks or clear them.
+The presenter chooses **Who can draw**: everyone, approved people, or only the presenter. Others
+select **Request access**. The presenter also pauses drawing, hides marks or clears them.
 
 ## Call Settings
 
@@ -78,12 +78,12 @@ The presenter chooses **Who can draw**: everyone, approved people, or only the p
 - **Backgrounds:** blur, colours and gradients, photos, or **Upload a picture** of your own (JPG,
   PNG or WebP). Backgrounds need hardware acceleration in your browser.
 
-Your choices are saved on each device; your own background picture follows you to every device.
+Chat saves your choices on each device. Your own background picture follows you to every device.
 
 ## If the Connection Drops
 
 The huddle shows **Reconnecting…** and tries again. If it cannot reconnect, select **Rejoin**. You
-can be in a huddle in one window at a time; another window offers **Move the huddle here**.
+join a huddle in one window at a time. Another window offers **Move the huddle here**.
 
 On an iPhone Home Screen app, choose **Continue in Safari** to keep the audio when the phone locks.
 

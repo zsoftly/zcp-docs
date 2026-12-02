@@ -22,7 +22,7 @@ steps for each device.
 
 ## After Installing
 
-- The app opens in its own window. Opening it again brings that window to the front.
+- The app opens in its own window. Opening it again brings the same window to the front.
 - Allow notifications when asked. See
   [Notifications and sounds](/software/chat/users/notifications-and-sounds/).
 - On an iPhone, notifications need the Home Screen app.

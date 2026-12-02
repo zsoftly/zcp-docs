@@ -19,8 +19,10 @@ the sync here.
 The site leaves out a product until its first guide exists.
 
 Guides live in audience folders. Files at the top of a guides folder, such as its README, are not
-guides and are skipped. The sync never publishes a guide under an `internal` folder, or a guide
-whose audience is listed in `EXCLUDED_AUDIENCES` in the script:
+guides and are skipped. The sync never copies a file named `ACKNOWLEDGEMENTS.md` (any letter case,
+any folder, listed in `EXCLUDED_FILES` in the script). Acknowledgements stay in the apps, for
+signed-in users. The sync never publishes a guide under an `internal` folder, or a guide whose
+audience is listed in `EXCLUDED_AUDIENCES` in the script:
 
 - `admin-internal`: guides for ZSoftly staff.
 - `operators`: guides to run the software yourself. They stay out until ZSoftly makes the licence
@@ -66,9 +68,10 @@ While converting, the sync:
 - turns `> **Note:**` into a `note` aside and `> **Warning:**` into a `caution` aside.
 - rewrites relative links between guides to `/software/...` routes, and fails on a broken one.
 - changes `example.com` to `example.ca`.
-- refuses private IP addresses, `.internal`, `.local` or `.lan` host names, and the framework names
-  Frappe, ERPNext and Desk as product wording ("service desk" and "help desk" are fine). A page with
-  one of them stops the sync and fails the check.
+- refuses private IP addresses and host names ending in `.internal`, `.local`, `.lan` or `.zcp`.
+  Public names such as `docs.zcp.zsoftly.ca` are fine.
+- refuses the framework names Frappe, ERPNext and Desk as product wording. "Service desk" and "help
+  desk" are fine. A page with a refused name stops the sync and fails the check.
 
 Product icons on the Software overview come from `zsoftly/zcp-media` and live in
 `public/icons/software/<product>.svg`. A product without an icon file gets a card without an icon.

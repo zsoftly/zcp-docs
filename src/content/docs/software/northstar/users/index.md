@@ -24,8 +24,8 @@ roadmaps and retrospectives, with dashboards and reports on top.
 - **Settings:** Project settings, Board roles, Work types, Release settings, Automation, Sync log
   and Audit log.
 
-Some items appear only when your organisation uses that feature. Backlog and Sprints are hidden for
-boards that work without sprints.
+Some items appear only when your organisation uses the feature. Backlog and Sprints are hidden for
+boards working without sprints.
 
 Select **Edit Sidebar** in the menu at the top of the sidebar to hide pages you do not use. Hidden
 pages are still one search away.
@@ -41,7 +41,7 @@ Home shows your day:
 ## Search
 
 Press **⌘K** (Ctrl+K on Windows and Linux) and type. Search finds tasks by key, title or label, and
-also projects and pages. A task that moved to another board is still found by its old key.
+also projects and pages. A task moved to another board is still found by its old key.
 
 Search also holds quick actions such as **New task**, and your preferences: style, light or dark
 theme, density, and **Email me about NorthStar notifications**.

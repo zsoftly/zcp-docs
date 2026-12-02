@@ -13,7 +13,7 @@ lastUpdated: 2026-12-01
 ## Why Connect
 
 Connecting lets Workspace show your ZSoftly Chat and NorthStar items in the inbox, search and link
-previews, and open Chat and NorthStar inside Workspace. It reads only what you can see in the Hub.
+previews, and open Chat and NorthStar inside Workspace. It reads only what you see in the Hub.
 
 ## Connect
 

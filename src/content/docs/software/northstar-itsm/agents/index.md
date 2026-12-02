@@ -28,7 +28,7 @@ You only see the pages for the modules your organisation turned on.
 - **Pin page** keeps a page under **Pinned** at the top of the sidebar. **Unpin page** removes it.
 - **Recent** lists the pages you opened last.
 - The team switcher at the top shows **All service teams**, or one service team so every list shows
-  only that team's work.
+  only its work.
 
 ## Guides for Agents
 

@@ -16,7 +16,7 @@ A release groups the work you ship together, across one or more boards. A releas
 ## The Releases List
 
 **Releases** lists each release with its state, dates, owner and progress. Select **New release** to
-create one. Release tags found on GitHub with no release yet are listed too; select **Make a
+create one. Release tags found on GitHub with no release yet are listed too. Select **Make a
 release** to create one from a tag.
 
 ## One Release
@@ -27,7 +27,7 @@ release** to create one from a tag.
 - **Development:** pull requests and their checks.
 - **Deployments and flags:** deployments and feature flags reported by your tools.
 - **Release notes:** write them and select **Save notes**. Done work is listed by type to help.
-- **Scope and rules:** rules that decide which issues belong, for example by label, version, saved
+- **Scope and rules:** rules deciding which issues belong, for example by label, version, saved
   filter, epic or board, and whether sub-tasks come along. Also what happens to unfinished work when
   you release (block the release or move the work) and whether done work is archived. Select
   **Preview issues**, then **Save scope**.
@@ -35,9 +35,9 @@ release** to create one from a tag.
 Use **Move to…** to change the state and **Release** to release it. After release, the scope is
 fixed.
 
-## Who Can Change a Release
+## Who Is Allowed to Change a Release
 
-Anyone who can see one of its boards can read a release. Changing it needs permission to manage
+Anyone with access to one of its boards reads a release. Changing it needs permission to manage
 releases on every board it spans.
 
 ## Related

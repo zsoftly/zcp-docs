@@ -3,7 +3,7 @@
 # Do not edit: change the source guide and run the sync. See docs/software-guides.md.
 title: 'Roles and Permissions'
 description:
-  'Why you can or cannot do something in NorthStar: your NorthStar role and your role on each board.'
+  'Why NorthStar allows or blocks an action: your NorthStar role and your role on each board.'
 sidebar:
   order: 150
 lastUpdated: 2026-12-01
@@ -11,7 +11,7 @@ lastUpdated: 2026-12-01
 
 ## Two Kinds of Role
 
-What you can do depends on two things:
+What you are allowed to do depends on two things:
 
 1. Your **NorthStar role**, which applies everywhere.
 2. Your **board role** on each board.
@@ -21,9 +21,9 @@ What you can do depends on two things:
 From most to least: **NorthStar Admin**, **NorthStar Manager**, **NorthStar Team Lead**, **NorthStar
 Senior Developer**, **NorthStar Junior Developer**, **NorthStar Intern** and **NorthStar Viewer**.
 
-- Admins can do everything on every board.
-- Managers can share views with everyone and change the default board settings.
-- Viewers can only see and comment, whatever their board role.
+- Admins do everything on every board.
+- Managers share views with everyone and change the default board settings.
+- Viewers only see and comment, whatever their board role.
 - Junior developers and interns see only the tasks they created or are assigned to.
 
 ## Board Roles
@@ -35,7 +35,7 @@ Each board role is a set of permissions. Three come with NorthStar:
   to a board get it.
 - **Viewer:** see and comment.
 
-A board is private to its members unless it is open to everyone in NorthStar; then everyone else
+A board is private to its members unless it is open to everyone in NorthStar. Then everyone else
 gets the Viewer role on it.
 
 ## When Something Is Not Allowed

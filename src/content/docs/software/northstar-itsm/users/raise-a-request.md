@@ -13,7 +13,7 @@ lastUpdated: 2026-12-01
 1. Open **Help center**.
 2. Browse the request types, grouped by category, or type in **Search request types**.
 3. When the knowledge base is turned on, the search also finds articles, and the box reads **Search
-   request types and articles**. An article may answer your question without a request.
+   request types and articles**. An article sometimes answers your question without a request.
 4. Select a request type to open its form.
 
 Check **Announcements** at the top of the help center first. A known outage or planned work is
@@ -21,20 +21,20 @@ posted there.
 
 ## Fill In the Form
 
-1. **Summary**: one line that says what you need, up to 140 characters. Some request types use their
+1. **Summary**: one line saying what you need, up to 140 characters. Some request types use their
    own label here.
 2. **Description**: the details. Say what you tried, what you expected and what happened instead.
 3. Fill in any extra fields the request type asks for. Fields marked with * are required.
-4. While you type, **Suggested articles** may appear. Open one if it looks like your problem.
+4. While you type, **Suggested articles** sometimes appear. Open one if it looks like your problem.
 5. Select **Submit request**. Select **Cancel** to leave without sending anything.
 
-After you submit, the request opens so you can follow it. If your connection drops while you submit,
+After you submit, the request opens for you to follow. If your connection drops while you submit,
 submit again: the help center does not create the request twice.
 
 :::note
 
 Some request types need an approval first, for example from a manager or a service owner. The
-support team sees that approval on the ticket.
+support team sees the approval on the ticket.
 
 :::
 

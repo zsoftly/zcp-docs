@@ -23,7 +23,7 @@ Four presets choose a set of modules in one step:
 - Service desk, configuration items, assets and automation.
 - All modules.
 
-You can then add or remove single modules.
+Then add or remove modules one at a time.
 
 ## The Modules
 
@@ -36,13 +36,13 @@ You can then add or remove single modules.
 - **Postmortem evidence:** links compliance evidence to reviews. Needs Changes and Incidents.
 - **Knowledge:** the knowledge base and article review.
 - **Services and Configuration Items:** the CMDB.
-- **Assets**, and the inventory integrations that need it: **NetBox Inventory**, **CloudStack
+- **Assets**, and the inventory integrations needing it: **NetBox Inventory**, **CloudStack
   Inventory**, **Proxmox Inventory**, and **Software Entitlements** for licences.
 - **On-call rotations** (needs Service Requests), **On-call paging** (needs On-call rotations) and
   **OneUptime alerts** (needs On-call paging).
 - **Wazuh evidence references:** links security alerts to incidents. Needs Incidents.
 - **Service performance:** the reports.
-- **Scheduled webhook actions:** automation that calls other systems.
+- **Scheduled webhook actions:** automation calling other systems.
 - **ITSM AI assistance:** search, triage and review suggestions. Needs Knowledge and Service
   Requests.
 

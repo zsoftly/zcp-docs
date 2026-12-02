@@ -15,7 +15,7 @@ Open **Deals** and select a deal. Like a lead, a deal keeps its **Activity**, **
 
 ## Contacts
 
-A deal can have several contacts. Add contacts to the deal and set one as the **Primary** contact:
+A deal has one or more contacts. Add contacts to the deal and set one as the **Primary** contact:
 emails and calls go to them first.
 
 ## Quotations
@@ -25,7 +25,7 @@ design.
 
 ## Win or Lose
 
-Set the deal's status as it moves. When a deal is won, the CRM can create the customer for
+Set the deal's status as it moves. When a deal is won, the CRM lets you create the customer for
 invoicing. Open deals, those not yet won or lost, count toward **Open pipeline** on the Hub home
 page.
 

@@ -13,12 +13,12 @@ lastUpdated: 2026-12-01
 
 - **NorthStar admins** change board roles, work types and release settings for the whole
   organisation.
-- **NorthStar managers** change the default board settings that every project starts with, and see
-  the GitHub sync status.
+- **NorthStar managers** change the default board settings every project starts with, and see the
+  GitHub sync status.
 - **Board admins** change their own board's settings, members and GitHub rules, through their board
   role.
 
-Everyone else can read these settings.
+Everyone else reads these settings.
 
 ## Guides
 

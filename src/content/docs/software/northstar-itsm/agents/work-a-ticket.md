@@ -30,14 +30,14 @@ and say what happens next.
 ## Change the Status or the Assignees
 
 - Use **Edit status** to move the ticket, for example from open to resolved.
-- Use **Edit assignees** to add or remove agents. You can assign more than one.
+- Use **Edit assignees** to add or remove agents. Assign more than one agent if the work needs it.
 
-You can change these only if you have permission to edit the ticket. If your organisation limits
+You change these only if you have permission to edit the ticket. If your organisation limits
 assignment to team members, only people in the ticket's service team are listed.
 
 :::note
 
-Your organisation may require a rule, or an approval, for some status changes. If a change is not
+Your organisation sometimes requires a rule, or an approval, for a status change. If a change is not
 allowed, you see "This transition requires a matching rule and any configured approval." Ask your
 ITSM admin which moves need approval.
 
@@ -45,8 +45,8 @@ ITSM admin which moves need approval.
 
 ## Linked Work
 
-**Linked work** shows the engineering work behind a ticket, such as the NorthStar task that fixes a
-bug. The ticket page shows these links; they are added from the engineering side.
+**Linked work** shows the engineering work behind a ticket, such as the NorthStar task fixing a bug.
+The ticket page shows these links. Engineers add them from the engineering side.
 
 ## Related
 

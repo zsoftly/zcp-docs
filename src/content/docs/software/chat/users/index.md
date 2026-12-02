@@ -10,8 +10,9 @@ lastUpdated: 2026-12-01
 
 ## What ZSoftly Chat Is
 
-ZSoftly Chat is where staff talk: channels for teams and topics, direct messages, huddles for voice,
-video and screen sharing, meetings, and notes. It is for staff only.
+ZSoftly Chat is where people in your organisation talk: channels for teams and topics, direct
+messages, huddles for voice, video and screen sharing, meetings, and notes. Customer accounts have
+no access to it.
 
 ## Open Chat
 

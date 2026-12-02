@@ -3,7 +3,7 @@
 # Do not edit: run the sync. See docs/software-guides.md.
 title: 'Roles and Permissions'
 description:
-  'Why you can or cannot do something in NorthStar: your NorthStar role and your role on each board.'
+  'Why NorthStar allows or blocks an action: your NorthStar role and your role on each board.'
 pagefind: false
 sidebar:
   order: 150

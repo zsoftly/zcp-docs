@@ -12,15 +12,14 @@ lastUpdated: 2026-12-01
 
 ## Release Defaults
 
-New releases start with these defaults; each release can choose its own on its **Scope and rules**
-tab.
+New releases start with these defaults. Each release sets its own on its **Scope and rules** tab.
 
 - **Child issues:** when a rule brings an issue into a release, which of its children join too.
 - **Unfinished work on release:** block the release, or move the unfinished work. Unfinished work is
   never marked done.
 - **Done work on release:** what happens to done issues once the release ships.
 
-Select **Save defaults**. Only NorthStar admins can change them.
+Select **Save defaults**. Only NorthStar admins are allowed to change them.
 
 ## Deployment and Feature Flag Webhook
 

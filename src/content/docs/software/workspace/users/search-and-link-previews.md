@@ -10,7 +10,7 @@ lastUpdated: 2026-12-01
 
 ## Search
 
-Type in **Search workspace** at the top. Results appear as you type; **See all** opens the full
+Type in **Search workspace** at the top. Results appear as you type. **See all** opens the full
 search page.
 
 - Filter by app: **All**, Chat, NorthStar, Drive, Docs, Sheets, Slides, Mail or Calendar.
@@ -37,5 +37,4 @@ Previews work for NorthStar issue keys such as `CORP-218`, links to Chat and Nor
 Workspace files, mail and events. In mail, plain-text issue keys and links become clickable. Links
 to other websites are left alone.
 
-If you cannot see an item, the preview says it is not available, the same as for an item that does
-not exist.
+If you cannot see an item, the preview says it is not available, the same as for a missing item.

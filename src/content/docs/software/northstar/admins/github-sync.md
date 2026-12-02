@@ -10,7 +10,7 @@ lastUpdated: 2026-12-01
 
 ## How It Works
 
-GitHub is the proof of work; NorthStar is the board. The sync reads GitHub and never writes to it.
+GitHub is the proof of work. NorthStar is the board. The sync reads GitHub and never writes to it.
 It links a branch, pull request or commit to a task when the task's key, such as `OPS-123`, appears
 in its name or message.
 
@@ -35,7 +35,7 @@ A flagged task shows a banner on the task with the reason, and a **Clear flag** 
 
 ## Sync Log
 
-**Sync log** lists every GitHub event the sync handled, newest first: the rule that ran and the old
+**Sync log** lists every GitHub event the sync handled, newest first: the rule it ran and the old
 and new status. When nothing changed, the row says why. Filter by **Board** and by **Result**:
 moved, flagged, skipped, ignored or errors. Select **Load older** for earlier events.
 

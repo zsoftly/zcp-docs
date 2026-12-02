@@ -17,17 +17,17 @@ lastUpdated: 2026-12-01
   acknowledgement, grouped by the month the page was sent.
 - **Mean time to restore (MTTR):** the average minutes from when an incident's impact started to
   when service was restored, grouped by the month the impact began.
-- **SLA fulfilled (%):** tickets that met their target, out of all tickets marked as met or missed,
+- **SLA fulfilled (%):** tickets meeting their target, out of all tickets marked as met or missed,
   grouped by the month the ticket was opened.
-- **Changes failed (%):** changes that failed or were rolled back, out of all changes with a
+- **Changes failed (%):** changes which failed or were rolled back, out of all changes with a
   recorded outcome, grouped by the month the change was created.
 
-A dash means there were no qualifying records in that month. Time measures leave out records that
-are not finished yet.
+A dash means there were no qualifying records in the month. Time measures leave out records not
+finished yet.
 
 ## Read the Numbers
 
-- Each measure counts only the records you are allowed to see, so two people may see different
+- Each measure counts only the records you are allowed to see, so two people sometimes see different
   numbers.
 - The default range is the last 90 days. The full service performance view lets you choose **From**
   and **Through** dates, up to 365 days, and select **Apply dates**.

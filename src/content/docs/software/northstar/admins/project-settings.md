@@ -12,14 +12,13 @@ lastUpdated: 2026-12-01
 
 ## Defaults and Per-Project Settings
 
-**Project settings** shows the defaults that every project uses. Pick a project in the sidebar to
-give it its own set: until you save, it says it is using the defaults.
+**Project settings** shows the defaults every project uses. Pick a project in the sidebar to give it
+its own set: until you save, it says it is using the defaults.
 
-- The defaults can be changed by NorthStar managers and admins.
-- A project's own settings can be changed by people whose board role allows **Change board
-  settings**.
+- NorthStar managers and admins change the defaults.
+- People whose board role allows **Change board settings** change a project's own settings.
 
-You can also open these settings from the gear on a board.
+Open these settings from the gear on a board as well.
 
 ## Statuses
 
@@ -34,11 +33,11 @@ review, done or cancelled.
 
 - **Milestones** are dates the board works toward. They show on the roadmap.
 - **Custom fields** add your own fields to issues: a choice list, a number, a date or text. Views
-  can show, group, sum and filter on them.
+  show, group, sum and filter on them.
 
 ## GitHub Status Rules
 
-A task key such as `OPS-123` in a branch name, pull request or commit message links that GitHub work
+A task key such as `OPS-123` in a branch name, pull request or commit message links the GitHub work
 to the task. A rule says what happens to the task when an event arrives: a branch is created, a
 commit is pushed, a pull request is opened, ready for review, approved, has changes requested,
 merged, or closed without merging. See [GitHub sync](/software/northstar/admins/github-sync/).
@@ -48,6 +47,6 @@ merged, or closed without merging. See [GitHub sync](/software/northstar/admins/
 Board settings also hold the board's details, members, framework, workflow and work types, and:
 
 - **Archived items:** issues archived on this board.
-- **Make a copy** and **Save as template**, for board admins; **New from template** starts a board
+- **Make a copy** and **Save as template**, for board admins. **New from template** starts a board
   from a template.
 - Import and export of issues.

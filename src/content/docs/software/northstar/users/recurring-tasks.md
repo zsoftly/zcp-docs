@@ -10,7 +10,7 @@ lastUpdated: 2026-12-01
 
 ## What a Recurring Task Is
 
-A recurring task is a template that makes a new task on a schedule: every so many days, weeks or
+A recurring task is a template which makes a new task on a schedule: every so many days, weeks or
 months. Use it for routine work such as patching, reviews and reports. NorthStar checks templates
 once a day.
 
@@ -36,7 +36,7 @@ Switch between **Grid** and **List** at the top right. For each template you see
 its board and when the next task is created. Open a template to edit it and to see the tasks it
 made.
 
-- **Create now** makes the next task at once; the schedule continues from there.
+- **Create now** makes the next task at once. The schedule continues from there.
 - **Pause** stops new tasks. **Resume** starts them again.
 - **Edit** changes the template. It shows the **Recent tickets** it made.
 - **Delete** removes the template. Tasks it already made are kept.

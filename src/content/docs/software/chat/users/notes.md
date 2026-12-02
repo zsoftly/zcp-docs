@@ -14,8 +14,8 @@ Open **Notes** from the Chat rail, or from the tab bar on a phone.
 
 ## Write a Note
 
-Start a note by writing, taking a photo, attaching a file or drawing. A note can have a checklist,
-tags and a pin.
+Start a note by writing, taking a photo, attaching a file or drawing. A note holds a checklist, tags
+and a pin.
 
 - **Remind me** sets a reminder.
 - **Track in my To Dos** adds it to your to-dos.
@@ -26,9 +26,9 @@ A note holds up to 100,000 characters and 20 attachments, 50 MB in total.
 ## Notebooks
 
 Select **New notebook** to group notes. A **Personal** notebook is yours. A **Team** notebook
-belongs to a channel, and the channel's members can see its notes.
+belongs to a channel, and the channel's members see its notes.
 
 ## Share a Note
 
-Select **Share note** and choose who can read or edit it. Only the note's owner can share or delete
-it.
+Select **Share note** and choose who reads or edits it. Only the note's owner is allowed to share or
+delete it.

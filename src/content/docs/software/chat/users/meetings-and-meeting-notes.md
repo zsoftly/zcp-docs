@@ -18,13 +18,13 @@ lastUpdated: 2026-12-01
 3. Save. The meeting goes on your Workspace calendar with a ZSoftly Meet link, invitations are sent,
    and a card is posted in the conversation.
 
-A meeting lasts 5 minutes to 8 hours and has up to 50 guests, all staff. You need a Workspace
-mailbox to organise one.
+A meeting lasts 5 minutes to 8 hours and has up to 50 guests, all from your organisation. You need a
+Workspace mailbox to organise one.
 
 ## The Meeting Card
 
 - **Join with ZSoftly Meet**. While the meeting runs it reads **Join now with ZSoftly Meet**.
-- The organiser can **Edit** or **Cancel meeting**.
+- The organiser has **Edit** and **Cancel meeting**.
 - A reminder is posted 10 minutes before the start.
 - The card follows changes made in the Workspace calendar, and says when the meeting has ended or
   was cancelled.
@@ -32,7 +32,7 @@ mailbox to organise one.
 ## Meeting Status
 
 During a busy calendar event, people show **In a meeting**, and **Out of office** when they set it.
-Chat shares only that status, never the event's details.
+Chat shares only the status, never the event's details.
 
 ## Meeting Notes
 
@@ -42,9 +42,9 @@ sidebar.
 - Each meeting has one note **Shared with participants** and one **Private** note for each person.
   Both have Decisions and Notes sections.
 - **Add action** assigns an action to an attendee with a due date, a reminder and tags. It appears
-  in their to-dos. A private action can only be assigned to yourself.
+  in their to-dos. You assign a private action only to yourself.
 - **Create NorthStar issue** turns an action into an issue in a NorthStar project.
 - **History** finds past notes by meeting title and date.
 
-Only you can read your private note. Attendees can read and edit the shared note, and anyone it is
-shared with can read it.
+Only you read your private note. Attendees read and edit the shared note, and anyone it is shared
+with reads it.
