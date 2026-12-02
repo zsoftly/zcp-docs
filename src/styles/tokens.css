@@ -129,6 +129,9 @@
 :root {
   /* Full-width pages without a sidebar, such as the home page. */
   --zi-page-max: clamp(67.5rem, 88vw, 112rem);
-  /* The article column of a docs page: text, screenshots, callouts, pager. */
-  --zi-content-max: clamp(52.5rem, 46vw, 60rem);
+  /* The shared docs canvas grows with wide screens. Individual prose blocks
+     keep a readable measure in custom.css, while tables, code and diagrams
+     use the full canvas. */
+  --zi-content-max: clamp(52.5rem, 76vw, 100rem);
+  --zi-reading-max: clamp(75ch, 65%, 104ch);
 }

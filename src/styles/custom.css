@@ -1030,9 +1030,17 @@ body {
   /* One content width for every block of the article: title, text, lists, screenshots,
      callouts, code, the pager and the footer. The column is centred in whatever space the two
      side panels leave, so folding either panel never leaves a lopsided empty band. */
-  [data-has-sidebar] .sl-container {
+  [data-has-sidebar] .main-pane .sl-container {
     max-width: var(--zi-content-max) !important;
     margin-inline: auto !important;
+  }
+
+  /* Keep long-form text comfortable to scan while structured docs content
+     uses the shared desktop canvas above. */
+  [data-has-sidebar] .main-pane .sl-markdown-content > :is(p, ul, ol):not(
+      :has(:is(iframe, img, picture, pre, svg, table, video))
+    ) {
+    max-width: var(--zi-reading-max);
   }
 
   [data-has-sidebar] .content-panel {
