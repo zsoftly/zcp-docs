@@ -12,7 +12,7 @@ lastUpdated: 2026-12-01
 
 Open **Notes** from the Chat rail, or from the tab bar on a phone.
 
-## Write a note
+## Write a Note
 
 Start a note by writing, taking a photo, attaching a file or drawing. A note can have a checklist,
 tags and a pin.
@@ -28,7 +28,7 @@ A note holds up to 100,000 characters and 20 attachments, 50 MB in total.
 Select **New notebook** to group notes. A **Personal** notebook is yours. A **Team** notebook
 belongs to a channel, and the channel's members can see its notes.
 
-## Share a note
+## Share a Note
 
 Select **Share note** and choose who can read or edit it. Only the note's owner can share or delete
 it.

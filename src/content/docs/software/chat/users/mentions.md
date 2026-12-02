@@ -8,13 +8,13 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Mention someone
+## Mention Someone
 
 Type **@** and pick from the list: first the special mentions you are allowed to use, then groups,
 then people. **Tab** or **Enter** picks the highlighted item, the arrow keys move, **Esc** closes.
 Names match with or without accents.
 
-## Who gets notified
+## Who Gets Notified
 
 - **@channel** (or **@all**) and **@everyone**: every member of the channel except you.
 - **@here**: members who are active right now: seen in the last 5 minutes, not on Do not disturb,
@@ -30,7 +30,7 @@ Names match with or without accents.
   nobody. If you are not allowed, Chat says a channel admin has limited who may.
 - Mentions inside a thread do not notify anyone. The composer reminds you.
 
-## Before a big mention
+## Before a Big Mention
 
 - In a channel with 6 or more members, a broadcast or group mention asks how many people it will
   notify before it sends.

@@ -8,18 +8,18 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## What a release is
+## What a Release Is
 
 A release groups the work you ship together, across one or more boards. A release moves through
 **Draft**, **Planned**, **In Progress**, **Ready**, **Released** and **Archived**.
 
-## The releases list
+## The Releases List
 
 **Releases** lists each release with its state, dates, owner and progress. Select **New release** to
 create one. Release tags found on GitHub with no release yet are listed too; select **Make a
 release** to create one from a tag.
 
-## One release
+## One Release
 
 - **Issues:** the work in the release. Add an issue by its key. Each row says why the issue is in
   the release. Remove or exclude an issue, or **Include again**.
@@ -35,7 +35,7 @@ release** to create one from a tag.
 Use **Move to…** to change the state and **Release** to release it. After release, the scope is
 fixed.
 
-## Who can change a release
+## Who Can Change a Release
 
 Anyone who can see one of its boards can read a release. Changing it needs permission to manage
 releases on every board it spans.

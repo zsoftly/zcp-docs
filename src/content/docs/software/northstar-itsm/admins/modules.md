@@ -8,7 +8,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Turn NorthStar ITSM on
+## Turn NorthStar ITSM On
 
 NorthStar ITSM starts turned off. A module works only when ITSM is turned on, the module is chosen,
 and every module it needs is chosen too. If a module is missing something, saving the settings fails
@@ -25,7 +25,7 @@ Four presets choose a set of modules in one step:
 
 You can then add or remove single modules.
 
-## The modules
+## The Modules
 
 - **Service Requests:** tickets, queues and the workspace. Most other modules build on it.
 - **Service Catalogue:** the help center and its request types. Needs Service Requests.
@@ -46,6 +46,6 @@ You can then add or remove single modules.
 - **ITSM AI assistance:** search, triage and review suggestions. Needs Knowledge and Service
   Requests.
 
-## The help center text
+## The Help Center Text
 
 ITSM settings also hold the help center's welcome message and its announcements.

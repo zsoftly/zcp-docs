@@ -9,7 +9,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Who administers what
+## Who Administers What
 
 - **NorthStar admins** change board roles, work types and release settings for the whole
   organisation.

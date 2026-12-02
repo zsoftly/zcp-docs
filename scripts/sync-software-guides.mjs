@@ -43,6 +43,9 @@ export const FR_DIR = 'src/content/docs/fr/software';
 export const IMAGE_DIR = 'public/images/software';
 export const ICON_DIR = 'public/icons/software';
 export const CONFIG_FILE = 'astro.config.mjs';
+export const CHANGELOG_DIR = 'src/content/docs/changelog';
+export const FR_CHANGELOG_DIR = 'src/content/docs/fr/changelog';
+const RELEASE_NOTES_DIR = 'docs/release-notes';
 const ROUTE_ROOT = '/software';
 const IMAGE_ROUTE = '/images/software';
 const ICON_ROUTE = '/icons/software';
@@ -68,6 +71,7 @@ export const PRODUCTS = [
   {
     id: 'northstar',
     name: 'NorthStar',
+    short: 'NorthStar',
     source: 'northstar',
     dir: 'docs/guides',
     product: 'northstar',
@@ -77,6 +81,7 @@ export const PRODUCTS = [
   {
     id: 'northstar-itsm',
     name: 'NorthStar ITSM',
+    short: 'NorthStar ITSM',
     source: 'northstar',
     dir: 'itsm/docs/guides',
     product: 'itsm',
@@ -86,6 +91,7 @@ export const PRODUCTS = [
   {
     id: 'chat',
     name: 'ZSoftly Chat',
+    short: 'Chat',
     source: 'crm',
     dir: 'docs/guides/chat',
     product: 'chat',
@@ -94,6 +100,7 @@ export const PRODUCTS = [
   {
     id: 'workspace',
     name: 'ZSoftly Workspace',
+    short: 'Workspace',
     source: 'crm',
     dir: 'workspace/docs/guides',
     product: 'workspace',
@@ -103,6 +110,7 @@ export const PRODUCTS = [
   {
     id: 'crm',
     name: 'ZSoftly CRM',
+    short: 'CRM',
     source: 'crm',
     dir: 'docs/guides/crm',
     product: 'crm',
@@ -111,6 +119,7 @@ export const PRODUCTS = [
   {
     id: 'hub',
     name: 'ZSoftly Hub',
+    short: 'Hub',
     source: 'crm',
     dir: 'docs/guides/hub',
     product: 'hub',
@@ -132,8 +141,14 @@ export const AUDIENCE_BUCKETS = {
   services: 'agents',
   admin: 'admins',
   admins: 'admins',
-  operators: 'admins',
 };
+
+/**
+ * Audiences never published. admin-internal guides are for ZSoftly staff. operators guides cover
+ * running the software yourself: they wait for the licence decision, so they stay out until it is
+ * made. Guides under an `internal` folder are excluded whatever their audience.
+ */
+export const EXCLUDED_AUDIENCES = ['admin-internal', 'operators'];
 
 /** The folder that becomes the audience's own page. Any other folder becomes a sub-group. */
 const PRIMARY_FOLDERS = {
@@ -155,13 +170,14 @@ export const FR_LABELS = {
   Users: 'Utilisateurs',
   Agents: 'Agents',
   Admins: 'Administrateurs',
+  'Release Notes': 'Notes de version',
 };
 
-/** Never published. */
-export function isInternal(relPath, audience) {
+/** Never published: an `internal` folder, an excluded audience, or any `*-internal` audience. */
+export function isExcluded(relPath, audience) {
   return (
     relPath.split('/').includes('internal') ||
-    audience === 'admin-internal' ||
+    EXCLUDED_AUDIENCES.includes(audience) ||
     /-internal$/.test(audience ?? '')
   );
 }
@@ -173,6 +189,13 @@ const FORBIDDEN = [
     re: /\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b/,
   },
   { name: 'internal host name', re: /\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:internal|local|lan)\b/i },
+  // The framework the products are built on is not product wording on public pages. "Desk" as a
+  // product name, not "service desk" or "help desk".
+  { name: 'framework product name', re: /\b(?:Frappe|ERPNext)\b/i },
+  {
+    name: 'framework product name',
+    re: /(?<!\b(?:[Ss]ervice|[Hh]elp|[Ss]upport|[Ff]ront)[ -])\bDesk\b/,
+  },
 ];
 
 const ASIDES = {
@@ -302,6 +325,119 @@ export function canadianExamples(text) {
   return text.replace(/\bexample\.(?:com|org|net)\b/g, 'example.ca');
 }
 
+// ── Title case ────────────────────────────────────────────────────────────
+
+/**
+ * Minor words stay lower case unless first, last or after a colon (AP style: articles,
+ * coordinating conjunctions and prepositions of three letters or fewer).
+ */
+const MINOR_WORDS = new Set([
+  'a',
+  'an',
+  'the',
+  'and',
+  'but',
+  'for',
+  'nor',
+  'or',
+  'so',
+  'yet',
+  'as',
+  'at',
+  'by',
+  'in',
+  'of',
+  'on',
+  'per',
+  'to',
+  'via',
+  'vs',
+  'vs.',
+]);
+/** A minor word after one of these verbs is a particle ("Sign In", "Turn On") and is capitalised. */
+const PHRASAL_VERBS = new Set([
+  'sign',
+  'signing',
+  'log',
+  'logging',
+  'check',
+  'checking',
+  'turn',
+  'turning',
+  'opt',
+  'plug',
+  'switch',
+  'fill',
+  'hand',
+  'zoom',
+  'lock',
+  'power',
+  'carry',
+  'hold',
+]);
+
+const capitalise = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+
+function titleCaseWord(word, { force, previous, previous2 }) {
+  // Leading and trailing punctuation such as ( " * _ stays where it is.
+  const [, lead, core, trail] = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u.exec(word);
+  // Keep anything that is not a plain word: numbers, @mentions, /paths, ⌘K.
+  if (!core || !/^\p{L}/u.test(core) || /[^\p{L}\p{N}'’.\-/]/u.test(core)) return word;
+  if (/[@/#⌘]/u.test(lead)) return word;
+  const parts = core.split(/([-/])/);
+  const out = parts.map((part, index) => {
+    if (part === '-' || part === '/' || !part) return part;
+    // Parts the author capitalised are names, acronyms or UI labels: NorthStar, SLA, Wi-Fi, To Do.
+    if (/\p{Lu}/u.test(part)) return part;
+    const lower = part.toLowerCase();
+    if (index === 0) {
+      // The first part of a hyphenated compound is always capitalised: On-Call, Up-to-Date.
+      const compound = parts.length > 1;
+      // "Sign In", and "Turn It On" where a pronoun sits between the verb and its particle.
+      const particle =
+        MINOR_WORDS.has(lower) &&
+        (PHRASAL_VERBS.has(previous) ||
+          (['it', 'them', 'this'].includes(previous) && PHRASAL_VERBS.has(previous2)));
+      return force || compound || particle || !MINOR_WORDS.has(lower) ? capitalise(part) : part;
+    }
+    return MINOR_WORDS.has(lower) ? part : capitalise(part);
+  });
+  return `${lead}${out.join('')}${trail}`;
+}
+
+/**
+ * Title case for a heading or title written in sentence case (docs/content-standards.md). Words the
+ * author already capitalised, inline code and `{#id}` markers stay as they are, so product names,
+ * acronyms and UI labels survive. The source guides keep sentence case for the in-app Guides.
+ */
+export function titleCase(text) {
+  const tokens = text.split(/(`[^`]*`|\{#[^}]*\}|\s+)/).filter((token) => token !== '');
+  const words = tokens
+    .map((token, index) => ({ token, index }))
+    .filter(({ token }) => !/^\s+$/.test(token) && !token.startsWith('{#'));
+  words.forEach((word, n) => {
+    if (word.token.startsWith('`')) return;
+    const before = words[n - 1];
+    const force = n === 0 || n === words.length - 1 || /:$/.test(before?.token ?? '');
+    const plain = (w) =>
+      w && !w.token.startsWith('`') ? w.token.toLowerCase().replace(/[^\p{L}]/gu, '') : '';
+    tokens[word.index] = titleCaseWord(word.token, {
+      force,
+      previous: plain(before),
+      previous2: plain(words[n - 2]),
+    });
+  });
+  return tokens.join('');
+}
+
+/** Body headings (## and below) in title case. */
+export function titleCaseHeadings(text) {
+  return text.replace(
+    /^(#{2,6}[ \t]+)(.+?)[ \t]*$/gm,
+    (_, hashes, heading) => hashes + titleCase(heading)
+  );
+}
+
 const isRelative = (target) => !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target);
 
 /**
@@ -346,7 +482,7 @@ export function transformBody(body, context) {
     .map((part) =>
       part.code
         ? part.text
-        : rewriteLinks(convertAsides(part.text), context).replace(/^# .*\n+/, '')
+        : titleCaseHeadings(rewriteLinks(convertAsides(part.text), context)).replace(/^# .*\n+/, '')
     )
     .join('\n');
   const result = canadianExamples(out).trim() + '\n';
@@ -386,14 +522,21 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
   for (const product of products) {
     const sourceDir = sourceDirs[product.source];
     const root = path.join(sourceDir, product.dir);
-    const files = (await walk(root)).filter((file) => file.endsWith('.md'));
+    // Guides live in audience folders. Files at the top of a guides folder, such as its README,
+    // are notes for authors and are not shown (the source repositories follow the same rule).
+    const files = (await walk(root)).filter((file) => file.endsWith('.md') && file.includes('/'));
     const guides = [];
+    const excluded = new Set();
     for (const rel of files) {
       const text = await readFile(path.join(root, rel), 'utf8');
       const where = `${SOURCES[product.source].repo}:${product.dir}/${rel}`;
       const { data, body } = parseFrontmatter(text, where);
-      if (isInternal(rel, data.audience)) continue;
+      if (isExcluded(rel, data.audience)) {
+        excluded.add(rel);
+        continue;
+      }
       if (!data.title) throw new Error(`${where}: no title`);
+      data.title = titleCase(data.title);
       if (data.product && data.product !== product.product) {
         throw new Error(`${where}: product is "${data.product}", expected "${product.product}"`);
       }
@@ -407,7 +550,7 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
       );
       continue;
     }
-    result.push({ ...product, guides: place(product, guides) });
+    result.push({ ...product, guides: place(product, guides), excluded });
   }
   return result;
 }
@@ -537,13 +680,15 @@ function productIndex(product) {
   ].join('\n');
 }
 
-function frMarker(enFile, title, description, order) {
-  const route = `${ROUTE_ROOT}/${enFile.replace(/(?:^|\/)index\.md$/, '').replace(/\.md$/, '')}`;
-  const href = `${route.replace(/\/$/, '')}/`;
+/** The site route of a page file, relative to the docs collection root. */
+const routeOf = (docsFile) =>
+  `/${docsFile.replace(/(?:^|\/)index\.md$/, '').replace(/\.md$/, '')}/`.replace(/\/+/g, '/');
+
+function frMarker(docsFile, title, description, order) {
   return [
     frontmatter(
       [
-        `Generated by ${SCRIPT}: English-only marker for ${EN_DIR}/${enFile}.`,
+        `Generated by ${SCRIPT}: English-only marker for src/content/docs/${docsFile}.`,
         'Do not edit: run the sync. See docs/software-guides.md.',
       ],
       [
@@ -559,7 +704,7 @@ function frMarker(enFile, title, description, order) {
     '',
     ':::',
     '',
-    `[Lire ce guide en anglais](${href})`,
+    `[Lire ce guide en anglais](${routeOf(docsFile)})`,
     '',
   ].join('\n');
 }
@@ -614,12 +759,16 @@ function toJs(value) {
   return String(value);
 }
 
-export function sidebarBlock(products) {
-  const software = {
-    label: 'Software',
-    collapsed: true,
-    items: [{ label: 'Overview', slug: 'software' }, ...products.map(sidebarItems)],
-  };
+export function sidebarBlock(products, notes = []) {
+  const items = [{ label: 'Overview', slug: 'software' }, ...products.map(sidebarItems)];
+  if (notes.length) {
+    items.push({
+      label: 'Release Notes',
+      collapsed: true,
+      items: notes.map((note) => ({ label: note.label, slug: `changelog/${note.slug}` })),
+    });
+  }
+  const software = { label: 'Software', collapsed: true, items };
   return `${toJs(software)},`;
 }
 
@@ -675,10 +824,10 @@ function outsideMarkers(text) {
 }
 
 /** Replace both generated blocks, format, and prove nothing outside the markers changed. */
-export async function spliceConfig(configText, products, format) {
+export async function spliceConfig(configText, products, format, notes = []) {
   const blocks = {
     'software-fr-labels': frLabelsBlock(configText),
-    'software-sidebar': sidebarBlock(products),
+    'software-sidebar': sidebarBlock(products, notes),
   };
   let text = configText;
   for (const name of BLOCKS) {
@@ -694,10 +843,78 @@ export async function spliceConfig(configText, products, format) {
   return formatted;
 }
 
+/**
+ * Link resolver for one folder of a source repository. Keys are repository paths, so a guide can
+ * link to another product's guide in the same repository.
+ */
+function resolverFor(source, baseDir, products) {
+  const routes = new Map();
+  const excluded = new Set();
+  for (const product of products.filter((p) => p.source === source)) {
+    for (const guide of product.guides) {
+      routes.set(path.posix.join(product.dir, guide.rel), guide.route);
+    }
+    for (const rel of product.excluded ?? []) excluded.add(path.posix.join(product.dir, rel));
+  }
+  return (rel) => {
+    const key = path.posix.normalize(path.posix.join(baseDir, rel));
+    if (routes.has(key)) return routes.get(key);
+    if (excluded.has(key) || isExcluded(key)) return null;
+    return undefined;
+  };
+}
+
+const semver = (version) => version.replace(/^v/, '').split('.').map(Number);
+const compareVersions = (a, b) => {
+  const [x, y] = [semver(a), semver(b)];
+  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+};
+
+/**
+ * Release notes in zs-crm docs/release-notes/vX.Y.Z.md. Each becomes a product-prefixed changelog
+ * page, changelog/<product>-vX-Y-Z.md, titled "<Product> vX.Y.Z" (": <title>" when the note has
+ * one). The product is Hub unless the note's frontmatter names another with `product:`.
+ * Frontmatter is optional: title, product, date (YYYY-MM-DD) and summary are read when present.
+ */
+export async function collectReleaseNotes(sourceDirs, products = PRODUCTS) {
+  const dir = path.join(sourceDirs.crm, RELEASE_NOTES_DIR);
+  const files = (await walk(dir)).filter((file) => /^v\d+\.\d+\.\d+\.md$/.test(file));
+  const notes = [];
+  for (const file of files) {
+    const where = `${SOURCES.crm.repo}:${RELEASE_NOTES_DIR}/${file}`;
+    const raw = (await readFile(path.join(dir, file), 'utf8')).replace(/\r\n?/g, '\n');
+    const { data, body } = raw.startsWith('---\n')
+      ? parseFrontmatter(raw, where)
+      : { data: {}, body: raw };
+    const version = file.replace(/\.md$/, '');
+    const wanted = data.product ?? 'hub';
+    const product = products.find((p) => p.id === wanted || p.product === wanted);
+    if (!product) throw new Error(`${where}: unknown product "${wanted}"`);
+    const h1 = /^\s*#\s+(.+?)\s*$/m.exec(body.split('\n').find((line) => line.trim()) ?? '');
+    const heading = h1 && !/^v?\d+\.\d+\.\d+$/.test(h1[1]) ? h1[1] : undefined;
+    const subtitle = data.title ?? heading;
+    const label = `${product.short} ${version}`;
+    notes.push({
+      file,
+      version,
+      product,
+      label,
+      title: subtitle ? `${label}: ${titleCase(subtitle)}` : label,
+      summary: data.summary || `Release notes for ${product.name} ${version}.`,
+      date: /^\d{4}-\d{2}-\d{2}$/.test(data.date ?? '') ? data.date : undefined,
+      body,
+      slug: `${product.id}-${version.replace(/\./g, '-')}`,
+    });
+  }
+  return notes.sort(
+    (a, b) => compareVersions(b.version, a.version) || a.product.id.localeCompare(b.product.id)
+  );
+}
+
 /** Build every generated file in memory: Map of repo-relative path to string or Buffer. */
 export async function build(
   products,
-  { sourceDirs, icons = new Set(), format, warn = console.warn }
+  { sourceDirs, icons = new Set(), format, warn = console.warn, notes = [] }
 ) {
   const files = new Map();
   const images = new Map();
@@ -706,26 +923,27 @@ export async function build(
     files.set(file, content);
   };
 
-  const enPages = [];
-  enPages.push({ file: 'index.md', text: softwareIndex(products, icons), title: 'Software' });
+  // docs: path relative to src/content/docs.
+  const pages = [];
+  pages.push({
+    docs: 'software/index.md',
+    text: softwareIndex(products, icons),
+    title: 'Software',
+  });
 
   for (const product of products) {
-    const bySource = new Map(product.guides.map((g) => [g.rel, g.route]));
-    enPages.push({
-      file: `${product.id}/index.md`,
+    pages.push({
+      docs: `software/${product.id}/index.md`,
       text: productIndex(product),
       title: product.name,
       description: product.description,
     });
+    const resolveLink = resolverFor(product.source, product.dir, products);
     for (const guide of product.guides) {
       const body = transformBody(guide.body, {
         from: guide.rel,
         warn,
-        resolveLink: (rel) => {
-          if (bySource.has(rel)) return bySource.get(rel);
-          if (isInternal(rel)) return null;
-          return undefined;
-        },
+        resolveLink,
         addImage: (rel) => {
           const source = path.join(sourceDirs[product.source], product.dir, rel);
           const target = `${IMAGE_DIR}/${product.id}/${rel}`;
@@ -745,8 +963,8 @@ export async function build(
           ['sidebar', { order: guide.order }],
           ['lastUpdated', updated],
         ]) + body;
-      enPages.push({
-        file: guide.file,
+      pages.push({
+        docs: `software/${guide.file}`,
         text,
         title: guide.data.title,
         description: guide.data.summary,
@@ -755,10 +973,49 @@ export async function build(
     }
   }
 
-  for (const page of enPages) {
-    add(`${EN_DIR}/${page.file}`, await format(page.text, `${EN_DIR}/${page.file}`));
-    const marker = frMarker(page.file, page.title, page.description, page.order);
-    add(`${FR_DIR}/${page.file}`, await format(marker, `${FR_DIR}/${page.file}`));
+  const noteResolver = resolverFor('crm', RELEASE_NOTES_DIR, products);
+  for (const note of notes) {
+    const body = transformBody(note.body.replace(/^\s*#\s+.*\n+/, ''), {
+      from: note.file,
+      warn,
+      resolveLink: noteResolver,
+      addImage: (rel) => {
+        const source = path.join(sourceDirs.crm, RELEASE_NOTES_DIR, rel);
+        const target = `${IMAGE_DIR}/release-notes/${rel}`;
+        if (rel.startsWith('..')) throw new Error(`${note.file}: image outside the folder: ${rel}`);
+        images.set(target, source);
+        return `${IMAGE_ROUTE}/release-notes/${rel}`;
+      },
+    });
+    const text =
+      frontmatter(
+        [
+          `Generated by ${SCRIPT} from ${SOURCES.crm.repo} ${RELEASE_NOTES_DIR}/${note.file}.`,
+          'Do not edit: change the release note and run the sync. See docs/software-guides.md.',
+        ],
+        [
+          ['title', note.title],
+          ['description', note.summary],
+          ['lastUpdated', note.date],
+        ]
+      ) + body;
+    pages.push({
+      docs: `changelog/${note.slug}.md`,
+      text,
+      title: note.title,
+      description: note.summary,
+    });
+  }
+
+  for (const page of pages) {
+    const en = await format(page.text, `src/content/docs/${page.docs}`);
+    checkForbidden(en, page.docs);
+    add(`src/content/docs/${page.docs}`, en);
+    const marker = frMarker(page.docs, page.title, page.description, page.order);
+    add(
+      `src/content/docs/fr/${page.docs}`,
+      await format(marker, `src/content/docs/fr/${page.docs}`)
+    );
   }
   for (const [target, source] of [...images].sort(([a], [b]) => a.localeCompare(b))) {
     if (!(await exists(source))) throw new Error(`missing image ${source}`);
@@ -812,19 +1069,6 @@ async function resolveSources(log) {
   };
 }
 
-/** Release notes are not synced yet. Fail loudly once they appear, instead of skipping them. */
-async function checkReleaseNotes(sourceDirs) {
-  const dir = path.join(sourceDirs.crm, 'docs/release-notes');
-  const notes = (await walk(dir)).filter((file) =>
-    /^v\d+\.\d+\.\d+\.md$/.test(path.posix.basename(file))
-  );
-  if (notes.length) {
-    throw new Error(
-      `${SOURCES.crm.repo} has ${notes.length} release note(s) in docs/release-notes. Add product-prefixed changelog entries to this script before syncing.`
-    );
-  }
-}
-
 // ── Main ──────────────────────────────────────────────────────────────────
 
 async function readIfExists(file) {
@@ -839,21 +1083,29 @@ export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = c
   const format = makeFormatter(root);
   const icons = new Set(await walk(path.join(root, ICON_DIR)));
   const products = await collect(sourceDirs, { log });
-  await checkReleaseNotes(sourceDirs);
+  const notes = await collectReleaseNotes(sourceDirs);
   const files = await build(products, {
     sourceDirs,
     icons,
     format,
+    notes,
     warn: (m) => log(`[WARN] ${m}`),
   });
 
   const configPath = path.join(root, CONFIG_FILE);
   const configText = await readFile(configPath, 'utf8');
-  const nextConfig = await spliceConfig(configText, products, format);
+  const nextConfig = await spliceConfig(configText, products, format, notes);
 
   const existing = new Set();
   for (const dir of [EN_DIR, FR_DIR, IMAGE_DIR]) {
     for (const rel of await walk(path.join(root, dir))) existing.add(`${dir}/${rel}`);
+  }
+  // Release-note pages share changelog/ with hand-written pages: only <product>-vX-Y-Z.md is ours.
+  const notePage = new RegExp(`^(?:${PRODUCTS.map((p) => p.id).join('|')})-v\\d+-\\d+-\\d+\\.md$`);
+  for (const dir of [CHANGELOG_DIR, FR_CHANGELOG_DIR]) {
+    for (const rel of await walk(path.join(root, dir))) {
+      if (notePage.test(rel)) existing.add(`${dir}/${rel}`);
+    }
   }
 
   const drift = [];
@@ -865,7 +1117,9 @@ export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = c
   for (const file of [...existing].sort()) if (!files.has(file)) drift.push(`extra    ${file}`);
   if (nextConfig !== configText) drift.push(`changed  ${CONFIG_FILE} (generated blocks)`);
 
-  const pages = [...files.keys()].filter((f) => f.startsWith(`${EN_DIR}/`)).length;
+  const pages = [...files.keys()].filter((f) =>
+    /^src\/content\/docs\/(?!fr\/).*\.md$/.test(f)
+  ).length;
   if (check) {
     if (drift.length) {
       log(`[ERROR] ${drift.length} generated file(s) differ from the source guides:`);
@@ -890,6 +1144,7 @@ export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = c
   if (nextConfig !== configText) await writeFile(configPath, nextConfig);
   log(`[OK] ${pages} English pages, ${files.size - pages} other files, ${drift.length} change(s)`);
   for (const product of products) log(`[INFO] ${product.name}: ${product.guides.length} guides`);
+  log(`[INFO] Release notes: ${notes.length}`);
   return 0;
 }
 

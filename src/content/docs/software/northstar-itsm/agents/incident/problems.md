@@ -8,7 +8,7 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## The life of a problem
+## The Life of a Problem
 
 1. **Open:** link the incidents that share the same cause.
 2. **Known error:** the root cause is found and recorded, and a workaround helps until the fix

@@ -10,12 +10,12 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Channels and direct messages
+## Channels and Direct Messages
 
 - A **channel** is for a team or a topic. Public channels show `#`; private channels show a lock.
 - A **direct message** is between you and one other person.
 
-## Group conversations
+## Group Conversations
 
 1. Select **New message** and pick several people.
 2. A group conversation holds up to 9 people, you included. For more people, use a private channel.
@@ -28,7 +28,7 @@ conversation**.
 - Once you leave, you cannot rejoin by yourself. Someone has to start a new conversation with you.
 - Apps cannot join a group conversation.
 
-## Change the kind of conversation
+## Change the Kind of Conversation
 
 - Any member can turn a group conversation into a private channel with **Convert to private
   channel**, if they are allowed to create channels.
@@ -41,12 +41,12 @@ conversation**.
 Reply to a message in a thread to keep a side discussion together. Any member of the channel can
 reply in a thread; your first reply adds you to it.
 
-## Messages from apps
+## Messages From Apps
 
 Some messages are posted by apps, such as alerts. Nobody can edit an app's message. Only a channel
 admin or an administrator can delete one.
 
-## The conversation header
+## The Conversation Header
 
 - The huddle button and its menu. See [Huddles](/software/chat/users/huddles/).
 - The bell: **Mute conversation** or **Unmute conversation**.

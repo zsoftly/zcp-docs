@@ -8,12 +8,12 @@ sidebar:
 lastUpdated: 2026-12-01
 ---
 
-## Who can use the CRM
+## Who Can Use the CRM
 
 Sales users, sales managers and system managers see the CRM in the app launcher. Give people the
 sales role that matches their job.
 
-## Customers never reach the CRM
+## Customers Never Reach the CRM
 
 Customer accounts, such as people who raise support requests, are kept out of the CRM entirely.
 Every request from a customer account is checked, and only the support pages are allowed. A customer
@@ -24,7 +24,7 @@ who opens the CRM is sent to the support portal.
 Invite a colleague to the CRM from the CRM itself. They get an email titled "You have been invited
 to join the CRM on ZSoftly Hub", with **Accept Invitation**.
 
-## Leads from the website
+## Leads From the Website
 
 The website contact form creates leads in the CRM through a dedicated intake account. That account
 can only create leads, notes and support requests.
