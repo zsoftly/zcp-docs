@@ -11,17 +11,18 @@ lastUpdated: 2026-12-01
 ## What a Request Type Holds
 
 - **Service name:** the name requesters see.
-- **Ticket template:** the form: its summary label, description and extra fields. Fields can be
-  text, a choice list, a link, a number, a date or a checkbox.
+- **Ticket template:** the form: its summary label, description and extra fields. A field is text, a
+  choice list, a link, a number, a date or a checkbox.
 - **Category:** the group it appears under in the help center.
 - **Catalogue audience:** **Employee** or **Customer**. Employees and customers see separate
   catalogs.
-- **Requester role:** who may see and use it.
+- **Requester role:** who is allowed to see and use it.
 - **Published:** only published request types appear.
 - **Approver role** and **Approver user:** who approves each request. If you set both, the approver
   must also hold the role.
-- **Service owner:** receives response-time alerts when nobody else can.
-- **Service project:** the service team that works these tickets.
+- **Service owner:** receives response-time alerts when nobody else is set to receive them. (owner:
+  confirm the meaning)
+- **Service project:** the service team working these tickets.
 
 ## Templates
 

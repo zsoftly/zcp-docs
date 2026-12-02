@@ -3,7 +3,7 @@
 # Do not edit: run the sync. See docs/software-guides.md.
 title: 'Board Roles'
 description:
-  'Define what each board role may do, and which roles board creators, new members and the
+  'Define what each board role is allowed to do, and which roles board creators, new members and the
   organisation get.'
 pagefind: false
 sidebar:

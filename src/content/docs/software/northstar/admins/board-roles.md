@@ -3,7 +3,7 @@
 # Do not edit: change the source guide and run the sync. See docs/software-guides.md.
 title: 'Board Roles'
 description:
-  'Define what each board role may do, and which roles board creators, new members and the
+  'Define what each board role is allowed to do, and which roles board creators, new members and the
   organisation get.'
 sidebar:
   order: 10
@@ -12,8 +12,8 @@ lastUpdated: 2026-12-01
 
 ## What a Board Role Is
 
-A board role is a named set of permissions that applies on one board. People can hold different
-roles on different boards. NorthStar comes with **Board Admin**, **Member** and **Viewer**.
+A board role is a named set of permissions for one board. People hold different roles on different
+boards. NorthStar comes with **Board Admin**, **Member** and **Viewer**.
 
 ## Permissions
 
@@ -44,19 +44,19 @@ These three roles cannot be deleted.
 
 :::note
 
-Managing releases is also a board permission. It does not show on this screen yet; that is coming.
+Managing releases is also a board permission. It does not show on this screen yet. It is coming.
 Board admins have it.
 
 :::
 
 ## Change Roles
 
-Only NorthStar admins can change board roles. Select **New role**, give it a **Role name** and a
-description, tick its permissions, and select **Save**. Every role needs a unique name.
+Only NorthStar admins are allowed to change board roles. Select **New role**, give it a **Role
+name** and a description, tick its permissions, and select **Save**. Every role needs a unique name.
 
 :::note
 
-NorthStar's own roles still limit board roles. A NorthStar Viewer can only see and comment, whatever
+NorthStar's own roles still limit board roles. A NorthStar Viewer only sees and comments, whatever
 board role they hold. Junior developers and interns see only the tasks they created or are assigned
 to.
 

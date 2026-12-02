@@ -10,9 +10,9 @@ lastUpdated: 2026-12-01
 
 ## What a Change Is
 
-A change is planned work that could affect a service, such as an upgrade, a configuration change or
-a new release. Each change records its path, its risk, a backout plan, a maintenance window and, at
-the end, its outcome.
+A change is planned work affecting a service, such as an upgrade, a configuration change or a new
+release. Each change records its path, its risk, a backout plan, a maintenance window and, at the
+end, its outcome.
 
 ## In the ITSM Workspace
 

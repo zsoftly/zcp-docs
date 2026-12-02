@@ -13,8 +13,8 @@ lastUpdated: 2026-12-01
 ## Who Administers
 
 Administrators set up NorthStar ITSM for the whole organisation. ITSM settings and module choices
-need the system manager role. Request types, templates and on-call rotations can also be managed by
-ITSM admins.
+need the system manager role. ITSM admins also manage request types, templates and on-call
+rotations.
 
 ## Guides
 

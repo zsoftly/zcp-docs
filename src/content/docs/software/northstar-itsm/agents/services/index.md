@@ -26,7 +26,7 @@ A relationship links one item to another in one direction, with one of three typ
 
 ## Inventory
 
-Items can link to records in your inventory tools, such as your network, virtualisation or cloud
+Items link to records in your inventory tools, such as your network, virtualisation or cloud
 inventory. The link keeps the item tied to the real machine or network object.
 
 ## The Catalog as Requesters See It

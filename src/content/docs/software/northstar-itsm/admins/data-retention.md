@@ -11,7 +11,7 @@ lastUpdated: 2026-12-01
 ## Retention Rules
 
 NorthStar ITSM keeps an activity history: approvals, related work, command decisions, severity
-changes and more. Each kind of activity can have a retention rule in days. Once a day, NorthStar
+changes and more. Each kind of activity has its own retention rule, in days. Once a day, NorthStar
 ITSM deletes activity older than its rule.
 
 Set the periods to match your organisation's record-keeping and compliance needs. Activity without a

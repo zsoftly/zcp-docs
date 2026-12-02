@@ -11,8 +11,8 @@ lastUpdated: 2026-12-01
 ## Create One
 
 1. Select **New task** in the sidebar, or press **C**.
-2. Enter a **Title** and choose a **Project**. Both are required. You can only choose boards where
-   you are allowed to create tasks.
+2. Enter a **Title** and choose a **Project**. Both are required. You choose only boards where you
+   are allowed to create tasks.
 3. Optionally set the **Type**, **Status**, **Priority**, **Assignee**, **Sprint**, **Start date**,
    **Due date** and a **Description**.
 4. Select **Create**, or press **Enter** in the title.

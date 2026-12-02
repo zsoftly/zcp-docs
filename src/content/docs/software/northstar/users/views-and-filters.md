@@ -10,14 +10,14 @@ lastUpdated: 2026-12-01
 
 ## Layouts
 
-Every board can be shown three ways. Switch with the layout buttons:
+NorthStar shows every board three ways. Switch with the layout buttons:
 
 - **Table:** one row per issue, with the fields you choose.
 - **Board:** columns by status. Drag a card to another column to change its status.
 - **Roadmap:** bars on a timeline. See
   [Roadmap and epics](/software/northstar/users/roadmap-and-epics/).
 
-**All Issues** shows the issues of every board you can see in one place.
+**All Issues** shows the issues of every board you have access to in one place.
 
 ## Views
 
@@ -30,11 +30,12 @@ open issues).
   view**.
 - The view menu sets the **Fields**, **Column by**, **Column limits**, **Dates**, **Swimlanes** or
   **Group by**, **Sort by**, **Field sum**, **Slice by** and **Show hierarchy**.
-- When you save a new view you can share it on the board, or with everyone under All projects. Board
-  admins can share on their board; NorthStar managers can share with everyone. If you cannot edit a
-  view, **Save** keeps your changes as a new personal view.
+- When you save a new view, you choose to share it on the board, or with everyone under All
+  projects. Board admins are allowed to share on their board. NorthStar managers are allowed to
+  share with everyone. If you cannot edit a view, **Save** keeps your changes as a new personal
+  view.
 
-In the board layout, a column's menu can move it, set its limit or hide it in this view. These
+In the board layout, a column's menu moves it, sets its limit or hides it in this view. These
 changes stay in this view until you save.
 
 ## Filter
@@ -58,8 +59,8 @@ Useful terms:
 | `label:*bug*`, `title:API*`                                      | partial matches with `*`          |
 | `no:parent-issue`, `has:sprints`                                 | issues with or without a value    |
 
-You can filter by any field: status, type, priority, labels, sprint, project, parent issue, epic,
-release, milestone, dates, and your custom fields.
+Filter by any field: status, type, priority, labels, sprint, project, parent issue, epic, release,
+milestone, dates, and your custom fields.
 
 ## Related
 

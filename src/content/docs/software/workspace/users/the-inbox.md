@@ -13,7 +13,7 @@ lastUpdated: 2026-12-01
 **Home** opens the Workspace inbox:
 
 - **Chat:** conversations with unread messages, and your mentions.
-- **NorthStar:** your notifications, on issues you can still see.
+- **NorthStar:** your notifications, on issues you still have access to.
 - **Drive:** notifications from Drive, Docs, Sheets and Slides.
 - **Mail:** threads in your inboxes.
 - **Calendar:** your events in the next 7 days.
@@ -26,7 +26,7 @@ be reached, the others still show.
 
 - Filter by app: **All**, Chat, NorthStar, Drive, Mail or Calendar. Tick **Unread only**, or type in
   **Search inbox**.
-- Select a row to preview it in the side pane; this marks it read. **Open** opens the item in its
+- Select a row to preview it in the side pane. This marks it read. **Open** opens the item in its
   app. Ctrl-click (⌘-click) opens it in a new browser tab.
 - **Load more** shows the next 50.
 - Keys: **j** and **k** move, **Enter** previews, **e** opens.

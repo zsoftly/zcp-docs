@@ -12,27 +12,27 @@ lastUpdated: 2026-12-01
 
 ## OKRs
 
-**OKRs** holds the company's objectives and the key results that measure them.
+**OKRs** holds the company's objectives and the key results measuring them.
 
 - Filter by quarter and business line. Select **New objective** to add one.
 - An objective has a year, a quarter, an owner, a category (company, team or personal), a weight and
   a confidence.
 - A key result is a number with a target, or a milestone. Its progress comes from its current value,
   or from the sub-issues of a linked task.
-- Update a key result in place. Team leads, managers and admins can update them; others can read
-  them.
+- Update a key result in place. Team leads, managers and admins are allowed to update them. Others
+  read them.
 
 ## Portfolio
 
 **Portfolio** shows one card per business line, with its owner and the health of its boards: open,
 in progress, overdue, blocked and done in the last 7 days. It also shows the next milestones, the
-top blockers and progress on the objectives that line serves.
+top blockers and progress on the objectives the business line serves.
 
 ## Risks
 
-**Risks** lists what could hurt a project. Each risk has a category, a probability and an impact
-from 1 to 5, a level from low to critical, an owner and a status: open, mitigated, closed or
-accepted. The tabs show **Active**, **Done** and **All**.
+**Risks** lists what threatens a project. Each risk has a category, a probability and an impact from
+1 to 5, a level from low to critical, an owner and a status: open, mitigated, closed or accepted.
+The tabs show **Active**, **Done** and **All**.
 
 ## Meetings
 
@@ -41,18 +41,18 @@ meeting is scheduled, completed or cancelled.
 
 ## Documents
 
-**Documents** keeps plans and notes with your projects. A document can sit under another one.
-**Published** shows whether others can read it.
+**Documents** keeps plans and notes with your projects. A document sits under another one.
+**Published** shows whether others are allowed to read it.
 
 ## Timesheets
 
 **Timesheets** holds hours by week and person. A timesheet is a draft, submitted, approved or
 rejected.
 
-## Who Can Change These
+## Who Is Allowed to Change These
 
 - Risks, meetings and timesheets: team leads, managers and admins.
 - Documents: everyone except viewers.
-- A record attached to a board also needs permission to edit tasks on that board.
+- A record attached to a board also needs permission to edit tasks on the same board.
 
 In each list, select **New** to add an item and select a row to edit it.

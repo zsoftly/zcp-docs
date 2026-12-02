@@ -10,7 +10,7 @@ lastUpdated: 2026-12-01
 
 ## Where Requests Come From
 
-**Channels** lists every way a request can reach your support team:
+**Channels** lists every way a request reaches your support team:
 
 - **Help center:** requesters choose a request type and fill in its form.
 - **Email:** each support mailbox your organisation connected. An email to it becomes a ticket.

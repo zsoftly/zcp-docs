@@ -10,11 +10,11 @@ lastUpdated: 2026-12-01
 
 ## When You Are Paged
 
-A page goes to the person on duty. You get a notification that says "An on-call page needs your
+A page goes to the person on duty. You get a notification saying "An on-call page needs your
 acknowledgement." When ZSoftly Chat is installed, you also get a direct message.
 
-Acknowledge the page to show you are on it. Only the person the page is waiting on can acknowledge
-it.
+Acknowledge the page to show you are on it. Only the person the page is waiting on is allowed to
+acknowledge it.
 
 ## Escalation
 
@@ -27,9 +27,9 @@ chain ran out.
 
 ## Pages From a Monitoring Service
 
-A rotation can let an external monitoring service handle paging instead of NorthStar ITSM. Then that
-service sends the pages and handles acknowledgement and escalation, and NorthStar ITSM records the
-alerts under **Alerts**.
+A rotation lets an external monitoring service handle paging instead of NorthStar ITSM. Then the
+monitoring service sends the pages and handles acknowledgement and escalation, and NorthStar ITSM
+records the alerts under **Alerts**.
 
 ## Who Sees Pages
 

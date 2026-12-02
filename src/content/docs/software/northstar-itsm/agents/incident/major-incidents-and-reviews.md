@@ -17,8 +17,8 @@ Mark an incident as a major incident when its impact calls for coordinated respo
 ## Command Decisions and Timeline
 
 Record each important decision as a command decision, in one short line of up to 140 characters. The
-command timeline lists the decisions in order, so anyone joining late can catch up, and the review
-can use it.
+command timeline lists the decisions in order, so anyone joining late catches up, and the review
+uses it.
 
 ## Incident Room
 
@@ -32,7 +32,7 @@ After service is restored, publish a post-incident review for the major incident
 - The review records what happened and what will be done so it does not happen again.
 - Each review names its remediation: a NorthStar task, or a description of the work and its owner.
 - Published reviews are listed under **Post-incident reviews**.
-- Your organisation can link compliance evidence to an incident and its review.
+- Your organisation links compliance evidence to an incident and its review.
 
 :::note
 

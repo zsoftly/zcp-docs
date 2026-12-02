@@ -12,7 +12,7 @@ lastUpdated: 2026-12-01
 
 ## Channels and Direct Messages
 
-- A **channel** is for a team or a topic. Public channels show `#`; private channels show a lock.
+- A **channel** is for a team or a topic. Public channels show `#`. Private channels show a lock.
 - A **direct message** is between you and one other person.
 
 ## Group Conversations
@@ -30,21 +30,21 @@ conversation**.
 
 ## Change the Kind of Conversation
 
-- Any member can turn a group conversation into a private channel with **Convert to private
-  channel**, if they are allowed to create channels.
-- A channel admin can turn a private channel of 3 to 9 people into a group conversation with
-  **Convert to a group conversation**, if the channel has no apps or linked documents.
+- Any member who is allowed to create channels turns a group conversation into a private channel
+  with **Convert to private channel**.
+- A channel admin turns a private channel of 3 to 9 people into a group conversation with **Convert
+  to a group conversation**, if the channel has no apps or linked documents.
 - Public channels cannot be converted. They offer **Start a group conversation** instead.
 
 ## Threads
 
-Reply to a message in a thread to keep a side discussion together. Any member of the channel can
-reply in a thread; your first reply adds you to it.
+Reply to a message in a thread to keep a side discussion together. Any member of the channel replies
+in a thread. Your first reply adds you to it.
 
 ## Messages From Apps
 
-Some messages are posted by apps, such as alerts. Nobody can edit an app's message. Only a channel
-admin or an administrator can delete one.
+Some messages are posted by apps, such as alerts. Nobody is allowed to edit an app's message. Only a
+channel admin or an administrator is allowed to delete one.
 
 ## The Conversation Header
 

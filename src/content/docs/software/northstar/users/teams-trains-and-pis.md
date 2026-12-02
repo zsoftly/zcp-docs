@@ -30,8 +30,8 @@ deleted.
 
 ## Release Trains
 
-A release train is a set of teams that plan and ship together, with a release train engineer and a
-product manager.
+A release train is a set of teams planning and shipping together, with a release train engineer and
+a product manager.
 
 - **Release trains** lists them. Select **New train** to create one.
 - On a train, **New PI** creates a program increment: it splits the dates into iterations and
@@ -45,7 +45,7 @@ A program increment (PI) is a planning period of several sprints.
 - **Objectives:** what each team commits to.
 - **Confidence:** how sure each team is, as a vote from one to five.
 - Select **Start PI** to begin, and **Complete PI** to close it. Completing asks for the business
-  value actually delivered.
+  value delivered.
 
 ## Related
 

@@ -19,12 +19,12 @@ A few seconds after you open Chat, it asks **Get notified about new messages**. 
 
 You get a notification for:
 
-- every message in a direct message;
-- channel messages, if the channel's notifications are on; a muted channel sends nothing;
+- Every message in a direct message.
+- Channel messages, if the channel's notifications are on. A muted channel sends nothing.
 - mentions, huddle calls and invites, and reminders.
 
 Set notifications for each channel in the channel itself. In **My settings** on the Hub, **Chat
-messages and mentions** turns message and mention notifications on or off; calls and reminders still
+messages and mentions** turns message and mention notifications on or off. Calls and reminders still
 come through.
 
 ## Sounds

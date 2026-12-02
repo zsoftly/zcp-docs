@@ -11,13 +11,13 @@ lastUpdated: 2026-12-01
 ## Change Paths
 
 Every change follows one of three paths: **Standard**, **Normal** or **Emergency**. Each path has a
-change policy that sets the risk threshold and the approver roles.
+change policy setting the risk threshold and the approver roles.
 
 ## Risk
 
 You rate the change's **impact** and **likelihood** of going wrong, each from 1 to 5. NorthStar ITSM
 multiplies them. If the result reaches the policy's high-risk threshold, the change is **High**
-risk; otherwise it is **Normal** risk.
+risk. Otherwise it is **Normal** risk.
 
 ## Approval
 
@@ -32,13 +32,13 @@ risk; otherwise it is **Normal** risk.
 - After the change is created, its subject, path, impact, likelihood, backout plan and risk cannot
   be edited. To change them, create a new change.
 - Once approved, the maintenance window is locked.
-- You can record the outcome (**Success**, **Failure** or **Rollback**) only after the change is
-  approved and has a window.
+- Record the outcome (**Success**, **Failure** or **Rollback**) only after the change is approved
+  and has a window.
 
 ## Evidence
 
-A change can link to the engineering work behind it, and to evidence such as code changes or
-compliance records.
+A change links to the engineering work behind it, and to evidence such as code changes or compliance
+records.
 
 :::note
 

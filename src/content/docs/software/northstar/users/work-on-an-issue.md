@@ -26,16 +26,16 @@ If you see **View only**, your role on the board does not let you edit this issu
 ## The Body
 
 - **Description:** written in Markdown. Select **Save** to keep your changes.
-- **Development:** branches, commits and pull requests on GitHub that mention the issue's key.
+- **Development:** branches, commits and pull requests on GitHub mentioning the issue's key.
 - **Sub-issues:** type one and press **Enter**. Drag to reorder.
-- **Child issues:** on an epic, the issues that name it in their Epic field.
+- **Child issues:** on an epic, the issues naming it in their Epic field.
 - **Checklist:** small steps you tick off. Select **Add an item**.
-- **Blocked by:** the issues that must finish first. Search for one to add it.
+- **Blocked by:** the issues which must finish first. Search for one to add it.
 - **Files:** select **Attach files**.
 - **Activity:** every change, and the comments. Write in **Write a comment** and select **Comment**.
 
-You can edit your own comments; board admins can edit any comment. Earlier versions of an edited
-comment are kept.
+You are allowed to edit your own comments. Board admins are allowed to edit any comment. Earlier
+versions of an edited comment are kept.
 
 If GitHub sync flagged the issue, a banner says why. Select **Clear flag** once it is handled.
 

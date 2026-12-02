@@ -3,8 +3,8 @@
 # Do not edit: change the source guide and run the sync. See docs/software-guides.md.
 title: 'Administering ZSoftly Chat'
 description:
-  'Set up user groups, decide who may notify a whole channel, set quiet hours, and manage apps that
-  post or call.'
+  'Set up user groups, decide who is allowed to notify a whole channel, set quiet hours, and manage
+  apps which post or call.'
 sidebar:
   order: 0
 lastUpdated: 2026-12-01

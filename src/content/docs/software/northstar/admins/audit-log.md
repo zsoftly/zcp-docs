@@ -14,4 +14,4 @@ lastUpdated: 2026-12-01
 **Time**, the **User** (or **System** for automation), the **Action**, the **Kind** of record, its
 **Reference** and the **Detail**.
 
-Pick a **Project** to see only that project's entries.
+Pick a **Project** to see only its entries.

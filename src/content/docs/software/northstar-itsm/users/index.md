@@ -12,10 +12,10 @@ lastUpdated: 2026-12-01
 ## What the Help Center Is For
 
 The help center is where you ask the support team for something: access to a system, a new laptop, a
-fix for something that stopped working. Each kind of help is a **request type**. You pick one, fill
+fix for something which stopped working. Each kind of help is a **request type**. You pick one, fill
 in a short form, and the support team gets a ticket.
 
-## What You Can Do
+## What You Do Here
 
 - [Raise a request](/software/northstar-itsm/users/raise-a-request/): find the right request type
   and send it.

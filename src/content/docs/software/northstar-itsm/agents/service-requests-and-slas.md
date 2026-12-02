@@ -11,25 +11,25 @@ lastUpdated: 2026-12-01
 
 ## Service Requests
 
-**Service requests** lists the tickets that requesters raised from the help center. Use the tabs to
-show **Open**, **Resolved** or **All**.
+**Service requests** lists the tickets requesters raised from the help center. Use the tabs to show
+**Open**, **Resolved** or **All**.
 
 :::note
 
-Tickets that arrive by email are in **Queues** but not in **Service requests**. Work emailed tickets
+Tickets arriving by email are in **Queues** but not in **Service requests**. Work emailed tickets
 from the queues.
 
 :::
 
 ## Response-Time Targets
 
-Your organisation can set response and resolution targets (SLAs) for each kind of ticket.
+Your organisation sets response and resolution targets (SLAs) for each kind of ticket.
 
 - The **Time to first response** column in **Queues** shows how quickly each ticket was answered, or
   when an answer is due.
 - When SLA alerts are turned on, NorthStar ITSM warns before a target is missed and again when it is
-  missed. By default the warning comes 30 minutes before. The alert goes to the ticket's assignees;
-  if nobody is assigned, to the service team; if there is no team, to the service owner.
+  missed. By default the warning comes 30 minutes before. The alert goes to the ticket's assignees.
+  If nobody is assigned, it goes to the service team, and if there is no team, to the service owner.
 - The SLA timeline of a ticket shows each target and when it was met or missed.
 
 ## Related

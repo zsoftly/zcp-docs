@@ -11,5 +11,5 @@ Talk with your team in channels, direct messages, huddles and meetings.
 
 - [Users](/software/chat/users/): Open ZSoftly Chat, find your way around, and set it up the way you
   like.
-- [Admins](/software/chat/admins/): Set up user groups, decide who may notify a whole channel, set
-  quiet hours, and manage apps that post or call.
+- [Admins](/software/chat/admins/): Set up user groups, decide who is allowed to notify a whole
+  channel, set quiet hours, and manage apps which post or call.

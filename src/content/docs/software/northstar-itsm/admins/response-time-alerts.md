@@ -25,4 +25,4 @@ Alerts go only to staff, never to customers.
 
 ## The SLA Timeline
 
-Each ticket has an SLA timeline that shows its targets and when each was met or missed.
+Each ticket has an SLA timeline showing its targets and when each was met or missed.

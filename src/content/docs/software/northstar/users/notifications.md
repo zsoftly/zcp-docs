@@ -13,8 +13,8 @@ lastUpdated: 2026-12-01
 - **Task assigned to you:** when someone else assigns you a task.
 - **Task completed:** when a task you assigned or created moves to done, unless you completed it
   yourself.
-- **Overdue:** once a day, for each open task assigned to you that is past its due date. NorthStar
-  does not change the task's status.
+- **Overdue:** once a day, for each open task assigned to you and past its due date. NorthStar does
+  not change the task's status.
 
 ## Where Notifications Arrive
 

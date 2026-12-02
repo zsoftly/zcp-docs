@@ -24,7 +24,7 @@ Drive, ZSoftly Calendar or ZSoftly Meet.
 - A meeting scheduled from a Chat conversation goes on your Workspace calendar with a ZSoftly Meet
   link. Changes you make in Calendar show on the meeting card in Chat.
 - While a busy event runs, Chat shows you as **In a meeting**. When your mailbox has a vacation
-  auto-reply, Chat shows **Out of office**. Chat sees only that status, never the event's details.
+  auto-reply, Chat shows **Out of office**. Chat sees only the status, never the event's details.
 
 ## Drive, Docs, Sheets and Slides
 

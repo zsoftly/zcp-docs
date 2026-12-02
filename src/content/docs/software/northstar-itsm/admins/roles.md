@@ -12,19 +12,18 @@ lastUpdated: 2026-12-01
 
 - **System Manager:** changes ITSM settings and modules, severity rules, and everything else.
 - **ITSM Admin:** manages request types, templates and on-call rotations.
-- **Agent:** works tickets in the ITSM workspace, and creates and edits incidents. Only agents can
-  open the workspace; ITSM admins can also open **Templates**.
+- **Agent:** works tickets in the ITSM workspace, and creates and edits incidents. Only agents are
+  allowed to open the workspace. ITSM admins are also allowed to open **Templates**.
 - **ITSM Oncall Responder:** reads on-call rotations and pages, and is needed to see security alert
   evidence.
 - **ITSM Alert Dispatcher:** reads on-call rotations.
 
 Some roles are chosen per item rather than fixed:
 
-- Each request type names a **requester role**: only people with that role see it in the help
-  center.
-- Each request type can name an **approver role** or an approver.
+- Each request type names a **requester role**: only people with the role see it in the help center.
+- Each request type names an **approver role** or an approver.
 - Each change policy names an **approver role** and a **high-risk approver role**.
-- A workflow rule can name the role allowed to make a status change, and the role that must approve
+- A workflow rule names the role allowed to make a status change, and the role which must approve
   it.
 
 ## Related

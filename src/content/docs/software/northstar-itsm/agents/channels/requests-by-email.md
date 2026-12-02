@@ -15,12 +15,12 @@ When someone sends an email to a connected support mailbox, it becomes a ticket 
 ## What Is Different About Emailed Tickets
 
 - An emailed ticket appears in **Queues**, like every other ticket.
-- It does not appear in **Service requests**. That list shows only requests raised from the help
+- It does not appear in **Service requests**. The list shows only requests raised from the help
   center, because only the help center knows the request type.
-- An emailed ticket has no request type form, so the agent may need to ask for missing details.
+- An emailed ticket has no request type form, so the agent sometimes has to ask for missing details.
 
-Point people to the help center when you can: the request type form collects the details your team
-needs, and approvals can apply.
+Point people to the help center when possible. The request type form collects the details your team
+needs, and approvals sometimes apply.
 
 :::note
 

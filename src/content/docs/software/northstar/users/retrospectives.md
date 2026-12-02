@@ -23,7 +23,8 @@ The list shows each retro's board, date and how many actions are still open.
 ## During the Retro
 
 - Select **Add an item** under a column. **Ctrl+Enter** (⌘+Enter on a Mac) adds it.
-- Vote for the items that matter. Each person has one vote per item, and items are sorted by votes.
+- Vote for the items which matter most. Each person has one vote per item, and items are sorted by
+  votes.
 - Open **Discussion** on an item to talk it through.
 - Record the sprint, facilitator, attendees, sentiment, recommendations and notes. Attach a report
   or files.
@@ -31,15 +32,15 @@ The list shows each retro's board, date and how many actions are still open.
 ## Actions
 
 Under **Action items**, select **Create issue** to turn an action into a real issue on the board, or
-**Link issue** to link one that exists. Actions then get done like any other work.
+**Link issue** to link an existing one. Actions then get done like any other work.
 
-## Who Can Do What
+## Who Is Allowed to Do What
 
-- Anyone who can see the board can read its retros.
-- People who can comment on the board can add items, edit or delete their own, and vote.
-- People who can edit any task on the board can create the retro and change everything else.
+- Anyone with access to the board reads its retros.
+- People with comment access to the board add items, edit or delete their own, and vote.
+- People with edit access to any task on the board create the retro and change everything else.
 
-Retro attachments are always private files: only people signed in with access can open them.
+Retro attachments are always private files: only people signed in with access open them.
 
 ## Related
 

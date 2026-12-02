@@ -9,6 +9,7 @@ Track leads and deals through to a win.
 
 ## Guides by Audience
 
-- [Users](/software/crm/users/): What ZSoftly CRM holds, who can use it, and how leads become deals.
-- [Admins](/software/crm/admins/): Who can use the CRM, how customers are kept out, invitations and
-  website leads.
+- [Users](/software/crm/users/): What ZSoftly CRM holds, who is allowed to use it, and how leads
+  become deals.
+- [Admins](/software/crm/admins/): Who is allowed to use the CRM, how the CRM keeps customers out,
+  invitations and website leads.

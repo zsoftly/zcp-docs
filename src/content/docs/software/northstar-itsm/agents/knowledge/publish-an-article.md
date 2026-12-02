@@ -15,7 +15,7 @@ publication review, and the reviewer approves or rejects it.
 
 - Changing an article's title, content, category, audience, classification or reviewer needs a new
   review.
-- An **Internal** article can never be published to requesters. To share it with requesters, make it
+- An **Internal** article is never published to requesters. To share it with requesters, make it
   **Public** and have it reviewed.
 - Archived articles are never shown.
 

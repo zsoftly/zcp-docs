@@ -10,7 +10,7 @@ lastUpdated: 2026-12-01
 
 ## The Backlog
 
-**Backlog** lists work that has not started, in the order the team ranked it.
+**Backlog** lists work not started yet, in the order the team ranked it.
 
 - The tabs show the board's backlog column, its ready column (for example **Ready**) and
   **Untriaged**: issues with no assignee or no type.

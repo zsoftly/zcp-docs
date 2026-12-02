@@ -28,7 +28,7 @@ severity rule for this impact and urgency."
 
 ## Who Sets the Rules
 
-Administrators maintain the severity rules. Agents can read them.
+Administrators maintain the severity rules. Agents read them.
 
 :::note
 
