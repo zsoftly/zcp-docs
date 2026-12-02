@@ -1637,6 +1637,121 @@ body {
   font-size: 1rem;
 }
 
+/* Grid is the default. The native list radio progressively condenses every
+   marketplace category into a single-column catalogue. */
+.mp-view-switch {
+  margin: calc(-1 * var(--zi-space-4)) 0 var(--zi-space-6);
+}
+
+.mp-view-switch fieldset {
+  padding: 0;
+  border: 0;
+}
+
+.mp-view-switch legend {
+  padding: 0;
+  margin: 0 0 var(--zi-space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--zi-ink);
+}
+
+.mp-view-switch__options {
+  display: inline-flex;
+  padding: var(--zi-space-1);
+  border: 1px solid var(--zi-line);
+  border-radius: var(--zi-radius-md);
+  background: var(--zi-surface-raised);
+  gap: var(--zi-space-1);
+}
+
+.sl-markdown-content .mp-view-switch__options > label {
+  margin-top: 0;
+}
+
+.mp-view-switch label {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--zi-space-3);
+  border: 1px solid transparent;
+  border-radius: calc(var(--zi-radius-md) - 2px);
+  color: var(--zi-ink-muted);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.mp-view-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mp-view-switch label:has(input:checked) {
+  background: var(--zi-surface);
+  border-color: var(--zi-accent);
+  color: var(--zi-ink);
+}
+
+.mp-view-switch label:has(input:focus-visible) {
+  outline: 2px solid var(--zi-focus);
+  outline-offset: 2px;
+}
+
+.sl-markdown-content:has(.mp-view-switch input[value='list']:checked) .mp-section > .service-grid {
+  grid-template-columns: 1fr;
+  gap: var(--zi-space-2);
+}
+
+.sl-markdown-content:has(.mp-view-switch input[value='list']:checked)
+  .mp-section
+  > .service-grid
+  .service-card {
+  padding: var(--zi-space-3) var(--zi-space-4);
+  border-radius: var(--zi-radius-md);
+}
+
+/* Keep Grid recognizably different from List on common phone widths. */
+@media (min-width: 360px) and (max-width: 540px) {
+  .sl-markdown-content:has(.mp-view-switch input[value='grid']:checked)
+    .mp-section
+    > .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--zi-space-3);
+  }
+
+  .sl-markdown-content:has(.mp-view-switch input[value='grid']:checked)
+    .mp-section
+    > .service-grid
+    .service-card {
+    grid-template-columns: 1fr;
+    row-gap: var(--zi-space-2);
+    padding: var(--zi-space-3);
+  }
+
+  .sl-markdown-content:has(.mp-view-switch input[value='grid']:checked)
+    .mp-section
+    > .service-grid
+    .service-card
+    > div {
+    margin-top: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .mp-view-switch label:has(input:checked) {
+    border-color: ButtonText;
+  }
+}
+
 /* Category section */
 .mp-section {
   margin-bottom: var(--zi-space-8);
