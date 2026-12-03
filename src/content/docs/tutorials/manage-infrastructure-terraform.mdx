@@ -64,7 +64,7 @@ terraform {
   required_providers {
     zcp = {
       source  = "zsoftly/zcp"
-      version = "~> 0.1"
+      version = "~> 1.3"
     }
   }
 }
@@ -121,14 +121,16 @@ resource "zcp_network" "app" {
 }
 
 resource "zcp_instance" "web" {
-  name             = "web-01"
-  template         = "ubuntu-2204-lts-4"
-  plan             = "ca2sxs"
-  billing_cycle    = "hourly"
-  network          = zcp_network.app.id
-  storage_category = "premium-ssd"
-  cloud_provider   = data.zcp_region.yul.cloud_provider
-  region           = data.zcp_region.yul.slug
+  name              = "web-01"
+  template          = "ubuntu-2204-lts-4"
+  plan              = "ca2scxs"
+  blockstorage_plan = "b2g2"
+  root_disk_size    = 40
+  billing_cycle     = "hourly"
+  network           = zcp_network.app.id
+  storage_category  = "premium-ssd"
+  cloud_provider    = data.zcp_region.yul.cloud_provider
+  region            = data.zcp_region.yul.slug
 }
 
 output "public_ip" {
@@ -141,7 +143,11 @@ output "private_ip" {
 ```
 
 Look up the slugs for your account with the CLI: `zcp region list`, `zcp plan vm`,
-`zcp plan network`, `zcp template list`, and `zcp storage-category list`.
+`zcp plan storage`, `zcp plan network`, `zcp template list`, and `zcp storage-category list`.
+
+Plans cover CPU and memory only. `blockstorage_plan` names the root storage plan. Take it from
+`zcp plan storage`. `root_disk_size` sets the root disk size in GB and must be at least the
+template's size. Changing either one replaces the VM.
 
 :::tip
 
@@ -214,16 +220,6 @@ public_ip = "23.229.49.88"
 ```
 
 Run the plan again and it reports **No changes**: your file and the platform agree.
-
-{/* Upcoming provider change, not shipped. */}
-
-:::note
-
-Plans are compute-only since October 11, 2026. The provider still models the root disk size only for
-custom plans. An update that adds root disk sizing for fixed plans is coming in a later release. It
-is not available yet.
-
-:::
 
 ## Step 5: Change something
 

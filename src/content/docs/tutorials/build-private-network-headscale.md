@@ -109,11 +109,12 @@ zcp template list | grep -i headplane
 Note the **SLUG** (for example `zmi-headplane-070-ubuntu2404-100-1`). Template slugs vary by region
 and version.
 
-You also need a **compute plan**, a **network plan**, a **VPC router plan**, and a **storage
-category**:
+You also need a **compute plan**, a **root storage plan**, a **network plan**, a **VPC router
+plan**, and a **storage category**:
 
 ```bash
-zcp plan vm                 # compute plans, e.g. ca2sm
+zcp plan vm                 # compute plans, e.g. ca2scm
+zcp plan storage            # root storage plans, e.g. b2g1
 zcp plan network            # network plans, e.g. pnet-yul
 zcp plan router             # VPC router plan, e.g. virtual-private-cloud-vpc-1
 zcp storage-category list   # e.g. pro-nvme, ssd-storage, premium-ssd
@@ -176,7 +177,8 @@ based on whatever `--name` you choose.
 
 The Headplane template, both compute plans, the network plan, the VPC router plan, and both storage
 categories are auto-discovered from your account. The script prints what it picked at the top of its
-own output, so you can see the choice before anything is created.
+own output, so you can see the choice before anything is created. It also picks the root storage
+plan that matches the VM storage category and gives each VM a 40 GB root disk.
 
 The subnet router template isn't looked up. It defaults to a fixed slug (`ubuntu-2404-lts-1`). Pass
 `--router-template` if your account doesn't have that template. Your public IP (`--my-ip`), the VPC
@@ -193,9 +195,9 @@ list.
 [INFO] Admin-port access scoped to: <your-ip>/32
 [INFO] Resolved resources:
     Headplane template   : zmi-headplane-070-ubuntu2404-100-1
-    Headplane plan       : ci2ls
+    Headplane plan       : ci2cs
     Router template      : ubuntu-2404-lts-1
-    Router plan          : ci2ls
+    Router plan          : ci2cs
     Network plan         : pnet-yul
     VPC router plan      : virtual-private-cloud-vpc-1
     VPC storage category : pro-nvme
@@ -468,7 +470,8 @@ it, not part of what's being tested:
 
 ```bash
 zcp instance create --name isolation-check \
-  --template ubuntu-2404-lts-1 --plan ci2ls --billing-cycle hourly \
+  --template ubuntu-2404-lts-1 --plan ci2cs --blockstorage-plan b2g1 \
+  --root-disk-size 40 --billing-cycle hourly \
   --network-plan pnet-yul --storage-category pro-nvme --ssh-key my-key --wait
 
 zcp instance add-network isolation-check --network my-workspace-tier

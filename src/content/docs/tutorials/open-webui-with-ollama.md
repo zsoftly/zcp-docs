@@ -80,9 +80,9 @@ The first browser visit creates the Open WebUI administrator account. The named 
 the account and application data across container restarts.
 
 Open WebUI runs on the same VM as Ollama, so it does not add a second ZCP VM charge. The reference
-YUL-1 deployment costs about CA$0.8082/hour, or CA$582/month, before tax. This covers the `ci2.4xl`
-VM, one isolated network, and one public IPv4 address. Optional storage, backups, snapshots, and
-discounts are separate. See
+YUL-1 deployment costs about CA$0.8082/hour, or CA$582/month, before tax. This covers the `ci2c.4xl`
+VM, a 320 GB root disk on `b2.g1`, one isolated network, and one public IPv4 address. Optional
+storage, backups, snapshots, and discounts are separate. See
 [Run Ollama Chat and Inference on ZCP](/tutorials/ollama-chat-and-inference) for the cost breakdown
 and catalog commands.
 
