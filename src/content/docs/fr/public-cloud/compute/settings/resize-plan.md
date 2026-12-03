@@ -6,10 +6,12 @@ sidebar_position: 2
 ## Changer le plan de la VM
 
 Cette option vous permet d'augmenter ou de modifier l'allocation de ressources de votre VM, comme
-les coeurs CPU, la RAM et le stockage. Le changement de plan exige un redémarrage de la VM.
+les cœurs CPU et la RAM. Le changement de plan exige un redémarrage de la VM.
 
 - Pour changer le plan, allez à **VM Settings**, puis ouvrez la section **Change Plan**.
-- Sélectionnez l'une des options disponibles ou créez un plan personnalisé selon vos besoins.
+- Sélectionnez l'un des plans fixes offerts. Les plans personnalisés ne sont plus offerts.
+- Un changement de plan touche seulement le CPU et la mémoire. Il ne modifie pas le disque racine.
+  Vous pouvez agrandir le disque racine en tout temps, mais il ne se réduit jamais.
 
 :::caution
 

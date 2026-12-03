@@ -48,6 +48,9 @@ zcp region list
 
 # List available plans
 zcp plan vm
+zcp plan storage
+zcp plan network
+zcp storage-category list
 
 # List your projects
 zcp project list
@@ -62,11 +65,27 @@ zcp template list --region yow-1
 # Create an instance
 zcp instance create \
   --name my-server \
-  --template ubuntu-2604-lts \
-  --plan ci1xs \
-  --region yow \
-  --network my-public-network
+  --template "<template-slug>" \
+  --plan "<compute-plan-slug>" \
+  --blockstorage-plan "<root-storage-plan-slug>" \
+  --root-disk-size 100 \
+  --network-plan "<network-plan-slug>" \
+  --storage-category "<storage-category-slug>" \
+  --billing-cycle hourly
 ```
+
+:::note
+
+Les plans couvrent seulement le CPU et la mémoire. La CLI v1.0.0 et les versions ultérieures exigent
+`--blockstorage-plan` (le plan de stockage racine) et `--root-disk-size` (en Go). Affichez les
+valeurs de la région choisie avec `zcp plan vm`, `zcp plan storage`, `zcp plan network` et
+`zcp storage-category list`.
+
+Remplacez chaque espace réservé entre guillemets par un slug de votre compte. Donnez à
+`--root-disk-size` une valeur au moins égale à la taille minimale du modèle. `--network-plan` crée
+un réseau isolé. Prenez son slug dans `zcp plan network`.
+
+:::
 
 ### Étape 4 : La gérer
 

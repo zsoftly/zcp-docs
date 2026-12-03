@@ -112,11 +112,12 @@ zcp template list | grep -i headplane
 Notez le **SLUG** (par exemple `zmi-headplane-070-ubuntu2404-100-1`). Les slugs de modèles varient
 selon la région et la version.
 
-Vous avez aussi besoin d'un **plan de calcul**, d'un **plan réseau**, d'un **plan de routeur VPC**
-et d'une **catégorie de stockage** :
+Vous avez aussi besoin d'un **plan de calcul**, d'un **plan de stockage racine**, d'un **plan
+réseau**, d'un **plan de routeur VPC** et d'une **catégorie de stockage** :
 
 ```bash
-zcp plan vm                 # compute plans, e.g. ca2sm
+zcp plan vm                 # compute plans, e.g. ca2scm
+zcp plan storage            # root storage plans, e.g. b2g1
 zcp plan network            # network plans, e.g. pnet-yul
 zcp plan router             # VPC router plan, e.g. virtual-private-cloud-vpc-1
 zcp storage-category list   # e.g. pro-nvme, ssd-storage, premium-ssd
@@ -194,9 +195,9 @@ pour obtenir la liste complète.
 [INFO] Admin-port access scoped to: <your-ip>/32
 [INFO] Resolved resources:
     Headplane template   : zmi-headplane-070-ubuntu2404-100-1
-    Headplane plan       : ci2ls
+    Headplane plan       : ci2cs
     Router template      : ubuntu-2404-lts-1
-    Router plan          : ci2ls
+    Router plan          : ci2cs
     Network plan         : pnet-yul
     VPC router plan      : virtual-private-cloud-vpc-1
     VPC storage category : pro-nvme
@@ -481,7 +482,8 @@ uniquement à la configurer et ne fait pas partie de ce qui est testé :
 
 ```bash
 zcp instance create --name isolation-check \
-  --template ubuntu-2404-lts-1 --plan ci2ls --billing-cycle hourly \
+  --template ubuntu-2404-lts-1 --plan ci2cs --blockstorage-plan b2g1 \
+  --root-disk-size 40 --billing-cycle hourly \
   --network-plan pnet-yul --storage-category pro-nvme --ssh-key my-key --wait
 
 zcp instance add-network isolation-check --network my-workspace-tier
