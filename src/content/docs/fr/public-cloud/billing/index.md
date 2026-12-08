@@ -77,8 +77,8 @@ paient pas les produits et services que ZSoftly achète pour vous auprès d'une 
 - Les certificats SSL commerciaux d'un fournisseur externe
 - Les licences de la place de marché de tiers et les autres produits achetés à l'externe
 
-Vous payez ces achats séparément avec un mode de paiement enregistré. Le montant facturé est le
-prix complet, l'achat a sa propre facture, et le solde de votre crédit ne change pas.
+Vous payez ces achats séparément avec un mode de paiement enregistré. Le montant facturé est le prix
+complet, l'achat a sa propre facture, et le solde de votre crédit ne change pas.
 
 ### Transactions
 
