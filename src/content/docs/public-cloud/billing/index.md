@@ -59,6 +59,20 @@ We accept:
 Card and PayPal payments are self-serve in the portal. Bank transfer and wire are arranged with
 Sales.
 
+### What Account Credit Does Not Pay For
+
+Account credit and promotional credit pay for ZSoftly's own cloud services. They do not pay for
+products and services that ZSoftly buys from another company on your behalf:
+
+- Domain registrations, transfers, renewals, and restorations
+- Paid WHOIS privacy
+- Hosted email from an external provider
+- Commercial SSL certificates from an external provider
+- Third-party marketplace licences and other externally purchased products
+
+You pay for these separately with a saved payment method. The charge is for the full price, it has
+its own invoice, and your credit balance stays the same.
+
 ### Transactions
 
 **Billing → Transactions**: complete history of all transactions including amounts and details.
