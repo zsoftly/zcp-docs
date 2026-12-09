@@ -119,6 +119,47 @@ Content jammed onto the `:::type` line, or a closing `:::` on a content line, do
 
 ---
 
+## Two documentation experiences
+
+ZSoftly Cloud Platform has two documentation experiences. They describe the same platform and share
+one source of facts.
+
+- **This site** (docs.zcp.zsoftly.ca) is the documentation for people: getting started, visual
+  tutorials, complete workflows, product explanations, architecture diagrams where they help, and
+  the API, CLI and Terraform references.
+- **The console documentation** (the Docs pages inside the console) is written for AI agents first
+  and people second. It is text only, public, and in English and French.
+
+Rules that follow from this:
+
+- **A page is complete without its screenshots.** Every step names the page, the field and the value
+  in text. A screenshot adds to a step and never replaces it. Pages from this site are a source for
+  the console documentation. The console documentation has no images.
+- **Cover what an agent needs.** A service page gives the steps, API requests and responses, and CLI
+  commands. It also gives Terraform where it is supported, and the authentication and permissions
+  the task needs. It lists prerequisites, configuration examples, error codes, troubleshooting,
+  clean-up, limits and pricing considerations. Where something does not apply, say so in one
+  sentence.
+- **Describe what exists today.** Mark a service or capability that is not available yet. Do not
+  describe a planned feature as present.
+- **Keep one version of each fact.** A disagreement between this site and the console documentation
+  is a defect. Fix the source first, then fix both.
+
+---
+
+## Screenshots
+
+- Screenshots are real. ZSoftly's QA engineers capture them in the running console during acceptance
+  testing and release preparation.
+- Never generate, edit or mock up a console screenshot, and do not add a placeholder for one.
+- Do not take a screenshot while the page is still changing. Write the text now and add the
+  screenshot at acceptance.
+- A screenshot must not show a credential, secret, personal information or internal infrastructure
+  detail.
+- Give every image alt text that states what the image shows.
+
+---
+
 ## Content structure
 
 ```

@@ -25,6 +25,13 @@ deployment steps separately.
 - [ ] No em dashes, no banned words (see [content-standards.md](./content-standards.md))
 - [ ] Public Cloud pages name no internal backends; "S3-compatible" only
 - [ ] No real credentials, internal IPs, or hostnames in examples
+- [ ] Every step is complete in text: the page reads correctly with its screenshots removed
+- [ ] Screenshots are real captures from acceptance testing, none generated or mocked up, and show
+      no credential or personal information
+- [ ] A service page covers API, CLI, Terraform where supported, permissions, prerequisites, error
+      codes, clean-up, limits and pricing (see
+      [content-standards.md](./content-standards.md#two-documentation-experiences))
+- [ ] Services and capabilities that are not available yet are marked as such
 
 ---
 
