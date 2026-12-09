@@ -2,7 +2,7 @@
 title: Détachement ou suppression bloqué par une erreur d'instantané
 description:
   Le détachement d'un volume ou la suppression d'une instance échoue avec une erreur d'instantané,
-  même si aucun instantané n'est listé. Ouvrez un billet de soutien pour résoudre le problème.
+  même si aucun instantané n'est listé. Communiquez avec le soutien pour résoudre le problème.
 ---
 
 ## Symptôme
@@ -34,11 +34,11 @@ portail, la CLI ou l'API.
 
 ## Résolution
 
-Ouvrez un billet de soutien afin que notre équipe d'ingénierie supprime l'enregistrement
-d'instantané échoué. Il s'agit d'une correction rapide et sécuritaire qui n'affecte pas vos données
-ni vos autres ressources.
+[Communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien) afin que notre équipe
+d'ingénierie supprime l'enregistrement d'instantané échoué. Il s'agit d'une correction rapide et
+sécuritaire qui n'affecte pas vos données ni vos autres ressources.
 
-Incluez les éléments suivants dans le billet :
+Incluez les éléments suivants dans votre demande :
 
 1. Le nom de l'instance.
 2. Le nom du volume, si le détachement échoue.
@@ -52,9 +52,9 @@ normalement.
 
 :::tip
 
-Si la création d'un instantané d'instance échoue, ouvrez immédiatement un billet avec le nom de
-l'instance et l'heure de l'échec. La condition pourra être corrigée tôt, avant de bloquer un
-détachement ou une suppression plus tard.
+Si la création d'un instantané d'instance échoue, communiquez immédiatement avec le soutien en
+indiquant le nom de l'instance et l'heure de l'échec. La condition pourra être corrigée tôt, avant
+de bloquer un détachement ou une suppression plus tard.
 
 :::
 

@@ -47,8 +47,8 @@ Votre VM a besoin d'un réseau. Pour une configuration simple, utilisez un rése
 7. Choisissez un **Billing Cycle** et examinez le **Price Summary**.
 8. Cliquez sur **Create Network**.
 
-Si l'assistant refuse une entrée, notez le champ et le message d'erreur exacts. Ouvrez
-[Support](/fr/troubleshooting#ouvrir-un-billet-de-soutien). Incluez le projet, l'emplacement, le
+Si l'assistant refuse une entrée, notez le champ et le message d'erreur exacts, puis communiquez
+avec le [soutien](/fr/troubleshooting#joindre-le-soutien). Incluez le projet, l'emplacement, le
 message exact et les détails non sensibles de la ressource.
 
 ## Étape 2 : créer une VM
@@ -75,7 +75,7 @@ message exact et les détails non sensibles de la ressource.
 Après le déploiement, actualisez la liste des instances ou la page Overview jusqu'à ce que la VM
 indique **Running**. Le délai de démarrage varie. Si le statut ne change pas, ouvrez les détails de
 l'instance et notez le message d'erreur exact. Si le portail ne démarre pas la VM ou si l'erreur
-persiste, ouvrez [Support](/fr/troubleshooting#ouvrir-un-billet-de-soutien). Incluez le projet,
+persiste, communiquez avec le [soutien](/fr/troubleshooting#joindre-le-soutien). Incluez le projet,
 l'emplacement, le nom de l'instance et le message exact.
 
 ## Étape 3 : se connecter avec SSH
@@ -103,8 +103,8 @@ Vérifiez l'adresse IP publique, la règle de pare-feu et la règle de redirecti
 port TCP 22. Consultez ensuite les
 [paramètres de clés SSH](/fr/public-cloud/compute/settings/ssh-keys) et
 [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh) pour le nom d'utilisateur de l'image
-et la méthode d'authentification. Si l'échec persiste, ouvrez
-[Support](/fr/troubleshooting#ouvrir-un-billet-de-soutien) avec le projet, l'emplacement, le nom de
+et la méthode d'authentification. Si l'échec persiste, communiquez avec le
+[soutien](/fr/troubleshooting#joindre-le-soutien) en indiquant le projet, l'emplacement, le nom de
 l'instance et les détails non sensibles de l'erreur.
 
 ## Étape 4 : attacher du stockage bloc (facultatif)
@@ -127,8 +127,8 @@ d’attachement de volume pour l’instance virtuelle cible.
 Si l'assistant refuse une entrée, notez le champ et le message d'erreur exacts. La page
 [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume) documente les captures
 d'écran publiées et les libellés visibles. Si le message n'est pas clair ou si le portail refuse
-toujours la valeur, ouvrez [Support](/fr/troubleshooting#ouvrir-un-billet-de-soutien) avec le
-projet, l'emplacement, les détails non sensibles de la ressource et le message exact.
+toujours la valeur, communiquez avec le [soutien](/fr/troubleshooting#joindre-le-soutien) en
+indiquant le projet, l'emplacement, les détails non sensibles de la ressource et le message exact.
 
 La capture d'écran publiée affiche le texte « Minimum 8GB storage is required ». Cette capture
 d’écran est fournie à titre indicatif. Utilisez la valeur actuelle affichée pour le plan de stockage
@@ -136,11 +136,11 @@ sélectionné dans le portail.
 
 La documentation publique s’arrête après l’envoi de la demande de création et d’attachement du
 volume. Ne formatez pas un disque en vous fondant uniquement sur un nom de périphérique transitoire
-ou sur une sélection manuelle. Demandez au
-[Support](/fr/troubleshooting#ouvrir-un-billet-de-soutien) si le volume du portail peut être associé
-au périphérique de l’instance virtuelle et si une procédure validée d’initialisation et de montage
-est disponible. Si une erreur s’affiche, indiquez le projet, l’emplacement et le message exact. Dans
-tous les cas, fournissez les détails non sensibles de la ressource.
+ou sur une sélection manuelle. Demandez au [soutien](/fr/troubleshooting#joindre-le-soutien) si le
+volume du portail peut être associé au périphérique de l’instance virtuelle et si une procédure
+validée d’initialisation et de montage est disponible. Si une erreur s’affiche, indiquez le projet,
+l’emplacement et le message exact. Dans tous les cas, fournissez les détails non sensibles de la
+ressource.
 
 ## Prochaines étapes
 

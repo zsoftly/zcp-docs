@@ -251,7 +251,6 @@ Account-level. No `--region`/`--project` needed, except `zcp dns create` takes `
 | `zcp project list`   | List projects        |
 | `zcp project create` | Create a project     |
 | `zcp billing list`   | View billing summary |
-| `zcp support list`   | List support tickets |
 
 ### Identity & Access (IAM)
 

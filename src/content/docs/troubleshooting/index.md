@@ -1,25 +1,32 @@
 ---
 title: Troubleshooting
-description: Diagnose common issues across ZSoftly products and know when to raise a support ticket.
+description: Diagnose common issues across ZSoftly products and know when to contact support.
 ---
 
 This section covers known issues across ZCP (Public Cloud), ZPCP (Private Cloud), and ZCS (Cloud
 Storage). Each article explains the cause and how to resolve it. Some issues require our engineering
-team to fix on the backend. For those, the article tells you to raise a support ticket.
+team to fix on the backend. For those, the article tells you to contact support.
 
 ## Known Issues
 
 - [Detach or Delete Blocked by a Snapshot Error](/troubleshooting/detach-blocked-by-snapshot/)
 
-## Raise a Support Ticket
+## Contact Support
 
-If your issue is not listed here, or a page tells you to contact support, raise a ticket:
+If your issue is not listed here, or a page tells you to contact support, write to us. We open a
+support ticket for every request.
 
-- **Portal**: log in to the [console](https://cloud.zcp.zsoftly.ca), open **Support**, and create a
-  ticket.
-- **CLI**: run `zcp support list` to track your open tickets from the command line.
+- **Email**: write to [support@zsoftly.ca](mailto:support@zsoftly.ca). To follow up, reply to the
+  email we send you about your request.
+- **Contact form**: use the [contact form](https://zsoftly.ca/contact?source=docs&topic=support) and
+  choose **Help with an existing service** as the topic.
 
-Include the following in every ticket to help us resolve it without back-and-forth:
+The **Support** page in the [console](https://cloud.zcp.zsoftly.ca) lists these channels and the
+support plans: Basic, Pro, and Enterprise. Every account includes Basic Support at no cost. The
+[pricing page](https://zsoftly.ca/pricing#support) compares the plans. You cannot open or follow
+tickets in the console or with the CLI yet.
+
+Include the following in every request to help us resolve it without back-and-forth:
 
 1. The resource name and type (for example, the instance or volume name).
 2. The region the resource is in.
@@ -28,8 +35,7 @@ Include the following in every ticket to help us resolve it without back-and-for
 
 ## Contact by Email
 
-Use the ticket system for account issues if you are signed in. Otherwise, email the address that
-matches your request:
+You do not need to sign in to reach us. Email the address that matches your request:
 
 - **Sign-in problems or technical support**: [support@zsoftly.ca](mailto:support@zsoftly.ca)
 - **Security vulnerability**: [security@zsoftly.ca](mailto:security@zsoftly.ca)
