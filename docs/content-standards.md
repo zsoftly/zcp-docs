@@ -125,8 +125,8 @@ ZSoftly Cloud Platform has two documentation experiences. They describe the same
 one source of facts.
 
 - **This site** (docs.zcp.zsoftly.ca) is the documentation for people: getting started, visual
-  tutorials, complete workflows, product explanations, architecture diagrams where they help, and
-  the API, CLI and Terraform references.
+  tutorials, complete workflows, product explanations, architecture diagrams where they help, the
+  API, CLI and Terraform references, and troubleshooting and best practices.
 - **The console documentation** (the Docs pages inside the console) is written for AI agents first
   and people second. It is text only, public, and in English and French.
 
@@ -150,10 +150,13 @@ Rules that follow from this:
 ## Screenshots
 
 - Screenshots are real. ZSoftly's QA engineers capture them in the running console during acceptance
-  testing and release preparation.
-- Never generate, edit or mock up a console screenshot, and do not add a placeholder for one.
-- Do not take a screenshot while the page is still changing. Write the text now and add the
-  screenshot at acceptance.
+  testing. Most screenshot-based documentation is completed then, in final QA and release
+  preparation.
+- Never generate or mock up a console screenshot, and do not add a placeholder for one.
+- A real screenshot may be cropped, and a value may be masked to remove a secret or personal
+  information. Nothing else in it is changed.
+- Do not spend time documenting an interface that is still changing. That covers its screenshots and
+  its visual tutorials. Write them once the interface is stable.
 - A screenshot must not show a credential, secret, personal information or internal infrastructure
   detail.
 - Give every image alt text that states what the image shows.

@@ -72,9 +72,9 @@ agents first: text only, public, English and French. Both share one source of fa
 in [content-standards](./docs/content-standards.md#two-documentation-experiences).
 
 - Write every step so it is complete in text. A screenshot adds to a step and never replaces it.
-- Never generate, edit or mock up a console screenshot, and never add a placeholder for one. QA
-  engineers capture real screenshots during acceptance testing. If a page needs one, say so when you
-  return your work.
+- Never generate or mock up a console screenshot, and never add a placeholder for one. QA engineers
+  capture real screenshots during acceptance testing. If a page needs one, say so when you return
+  your work.
 - A service page covers the steps, API, CLI, Terraform where supported, permissions, prerequisites,
   error codes, clean-up, limits and pricing. Mark what is not available yet.
 - If a fact on this site disagrees with the console documentation, flag it. Do not write a second
