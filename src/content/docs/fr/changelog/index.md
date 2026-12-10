@@ -137,8 +137,9 @@ racine. Consultez [Types d'instances](/fr/public-cloud/compute/instance-types).
 
 Chaque VPC prend en charge jusqu'à 8 sous-réseaux, contre 3 auparavant. Les VPC existants obtiennent
 la nouvelle limite sans aucune modification de votre part. Si une charge de travail a besoin de plus
-de 8 sous-réseaux dans un même VPC, ouvrez un billet de soutien depuis la console. Nous étudierons
-la demande. Voir [Ajouter un sous-réseau](/fr/public-cloud/networking/vpc/add-subnet).
+de 8 sous-réseaux dans un même VPC,
+[communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien). Nous étudierons la demande.
+Voir [Ajouter un sous-réseau](/fr/public-cloud/networking/vpc/add-subnet).
 
 ### Résolution DNS du point de terminaison de stockage objet depuis les VPC (6 septembre 2026) <!-- changelog-id: object-storage-vpc-dns-resolution -->
 

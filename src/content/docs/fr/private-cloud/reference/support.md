@@ -9,8 +9,8 @@ sidebar_position: 4
 
 Pour le soutien lié au nuage privé, utilisez les coordonnées fournies dans votre document de remise.
 
-**Portail de soutien :** https://cloud.zcp.zsoftly.ca (ouvrez un billet sous votre compte de nuage
-privé)
+**Courriel :** [support@zsoftly.ca](mailto:support@zsoftly.ca). Nous ouvrons un billet de soutien
+pour assurer le suivi de chaque demande.
 
 ## Ce que ZSoftly couvre
 

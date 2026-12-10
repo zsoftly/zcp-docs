@@ -10,8 +10,9 @@ contribute. Use whichever suits you:
 **Turnaround:** we aim to triage and fulfill documentation requests within **20 business days**.
 Complex changes may take longer. We'll say so on the issue or PR.
 
-**Not here:** platform bugs, billing, or account/support requests. Use the support ticket system in
-the [ZSoftly Console](https://cloud.zcp.zsoftly.ca) for those.
+**Not here:** platform bugs, billing, or account/support requests. Email
+[support@zsoftly.ca](mailto:support@zsoftly.ca) for those, or see
+[Contact Support](https://docs.zcp.zsoftly.ca/troubleshooting#contact-support).
 
 ## A note on languages
 

@@ -44,9 +44,9 @@ Your VM needs a network. For a simple setup, use a Public Network.
 7. Choose a **Billing Cycle** and review the **Price Summary**.
 8. Click **Create Network**.
 
-If the wizard rejects an input, record the exact field and error message. Open
-[Support](/troubleshooting#raise-a-support-ticket) and include the project, location, exact message,
-and non-sensitive resource details.
+If the wizard rejects an input, record the exact field and error message. Contact
+[support](/troubleshooting#contact-support) and include the project, location, exact message, and
+non-sensitive resource details.
 
 ## Step 2: Create a VM
 
@@ -72,8 +72,8 @@ and non-sensitive resource details.
 
 After deployment, refresh the instance list or Overview page until the VM shows as **Running**.
 Startup time varies. If the status does not change, open the instance details and record the exact
-error message. Open [Support](/troubleshooting#raise-a-support-ticket) if the portal cannot start
-the VM or the error remains. Include the project, location, instance name, and exact message.
+error message. Contact [support](/troubleshooting#contact-support) if the portal cannot start the VM
+or the error remains. Include the project, location, instance name, and exact message.
 
 ## Step 3: Connect via SSH
 
@@ -98,7 +98,7 @@ If SSH does not connect, record the terminal error, confirm that the VM is **Run
 the public IP, firewall rule, and port-forwarding rule allow TCP port 22. Then review
 [SSH key settings](/public-cloud/compute/settings/ssh-keys) and
 [Connect With SSH](/public-cloud/compute/connect-ssh) for the image username and authentication
-method. If it still fails, open [Support](/troubleshooting#raise-a-support-ticket) with the project,
+method. If it still fails, contact [support](/troubleshooting#contact-support) with the project,
 location, instance name, and non-sensitive error details.
 
 ## Step 4: Attach block storage (optional)
@@ -121,7 +121,7 @@ request for the target VM.
 If the wizard rejects an input, record the exact field and error message.
 [Create Volume](/public-cloud/storage/block-storage/create-volume) documents the published
 screenshots and visible labels. If the message is unclear or the portal still rejects the value,
-open [Support](/troubleshooting#raise-a-support-ticket) with the project, location, non-sensitive
+contact [support](/troubleshooting#contact-support) with the project, location, non-sensitive
 resource details, and exact message.
 
 The published wizard screenshot shows the text `Minimum 8GB storage is required`. This screenshot is
@@ -129,10 +129,10 @@ for reference only. Use the current value shown for the selected storage plan in
 
 The public documentation ends after you submit the volume creation and attachment request. Do not
 format a disk based only on a transient device name or a manual selection. Ask
-[Support](/troubleshooting#raise-a-support-ticket) whether the portal volume can be mapped to the
-guest device and whether a tested initialization and mount procedure is available. If an error
-appears, include the project, location, and exact error. In all cases, include non-sensitive
-resource details.
+[support](/troubleshooting#contact-support) whether the portal volume can be mapped to the guest
+device and whether a tested initialization and mount procedure is available. If an error appears,
+include the project, location, and exact error. In all cases, include non-sensitive resource
+details.
 
 ## Next steps
 

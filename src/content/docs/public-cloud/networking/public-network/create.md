@@ -40,7 +40,7 @@ Under **Choose Network Plan**, select a network plan.
 ZSoftly has not verified whether **Gateway** and **Netmask** are required. If the portal populates a
 field with a value for the selected network, leave that value unchanged. If either field is blank or
 appears to show placeholder text, do not enter or infer a value. Record the field and any message
-shown, then open [Support](/troubleshooting#raise-a-support-ticket) with the project, location, any
+shown, then contact [support](/troubleshooting#contact-support) with the project, location, any
 message shown, and non-sensitive resource details.
 
 ![Create Isolated Network: gateway and network mask configuration](../../../../../assets/networking/pub-net-config.webp)
