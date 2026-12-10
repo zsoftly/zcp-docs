@@ -30,7 +30,7 @@ to distribute traffic, and user-bound VMs cannot coexist with an autoscale group
 6. **Image**: select the OS (Linux or Windows) and version.
 7. **Storage Type**: select the storage type (for example, `b2.g1` or `b2.g2`).
 8. **VM Autoscale Plan**: select an autoscale plan.
-9. **Plan**: select a compute plan, or set a custom plan (CPU, memory, storage).
+9. **Plan**: select a compute plan.
 10. **Server Settings**: add an SSH key and a startup script (both optional).
 11. **Affinity Groups**: add the instances to an affinity group (optional).
 12. **Capacity Planner**: set **Minimum Instances**, **Maximum Instances**, **Expunge VM Grace
