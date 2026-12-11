@@ -183,6 +183,13 @@ Enregistrez votre carte de crédit dans Stripe pour continuer.
 - **Utilisateurs postpayés** : après la vérification, votre compte s'affichera comme actif, avec
   l'option de facturation Postpayé.
 
+### Limites de ressources de départ
+
+Les nouveaux comptes commencent avec 4 vCPU, 8 Go de mémoire, 2 instances et 2 adresses IP
+publiques. Ces limites empêchent l'abus du crédit promotionnel et suffisent à la plupart des
+premiers projets. Pour les augmenter gratuitement, consultez
+[Définir les limites du compte](/fr/public-cloud/getting-started/profile-setup#définir-les-limites-du-compte).
+
 ### Se connecter au portail
 
 Une fois votre compte actif, connectez-vous à
