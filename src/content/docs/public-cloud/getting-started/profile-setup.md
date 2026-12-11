@@ -54,9 +54,27 @@ Keep your personal details up-to-date to ensure that your profile reflects accur
 
 ### Set Account Limits
 
+New accounts start with these limits:
+
+- **4** vCPUs
+- **8 GB** of memory
+- **2** instances
+- **2** public IP addresses
+
+Starting limits stop abuse of promotional credit. They fit most first
+projects, and we raise them for any customer who asks. Raising a limit is free.
+
+To view your limits or ask for more:
+
 - Click your **username** (top-right) to open the **Profile** menu.
 - Select **Account Limit** to view the resource allocation table.
-- Click **Request To Increase** to submit a request for additional resources.
+- Click **Request To Increase** to submit a request for additional resources. Our team handles every
+  request.
+
+You can also email [support@zsoftly.ca](mailto:support@zsoftly.ca) or use the
+[contact form](https://zsoftly.ca/contact?source=docs&topic=support) with the topic **Help with an
+existing service**. Include your account number and the limits you need. We open a support ticket
+for every request.
 
 ![Account Limit page showing the resource allocation table with the Request To Increase button](../../../../assets/profile-setup/profile-setup-account-limit.webp)
 

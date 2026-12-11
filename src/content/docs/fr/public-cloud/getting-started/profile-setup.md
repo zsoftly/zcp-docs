@@ -55,9 +55,27 @@ Gardez vos renseignements personnels à jour afin que votre profil demeure exact
 
 ### Définir les limites du compte
 
+Les nouveaux comptes commencent avec ces limites :
+
+- **4** vCPU
+- **8 Go** de mémoire
+- **2** instances
+- **2** adresses IP publiques
+
+Les limites de départ empêchent l'abus du crédit promotionnel. Elles suffisent à la plupart des premiers projets, et nous les augmentons pour tout
+client qui le demande. L'augmentation d'une limite est gratuite.
+
+Pour consulter vos limites ou en demander davantage :
+
 - Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
 - Sélectionnez **Account Limit** pour consulter le tableau d'allocation des ressources.
-- Cliquez sur **Request To Increase** pour demander des ressources supplémentaires.
+- Cliquez sur **Request To Increase** pour demander des ressources supplémentaires. Notre équipe
+  traite chaque demande.
+
+Vous pouvez aussi écrire à [support@zsoftly.ca](mailto:support@zsoftly.ca) ou utiliser le
+[formulaire de contact](https://zsoftly.ca/contact?source=docs&topic=support) avec le sujet **Help
+with an existing service**. Indiquez votre numéro de compte et les limites dont vous avez besoin.
+Nous ouvrons un billet de soutien pour chaque demande.
 
 ![Page Limite du compte affichant le tableau d'allocation des ressources avec le bouton Demander une augmentation](../../../../../assets/profile-setup/profile-setup-account-limit.webp)
 

@@ -169,6 +169,12 @@ credit card through Stripe to continue.
 - **Postpaid Users**: After verification, your account will display as active with the billing
   option set to Postpaid.
 
+### Starting Resource Limits
+
+New accounts start with 4 vCPUs, 8 GB of memory, 2 instances, and 2 public IP addresses. These
+limits stop abuse of promotional credit and fit most first projects. To raise them at no charge,
+see [Set Account Limits](/public-cloud/getting-started/profile-setup#set-account-limits).
+
 ### Sign in to the portal
 
 Once your account is active, sign in at
