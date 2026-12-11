@@ -61,8 +61,8 @@ New accounts start with these limits:
 - **2** instances
 - **2** public IP addresses
 
-Starting limits stop abuse of promotional credit. They fit most first
-projects, and we raise them for any customer who asks. Raising a limit is free.
+Starting limits stop abuse of promotional credit. They fit most first projects, and we raise them
+for any customer who asks. Raising a limit is free.
 
 To view your limits or ask for more:
 
