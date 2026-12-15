@@ -66,6 +66,20 @@ Les modes de paiement acceptés sont :
 Les paiements par carte et PayPal sont en libre-service dans le portail. Les virements bancaires
 sont organisés avec l'équipe des ventes.
 
+### Ce que le crédit du compte ne paie pas
+
+Le crédit du compte et le crédit promotionnel paient les services infonuagiques de ZSoftly. Ils ne
+paient pas les produits et services que ZSoftly achète pour vous auprès d'une autre entreprise :
+
+- L'enregistrement, le transfert, le renouvellement et la restauration de noms de domaine
+- La confidentialité WHOIS payante
+- Le courriel hébergé par un fournisseur externe
+- Les certificats SSL commerciaux d'un fournisseur externe
+- Les licences de la place de marché de tiers et les autres produits achetés à l'externe
+
+Vous payez ces achats séparément avec un mode de paiement enregistré. Le montant facturé est le prix
+complet, l'achat a sa propre facture, et le solde de votre crédit ne change pas.
+
 ### Transactions
 
 **Billing → Transactions** affiche l'historique complet des transactions, avec les montants et les
