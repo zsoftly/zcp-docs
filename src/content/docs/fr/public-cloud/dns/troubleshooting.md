@@ -60,9 +60,9 @@ exist. Create the host on the Registry system before you assign it to a domain. 
 
 Il s'agit d'une étape d'enregistrement que nous devons effectuer auprès du registre `.ca` pour nos
 propres serveurs de noms, et elle ne concerne que les domaines en `.ca`. Réessayer le changement
-donnera la même erreur. Laissez le domaine sur ses serveurs de noms actuels et ouvrez un
-[billet de soutien](/fr/troubleshooting#ouvrir-un-billet-de-soutien) pour être prévenu lorsque la
-délégation pourra avoir lieu.
+donnera la même erreur. Laissez le domaine sur ses serveurs de noms actuels et communiquez avec le
+[soutien](/fr/troubleshooting#joindre-le-soutien) pour être prévenu lorsque la délégation pourra
+avoir lieu.
 
 ### La modification n'apparaît pas
 

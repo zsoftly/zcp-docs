@@ -63,11 +63,11 @@ Envoyez la demande de création et d’attachement de volume pour l’instance v
 
 La documentation publique s’arrête après l’envoi de la demande de création et d’attachement du
 volume. Ne formatez pas un disque en vous fondant uniquement sur un nom de périphérique transitoire
-ou sur une sélection manuelle. Demandez au
-[Support](/fr/troubleshooting#ouvrir-un-billet-de-soutien) si le volume du portail peut être associé
-au périphérique de l’instance virtuelle et si une procédure validée d’initialisation et de montage
-est disponible. Si une erreur s’affiche, indiquez le projet, l’emplacement et le message exact. Dans
-tous les cas, fournissez les détails non sensibles de la ressource.
+ou sur une sélection manuelle. Demandez au [soutien](/fr/troubleshooting#joindre-le-soutien) si le
+volume du portail peut être associé au périphérique de l’instance virtuelle et si une procédure
+validée d’initialisation et de montage est disponible. Si une erreur s’affiche, indiquez le projet,
+l’emplacement et le message exact. Dans tous les cas, fournissez les détails non sensibles de la
+ressource.
 
 Voir aussi :
 [Types de stockage et résilience](/fr/public-cloud/storage/block-storage/storage-types),

@@ -61,10 +61,10 @@ Submit the volume creation and attachment request for the target VM.
 
 The public documentation ends after you submit the volume creation and attachment request. Do not
 format a disk based only on a transient device name or a manual selection. Ask
-[Support](/troubleshooting#raise-a-support-ticket) whether the portal volume can be mapped to the
-guest device and whether a tested initialization and mount procedure is available. If an error
-appears, include the project, location, and exact error. In all cases, include non-sensitive
-resource details.
+[support](/troubleshooting#contact-support) whether the portal volume can be mapped to the guest
+device and whether a tested initialization and mount procedure is available. If an error appears,
+include the project, location, and exact error. In all cases, include non-sensitive resource
+details.
 
 See also: [Storage Types and Resilience](/public-cloud/storage/block-storage/storage-types),
 [Volume Snapshots](/public-cloud/storage/block-storage/snapshots),

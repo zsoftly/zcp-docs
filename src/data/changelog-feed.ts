@@ -149,7 +149,7 @@ export const changelogFeedEntries: ChangelogFeedEntry[] = [
     title: 'Up to 8 subnets per VPC',
     titleFr: "Jusqu'à 8 sous-réseaux par VPC",
     description:
-      'Each VPC supports up to 8 subnets, up from 3. Existing VPCs get the new limit with no changes. Raise a support ticket if a workload needs more.',
+      'Each VPC supports up to 8 subnets, up from 3. Existing VPCs get the new limit with no changes. Contact support if a workload needs more.',
     pubDate: '2026-09-07',
     slug: 'vpc-subnet-limit',
   },

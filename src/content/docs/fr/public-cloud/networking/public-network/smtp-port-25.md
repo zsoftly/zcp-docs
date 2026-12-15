@@ -36,8 +36,9 @@ d'envoi.
 
 ### Comment faire la demande
 
-- Principal : ouvrez une demande de soutien depuis la console infonuagique.
-- Secondaire : écrivez à l'[équipe de soutien](mailto:support@zsoftly.ca).
+- Écrivez à l'[équipe de soutien](mailto:support@zsoftly.ca).
+- Utilisez le [formulaire de contact](https://zsoftly.ca/fr/contact?source=docs&topic=support).
+  Choisissez **Aide pour un service existant** comme sujet.
 
 Incluez les éléments suivants dans votre demande :
 

@@ -33,8 +33,9 @@ request is reviewed for its use case and sending history.
 
 ### How to request
 
-- Primary: open a support request from the cloud console.
-- Secondary: email the [support team](mailto:support@zsoftly.ca).
+- Email the [support team](mailto:support@zsoftly.ca).
+- Use the [contact form](https://zsoftly.ca/contact?source=docs&topic=support). Choose **Help with
+  an existing service** as the topic.
 
 Include the following in your request:
 

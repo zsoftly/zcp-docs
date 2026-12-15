@@ -148,7 +148,6 @@ De niveau compte. Aucun `--region`/`--project` requis, sauf pour `zcp dns create
 | `zcp project list`   | Lister les projets                  |
 | `zcp project create` | Créer un projet                     |
 | `zcp billing list`   | Afficher le sommaire de facturation |
-| `zcp support list`   | Lister les billets de soutien       |
 
 ### Identité et accès (IAM)
 

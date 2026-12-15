@@ -2,7 +2,7 @@
 title: Detach or Delete Blocked by a Snapshot Error
 description:
   Detaching a volume or deleting an instance fails with a snapshot error, but no snapshots are
-  listed. Raise a support ticket to resolve it.
+  listed. Contact support to resolve it.
 ---
 
 ## Symptom
@@ -33,10 +33,10 @@ API.
 
 ## Resolution
 
-Raise a support ticket so our engineering team removes the failed snapshot record. This is a quick,
-safe fix and does not affect your data or other resources.
+[Contact support](/troubleshooting#contact-support) so our engineering team removes the failed
+snapshot record. This is a quick, safe fix and does not affect your data or other resources.
 
-Include the following in the ticket:
+Include the following in your request:
 
 1. The instance name.
 2. The volume name, if a detach is failing.
@@ -48,7 +48,7 @@ After our team clears the record, detach and delete work normally.
 
 :::tip
 
-If creating an instance snapshot ever fails, raise a ticket at that point with the instance name and
+If creating an instance snapshot ever fails, contact support right away with the instance name and
 the time of the failure. That clears the condition early, before it blocks a detach or delete later.
 
 :::

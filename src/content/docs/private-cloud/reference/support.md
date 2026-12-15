@@ -9,7 +9,8 @@ sidebar_position: 4
 
 For private cloud support, use the contact information provided in your handover document.
 
-**Support portal:** https://cloud.zcp.zsoftly.ca (raise a ticket under your private cloud account)
+**Email:** [support@zsoftly.ca](mailto:support@zsoftly.ca). We open a support ticket for every
+request.
 
 ## What ZSoftly covers
 
