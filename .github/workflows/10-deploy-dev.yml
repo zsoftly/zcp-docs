@@ -27,6 +27,10 @@ jobs:
     name: CI
     uses: ./.github/workflows/00-ci.yml
     secrets: inherit
+    # The Core docs pin check reads a private package.
+    permissions:
+      contents: read
+      packages: read
 
   # The image is the checked CI build with the prd site URL. GitOps promotes the
   # same digest from dev to stg and prd (zs-website #202). It does not wait for
