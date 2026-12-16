@@ -313,7 +313,17 @@ Store credentials in a password manager and change any initial passwords after s
   </div>
   <h2 class="mp-cat-title">Remote Desktops</h2>
 </div>
-<div class="service-grid mp-solo">
+<div class="service-grid">
+
+  <a href="/public-cloud/marketplace/ubuntu-gnome-desktop" class="service-card">
+    <div class="mp-brand-icon">
+      <img src="/icons/marketplace/ubuntugnome.svg" alt="" width="26" height="26" aria-hidden="true">
+    </div>
+    <div>
+      <p class="service-name">Ubuntu GNOME</p>
+      <p class="service-desc">Connect to an Ubuntu desktop with GNOME Remote Login over RDP.</p>
+    </div>
+  </a>
 
   <a href="/public-cloud/marketplace/ubuntu-kde-desktop" class="service-card">
     <div class="mp-brand-icon">
@@ -995,6 +1005,16 @@ Store credentials in a password manager and change any initial passwords after s
     <div>
       <p class="service-name">Agent Orchestrator</p>
       <p class="service-desc">Desktop app that plans and delegates coding tasks to Claude Code and Codex agents in isolated worktrees.</p>
+    </div>
+  </a>
+
+  <a href="/public-cloud/marketplace/paperclip" class="service-card">
+    <div class="mp-brand-icon">
+      <img src="/icons/marketplace/paperclip.svg" alt="" width="26" height="26" aria-hidden="true">
+    </div>
+    <div>
+      <p class="service-name">Paperclip</p>
+      <p class="service-desc">Assign tasks to AI agents in a private workspace on your VM.</p>
     </div>
   </a>
 

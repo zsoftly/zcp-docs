@@ -298,7 +298,17 @@ automatiquement. OPNsense est l'exception basée sur FreeBSD et se configure dep
   </div>
   <h2 class="mp-cat-title">Bureaux distants</h2>
 </div>
-<div class="service-grid mp-solo">
+<div class="service-grid">
+
+  <a href="/fr/public-cloud/marketplace/ubuntu-gnome-desktop" class="service-card">
+    <div class="mp-brand-icon">
+      <img src="/icons/marketplace/ubuntugnome.svg" alt="" width="26" height="26" aria-hidden="true">
+    </div>
+    <div>
+      <p class="service-name">Ubuntu GNOME</p>
+      <p class="service-desc">Accédez au bureau Ubuntu à distance avec GNOME et le protocole RDP.</p>
+    </div>
+  </a>
 
   <a href="/fr/public-cloud/marketplace/ubuntu-kde-desktop" class="service-card">
     <div class="mp-brand-icon">
@@ -980,6 +990,16 @@ automatiquement. OPNsense est l'exception basée sur FreeBSD et se configure dep
     <div>
       <p class="service-name">Agent Orchestrator</p>
       <p class="service-desc">Application de bureau qui planifie et délègue des tâches de codage à des agents Claude Code et Codex dans des worktrees isolés.</p>
+    </div>
+  </a>
+
+  <a href="/fr/public-cloud/marketplace/paperclip" class="service-card">
+    <div class="mp-brand-icon">
+      <img src="/icons/marketplace/paperclip.svg" alt="" width="26" height="26" aria-hidden="true">
+    </div>
+    <div>
+      <p class="service-name">Paperclip</p>
+      <p class="service-desc">Attribuez des tâches à des agents d’IA dans un espace privé sur votre machine virtuelle.</p>
     </div>
   </a>
 
