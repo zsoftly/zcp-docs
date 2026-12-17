@@ -183,12 +183,20 @@ const isExcludedFile = (relPath) =>
   EXCLUDED_FILES.includes(path.posix.basename(relPath).toLowerCase());
 
 /**
- * Never published: an excluded file name, an `internal` folder, an excluded audience, or any
- * `*-internal` audience.
+ * Translations sit in a language folder such as `fr` or `fr-CA` beside the audience folders. The
+ * site is English only for now (Ditah, 2026-12-17), and a French guide carries an English audience,
+ * so without this check its French text would land on an English page.
+ */
+const isTranslation = (relPath) => /^[a-z]{2}(?:-[A-Za-z]{2})?$/.test(relPath.split('/')[0]);
+
+/**
+ * Never published: an excluded file name, a translation, an `internal` folder, an excluded
+ * audience, or any `*-internal` audience.
  */
 export function isExcluded(relPath, audience) {
   return (
     isExcludedFile(relPath) ||
+    isTranslation(relPath) ||
     relPath.split('/').includes('internal') ||
     EXCLUDED_AUDIENCES.includes(audience) ||
     /-internal$/.test(audience ?? '')
@@ -544,8 +552,8 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
     const guides = [];
     const excluded = new Set();
     for (const rel of files) {
-      // Checked before reading: an excluded file need not be a guide at all.
-      if (isExcludedFile(rel)) {
+      // Checked before reading: an excluded file or a translation need not pass the English checks.
+      if (isExcludedFile(rel) || isTranslation(rel)) {
         excluded.add(rel);
         continue;
       }

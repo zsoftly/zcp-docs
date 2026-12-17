@@ -84,6 +84,13 @@ test('acknowledgements files are excluded in any folder and letter case', () => 
   assert.ok(!isExcluded('users/10-acknowledge-a-page.md', 'users'));
 });
 
+test('translations in a language folder are never published', () => {
+  assert.ok(isExcluded('fr/users/10-sign-in.md', 'users'));
+  assert.ok(isExcluded('fr-CA/admin/10-admin-console.md', 'admin'));
+  assert.ok(!isExcluded('users/10-sign-in.md', 'users'));
+  assert.ok(!isExcluded('oncall/10-schedules.md', 'oncall'));
+});
+
 test('private addresses and internal host names are refused', () => {
   assert.throws(() => checkForbidden('Connect to 10.16.4.20', 'x.md'), /private IPv4/);
   assert.throws(() => checkForbidden('Open db1.corp.internal', 'x.md'), /internal host/);

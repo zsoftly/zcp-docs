@@ -28,6 +28,10 @@ audience is listed in `EXCLUDED_AUDIENCES` in the script:
 - `operators`: guides to run the software yourself. They stay out until ZSoftly makes the licence
   decision.
 
+The sync also skips translations, which live in a language folder such as `fr` beside the audience
+folders (`docs/guides/fr/<audience>/NN-slug.md`). The site is English only for now, so French pages
+stay markers until the sync reads those folders.
+
 A link from a published guide to an excluded one keeps its text and loses the link. The sync maps
 the other source audiences onto the three audiences the site shows:
 
