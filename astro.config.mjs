@@ -853,6 +853,7 @@ export default defineConfig({
                       label: 'Roles and Permissions',
                       slug: 'software/northstar/users/roles-and-permissions',
                     },
+                    { label: 'Ask Zxtra', slug: 'software/northstar/users/ask-zxtra' },
                   ],
                 },
                 {
