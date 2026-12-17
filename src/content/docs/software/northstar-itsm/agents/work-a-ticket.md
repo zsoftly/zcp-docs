@@ -3,37 +3,92 @@
 # Do not edit: change the source guide and run the sync. See docs/software-guides.md.
 title: 'Work a Ticket'
 description:
-  'Reply to the requester, change the status, assign the ticket and see linked engineering work.'
+  'Read the conversation, reply to the requester, add an internal note, and change the status,
+  assignees and other properties.'
 sidebar:
   order: 20
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-08
 ---
 
 ## Open a Ticket
 
-Select a ticket in a queue or a list. The ticket page has five parts:
+Select a ticket in a queue or a list. The ticket page has three parts:
 
-- **Conversation:** the description and every reply, marked **Support** or **Requester**.
-- **Reply:** where you write to the requester.
-- **Activity:** what changed on the ticket and who changed it.
-- **Fields:** the status, assignees, request type, requester and service team.
-- **Linked work:** NorthStar tasks, sprints and releases linked to this ticket.
+- **Header:** the ticket number, subject, status and priority, with **Reply**, **Note**, **Assign to
+  me**, the status menu and **Previous** and **Next**.
+- **Conversation:** every email, reply and internal note, oldest first. The reply box sits under it.
+- **Properties:** the status, priority, assignees, service team, request type, requester, service
+  level, tags and linked work. Drag its edge to resize it. Use **Hide properties** to fold it away.
+  NorthStar ITSM remembers both.
+
+**Previous** and **Next** follow the queue or list you came from, in its order and with its filters.
+The back arrow returns you to that list at the same place.
+
+## Read the Conversation
+
+Each entry shows who wrote it, when, and its type: **Customer email**, **Reply** or **Internal
+note**. Hover over the time to see the exact date. A request that was logged with a description no
+email carries shows it first, as **Description**.
+
+- **Show quoted text** opens the part of an email that the ticket already shows in an earlier
+  message, and the signature under a `-- ` line. Both are folded by default. Text the ticket has not
+  shown stays in view wherever it stands in the email: a forwarded message, an answer typed between
+  quoted lines and a quote of a few words are never folded. Your own replies and notes are always
+  shown whole.
+- **Expand** opens a long message. **Expand all** and **Collapse all** do it for the whole
+  conversation.
+- **Show images** loads the pictures an email links from another site. They stay blocked until you
+  ask. A picture that points at an address of the Hub other than a file is never loaded; the email
+  shows **Image not loaded** in its place.
+- **View original**, in the menu of an email, shows the email as it was received.
+- Select an attachment to preview a picture or a PDF, or use the arrow to download it.
+
+Use **Conversation**, **Activity** and **All** above the conversation to see the messages, the
+changes on the ticket, or both in time order.
 
 ## Reply to the Requester
 
-1. Write your answer under **Reply**.
-2. Select **Send reply**.
+1. Select **Reply to customer**, or press `R`.
+2. Write your answer. Use **Attach files** to add files and **Cc and Bcc** to copy other people.
+3. Select **Send to customer**.
 
-The requester sees your reply on the request in the help center. Ask one clear question at a time,
-and say what happens next.
+The requester gets your reply by email and sees it on the request in the help center. Ask one clear
+question at a time, and say what happens next.
 
-## Change the Status or the Assignees
+**Saved replies** adds a prepared answer to your text. To send and move the ticket in one step, open
+the arrow next to **Send to customer** and choose the status.
 
-- Use **Edit status** to move the ticket, for example from open to resolved.
-- Use **Edit assignees** to add or remove agents. Assign more than one agent if the work needs it.
+## Add an Internal Note
 
-You change these only if you have permission to edit the ticket. If your organisation limits
-assignment to team members, only people in the ticket's service team are listed.
+1. Select **Internal note**, or press `N`. The box turns yellow and says that only agents see the
+   note.
+2. Write the note and select **Add note**.
+
+A note is never sent to the requester and never shows in the help center. Notes and replies keep
+separate drafts, so a note you started does not end up in a reply.
+
+:::note
+
+NorthStar ITSM saves a draft in your browser while you write. Press `Esc` to close the box; the
+draft is there when you come back. `R` and `N` do nothing while you type, while a list or a menu is
+open, or while the focus is on a field of the properties panel.
+
+:::
+
+## Change the Status, the Assignees and Other Properties
+
+- Change the **Status**, **Priority**, **Service team** and **Request type** in **Properties**. The
+  status menu is also in the header.
+- Use **Assignee** to add or remove agents, or **Assign to me** in the header. Assign more than one
+  agent if the work needs it.
+- Use the pencil next to the requester to change who the ticket is for.
+- Type in **Tags** and press Enter to add a tag.
+
+You change these only if you have permission to edit the ticket; otherwise you see the values as
+text. If your organisation limits assignment to team members, only people in the ticket's service
+team are listed. The requester is one email address. If you move a ticket to a team you are not in,
+the change is saved and the page says that the request is no longer available to you, with a link
+back to the list.
 
 :::note
 
@@ -45,8 +100,9 @@ ITSM admin which moves need approval.
 
 ## Linked Work
 
-**Linked work** shows the engineering work behind a ticket, such as the NorthStar task fixing a bug.
-The ticket page shows these links. Engineers add them from the engineering side.
+**NorthStar issues** shows the engineering work behind a ticket, such as the NorthStar task fixing a
+bug. **Related records** shows the incidents, problems and changes linked to it. Select one to open
+it. Engineers add the NorthStar links from the engineering side.
 
 ## Related
 

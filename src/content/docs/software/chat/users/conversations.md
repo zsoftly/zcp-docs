@@ -3,14 +3,16 @@
 # Do not edit: change the source guide and run the sync. See docs/software-guides.md.
 title: 'Conversations'
 description:
-  "Channels, direct messages, group conversations and threads, and the actions in a conversation's
-  header."
+  "Channels, direct messages, group conversations and threads, read receipts, mark as unread, and
+  the actions in a conversation's header."
 sidebar:
   order: 20
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-15
 ---
 
 ## Channels and Direct Messages
+
+![A channel with its header, the Messages, Files and Links tabs, messages grouped by day and the message box.](/images/software/chat/img/users/conversations-1.png)
 
 - A **channel** is for a team or a topic. Public channels show `#`. Private channels show a lock.
 - A **direct message** is between you and one other person.
@@ -40,6 +42,31 @@ conversation**.
 
 Reply to a message in a thread to keep a side discussion together. Any member of the channel replies
 in a thread. Your first reply adds you to it.
+
+## Read Receipts
+
+In direct messages and group conversations, your own messages show ticks:
+
+- One grey tick: sent.
+- Two grey ticks: delivered. The other people had ZSoftly Chat open, or were signed in somewhere
+  else.
+- Two blue ticks: read. In a group conversation, blue means everyone has read it.
+
+Hover the ticks, or open the message menu and select **Read and delivered**, to see who read it and
+when. Channels and threads have no ticks. Your administrator decides whether read receipts are on
+for everyone; you cannot turn them off for yourself.
+
+## Mark as Unread
+
+- On a message: open the message menu and select **Mark as unread**. The conversation is unread from
+  that message on.
+- On a conversation: right-click it in the sidebar and select **Mark as unread**. This works for
+  channels, direct messages and group conversations.
+- On a thread: select **Mark as unread** in the thread's header menu, or right-click it in the
+  threads list.
+
+Opening the conversation again marks it read as usual. Marking a conversation unread does not change
+what the sender sees: their ticks stay blue.
 
 ## Messages From Apps
 

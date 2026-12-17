@@ -7,10 +7,12 @@ description:
   your projects.'
 sidebar:
   order: 130
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## OKRs
+
+![The OKRs page: summary tiles and an objective with its key results and progress bars.](/images/software/northstar/img/users/leadership-1.png)
 
 **OKRs** holds the company's objectives and the key results measuring them.
 
@@ -23,6 +25,8 @@ lastUpdated: 2026-12-01
   read them.
 
 ## Portfolio
+
+![Portfolio health and progress toward objectives.](/images/software/northstar/img/users/leadership-2.png)
 
 **Portfolio** shows one card per business line, with its owner and the health of its boards: open,
 in progress, overdue, blocked and done in the last 7 days. It also shows the next milestones, the
@@ -41,8 +45,11 @@ meeting is scheduled, completed or cancelled.
 
 ## Documents
 
-**Documents** keeps plans and notes with your projects. A document sits under another one.
-**Published** shows whether others are allowed to read it.
+In **Documents**, select **New Document**. Enter a title and choose a project. To nest a note under
+another document, choose **Parent Document**. Review **Published** before selecting **Save**. This
+field records publication status. Check project access before sharing the note.
+
+![New document form with the Published option](/images/software/northstar/img/users/leadership-3.png)
 
 ## Timesheets
 

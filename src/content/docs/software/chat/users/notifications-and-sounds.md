@@ -6,7 +6,7 @@ description:
   'Get notified on your devices, choose sounds and ringtones, and mute what you do not need.'
 sidebar:
   order: 70
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Notifications on Your Devices
@@ -29,9 +29,11 @@ come through.
 
 ## Sounds
 
+![Settings, Display with Message sound, Sound volume, Mention sound, Ringtone and Ringtone volume.](/images/software/chat/img/users/notifications-and-sounds-1.png)
+
 In **Settings**, **Display**:
 
-- **Notification sound**: Ding, Knock, Pop, Chime, Ping or None, with a volume, and **Play a sound
+- **Message sound**: Ding, Knock knock, Pop, Chime, Ping or None, with a volume, and **Play a sound
   for** direct messages and mentions, all messages, or never.
 - **Mention sound**.
 - **Ringtone** for huddle calls: Classic, Soft or None, with a volume.

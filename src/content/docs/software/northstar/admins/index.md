@@ -28,3 +28,16 @@ Everyone else reads these settings.
 - [Release settings](/software/northstar/admins/release-settings/)
 - [GitHub sync](/software/northstar/admins/github-sync/)
 - [Audit log](/software/northstar/admins/audit-log/)
+- [Zxtra](/software/northstar/admins/zxtra/)
+
+## Frequently Asked Questions
+
+### Where Do I Change Just One Board?
+
+Open [Project settings](/software/northstar/admins/project-settings/) and select the project before
+you edit. Without a project selected, you are editing the organisation defaults.
+
+### Why Are the Controls Read-Only?
+
+Check your NorthStar role first. If you only need to change one board, ask its administrator to
+check your [board role](/software/northstar/admins/board-roles/) on that board.

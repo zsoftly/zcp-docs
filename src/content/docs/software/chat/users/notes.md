@@ -5,7 +5,7 @@ title: 'Notes'
 description: 'Keep personal and team notes in Chat, save messages as notes, and share them.'
 sidebar:
   order: 60
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Open Notes
@@ -13,6 +13,8 @@ lastUpdated: 2026-12-01
 Open **Notes** from the Chat rail, or from the tab bar on a phone.
 
 ## Write a Note
+
+![A note open in Notes with its title, the notebook choice, Pin, the formatting bar, Checklist, Attach file, tags, Remind me and Share note.](/images/software/chat/img/users/notes-1.png)
 
 Start a note by writing, taking a photo, attaching a file or drawing. A note holds a checklist, tags
 and a pin.

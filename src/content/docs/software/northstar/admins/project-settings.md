@@ -7,7 +7,7 @@ description:
   every project."
 sidebar:
   order: 20
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Defaults and Per-Project Settings
@@ -21,6 +21,8 @@ its own set: until you save, it says it is using the defaults.
 Open these settings from the gear on a board as well.
 
 ## Statuses
+
+![Project settings: the list of statuses with category, colour, column limit and order, above milestones and custom fields.](/images/software/northstar/img/admin/project-settings-1.png)
 
 Statuses are the board's columns, in order. For each one, set the **Name**, **Category**,
 **Colour**, **Column limit**, whether the limit is enforced (one more task is refused when the
@@ -50,3 +52,32 @@ Board settings also hold the board's details, members, framework, workflow and w
 - **Make a copy** and **Save as template**, for board admins. **New from template** starts a board
   from a template.
 - Import and export of issues.
+
+## Frequently Asked Questions
+
+### Why Does the Board Refuse Another Issue in a Column?
+
+Check **Column limit** and **Enforce** for the status. Finish or move existing work to free a place.
+If the limit no longer suits the team, adjust it and select **Save statuses**.
+
+### Why Is a Work Type Missing?
+
+Check whether the type is **In use** in [Work types](/software/northstar/admins/work-types/), then
+check the board’s own work types. If you cannot edit this board, check
+[Board roles](/software/northstar/admins/board-roles/).
+
+## Copy a Configuration or Import Issues
+
+**Save as template** in board settings copies the board setup without its issues. Use
+[Project templates](/software/northstar/users/project-templates/) to publish revisions and compare
+changes before updating existing projects.
+
+To import CSV, select an existing board where you can change settings and create issues. Export a
+sample first. Keep the column names and import up to 5,000 rows at a time.
+
+- Put the title in `subject`, a board status in `status` and dates such as `2027-01-15` in
+  `due_date`. Separate labels with a semicolon in `labels`.
+- To link a child to a parent, set its `parent_key` to the parent's `key` in the same file. Imports
+  create new issues. Importing twice creates duplicates.
+- Check warnings for empty titles, unknown statuses and assignees outside the board. CSV carries
+  issue fields. Use JSON to transfer board setup and sprints.

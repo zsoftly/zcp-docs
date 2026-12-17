@@ -774,6 +774,18 @@ export default defineConfig({
                       slug: 'software/northstar/users/projects-and-boards',
                     },
                     {
+                      label: 'Project Overview',
+                      slug: 'software/northstar/users/project-overview',
+                    },
+                    {
+                      label: 'Project Templates',
+                      slug: 'software/northstar/users/project-templates',
+                    },
+                    {
+                      label: 'Daily Standup and Scrum of Scrums',
+                      slug: 'software/northstar/users/coordination',
+                    },
+                    {
                       label: 'Views and Filters',
                       slug: 'software/northstar/users/views-and-filters',
                     },
@@ -832,6 +844,7 @@ export default defineConfig({
                     },
                     { label: 'GitHub Sync', slug: 'software/northstar/admins/github-sync' },
                     { label: 'Audit Log', slug: 'software/northstar/admins/audit-log' },
+                    { label: 'Configure Zxtra', slug: 'software/northstar/admins/zxtra' },
                   ],
                 },
               ],
@@ -971,6 +984,10 @@ export default defineConfig({
                       slug: 'software/northstar-itsm/admins/request-types-and-approvers',
                     },
                     {
+                      label: 'Request Statuses and Colours',
+                      slug: 'software/northstar-itsm/admins/request-statuses',
+                    },
+                    {
                       label: 'Response-Time Alerts',
                       slug: 'software/northstar-itsm/admins/response-time-alerts',
                     },
@@ -981,6 +998,10 @@ export default defineConfig({
                     {
                       label: 'Data Retention',
                       slug: 'software/northstar-itsm/admins/data-retention',
+                    },
+                    {
+                      label: 'Conversation Intake',
+                      slug: 'software/northstar-itsm/admins/conversation-intake',
                     },
                   ],
                 },
@@ -998,7 +1019,12 @@ export default defineConfig({
                     { label: 'Overview', slug: 'software/chat/users' },
                     { label: 'Layout and Display', slug: 'software/chat/users/layout-and-display' },
                     { label: 'Conversations', slug: 'software/chat/users/conversations' },
+                    {
+                      label: 'Reminders and Saved Messages',
+                      slug: 'software/chat/users/reminders-and-saved-messages',
+                    },
                     { label: 'Mentions', slug: 'software/chat/users/mentions' },
+                    { label: 'GIFs and Stickers', slug: 'software/chat/users/gifs-and-stickers' },
                     { label: 'Huddles', slug: 'software/chat/users/huddles' },
                     {
                       label: 'Meetings and Meeting Notes',
@@ -1013,6 +1039,7 @@ export default defineConfig({
                       label: 'Status, Availability and Remote Work',
                       slug: 'software/chat/users/status-and-remote-work',
                     },
+                    { label: 'Apps and / Commands', slug: 'software/chat/users/apps-and-commands' },
                     { label: 'Install the App', slug: 'software/chat/users/install-the-app' },
                   ],
                 },
@@ -1026,6 +1053,12 @@ export default defineConfig({
                       slug: 'software/chat/admins/user-groups-and-mentions',
                     },
                     { label: 'Apps and Alerts', slug: 'software/chat/admins/apps-and-alerts' },
+                    { label: 'GIFs and Stickers', slug: 'software/chat/admins/gifs-and-stickers' },
+                    {
+                      label: 'Status From Approved Leave',
+                      slug: 'software/chat/admins/status-from-leave',
+                    },
+                    { label: 'Read Receipts', slug: 'software/chat/admins/read-receipts' },
                   ],
                 },
               ],
@@ -1054,12 +1087,27 @@ export default defineConfig({
                       label: 'Mail, Calendar and Documents',
                       slug: 'software/workspace/users/mail-calendar-and-documents',
                     },
+                    {
+                      label: 'Move Your Calendar and Contacts From Zoho to Workspace',
+                      slug: 'software/workspace/users/move-from-zoho',
+                    },
+                    { label: 'Your Settings', slug: 'software/workspace/users/settings' },
                   ],
                 },
                 {
                   label: 'Admins',
                   collapsed: true,
-                  items: [{ label: 'Overview', slug: 'software/workspace/admins' }],
+                  items: [
+                    { label: 'Overview', slug: 'software/workspace/admins' },
+                    {
+                      label: 'The Workspace Admin Console',
+                      slug: 'software/workspace/admins/admin-console',
+                    },
+                    {
+                      label: 'Settings and Policies',
+                      slug: 'software/workspace/admins/settings-and-policies',
+                    },
+                  ],
                 },
               ],
             },
@@ -1082,6 +1130,48 @@ export default defineConfig({
                   collapsed: true,
                   items: [{ label: 'Overview', slug: 'software/crm/admins' }],
                 },
+              ],
+            },
+            {
+              label: 'ZSoftly Hub',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'software/hub' },
+                {
+                  label: 'Users',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/hub/users' },
+                    { label: 'Your Inbox', slug: 'software/hub/users/your-inbox' },
+                    {
+                      label: 'Your Week and Time Off',
+                      slug: 'software/hub/users/your-week-and-time-off',
+                    },
+                    { label: 'Pay Calendar', slug: 'software/hub/users/pay-calendar' },
+                    { label: 'Company Figures', slug: 'software/hub/users/company-figures' },
+                    { label: 'My Settings', slug: 'software/hub/users/my-settings' },
+                  ],
+                },
+                {
+                  label: 'Admins',
+                  collapsed: true,
+                  items: [{ label: 'Overview', slug: 'software/hub/admins' }],
+                },
+              ],
+            },
+            {
+              label: 'Release Notes',
+              collapsed: true,
+              items: [
+                { label: 'Hub v0.10.38', slug: 'changelog/hub-v0-10-38' },
+                { label: 'Hub v0.10.35', slug: 'changelog/hub-v0-10-35' },
+                { label: 'Hub v0.10.34', slug: 'changelog/hub-v0-10-34' },
+                { label: 'Hub v0.10.31', slug: 'changelog/hub-v0-10-31' },
+                { label: 'Hub v0.10.30', slug: 'changelog/hub-v0-10-30' },
+                { label: 'Hub v0.10.25', slug: 'changelog/hub-v0-10-25' },
+                { label: 'Hub v0.10.22', slug: 'changelog/hub-v0-10-22' },
+                { label: 'Hub v0.10.19', slug: 'changelog/hub-v0-10-19' },
+                { label: 'Hub v0.10.18', slug: 'changelog/hub-v0-10-18' },
               ],
             },
           ],
