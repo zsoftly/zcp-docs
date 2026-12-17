@@ -1,4 +1,5 @@
 // @ts-check
+import process from 'node:process';
 import { defineConfig, passthroughImageService } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
@@ -128,8 +129,35 @@ const frSidebarLabels = {
   // BEGIN GENERATED software-fr-labels (scripts/sync-software-guides.mjs). Do not edit by hand.
   Admins: 'Administrateurs',
   Agents: 'Agents',
+  'Audit Log': 'Journal d’audit',
+  'Backlog and Sprints': 'Carnet de travail et sprints',
+  'Board Roles': 'Rôles des tableaux',
+  'Configure Zxtra': 'Configurer Zxtra',
+  'Create an Issue': 'Créer un ticket',
+  'Daily Standup and Scrum of Scrums': 'Mêlée quotidienne et mêlée des mêlées',
+  'Dashboards and Reports': 'Tableaux de bord et rapports',
+  'GitHub Sync': 'Synchronisation avec GitHub',
+  'My Work and To Do': 'Mon travail et ma liste de tâches',
+  Notifications: 'Notifications',
+  'OKRs, Portfolio, Risks, Meetings, Documents and Timesheets':
+    'Objectifs, portefeuille, risques, réunions, documents et feuilles de temps',
+  'Project Overview': 'Vue d’ensemble du projet',
+  'Project Settings': 'Paramètres de projet',
+  'Project Templates': 'Modèles de projet',
+  'Projects and Boards': 'Projets et tableaux',
+  'Recurring Tasks': 'Tâches récurrentes',
   'Release Notes': 'Notes de version',
+  'Release Settings': 'Paramètres de livraison',
+  Releases: 'Versions',
+  Retrospectives: 'Rétrospectives',
+  'Roadmap and Epics': 'Feuille de route et épopées',
+  'Roles and Permissions': 'Rôles et autorisations',
   Software: 'Logiciels',
+  'Teams, Release Trains and Program Increments':
+    'Équipes, trains de livraison et incréments de programme',
+  'Views and Filters': 'Vues et filtres',
+  'Work on an Issue': 'Travailler sur un ticket',
+  'Work Types': 'Types de travail',
   // END GENERATED software-fr-labels
 };
 
@@ -774,6 +802,18 @@ export default defineConfig({
                       slug: 'software/northstar/users/projects-and-boards',
                     },
                     {
+                      label: 'Project Overview',
+                      slug: 'software/northstar/users/project-overview',
+                    },
+                    {
+                      label: 'Project Templates',
+                      slug: 'software/northstar/users/project-templates',
+                    },
+                    {
+                      label: 'Daily Standup and Scrum of Scrums',
+                      slug: 'software/northstar/users/coordination',
+                    },
+                    {
                       label: 'Views and Filters',
                       slug: 'software/northstar/users/views-and-filters',
                     },
@@ -832,6 +872,7 @@ export default defineConfig({
                     },
                     { label: 'GitHub Sync', slug: 'software/northstar/admins/github-sync' },
                     { label: 'Audit Log', slug: 'software/northstar/admins/audit-log' },
+                    { label: 'Configure Zxtra', slug: 'software/northstar/admins/zxtra' },
                   ],
                 },
               ],

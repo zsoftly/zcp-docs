@@ -1,7 +1,7 @@
 name: '50: Software guides drift check'
 
 # scripts/sync-software-guides.mjs generates the Software section (src/content/docs/software/ and
-# its French markers) from guides in two private repositories. This job regenerates
+# its French translations and fallback pages) from guides in two private repositories. This job regenerates
 # the pages from the current source and fails when the committed pages differ. It never writes or
 # commits anything: to fix drift, run the sync and open a pull request.
 #
@@ -62,6 +62,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             docs/guides
+            docs/fr-CA/guides
             itsm/docs/guides
 
       - name: '03: Checkout zs-crm guides'

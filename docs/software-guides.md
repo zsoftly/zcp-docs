@@ -44,8 +44,9 @@ the script.
 
 - `src/content/docs/software/**`: one page per guide, an overview page per product, and the Software
   overview with one card per product.
-- `src/content/docs/fr/software/**`: one French page per English page, marked "English only for now"
-  with a link to the English page.
+- `src/content/docs/fr/software/**`: NorthStar uses Canadian French guides from `docs/fr-CA/guides/`
+  in the product repository. Match the English file name, audience, help keys and update date. Other
+  products keep their English-only notices.
 - `public/images/software/**`: images the guides and release notes reference.
 - `src/content/docs/changelog/<product>-vX-Y-Z.md` and its French marker: one page per release note.
   See [Release Notes](#release-notes). The sync leaves other files in `changelog/` alone.
