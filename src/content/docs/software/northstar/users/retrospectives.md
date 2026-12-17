@@ -5,7 +5,7 @@ title: 'Retrospectives'
 description: 'Run a retrospective, vote on what matters, and turn actions into real issues.'
 sidebar:
   order: 120
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-07
 ---
 
 ## Start a Retro
@@ -13,14 +13,12 @@ lastUpdated: 2026-12-17
 ![The Retrospectives page with two retro cards, each showing its sprint, date and open actions.](/images/software/northstar/img/users/retrospectives-1.png)
 
 1. Open **Retrospectives** and select **New retro**.
-2. Enter the **Title**, choose the **Board** and optionally select a **Sprint**.
-3. Choose a format.
+2. Choose a format:
    - **Start/Stop/Continue**
    - **Glad/Sad/Mad**
    - **4Ls:** Liked, Learned, Lacked, Longed for
    - **Went Well/To Improve**
    - **Freeform:** one column of notes
-4. Select **Create**.
 
 The list shows each retro's board, date and how many actions are still open.
 

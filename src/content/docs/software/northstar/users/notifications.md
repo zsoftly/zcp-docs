@@ -5,7 +5,7 @@ title: 'Notifications'
 description: 'What NorthStar tells you about, and how to turn email off.'
 sidebar:
   order: 140
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-07
 ---
 
 ## What You Are Told About
@@ -25,15 +25,6 @@ lastUpdated: 2026-12-17
   turns email on for everyone.
 - As a push notification on your phone, when your organisation set up push notifications.
 
-## Review Your Inbox
-
-Open **Notifications**. The **Unread** tab shows new items. Select **All** to find a notification
-you already read. Filter by type, app or date.
-
-Open a notification to mark it read and go to the related record. To update several at once, select
-their rows and choose **Mark read** or **Mark unread**.
-
 ## Turn Email Off
 
-Press **⌘K** (**Ctrl+K** on Windows or Linux), then under preferences turn off **Email me about
-NorthStar notifications**.
+Press **⌘K**, then under preferences turn off **Email me about NorthStar notifications**.

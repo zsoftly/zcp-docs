@@ -9,7 +9,7 @@ Plan and track team work: boards, issues, sprints, releases, roadmaps and report
 
 ## Guides by Audience
 
-- [Users](/software/northstar/users/): Navigate NorthStar using the sidebar, Home, search and
+- [Users](/software/northstar/users/): Find your way around NorthStar: the sidebar, Home, search and
   keyboard shortcuts.
 - [Admins](/software/northstar/admins/): Set up board roles, project settings, work types, releases,
   GitHub sync and the audit log.

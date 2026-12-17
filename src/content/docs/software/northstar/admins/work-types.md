@@ -26,15 +26,3 @@ Only NorthStar admins are allowed to change work types. For each type set its **
 
 - Renaming a type keeps its issues: they carry the new name.
 - You remove a type only when no issue uses it.
-
-## Frequently Asked Questions
-
-### Why Is the Default Option Disabled?
-
-Select **In use** for the type. Choosing **Default** replaces the previous default at that level
-only.
-
-### How Do I Retire a Type Without Deleting Existing Issues?
-
-Clear **In use** and choose another default for that level if needed. Select **Save work types**,
-then check [Project settings](/software/northstar/admins/project-settings/) for the affected boards.

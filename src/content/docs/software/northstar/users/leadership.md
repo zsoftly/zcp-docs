@@ -26,8 +26,6 @@ lastUpdated: 2026-12-07
 
 ## Portfolio
 
-![Portfolio health and progress toward objectives.](/images/software/northstar/img/users/leadership-2.png)
-
 **Portfolio** shows one card per business line, with its owner and the health of its boards: open,
 in progress, overdue, blocked and done in the last 7 days. It also shows the next milestones, the
 top blockers and progress on the objectives the business line serves.
@@ -45,11 +43,8 @@ meeting is scheduled, completed or cancelled.
 
 ## Documents
 
-In **Documents**, select **New Document**. Enter a title and choose a project. To nest a note under
-another document, choose **Parent Document**. Review **Published** before selecting **Save**. This
-field records publication status. Check project access before sharing the note.
-
-![New document form with the Published option](/images/software/northstar/img/users/leadership-3.png)
+**Documents** keeps plans and notes with your projects. A document sits under another one.
+**Published** shows whether others are allowed to read it.
 
 ## Timesheets
 

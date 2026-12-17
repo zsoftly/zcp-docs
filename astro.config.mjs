@@ -774,18 +774,6 @@ export default defineConfig({
                       slug: 'software/northstar/users/projects-and-boards',
                     },
                     {
-                      label: 'Project Overview',
-                      slug: 'software/northstar/users/project-overview',
-                    },
-                    {
-                      label: 'Project Templates',
-                      slug: 'software/northstar/users/project-templates',
-                    },
-                    {
-                      label: 'Daily Standup and Scrum of Scrums',
-                      slug: 'software/northstar/users/coordination',
-                    },
-                    {
                       label: 'Views and Filters',
                       slug: 'software/northstar/users/views-and-filters',
                     },
@@ -844,7 +832,6 @@ export default defineConfig({
                     },
                     { label: 'GitHub Sync', slug: 'software/northstar/admins/github-sync' },
                     { label: 'Audit Log', slug: 'software/northstar/admins/audit-log' },
-                    { label: 'Configure Zxtra', slug: 'software/northstar/admins/zxtra' },
                   ],
                 },
               ],

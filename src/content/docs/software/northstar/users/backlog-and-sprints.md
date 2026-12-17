@@ -5,7 +5,7 @@ title: 'Backlog and Sprints'
 description: 'Rank the backlog, plan sprints and read the flow of work.'
 sidebar:
   order: 50
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-07
 ---
 
 ## The Backlog
@@ -37,7 +37,7 @@ A sprint is a fixed period of work. **Sprints** lists the sprints of the board y
 
 ## Flow
 
-The **Flow** section on **Sprints** shows how work moves through the board.
+NorthStar measures flow, not velocity. The **Flow** section on Sprints shows:
 
 - **Done last week:** how many issues finished.
 - **Cycle time:** the typical time from start to done, and **Cycle time p85**, which 85% of issues

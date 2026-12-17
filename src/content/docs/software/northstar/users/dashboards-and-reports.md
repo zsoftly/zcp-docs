@@ -5,7 +5,7 @@ title: 'Dashboards and Reports'
 description: 'Read the dashboard, build your own, and use analytics, reports and insights.'
 sidebar:
   order: 110
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-07
 ---
 
 ## Dashboard
@@ -16,12 +16,7 @@ lastUpdated: 2026-12-17
 progress** and **Time tracked this week**, a chart of completed work, upcoming meetings, who is
 working on what, and the active projects.
 
-Open **Overview** in a project for its own dashboard. Select a chart segment to see the matching
-issues.
-
 ## My Dashboard
-
-![Widget editor with controls to add, resize and reorder widgets.](/images/software/northstar/img/users/dashboards-and-reports-2.png)
 
 Select **Customise** to open your own dashboard. It is yours only.
 
@@ -38,8 +33,6 @@ Select **Customise** to open your own dashboard. It is yours only.
 and delayed work, then charts by status, type, assignee and sprint.
 
 ## Reports
-
-![Sprint burndown and the underlying daily totals.](/images/software/northstar/img/users/dashboards-and-reports-3.png)
 
 **Reports** has **Sprint Burndown**, **Sprint Burnup**, **Sprint Report** and **Workload by
 Assignee**. Choose a project and, for sprint reports, a sprint. The chart shows the trend and the

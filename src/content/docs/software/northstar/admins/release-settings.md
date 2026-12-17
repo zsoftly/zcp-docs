@@ -35,16 +35,3 @@ through a webhook. They show on each release's **Deployments and flags** tab.
 
 **Replace token** makes a new one. Services using the old token stop working until they get the new
 one. **Turn off** stops the webhook.
-
-## Frequently Asked Questions
-
-### Why Did Deployment Updates Stop After a Token Change?
-
-Check that the webhook is on. Update the secret in each sending service and confirm it sends the new
-value in `X-NorthStar-Token`. Check **Deployments and flags** after the next deployment. Keep tokens
-out of logs and tickets.
-
-### Why Does a Release Handle Unfinished Work Differently?
-
-Check **Scope and rules** on the release itself. Organisation defaults apply to new releases. For
-editing access, check [Board roles](/software/northstar/admins/board-roles/).

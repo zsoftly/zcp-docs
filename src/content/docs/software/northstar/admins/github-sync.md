@@ -23,7 +23,7 @@ shows whether the app is installed.
 
 1. Open **Automation** and pick a **Board**.
 2. Turn on **Sync GitHub activity to this board**. The rules act only while it is on.
-3. In **Repos**, list the repositories as `owner/name`, separated by commas. Select **Save repos**.
+3. In **Repos**, list the repositories as `owner/name`, separated by commas.
 4. Turn on **Engineering board** to add the QA and Ready to deploy columns. You cannot turn it off
    while tasks sit in those columns.
 
@@ -43,17 +43,3 @@ moved, flagged, skipped, ignored or errors. Select **Load older** for earlier ev
 
 NorthStar managers also see the sync status: the mode, the last event, the repositories linked and
 how many GitHub requests are left this hour.
-
-## Frequently Asked Questions
-
-### Why Didn’t a Pull Request Move the Issue?
-
-Check the issue key and repository, then filter **Sync log** by **Board**. If the event appears,
-read the result and check the rule and destination in
-[Project settings](/software/northstar/admins/project-settings/). If it is missing, check the app
-installation, board switch and saved repository list.
-
-### How Do I Tell Whether Someone Moved the Issue Afterward?
-
-Compare the event time and new status with the issue’s entries in the
-[Audit log](/software/northstar/admins/audit-log/).

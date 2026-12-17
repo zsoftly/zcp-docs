@@ -5,7 +5,7 @@ title: 'Views and Filters'
 description: 'Show a board as a table, a board or a roadmap, filter it, and save the view.'
 sidebar:
   order: 30
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-07
 ---
 
 ## Layouts
@@ -19,8 +19,7 @@ NorthStar shows every board three ways. Switch with the layout buttons:
 - **Roadmap:** bars on a timeline. See
   [Roadmap and epics](/software/northstar/users/roadmap-and-epics/).
 
-Open **All Issues** in the sidebar to see issues across accessible projects. The **All Issues** tab
-in a project shows only that project’s issues.
+**All Issues** shows the issues of every board you have access to in one place.
 
 ## Views
 
@@ -58,7 +57,7 @@ Useful terms:
 | `is:open`, `is:done`, `is:overdue`                               | issues by state                                            |
 | `is:blocked`                                                     | issues with the blocked label                              |
 | `has:blocker`, `no:blocker`                                      | an unfinished blocker visible to you, or no such blocker   |
-| `link:OPS-12`                                                    | issues sharing a link with the given key, either direction |
+| `link:CORP-12`                                                   | issues sharing a link with the given key, either direction |
 | `sprint:@current`, `sprint:@next`, `sprint:@current..@current+2` | issues by sprint                                           |
 | `updated:>=@today-7d`                                            | issues changed in the last 7 days                          |
 | `due:2026-01-01..2026-03-31`                                     | issues due in a date range                                 |

@@ -50,17 +50,3 @@ If GitHub sync flagged the issue, a banner says why. Select **Clear flag** once 
 
 - [Create an issue](/software/northstar/users/create-an-issue/)
 - [Notifications](/software/northstar/users/notifications/)
-
-## Move an Issue Between Boards
-
-You need edit access to the issue and its children and permission to create issues on the
-destination board.
-
-1. Open the issue. Change **Project** to the destination board.
-2. Compare the old and new keys, statuses and fields marked for clearing. Check the children before
-   selecting **Move**.
-3. Search by the old key, for example `PLAN-8`. A reader with destination access sees the new key. A
-   person who only had access to the original board loses access. If you cannot find the issue,
-   check access with the destination board administrator.
-
-See [board roles](/software/northstar/admins/board-roles/).
