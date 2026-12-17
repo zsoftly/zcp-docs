@@ -39,11 +39,20 @@ test('parseFrontmatter reads flat values, colons in values and lists', () => {
   assert.equal(body.trim(), 'Body');
 });
 
+test('parseFrontmatter folds a value that Prettier wrapped onto indented lines', () => {
+  const { data } = parseFrontmatter(
+    '---\ntitle: Project templates\nsummary:\n  Start a project from a template\n  before applying an update.\norder: 22\n---\nBody'
+  );
+  assert.equal(data.summary, 'Start a project from a template before applying an update.');
+  assert.equal(data.order, '22');
+});
+
 test('parseFrontmatter rejects nested frontmatter instead of dropping it', () => {
   assert.throws(
     () => parseFrontmatter('---\ntitle: A\nsidebar:\n  order: 1\n---\n'),
     /unsupported/
   );
+  assert.throws(() => parseFrontmatter('---\ntitle: A\ntags:\n  - one\n---\n'), /unsupported/);
 });
 
 test('Note and Warning blockquotes become asides in the blank-line block form', () => {

@@ -237,20 +237,31 @@ const END = (name) => `// END GENERATED ${name}`;
 // ── Frontmatter ───────────────────────────────────────────────────────────
 
 /**
- * Parse the flat frontmatter the guides use: `key: value` and `key: [a, b]`. Anything else is an
- * error, so a new construct in a source guide is noticed rather than dropped.
+ * Parse the flat frontmatter the guides use: `key: value` and `key: [a, b]`. A long value may wrap
+ * onto indented lines, as Prettier writes it, and is folded with single spaces as YAML does.
+ * Anything else is an error, so a new construct in a source guide is noticed rather than dropped.
  */
 export function parseFrontmatter(text, file = '<input>') {
   const source = text.replace(/\r\n?/g, '\n');
   const match = /^---\n([\s\S]*?)\n---\n?/.exec(source);
   if (!match) throw new Error(`${file}: no frontmatter`);
-  const data = {};
+  const entries = [];
   for (const line of match[1].split('\n')) {
     if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    const previous = entries.at(-1);
+    // An indented `key:` or `- item` is a nested structure, which stays an error below.
+    const isContinuation = /^\s/.test(line) && !/^\s*(?:-\s|[A-Za-z_][\w-]*:(?:\s|$))/.test(line);
+    if (isContinuation && previous) {
+      previous.raw = `${previous.raw} ${line.trim()}`.trim();
+      continue;
+    }
     const kv = /^([A-Za-z_][\w-]*):(?:\s+(.*))?$/.exec(line);
     if (!kv) throw new Error(`${file}: unsupported frontmatter line: ${line}`);
-    const raw = (kv[2] ?? '').trim();
-    let value = raw;
+    entries.push({ key: kv[1], raw: (kv[2] ?? '').trim() });
+  }
+  const data = {};
+  for (const { key, raw } of entries) {
+    let value;
     if (raw.startsWith('[') && raw.endsWith(']')) {
       value = raw
         .slice(1, -1)
@@ -260,7 +271,7 @@ export function parseFrontmatter(text, file = '<input>') {
     } else {
       value = unquote(raw);
     }
-    data[kv[1]] = value;
+    data[key] = value;
   }
   return { data, body: source.slice(match[0].length) };
 }
