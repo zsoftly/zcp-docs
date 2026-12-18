@@ -1,14 +1,16 @@
 name: '50: Software guides drift check'
 
 # scripts/sync-software-guides.mjs generates the Software section (src/content/docs/software/ and
-# its French translations and fallback pages) from guides in two private repositories. This job regenerates
-# the pages from the current source and fails when the committed pages differ. It never writes or
-# commits anything: to fix drift, run the sync and open a pull request.
+# its French pages) from guides in two private repositories. This job regenerates the pages from
+# the current source and fails when the committed pages differ. It never writes or commits
+# anything: to fix drift, run the sync and open a pull request.
 #
 # The source repositories are private, so the PR workflow (00: CI) cannot reach them. This job
-# needs the repository secret SOFTWARE_GUIDES_READ_TOKEN: a fine-grained token with read-only
-# Contents access to zsoftly/zs-northstar and zsoftly/zs-crm. See docs/software-guides.md. Until the
-# secret exists, the job skips its steps and passes with a notice.
+# reads them with a one-hour installation token from the docs-sync GitHub App (ZCP-1930), limited to
+# zs-northstar and zs-crm with read-only Contents. Its credentials are secrets of the environment
+# software-guides, which only main can use; zs-cl-identity rotates them from OpenBao. The job runs
+# on schedule and workflow_dispatch only, never for a pull request. Until the secrets exist, it skips
+# its steps and passes with a notice. See docs/software-guides.md.
 
 on:
   workflow_dispatch:
@@ -31,19 +33,33 @@ jobs:
     name: Drift check
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: software-guides
     env:
-      HAS_READ_TOKEN: ${{ secrets.SOFTWARE_GUIDES_READ_TOKEN != '' }}
+      HAS_APP: ${{ secrets.DOCS_SYNC_APP_CLIENT_ID != '' && secrets.DOCS_SYNC_APP_PRIVATE_KEY != '' }}
     steps:
-      # Without the token the job skips every step and stays green, with a notice on the run.
-      - name: '00: Look for the read token'
+      # Without the App secrets the job skips every step and stays green, with a notice on the run.
+      - name: '00: Look for the App secrets'
         id: token
         run: |
-          if [ "$HAS_READ_TOKEN" = "true" ]; then
+          if [ "$HAS_APP" = "true" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Drift check skipped::SOFTWARE_GUIDES_READ_TOKEN is not set. An admin must add it before this check runs. See docs/software-guides.md."
+            echo "::notice title=Drift check skipped::The software-guides environment has no docs-sync App secrets yet. See docs/software-guides.md."
           fi
+
+      - name: '00a: Get a read-only token for the source repositories'
+        id: app-token
+        if: steps.token.outputs.present == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.DOCS_SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DOCS_SYNC_APP_PRIVATE_KEY }}
+          owner: zsoftly
+          repositories: |
+            zs-northstar
+            zs-crm
+          permission-contents: read
 
       - name: '01: Checkout'
         if: steps.token.outputs.present == 'true'
@@ -58,7 +74,7 @@ jobs:
           repository: zsoftly/zs-northstar
           ref: zsoftly
           path: .sources/zs-northstar
-          token: ${{ secrets.SOFTWARE_GUIDES_READ_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
           sparse-checkout: |
             docs/guides
@@ -72,7 +88,7 @@ jobs:
           repository: zsoftly/zs-crm
           ref: main
           path: .sources/zs-crm
-          token: ${{ secrets.SOFTWARE_GUIDES_READ_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
           sparse-checkout: |
             docs/guides
