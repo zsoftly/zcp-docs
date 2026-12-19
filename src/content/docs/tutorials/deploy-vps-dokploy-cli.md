@@ -106,7 +106,8 @@ export ZCP_PROJECT=default-9   # see: zcp project list (it's "default-9", not "d
 ## Step 3: Look around
 
 Before you create anything, list what is available to your account. You need a **region** slug, a
-**project** slug, a **plan**, a **template** (OS image), and a **storage category**.
+**project** slug, a **plan**, a **root storage plan**, a **template** (OS image), and a **storage
+category**.
 
 ```bash
 # Regions you can deploy in (use the SLUG column, e.g. yow-1)
@@ -121,15 +122,16 @@ zcp plan vm --region yow-1
 # OS templates for your region (use the SLUG column, e.g. ubuntu-2404-lts)
 zcp template list --region yow-1
 
-# Storage categories (use a value from the STORAGE CATEGORY column, e.g. nvme)
+# Root storage plans: use the SLUG column for --blockstorage-plan (e.g. b1g1)
+# and the STORAGE CATEGORY column for --storage-category (e.g. nvme)
 zcp plan storage --region yow-1
 ```
 
 :::note
 
 Plans are region-specific, so `zcp plan` requires a region (`--region` or `ZCP_REGION`). A plan from
-another region will not deploy. YOW exposes Intel `ci1*` plans, while YUL now exposes Intel `ci2*`
-and `cim2*` plans alongside its AMD `ca2*` family.
+another region will not deploy. Plans cover CPU and memory only. You set the root disk with
+`--blockstorage-plan` and `--root-disk-size`. See [Plan Names](/public-cloud/compute/plan-names).
 
 :::
 
@@ -141,14 +143,15 @@ region, so use the values your own `list` commands print.
 | ---------------- | ----------------- | -------------------------------- |
 | Region           | `yow-1`           | `zcp region list`                |
 | Project          | `default-9`       | `zcp project list`               |
-| Plan             | `ci1l`            | `zcp plan vm --region <r>`       |
+| Plan             | `ci1cl`           | `zcp plan vm --region <r>`       |
+| Root storage     | `b1g1`            | `zcp plan storage --region <r>`  |
 | Template         | `ubuntu-2404-lts` | `zcp template list --region <r>` |
 | Storage category | `nvme`            | `zcp plan storage --region <r>`  |
 
 :::caution
 
-`ci1l` is an example. Run `zcp plan vm` and choose a plan with at least **2 GB of memory** and **30
-GB of storage**, or Dokploy will fail to install.
+`ci1cl` is an example (4 vCPU, 8 GB). Run `zcp plan vm` and choose a plan with at least **2 GB of
+memory**. Set `--root-disk-size` to at least **30** (GB), or Dokploy will fail to install.
 
 :::
 
@@ -242,7 +245,9 @@ zcp instance create \
   --project default-9 \
   --region yow-1 \
   --template ubuntu-2404-lts \
-  --plan ci1l \
+  --plan ci1cl \
+  --blockstorage-plan b1g1 \
+  --root-disk-size 40 \
   --billing-cycle hourly \
   --network-type Isolated \
   --network-plan pnet-yow \
@@ -392,7 +397,8 @@ zcp ssh-key import --name my-key --key-file ~/.ssh/id_ed25519.pub \
 # 3. Create the VPS (provisions its own network + source-NAT IP)
 zcp instance create \
   --name dokploy --project default-9 --region yow-1 \
-  --template ubuntu-2404-lts --plan ci1l --billing-cycle hourly \
+  --template ubuntu-2404-lts --plan ci1cl --blockstorage-plan b1g1 \
+  --root-disk-size 40 --billing-cycle hourly \
   --network-type Isolated --network-plan pnet-yow \
   --storage-category nvme --ssh-key my-key --wait
 
