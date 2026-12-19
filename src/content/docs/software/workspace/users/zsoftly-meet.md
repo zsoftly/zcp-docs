@@ -5,10 +5,12 @@ title: 'ZSoftly Meet'
 description: 'Join video meetings, choose a layout, pin people and react.'
 sidebar:
   order: 40
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Join
+
+![ZSoftly Meet home with Instant meet, Restricted meet, Schedule meet and Join with code.](/images/software/workspace/img/users/zsoftly-meet-1.png)
 
 Join a ZSoftly Meet call from its link, from a Calendar event, or from a meeting card in ZSoftly
 Chat (**Join with ZSoftly Meet**). In Calendar, **Add ZSoftly Meet video call** adds a call to an

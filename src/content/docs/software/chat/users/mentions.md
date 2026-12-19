@@ -5,10 +5,12 @@ title: 'Mentions'
 description: 'Mention a person, a group or the whole channel, and who gets notified.'
 sidebar:
   order: 30
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Mention Someone
+
+![The mention list after typing @ch in the message box, showing @channel and a matching person.](/images/software/chat/img/users/mentions-1.png)
 
 Type **@** and pick from the list: first the special mentions you are allowed to use, then groups,
 then people. **Tab** or **Enter** picks the highlighted item, the arrow keys move, **Esc** closes.

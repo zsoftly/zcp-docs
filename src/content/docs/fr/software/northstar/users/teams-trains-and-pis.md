@@ -12,9 +12,9 @@ lastUpdated: 2026-12-07
 
 ## Équipes
 
-![Plan du sprint et capacité de l’équipe pour les tableaux sélectionnés.](/images/software/northstar/img/users/teams-trains-and-pis-2.png)
+![Plan du sprint et capacité de l’équipe pour les tableaux sélectionnés.](/images/software/northstar/fr/img/users/teams-trains-and-pis-2.png)
 
-![Page des équipes avec une fiche indiquant les membres, les tableaux et la commande de planification des sprints.](/images/software/northstar/img/users/teams-trains-and-pis-1.png)
+![Page des équipes avec une fiche indiquant les membres, les tableaux et la commande de planification des sprints.](/images/software/northstar/fr/img/users/teams-trains-and-pis-1.png)
 
 Une équipe réunit des personnes et les tableaux où elles travaillent. Elle planifie un même sprint
 sur l’ensemble de ses tableaux.
@@ -43,7 +43,7 @@ du train et un gestionnaire de produit.
 
 ## Incréments de programme
 
-![Tableau de planification des itérations et des dépendances.](/images/software/northstar/img/users/teams-trains-and-pis-3.png)
+![Tableau de planification des itérations et des dépendances.](/images/software/northstar/fr/img/users/teams-trains-and-pis-3.png)
 
 Un incrément de programme (PI) est une période de planification qui couvre plusieurs sprints.
 

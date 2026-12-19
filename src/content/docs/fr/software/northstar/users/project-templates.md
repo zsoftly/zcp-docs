@@ -9,7 +9,7 @@ sidebar:
 lastUpdated: 2026-12-17
 ---
 
-![Galerie de modèles avec recherche et aperçu des flux de travail.](/images/software/northstar/img/users/project-templates-1.png)
+![Galerie de modèles avec recherche et aperçu des flux de travail.](/images/software/northstar/fr/img/users/project-templates-1.png)
 
 ## Créer un projet
 
@@ -67,4 +67,4 @@ les paramètres. Sélectionnez **Preview changes**. Vérifiez les changements et
 signalés. Par exemple, déplacez les tickets qui utilisent encore un statut que le modèle supprime.
 Vérifiez de nouveau l’aperçu avant de sélectionner **Apply changes**.
 
-![Aperçu des changements apportés à un projet Kanban](/images/software/northstar/img/users/project-templates-2.png)
+![Aperçu des changements apportés à un projet Kanban](/images/software/northstar/fr/img/users/project-templates-2.png)

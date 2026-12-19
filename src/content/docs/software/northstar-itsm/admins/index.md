@@ -24,6 +24,7 @@ rotations.
 - [Response-time alerts](/software/northstar-itsm/admins/response-time-alerts/)
 - [Automation and workflows](/software/northstar-itsm/admins/automation-and-workflows/)
 - [Data retention](/software/northstar-itsm/admins/data-retention/)
+- [Conversation intake](/software/northstar-itsm/admins/conversation-intake/)
 
 :::note
 

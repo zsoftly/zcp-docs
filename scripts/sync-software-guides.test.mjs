@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 import {
   EN_DIR,
   FR_DIR,
+  PRODUCTS,
   checkForbidden,
+  collect,
   convertAsides,
   isExcluded,
   parseFrontmatter,
@@ -39,11 +41,20 @@ test('parseFrontmatter reads flat values, colons in values and lists', () => {
   assert.equal(body.trim(), 'Body');
 });
 
+test('parseFrontmatter folds a value that Prettier wrapped onto indented lines', () => {
+  const { data } = parseFrontmatter(
+    '---\ntitle: Project templates\nsummary:\n  Start a project from a template\n  before applying an update.\norder: 22\n---\nBody'
+  );
+  assert.equal(data.summary, 'Start a project from a template before applying an update.');
+  assert.equal(data.order, '22');
+});
+
 test('parseFrontmatter rejects nested frontmatter instead of dropping it', () => {
   assert.throws(
     () => parseFrontmatter('---\ntitle: A\nsidebar:\n  order: 1\n---\n'),
     /unsupported/
   );
+  assert.throws(() => parseFrontmatter('---\ntitle: A\ntags:\n  - one\n---\n'), /unsupported/);
 });
 
 test('Note and Warning blockquotes become asides in the blank-line block form', () => {
@@ -82,6 +93,13 @@ test('acknowledgements files are excluded in any folder and letter case', () => 
   assert.ok(isExcluded('users/ACKNOWLEDGEMENTS.md', 'users'));
   assert.ok(isExcluded('Acknowledgements.md'));
   assert.ok(!isExcluded('users/10-acknowledge-a-page.md', 'users'));
+});
+
+test('translations in a language folder are never published', () => {
+  assert.ok(isExcluded('fr/users/10-sign-in.md', 'users'));
+  assert.ok(isExcluded('fr-CA/admin/10-admin-console.md', 'admin'));
+  assert.ok(!isExcluded('users/10-sign-in.md', 'users'));
+  assert.ok(!isExcluded('oncall/10-schedules.md', 'oncall'));
 });
 
 test('private addresses and internal host names are refused', () => {
@@ -153,27 +171,36 @@ test('framework names are refused on public pages, service desk is not', () => {
   assert.doesNotThrow(() => checkForbidden('The old help desk and the Help Desk page.', 'x.md'));
 });
 
-test('a sync writes pages and markers, and --check catches a hand edit', async () => {
+test('NorthStar twins come from docs/fr-CA/guides and must match the English update date', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'software-guides-fr-ca-'));
+  try {
+    const fields = { product: 'northstar', audience: 'users', updated: '2026-12-01' };
+    const en = path.join(root, 'docs/guides/users/10-create-an-issue.md');
+    const fr = path.join(root, 'docs/fr-CA/guides/users/10-create-an-issue.md');
+    await mkdir(path.dirname(en), { recursive: true });
+    await mkdir(path.dirname(fr), { recursive: true });
+    await writeFile(en, guide({ title: 'Create an issue', ...fields }, 'Open the board.'));
+    await writeFile(fr, guide({ title: 'Créer un ticket', ...fields }, 'Ouvrez le tableau.'));
+    const options = { products: [PRODUCTS.find((p) => p.id === 'northstar')], log: quiet };
+    const [northstar] = await collect({ northstar: root }, options);
+    assert.equal(northstar.guides[0].fr.data.title, 'Créer un ticket');
+    assert.equal(northstar.guides[0].fr.rel, '../fr-CA/guides/users/10-create-an-issue.md');
+
+    await writeFile(
+      fr,
+      guide({ title: 'Créer un ticket', ...fields, updated: '2026-11-01' }, 'Ouvrez le tableau.')
+    );
+    await assert.rejects(collect({ northstar: root }, options), /updated is "2026-11-01"/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('a sync writes English pages, French twins and markers, and --check catches a hand edit', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'software-guides-test-'));
   try {
     const northstar = path.join(root, 'src-northstar');
     const crm = path.join(root, 'src-crm');
-    const translations = path.join(northstar, 'docs/fr-CA/guides/users');
-    await mkdir(translations, { recursive: true });
-    await writeFile(
-      path.join(translations, '00-overview.md'),
-      guide(
-        { title: 'Premiers pas', product: 'northstar', audience: 'users', order: 0 },
-        'Lisez [Créer un ticket](10-create-an-issue.md).'
-      )
-    );
-    await writeFile(
-      path.join(translations, '10-create-an-issue.md'),
-      guide(
-        { title: 'Créer un ticket', product: 'northstar', audience: 'users', order: 10 },
-        '## Créer un ticket\n\nVoir [le guide](00-overview.md).'
-      )
-    );
     const users = path.join(northstar, 'docs/guides/users');
     await mkdir(users, { recursive: true });
     await mkdir(path.join(northstar, 'itsm/docs/guides/admin/internal'), { recursive: true });
@@ -222,6 +249,34 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
           ' Credits: [thanks](ACKNOWLEDGEMENTS.md).'
       )
     );
+    // The French twin of create-an-issue; the overview and the Hub note are allowed gaps.
+    await mkdir(path.join(northstar, 'docs/guides/fr/users'), { recursive: true });
+    await writeFile(
+      path.join(northstar, 'docs/guides/fr/users/10-create-an-issue.md'),
+      guide(
+        { title: 'Créer un ticket', product: 'northstar', audience: 'users', order: 10 },
+        '## Avant de commencer\n\nRetour à [la vue d’ensemble](../../users/00-overview.md) ou ' +
+          '[en français](00-overview.md).'
+      )
+    );
+    await mkdir(path.join(crm, 'docs/release-notes/fr'), { recursive: true });
+    await writeFile(
+      path.join(crm, 'docs/release-notes/fr/v1.10.0.md'),
+      guide(
+        { title: 'enregistrement des appels', summary: 'Enregistrez vos appels.' },
+        'Les appels sont enregistrés.'
+      )
+    );
+    await mkdir(path.join(root, 'scripts'), { recursive: true });
+    await writeFile(
+      path.join(root, 'scripts/software-guides-fr-gaps.json'),
+      JSON.stringify({
+        gaps: [
+          'zsoftly/zs-northstar:docs/guides/users/00-overview.md',
+          'zsoftly/zs-crm:docs/release-notes/v1.2.0.md',
+        ],
+      })
+    );
     await writeFile(
       path.join(northstar, 'itsm/docs/guides/admin/internal/10-move.md'),
       guide({ title: 'Internal', product: 'itsm', audience: 'admin-internal', order: 10 }, 'Hidden')
@@ -255,12 +310,25 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
     assert.match(overview, /\(\/software\/northstar\/users\/create-an-issue\/\)/);
     assert.match(overview, /:::note\n\nMail example\.ca\.\n\n:::/);
 
-    const marker = await readFile(
+    const marker = await readFile(path.join(root, FR_DIR, 'northstar/users/index.md'), 'utf8');
+    assert.match(marker, /English only for now/);
+    assert.match(marker, /\(\/software\/northstar\/users\/\)/);
+
+    const twin = await readFile(
       path.join(root, FR_DIR, 'northstar/users/create-an-issue.md'),
       'utf8'
     );
-    assert.match(marker, /## Créer un ticket/);
-    assert.match(marker, /\(\/fr\/software\/northstar\/users\/\)/);
+    assert.match(
+      twin,
+      /from zsoftly\/zs-northstar docs\/guides\/fr\/users\/10-create-an-issue\.md/
+    );
+    assert.match(twin, /^title: ["']Créer un ticket["']$/m, 'French titles keep sentence case');
+    assert.match(twin, /^## Avant de commencer$/m, 'French headings keep sentence case');
+    assert.match(twin, /\(\/fr\/software\/northstar\/users\/\)/);
+    assert.doesNotMatch(twin, /\]\(\/software\//, 'French pages link to French routes');
+    const frIndex = await readFile(path.join(root, FR_DIR, 'index.md'), 'utf8');
+    assert.match(frIndex, /^title: ["']Logiciels["']$/m);
+    assert.match(frIndex, /href="\/fr\/software\/northstar\/"/);
 
     const config = await readFile(path.join(root, 'astro.config.mjs'), 'utf8');
     assert.match(config, /slug: "software\/northstar\/users\/create-an-issue"/);
@@ -304,7 +372,14 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
       path.join(root, 'src/content/docs/fr/changelog/chat-v1-10-0.md'),
       'utf8'
     );
-    assert.match(chatFr, /\(\/changelog\/chat-v1-10-0\/\)/);
+    assert.match(chatFr, /^title: ["']Chat v1\.10\.0 : enregistrement des appels["']$/m);
+    assert.match(chatFr, /Les appels sont enregistrés\./);
+    const hubFr = await readFile(
+      path.join(root, 'src/content/docs/fr/changelog/hub-v1-2-0.md'),
+      'utf8'
+    );
+    assert.match(hubFr, /English only for now/);
+    assert.match(config, /translations: \{ "fr-CA": "Créer un ticket" \}/);
 
     await writeFile(
       path.join(root, EN_DIR, 'northstar/users/index.md'),
@@ -320,17 +395,38 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
         'Boards live in ERPNext.'
       )
     );
-    await assert.rejects(run({ root, sourceDirs, check: true, log: quiet }), /20-boards.md/);
-    await writeFile(
-      path.join(translations, '20-boards.md'),
-      guide(
-        { title: 'Tableaux', product: 'northstar', audience: 'users', order: 20 },
-        'Gérer un tableau.'
-      )
-    );
     await assert.rejects(
       run({ root, sourceDirs, check: true, log: quiet }),
       /framework product name/
+    );
+    await rm(path.join(users, '20-boards.md'));
+
+    // A new guide without a French twin, and not on the gaps list, stops the sync.
+    await writeFile(
+      path.join(users, '30-views.md'),
+      guide({ title: 'Views', product: 'northstar', audience: 'users', order: 30 }, 'Views.')
+    );
+    await assert.rejects(
+      run({ root, sourceDirs, check: true, log: quiet }),
+      /1 guide\(s\) have no French twin[\s\S]*docs\/guides\/users\/30-views\.md/
+    );
+    await rm(path.join(users, '30-views.md'));
+
+    // A French guide needs its English guide, and French goes in fr/, not another folder.
+    await writeFile(
+      path.join(northstar, 'docs/guides/fr/users/40-orphan.md'),
+      guide({ title: 'Orphelin', product: 'northstar', audience: 'users' }, 'Seul.')
+    );
+    await assert.rejects(run({ root, sourceDirs, check: true, log: quiet }), /no English guide/);
+    await rm(path.join(northstar, 'docs/guides/fr/users/40-orphan.md'));
+    await mkdir(path.join(northstar, 'docs/guides/fr-CA/users'), { recursive: true });
+    await writeFile(
+      path.join(northstar, 'docs/guides/fr-CA/users/10-create-an-issue.md'),
+      guide({ title: 'Créer', product: 'northstar', audience: 'users' }, 'Texte.')
+    );
+    await assert.rejects(
+      run({ root, sourceDirs, check: true, log: quiet }),
+      /unknown language folder "fr-CA"/
     );
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -356,30 +452,5 @@ test('committed Software pages all carry the generated header', async () => {
   for (const name of ['software-fr-labels', 'software-sidebar']) {
     assert.match(config, new RegExp(`// BEGIN GENERATED ${name} `));
     assert.match(config, new RegExp(`// END GENERATED ${name}\\n`));
-  }
-});
-
-test('NorthStar ships matching guides with real French text and local image assets', async () => {
-  const pages = async (dir) =>
-    (await readdir(path.join(repoRoot, dir, 'northstar'), { recursive: true }))
-      .filter((p) => p.endsWith('.md'))
-      .sort();
-  const english = await pages(EN_DIR);
-  assert.ok(english.length > 0);
-  assert.deepEqual(await pages(FR_DIR), english);
-  for (const file of english) {
-    const read = (dir) => readFile(path.join(repoRoot, dir, 'northstar', file), 'utf8');
-    const [en, fr] = await Promise.all([read(EN_DIR), read(FR_DIR)]);
-    assert.doesNotMatch(fr, /English only for now|English-only marker/, file);
-    assert.notEqual(
-      fr.split('---').slice(2).join('---').trim(),
-      en.split('---').slice(2).join('---').trim(),
-      file
-    );
-    for (const [, src] of (en + fr).matchAll(
-      /!\[[^\]]*\]\((\/images\/software\/northstar\/[^)]+)\)/g
-    )) {
-      assert.ok((await readFile(path.join(repoRoot, 'public', src))).length, src);
-    }
   }
 });

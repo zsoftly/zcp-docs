@@ -18,7 +18,7 @@ Une version rassemble le travail à livrer sur un ou plusieurs tableaux. Elle pa
 
 ## Liste des versions
 
-![Page des versions avec les onglets de statut et une fiche indiquant le numéro, la date cible, le responsable et l’avancement.](/images/software/northstar/img/users/releases-1.png)
+![Page des versions avec les onglets de statut et une fiche indiquant le numéro, la date cible, le responsable et l’avancement.](/images/software/northstar/fr/img/users/releases-1.png)
 
 **Releases** présente l’état, les dates, le responsable et la progression de chaque version.
 Sélectionnez **New release** pour en créer une. La liste comprend aussi les étiquettes de version

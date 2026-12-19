@@ -61,4 +61,11 @@ guides for support agents.
     </div>
   </a>
 
+  <a href="/software/hub/" class="service-card">
+    <div>
+      <p class="service-name">ZSoftly Hub</p>
+      <p class="service-desc">The home page and app launcher for ZSoftly business apps.</p>
+    </div>
+  </a>
+
 </div>

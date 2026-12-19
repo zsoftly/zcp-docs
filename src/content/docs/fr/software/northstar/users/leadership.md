@@ -12,7 +12,7 @@ lastUpdated: 2026-12-07
 
 ## Objectifs et résultats clés
 
-![Page des objectifs avec des indicateurs de synthèse, les résultats clés d’un objectif et les barres de progression.](/images/software/northstar/img/users/leadership-1.png)
+![Page des objectifs avec des indicateurs de synthèse, les résultats clés d’un objectif et les barres de progression.](/images/software/northstar/fr/img/users/leadership-1.png)
 
 **OKRs** regroupe les objectifs de l’organisation et les résultats clés qui en mesurent l’atteinte.
 
@@ -27,7 +27,7 @@ lastUpdated: 2026-12-07
 
 ## Portefeuille
 
-![État du portefeuille et progression vers les objectifs.](/images/software/northstar/img/users/leadership-2.png)
+![État du portefeuille et progression vers les objectifs.](/images/software/northstar/fr/img/users/leadership-2.png)
 
 **Portfolio** présente une fiche par secteur d’activité. Chaque fiche indique la personne
 responsable et le nombre de tickets ouverts, en cours, en retard, bloqués ou terminés depuis sept
@@ -53,7 +53,7 @@ classer une note sous un autre document, choisissez **Parent Document**. Vérifi
 avant de sélectionner **Save**. Ce champ indique l’état de publication. Vérifiez les droits d’accès
 au projet avant de partager la note.
 
-![Formulaire de création avec l’option Published](/images/software/northstar/img/users/leadership-3.png)
+![Formulaire de création avec l’option Published](/images/software/northstar/fr/img/users/leadership-3.png)
 
 ## Feuilles de temps
 

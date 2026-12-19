@@ -10,7 +10,7 @@ lastUpdated: 2026-12-07
 
 ## Mon travail
 
-![Liste de vos tâches sous les onglets des tâches ouvertes, en révision, en retard et terminées.](/images/software/northstar/img/users/my-work-and-to-do-1.png)
+![Liste de vos tâches sous les onglets des tâches ouvertes, en révision, en retard et terminées.](/images/software/northstar/fr/img/users/my-work-and-to-do-1.png)
 
 **My Work** affiche toutes les tâches qui vous sont attribuées, en commençant par les dernières
 modifications.

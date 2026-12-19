@@ -14,7 +14,7 @@
  *
  * Writes:
  *   src/content/docs/software/**     English pages, one per guide, plus overview pages
- *   src/content/docs/fr/software/**  NorthStar translations and markers for other products
+ *   src/content/docs/fr/software/**  one English-only marker page per English page
  *   public/images/software/**        images the guides reference
  *   astro.config.mjs                 only the lines between the BEGIN/END GENERATED markers
  *
@@ -28,8 +28,8 @@
  *
  * See docs/software-guides.md.
  */
-import { execFileSync } from 'node:child_process';
 import { Buffer } from 'node:buffer';
+import { execFileSync } from 'node:child_process';
 import { mkdtemp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -47,6 +47,13 @@ export const CONFIG_FILE = 'astro.config.mjs';
 export const CHANGELOG_DIR = 'src/content/docs/changelog';
 export const FR_CHANGELOG_DIR = 'src/content/docs/fr/changelog';
 const RELEASE_NOTES_DIR = 'docs/release-notes';
+/** French twins sit in this folder under each guides root and under the release notes. */
+const FR_FOLDER = 'fr';
+/** Where a product's French twins live in its repository: fr/ under its guides, and its frDir. */
+const frRootsOf = (product) =>
+  [path.posix.join(product.dir, FR_FOLDER), product.frDir].filter(Boolean);
+/** English guides that have no French twin yet. Each one gets an "English only" marker page. */
+export const FR_GAPS_FILE = 'scripts/software-guides-fr-gaps.json';
 const ROUTE_ROOT = '/software';
 const IMAGE_ROUTE = '/images/software';
 const ICON_ROUTE = '/icons/software';
@@ -75,9 +82,13 @@ export const PRODUCTS = [
     short: 'NorthStar',
     source: 'northstar',
     dir: 'docs/guides',
+    // NorthStar keeps its Canadian French twins outside the guides folder.
+    frDir: 'docs/fr-CA/guides',
     product: 'northstar',
     description:
       'Plan and track team work: boards, issues, sprints, releases, roadmaps and reports.',
+    descriptionFr:
+      'Planifiez et suivez le travail d’équipe : tableaux, tickets, sprints, versions, feuilles de route et rapports.',
   },
   {
     id: 'northstar-itsm',
@@ -88,6 +99,8 @@ export const PRODUCTS = [
     product: 'itsm',
     description:
       'Run a service desk: requests, incidents, problems, changes, on-call and a knowledge base.',
+    descriptionFr:
+      'Gérez un centre de services : demandes, incidents, problèmes, changements, garde et base de connaissances.',
   },
   {
     id: 'chat',
@@ -97,6 +110,8 @@ export const PRODUCTS = [
     dir: 'docs/guides/chat',
     product: 'chat',
     description: 'Talk with your team in channels, direct messages, huddles and meetings.',
+    descriptionFr:
+      'Échangez avec votre équipe dans des canaux, des messages directs, des appels rapides et des réunions.',
   },
   {
     id: 'workspace',
@@ -107,6 +122,8 @@ export const PRODUCTS = [
     product: 'workspace',
     description:
       'Drive, Docs, Mail, Calendar and Meet, with one inbox and one search across your apps.',
+    descriptionFr:
+      'Drive, Docs, Courriel, Agenda et Meet, avec une seule boîte de réception et une seule recherche pour vos applications.',
   },
   {
     id: 'crm',
@@ -116,6 +133,7 @@ export const PRODUCTS = [
     dir: 'docs/guides/crm',
     product: 'crm',
     description: 'Track leads and deals through to a win.',
+    descriptionFr: 'Suivez vos pistes et vos occasions jusqu’à la vente.',
   },
   {
     id: 'hub',
@@ -125,6 +143,7 @@ export const PRODUCTS = [
     dir: 'docs/guides/hub',
     product: 'hub',
     description: 'The home page and app launcher for ZSoftly business apps.',
+    descriptionFr: 'La page d’accueil et le lanceur des applications d’affaires de ZSoftly.',
   },
 ];
 
@@ -174,6 +193,19 @@ export const FR_LABELS = {
   'Release Notes': 'Notes de version',
 };
 
+/** Text the sync writes itself on French pages. */
+const FR_TEXT = {
+  softwareTitle: 'Logiciels',
+  softwareDescription:
+    'Guides pour utiliser, soutenir et administrer les logiciels d’affaires de ZSoftly.',
+  softwareIntro: [
+    'Choisissez un produit pour lire ses guides. Chaque produit a des guides pour les utilisateurs et',
+    'les administrateurs. Certains en ont aussi pour les agents de soutien.',
+  ],
+  byAudience: 'Guides par public',
+  notesSummary: (name, version) => `Notes de version de ${name} ${version}.`,
+};
+
 /**
  * File names never published, in any folder, compared case-insensitively. Acknowledgements are
  * shown in the apps only, to signed-in users.
@@ -184,12 +216,19 @@ const isExcludedFile = (relPath) =>
   EXCLUDED_FILES.includes(path.posix.basename(relPath).toLowerCase());
 
 /**
- * Never published: an excluded file name, an `internal` folder, an excluded audience, or any
- * `*-internal` audience.
+ * Translations sit in a language folder beside the audience folders. A translation carries the
+ * English audience, so the English pass skips it; only `fr` is read, as the French twin.
+ */
+const isTranslation = (relPath) => /^[a-z]{2}(?:-[A-Za-z]{2})?$/.test(relPath.split('/')[0]);
+
+/**
+ * Never published: an excluded file name, a translation, an `internal` folder, an excluded
+ * audience, or any `*-internal` audience.
  */
 export function isExcluded(relPath, audience) {
   return (
     isExcludedFile(relPath) ||
+    isTranslation(relPath) ||
     relPath.split('/').includes('internal') ||
     EXCLUDED_AUDIENCES.includes(audience) ||
     /-internal$/.test(audience ?? '')
@@ -230,25 +269,30 @@ const END = (name) => `// END GENERATED ${name}`;
 // ── Frontmatter ───────────────────────────────────────────────────────────
 
 /**
- * Parse the flat frontmatter the guides use: `key: value` and `key: [a, b]`. Anything else is an
- * error, so a new construct in a source guide is noticed rather than dropped.
+ * Parse the flat frontmatter the guides use: `key: value` and `key: [a, b]`. A long value may wrap
+ * onto indented lines, as Prettier writes it, and is folded with single spaces as YAML does.
+ * Anything else is an error, so a new construct in a source guide is noticed rather than dropped.
  */
 export function parseFrontmatter(text, file = '<input>') {
   const source = text.replace(/\r\n?/g, '\n');
   const match = /^---\n([\s\S]*?)\n---\n?/.exec(source);
   if (!match) throw new Error(`${file}: no frontmatter`);
-  const data = {};
-  // Prettier wraps long summaries and inline lists onto indented continuation lines.
-  for (const line of match[1]
-    .replace(
-      /^(summary|help_keys):((?:\n +[^\n]+)+)/gm,
-      (all, key, value) => key + ': ' + value.trim().replace(/\n +/g, ' ')
-    )
-    .split('\n')) {
+  const entries = [];
+  for (const line of match[1].split('\n')) {
     if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    const previous = entries.at(-1);
+    // An indented `key:` or `- item` is a nested structure, which stays an error below.
+    const isContinuation = /^\s/.test(line) && !/^\s*(?:-\s|[A-Za-z_][\w-]*:(?:\s|$))/.test(line);
+    if (isContinuation && previous) {
+      previous.raw = `${previous.raw} ${line.trim()}`.trim();
+      continue;
+    }
     const kv = /^([A-Za-z_][\w-]*):(?:\s+(.*))?$/.exec(line);
     if (!kv) throw new Error(`${file}: unsupported frontmatter line: ${line}`);
-    const raw = (kv[2] ?? '').trim();
+    entries.push({ key: kv[1], raw: (kv[2] ?? '').trim() });
+  }
+  const data = {};
+  for (const { key, raw } of entries) {
     let value;
     if (raw.startsWith('[') && raw.endsWith(']')) {
       value = raw
@@ -259,7 +303,7 @@ export function parseFrontmatter(text, file = '<input>') {
     } else {
       value = unquote(raw);
     }
-    data[kv[1]] = value;
+    data[key] = value;
   }
   return { data, body: source.slice(match[0].length) };
 }
@@ -500,14 +544,18 @@ export function checkForbidden(text, file) {
   }
 }
 
+/** English headings get Title Case. French keeps the sentence case its authors write. */
+const headingsFor = (lang, text) => (lang === 'fr' ? text : titleCaseHeadings(text));
+
 export function transformBody(body, context) {
   const out = splitFences(body.replace(/\r\n?/g, '\n'))
     .map((part) =>
       part.code
         ? part.text
-        : (context.french ? (text) => text : titleCaseHeadings)(
-            rewriteLinks(convertAsides(part.text), context)
-          ).replace(/^# .*\n+/, '')
+        : headingsFor(context.lang, rewriteLinks(convertAsides(part.text), context)).replace(
+            /^# .*\n+/,
+            ''
+          )
     )
     .join('\n');
   const result = canadianExamples(out).trim() + '\n';
@@ -553,8 +601,8 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
     const guides = [];
     const excluded = new Set();
     for (const rel of files) {
-      // Checked before reading: an excluded file need not be a guide at all.
-      if (isExcludedFile(rel)) {
+      // Checked before reading: an excluded file or a translation need not pass the English checks.
+      if (isExcludedFile(rel) || isTranslation(rel)) {
         excluded.add(rel);
         continue;
       }
@@ -572,23 +620,19 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
       }
       const bucket = AUDIENCE_BUCKETS[data.audience];
       if (!bucket) throw new Error(`${where}: unknown audience "${data.audience}"`);
-      let french;
-      if (product.id === 'northstar') {
-        const file = path.join(sourceDirs.northstar, 'docs/fr-CA/guides', rel);
-        french = parseFrontmatter(await readFile(file, 'utf8'), file);
-        if (
-          !french.data.title ||
-          !french.body.trim() ||
-          french.body.trim() === body.trim() ||
-          french.data.audience !== data.audience ||
-          french.data.product !== data.product ||
-          french.data.updated !== data.updated ||
-          JSON.stringify(french.data.help_keys) !== JSON.stringify(data.help_keys)
-        ) {
-          throw new Error(file + ': missing or stale Canadian French translation');
-        }
+      guides.push({ rel, data, body, bucket, folder: path.posix.dirname(rel) });
+    }
+    await attachFrench(product, root, files, guides, excluded);
+    if (product.frDir) {
+      const frRoot = path.join(sourceDir, product.frDir);
+      const twins = (await walk(frRoot)).filter(
+        (file) => file.endsWith('.md') && file.includes('/')
+      );
+      for (const enRel of twins) {
+        if (isExcludedFile(enRel)) continue;
+        const rel = path.posix.relative(product.dir, path.posix.join(product.frDir, enRel));
+        await attachTwin(product, guides, excluded, enRel, rel, path.join(frRoot, enRel));
       }
-      guides.push({ rel, data, body, bucket, french, folder: path.posix.dirname(rel) });
     }
     if (!guides.length) {
       log(
@@ -599,6 +643,52 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
     result.push({ ...product, guides: place(product, guides), excluded });
   }
   return result;
+}
+
+/**
+ * Attach each guide's French twin, <guides root>/fr/<same path>. A French file needs an English
+ * guide with the same path, and a language folder other than fr/ is a mistake in the source.
+ */
+async function attachFrench(product, root, files, guides, excluded) {
+  const repo = SOURCES[product.source].repo;
+  for (const rel of files.filter(isTranslation)) {
+    const [folder, ...rest] = rel.split('/');
+    if (folder !== FR_FOLDER) {
+      throw new Error(
+        `${repo}:${product.dir}/${rel}: unknown language folder "${folder}", French goes in ${FR_FOLDER}/`
+      );
+    }
+    // Files at the top of fr/ are notes for authors, as at the top of the guides folder.
+    if (rest.length < 2 || isExcludedFile(rel)) continue;
+    await attachTwin(product, guides, excluded, rest.join('/'), rel, path.join(root, rel));
+  }
+}
+
+/**
+ * Attach one French twin to the English guide at `enRel`. `rel` is the twin's path relative to the
+ * product's guides folder. The twin must match the guide's audience, update date and help keys, so
+ * a stale translation fails the sync instead of being published.
+ */
+async function attachTwin(product, guides, excluded, enRel, rel, file) {
+  const where = `${SOURCES[product.source].repo}:${path.posix.join(product.dir, rel)}`;
+  const guide = guides.find((candidate) => candidate.rel === enRel);
+  if (!guide) {
+    if (excluded.has(enRel)) return;
+    throw new Error(`${where}: no English guide at ${product.dir}/${enRel}`);
+  }
+  const { data, body } = parseFrontmatter(await readFile(file, 'utf8'), where);
+  if (!data.title) throw new Error(`${where}: no title`);
+  if (!body.trim() || body.trim() === guide.body.trim()) {
+    throw new Error(`${where}: empty or not translated`);
+  }
+  for (const key of ['audience', 'updated', 'help_keys']) {
+    if (JSON.stringify(data[key]) !== JSON.stringify(guide.data[key])) {
+      throw new Error(
+        `${where}: ${key} is ${JSON.stringify(data[key])}, the English guide says ${JSON.stringify(guide.data[key])}`
+      );
+    }
+  }
+  guide.fr = { rel, data, body };
 }
 
 /** Decide each guide's site path: <bucket>/[<sub-folder>/]<slug>, with 00-overview as index. */
@@ -642,7 +732,7 @@ function place(product, guides) {
 
 function header(product, rel) {
   return [
-    `Generated by ${SCRIPT} from ${SOURCES[product.source].repo} ${product.dir}/${rel}.`,
+    `Generated by ${SCRIPT} from ${SOURCES[product.source].repo} ${path.posix.join(product.dir, rel)}.`,
     'Do not edit: change the source guide and run the sync. See docs/software-guides.md.',
   ];
 }
@@ -669,7 +759,10 @@ function entryRoute(product, bucket) {
   return first.route;
 }
 
-function softwareIndex(products, icons) {
+const prefixFor = (lang) => (lang === 'fr' ? '/fr' : '');
+
+function softwareIndex(products, icons, lang = 'en') {
+  const fr = lang === 'fr';
   const cards = products.map((product) => {
     const icon = icons.has(`${product.id}.svg`)
       ? [
@@ -678,24 +771,35 @@ function softwareIndex(products, icons) {
           '    </div>',
         ]
       : [];
+    const description = fr ? product.descriptionFr : product.description;
     return [
-      `  <a href="${ROUTE_ROOT}/${product.id}/" class="service-card">`,
+      `  <a href="${prefixFor(lang)}${ROUTE_ROOT}/${product.id}/" class="service-card">`,
       ...icon,
       '    <div>',
       `      <p class="service-name">${escapeHtml(product.name)}</p>`,
-      `      <p class="service-desc">${escapeHtml(product.description)}</p>`,
+      `      <p class="service-desc">${escapeHtml(description)}</p>`,
       '    </div>',
       '  </a>',
     ].join('\n');
   });
+  const intro = fr
+    ? FR_TEXT.softwareIntro
+    : [
+        'Pick a product to read its guides. Each product has guides for users and admins. Some also',
+        'have guides for support agents.',
+      ];
   return [
     frontmatter(OVERVIEW_HEADER, [
-      ['title', 'Software'],
-      ['description', 'Guides for using, supporting and administering ZSoftly business software.'],
+      ['title', fr ? FR_TEXT.softwareTitle : 'Software'],
+      [
+        'description',
+        fr
+          ? FR_TEXT.softwareDescription
+          : 'Guides for using, supporting and administering ZSoftly business software.',
+      ],
       ['tableOfContents', false],
     ]),
-    'Pick a product to read its guides. Each product has guides for users and admins. Some also',
-    'have guides for support agents.',
+    ...intro,
     '',
     '<div class="service-grid">',
     '',
@@ -706,20 +810,23 @@ function softwareIndex(products, icons) {
   ].join('\n');
 }
 
-function productIndex(product) {
+function productIndex(product, lang = 'en') {
+  const fr = lang === 'fr';
   const items = bucketsOf(product).map((bucket) => {
     const index = product.guides.find((g) => g.bucket === bucket.id && !g.group && g.isIndex);
-    const summary = index?.data.summary ? `: ${index.data.summary}` : '';
-    return `- [${bucket.label}](${entryRoute(product, bucket.id)})${summary}`;
+    const text = fr ? index?.fr?.data.summary : index?.data.summary;
+    const label = fr ? FR_LABELS[bucket.label] : bucket.label;
+    return `- [${label}](${prefixFor(lang)}${entryRoute(product, bucket.id)})${text ? `: ${text}` : ''}`;
   });
+  const description = fr ? product.descriptionFr : product.description;
   return [
     frontmatter(OVERVIEW_HEADER, [
       ['title', product.name],
-      ['description', product.description],
+      ['description', description],
     ]),
-    product.description,
+    description,
     '',
-    '## Guides by Audience',
+    `## ${fr ? FR_TEXT.byAudience : 'Guides by Audience'}`,
     '',
     ...items,
     '',
@@ -755,6 +862,10 @@ function frMarker(docsFile, title, description, order) {
   ].join('\n');
 }
 
+/** The sidebar label in Canadian French, from the French twin's title. */
+const withFr = (item, frLabel) =>
+  frLabel ? { ...item, translations: { 'fr-CA': frLabel } } : item;
+
 function sidebarItems(product) {
   const slugOfRoute = (route) => route.replace(/^\/|\/$/g, '');
   const items = [{ label: 'Overview', slug: `software/${product.id}` }];
@@ -762,10 +873,12 @@ function sidebarItems(product) {
     const guides = product.guides.filter((g) => g.bucket === bucket.id);
     const children = [];
     for (const guide of guides.filter((g) => !g.group)) {
-      children.push({
-        label: guide.isIndex ? 'Overview' : guide.data.title,
-        slug: slugOfRoute(guide.route),
-      });
+      children.push(
+        withFr(
+          { label: guide.isIndex ? 'Overview' : guide.data.title, slug: slugOfRoute(guide.route) },
+          guide.isIndex ? undefined : guide.fr?.data.title
+        )
+      );
     }
     const groups = [...new Set(guides.filter((g) => g.group).map((g) => g.group))];
     for (const group of groups) {
@@ -774,18 +887,26 @@ function sidebarItems(product) {
       const label =
         index?.data.title ??
         group.replace(/(^|-)(\w)/g, (_, sep, ch) => `${sep ? ' ' : ''}${ch.toUpperCase()}`);
+      const frLabel = (index ?? (members.length === 1 ? members[0] : undefined))?.fr?.data.title;
       if (members.length === 1) {
-        children.push({ label, slug: slugOfRoute(members[0].route) });
+        children.push(withFr({ label, slug: slugOfRoute(members[0].route) }, frLabel));
         continue;
       }
-      children.push({
-        label,
-        collapsed: true,
-        items: members.map((g) => ({
-          label: g.isIndex ? 'Overview' : g.data.title,
-          slug: slugOfRoute(g.route),
-        })),
-      });
+      children.push(
+        withFr(
+          {
+            label,
+            collapsed: true,
+            items: members.map((g) =>
+              withFr(
+                { label: g.isIndex ? 'Overview' : g.data.title, slug: slugOfRoute(g.route) },
+                g.isIndex ? undefined : g.fr?.data.title
+              )
+            ),
+          },
+          frLabel
+        )
+      );
     }
     items.push({ label: bucket.label, collapsed: true, items: children });
   }
@@ -798,7 +919,9 @@ function toJs(value) {
   if (Array.isArray(value)) return `[${value.map(toJs).join(', ')}]`;
   if (value && typeof value === 'object') {
     return `{ ${Object.entries(value)
-      .map(([key, child]) => `${key}: ${toJs(child)}`)
+      .map(
+        ([key, child]) => `${/^[A-Za-z_$][\w$]*$/.test(key) ? key : jsString(key)}: ${toJs(child)}`
+      )
       .join(', ')} }`;
   }
   if (typeof value === 'string') return jsString(value);
@@ -848,15 +971,9 @@ function existingFrKeys(text) {
   return keys;
 }
 
-export function frLabelsBlock(configText, products = []) {
-  const labels = { ...FR_LABELS };
-  for (const product of products) {
-    for (const guide of product.guides) {
-      if (guide.french && !guide.isIndex) labels[guide.data.title] = guide.french.data.title;
-    }
-  }
+export function frLabelsBlock(configText) {
   const taken = existingFrKeys(configText);
-  return Object.entries(labels)
+  return Object.entries(FR_LABELS)
     .filter(([key]) => !taken.has(key))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, value]) => `${jsString(key)}: ${jsString(value)},`)
@@ -878,7 +995,7 @@ function outsideMarkers(text) {
 /** Replace both generated blocks, format, and prove nothing outside the markers changed. */
 export async function spliceConfig(configText, products, format, notes = []) {
   const blocks = {
-    'software-fr-labels': frLabelsBlock(configText, products),
+    'software-fr-labels': frLabelsBlock(configText),
     'software-sidebar': sidebarBlock(products, notes),
   };
   let text = configText;
@@ -899,18 +1016,25 @@ export async function spliceConfig(configText, products, format, notes = []) {
  * Link resolver for one folder of a source repository. Keys are repository paths, so a guide can
  * link to another product's guide in the same repository.
  */
-function resolverFor(source, baseDir, products) {
+function resolverFor(source, baseDir, products, lang = 'en') {
   const routes = new Map();
   const excluded = new Set();
+  const frRoots = [];
   for (const product of products.filter((p) => p.source === source)) {
+    for (const frRoot of frRootsOf(product)) frRoots.push([frRoot, product.dir]);
     for (const guide of product.guides) {
       routes.set(path.posix.join(product.dir, guide.rel), guide.route);
     }
     for (const rel of product.excluded ?? []) excluded.add(path.posix.join(product.dir, rel));
   }
+  // A French page links to the French route; the page is a twin or an "English only" marker.
+  const localized = (route) => (lang === 'fr' ? `/fr${route}` : route);
   return (rel) => {
-    const key = path.posix.normalize(path.posix.join(baseDir, rel));
-    if (routes.has(key)) return routes.get(key);
+    let key = path.posix.normalize(path.posix.join(baseDir, rel));
+    // A link to a French twin stands for its English guide.
+    const twin = frRoots.find(([frRoot]) => key.startsWith(`${frRoot}/`));
+    if (twin) key = `${twin[1]}/${key.slice(twin[0].length + 1)}`;
+    if (routes.has(key)) return localized(routes.get(key));
     if (excluded.has(key) || isExcluded(key)) return null;
     return undefined;
   };
@@ -928,27 +1052,39 @@ const compareVersions = (a, b) => {
  * one). The product is Hub unless the note's frontmatter names another with `product:`.
  * Frontmatter is optional: title, product, date (YYYY-MM-DD) and summary are read when present.
  */
+/** A release note's frontmatter, body and subtitle: frontmatter title, else a non-version H1. */
+async function readNote(file, where) {
+  const raw = (await readFile(file, 'utf8')).replace(/\r\n?/g, '\n');
+  const { data, body } = raw.startsWith('---\n')
+    ? parseFrontmatter(raw, where)
+    : { data: {}, body: raw };
+  const h1 = /^\s*#\s+(.+?)\s*$/m.exec(body.split('\n').find((line) => line.trim()) ?? '');
+  const heading = h1 && !/^v?\d+\.\d+\.\d+$/.test(h1[1]) ? h1[1] : undefined;
+  return { data, body, subtitle: data.title ?? heading };
+}
+
+const isNoteFile = (file) => /^v\d+\.\d+\.\d+\.md$/.test(file);
+
 export async function collectReleaseNotes(sourceDirs, products = PRODUCTS) {
   const dir = path.join(sourceDirs.crm, RELEASE_NOTES_DIR);
-  const files = (await walk(dir)).filter(
-    (file) => /^v\d+\.\d+\.\d+\.md$/.test(file) && !isExcludedFile(file)
-  );
+  const all = await walk(dir);
+  const files = all.filter((file) => isNoteFile(file) && !isExcludedFile(file));
+  for (const file of all.filter((f) => f.startsWith(`${FR_FOLDER}/`))) {
+    const name = file.slice(FR_FOLDER.length + 1);
+    if (isNoteFile(name) && !files.includes(name)) {
+      throw new Error(`${SOURCES.crm.repo}:${RELEASE_NOTES_DIR}/${file}: no English release note`);
+    }
+  }
   const notes = [];
   for (const file of files) {
     const where = `${SOURCES.crm.repo}:${RELEASE_NOTES_DIR}/${file}`;
-    const raw = (await readFile(path.join(dir, file), 'utf8')).replace(/\r\n?/g, '\n');
-    const { data, body } = raw.startsWith('---\n')
-      ? parseFrontmatter(raw, where)
-      : { data: {}, body: raw };
+    const { data, body, subtitle } = await readNote(path.join(dir, file), where);
     const version = file.replace(/\.md$/, '');
     const wanted = data.product ?? 'hub';
     const product = products.find((p) => p.id === wanted || p.product === wanted);
     if (!product) throw new Error(`${where}: unknown product "${wanted}"`);
-    const h1 = /^\s*#\s+(.+?)\s*$/m.exec(body.split('\n').find((line) => line.trim()) ?? '');
-    const heading = h1 && !/^v?\d+\.\d+\.\d+$/.test(h1[1]) ? h1[1] : undefined;
-    const subtitle = data.title ?? heading;
     const label = `${product.short} ${version}`;
-    notes.push({
+    const note = {
       file,
       version,
       product,
@@ -958,17 +1094,44 @@ export async function collectReleaseNotes(sourceDirs, products = PRODUCTS) {
       date: /^\d{4}-\d{2}-\d{2}$/.test(data.date ?? '') ? data.date : undefined,
       body,
       slug: `${product.id}-${version.replace(/\./g, '-')}`,
-    });
+    };
+    const frFile = `${FR_FOLDER}/${file}`;
+    if (all.includes(frFile)) {
+      const fr = await readNote(
+        path.join(dir, frFile),
+        `${SOURCES.crm.repo}:${RELEASE_NOTES_DIR}/${frFile}`
+      );
+      // French typography puts a space before the colon.
+      note.fr = {
+        file: frFile,
+        body: fr.body,
+        title: fr.subtitle ? `${label} : ${fr.subtitle}` : label,
+        summary: fr.data.summary || FR_TEXT.notesSummary(product.name, version),
+      };
+    }
+    notes.push(note);
   }
   return notes.sort(
     (a, b) => compareVersions(b.version, a.version) || a.product.id.localeCompare(b.product.id)
   );
 }
 
-/** Build every generated file in memory: Map of repo-relative path to string or Buffer. */
+/**
+ * Build every generated file in memory: Map of repo-relative path to string or Buffer. Every page
+ * gets a Canadian French twin. A guide or release note without a French source gets an "English
+ * only" marker, and only when `frGaps` lists its source; `usedGaps` collects the entries used.
+ */
 export async function build(
   products,
-  { sourceDirs, icons = new Set(), format, warn = console.warn, notes = [] }
+  {
+    sourceDirs,
+    icons = new Set(),
+    format,
+    warn = console.warn,
+    notes = [],
+    frGaps = new Set(),
+    usedGaps = new Set(),
+  }
 ) {
   const files = new Map();
   const images = new Map();
@@ -976,12 +1139,25 @@ export async function build(
     if (files.has(file)) throw new Error(`two outputs for ${file}`);
     files.set(file, content);
   };
+  // `twinRoot` is a French folder outside the guides folder (frDir); its images publish under fr/.
+  const imageAdder = (sourceRoot, targetRoot, routeRoot, owner, twinRoot) => (rel) => {
+    const published =
+      twinRoot && rel.startsWith(`${twinRoot}/`)
+        ? `${FR_FOLDER}/${rel.slice(twinRoot.length + 1)}`
+        : rel;
+    if (published.startsWith('..')) {
+      throw new Error(`${owner}: image outside the guides folder: ${rel}`);
+    }
+    images.set(`${targetRoot}/${published}`, path.join(sourceRoot, rel));
+    return `${routeRoot}/${published}`;
+  };
 
-  // docs: path relative to src/content/docs.
+  // docs: path relative to src/content/docs. fr: the French text, or undefined for a gap.
   const pages = [];
   pages.push({
     docs: 'software/index.md',
     text: softwareIndex(products, icons),
+    fr: softwareIndex(products, icons, 'fr'),
     title: 'Software',
   });
 
@@ -989,69 +1165,47 @@ export async function build(
     pages.push({
       docs: `software/${product.id}/index.md`,
       text: productIndex(product),
-      french:
-        product.id === 'northstar'
-          ? [
-              frontmatter(OVERVIEW_HEADER, [['title', 'NorthStar']]),
-              'Planifiez le travail de votre équipe et suivez les projets, les sprints et les versions.',
-              '',
-              '## Guides par public',
-              '',
-              ...bucketsOf(product).map(
-                (bucket) =>
-                  '- [' +
-                  (bucket.id === 'users' ? 'Utilisateurs' : 'Administrateurs') +
-                  '](/fr' +
-                  entryRoute(product, bucket.id) +
-                  ')'
-              ),
-            ].join('\n')
-          : undefined,
+      fr: productIndex(product, 'fr'),
       title: product.name,
       description: product.description,
     });
-    const resolveLink = resolverFor(product.source, product.dir, products);
-    for (const guide of product.guides) {
-      const context = {
-        from: guide.rel,
+    const sourceRoot = path.join(sourceDirs[product.source], product.dir);
+    const imageRoot = [`${IMAGE_DIR}/${product.id}`, `${IMAGE_ROUTE}/${product.id}`];
+    const resolve = {
+      en: resolverFor(product.source, product.dir, products),
+      fr: resolverFor(product.source, product.dir, products, 'fr'),
+    };
+    const page = (source, rel, lang, order) => {
+      const body = transformBody(source.body, {
+        from: rel,
+        lang,
         warn,
-        resolveLink,
-        addImage: (rel) => {
-          const source = path.join(sourceDirs[product.source], product.dir, rel);
-          const target = `${IMAGE_DIR}/${product.id}/${rel}`;
-          if (rel.startsWith('..'))
-            throw new Error(`${guide.rel}: image outside the guides folder: ${rel}`);
-          images.set(target, source);
-          return `${IMAGE_ROUTE}/${product.id}/${rel}`;
-        },
-      };
-      const updated = /^\d{4}-\d{2}-\d{2}$/.test(guide.data.updated ?? '')
-        ? guide.data.updated
+        resolveLink: resolve[lang],
+        addImage: imageAdder(
+          sourceRoot,
+          ...imageRoot,
+          rel,
+          product.frDir && path.posix.relative(product.dir, product.frDir)
+        ),
+      });
+      const updated = /^\d{4}-\d{2}-\d{2}$/.test(source.data.updated ?? '')
+        ? source.data.updated
         : undefined;
-      const renderGuide = ({ data, body }, french = false) => {
-        const localized = french ? { ...product, dir: 'docs/fr-CA/guides' } : product;
-        return (
-          frontmatter(header(localized, guide.rel), [
-            ['title', data.title],
-            ['description', data.summary],
-            ['sidebar', { order: guide.order }],
-            ['lastUpdated', updated],
-          ]) +
-          transformBody(body, {
-            ...context,
-            french,
-            resolveLink: (rel) => {
-              const route = resolveLink(rel);
-              return french && route?.startsWith('/software/northstar/') ? '/fr' + route : route;
-            },
-          })
-        );
-      };
-      const text = renderGuide(guide);
+      return (
+        frontmatter(header(product, rel), [
+          ['title', source.data.title],
+          ['description', source.data.summary],
+          ['sidebar', { order }],
+          ['lastUpdated', updated],
+        ]) + body
+      );
+    };
+    for (const guide of product.guides) {
       pages.push({
         docs: `software/${guide.file}`,
-        french: guide.french && renderGuide(guide.french, true),
-        text,
+        text: page(guide, guide.rel, 'en', guide.order),
+        fr: guide.fr ? page(guide.fr, guide.fr.rel, 'fr', guide.order) : undefined,
+        gap: `${SOURCES[product.source].repo}:${product.dir}/${guide.rel}`,
         title: guide.data.title,
         description: guide.data.summary,
         order: guide.order,
@@ -1059,48 +1213,64 @@ export async function build(
     }
   }
 
-  const noteResolver = resolverFor('crm', RELEASE_NOTES_DIR, products);
-  for (const note of notes) {
-    const body = transformBody(note.body.replace(/^\s*#\s+.*\n+/, ''), {
-      from: note.file,
+  const notesRoot = path.join(sourceDirs.crm, RELEASE_NOTES_DIR);
+  const notePage = (note, source, lang) => {
+    const body = transformBody(source.body.replace(/^\s*#\s+.*\n+/, ''), {
+      from: source.file,
+      lang,
       warn,
-      resolveLink: noteResolver,
-      addImage: (rel) => {
-        const source = path.join(sourceDirs.crm, RELEASE_NOTES_DIR, rel);
-        const target = `${IMAGE_DIR}/release-notes/${rel}`;
-        if (rel.startsWith('..')) throw new Error(`${note.file}: image outside the folder: ${rel}`);
-        images.set(target, source);
-        return `${IMAGE_ROUTE}/release-notes/${rel}`;
-      },
+      resolveLink: resolverFor('crm', RELEASE_NOTES_DIR, products, lang),
+      addImage: imageAdder(
+        notesRoot,
+        `${IMAGE_DIR}/release-notes`,
+        `${IMAGE_ROUTE}/release-notes`,
+        source.file
+      ),
     });
-    const text =
+    return (
       frontmatter(
         [
-          `Generated by ${SCRIPT} from ${SOURCES.crm.repo} ${RELEASE_NOTES_DIR}/${note.file}.`,
+          `Generated by ${SCRIPT} from ${SOURCES.crm.repo} ${RELEASE_NOTES_DIR}/${source.file}.`,
           'Do not edit: change the release note and run the sync. See docs/software-guides.md.',
         ],
         [
-          ['title', note.title],
-          ['description', note.summary],
+          ['title', source.title],
+          ['description', source.summary],
           ['lastUpdated', note.date],
         ]
-      ) + body;
+      ) + body
+    );
+  };
+  for (const note of notes) {
     pages.push({
       docs: `changelog/${note.slug}.md`,
-      text,
+      text: notePage(note, note, 'en'),
+      fr: note.fr ? notePage(note, note.fr, 'fr') : undefined,
+      gap: `${SOURCES.crm.repo}:${RELEASE_NOTES_DIR}/${note.file}`,
       title: note.title,
       description: note.summary,
     });
   }
 
+  const missing = [];
   for (const page of pages) {
     const en = await format(page.text, `src/content/docs/${page.docs}`);
     checkForbidden(en, page.docs);
     add(`src/content/docs/${page.docs}`, en);
-    const marker = page.french ?? frMarker(page.docs, page.title, page.description, page.order);
-    add(
-      `src/content/docs/fr/${page.docs}`,
-      await format(marker, `src/content/docs/fr/${page.docs}`)
+    let fr = page.fr;
+    if (fr === undefined) {
+      if (frGaps.has(page.gap)) usedGaps.add(page.gap);
+      else missing.push(page.gap);
+      fr = frMarker(page.docs, page.title, page.description, page.order);
+    }
+    const frFile = `src/content/docs/fr/${page.docs}`;
+    const formatted = await format(fr, frFile);
+    checkForbidden(formatted, `fr/${page.docs}`);
+    add(frFile, formatted);
+  }
+  if (missing.length) {
+    throw new Error(
+      `${missing.length} guide(s) have no French twin in ${FR_FOLDER}/ and are not in ${FR_GAPS_FILE}:\n  ${missing.join('\n  ')}`
     );
   }
   for (const [target, source] of [...images].sort(([a], [b]) => a.localeCompare(b))) {
@@ -1165,18 +1335,35 @@ async function readIfExists(file) {
   }
 }
 
+/** The source paths allowed to lack a French twin, from FR_GAPS_FILE. A missing file lists none. */
+async function readFrGaps(root) {
+  const text = await readIfExists(path.join(root, FR_GAPS_FILE));
+  if (!text) return new Set();
+  const { gaps } = JSON.parse(text.toString('utf8'));
+  if (!Array.isArray(gaps)) throw new Error(`${FR_GAPS_FILE}: expected a "gaps" list`);
+  return new Set(gaps);
+}
+
 export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = console.log } = {}) {
   const format = makeFormatter(root);
   const icons = new Set(await walk(path.join(root, ICON_DIR)));
   const products = await collect(sourceDirs, { log });
   const notes = await collectReleaseNotes(sourceDirs);
+  const frGaps = await readFrGaps(root);
+  const usedGaps = new Set();
   const files = await build(products, {
     sourceDirs,
     icons,
     format,
     notes,
+    frGaps,
+    usedGaps,
     warn: (m) => log(`[WARN] ${m}`),
   });
+  const translated = [...frGaps].filter((gap) => !usedGaps.has(gap)).sort();
+  for (const gap of translated) {
+    log(`[WARN] ${gap} is translated or gone: remove it from ${FR_GAPS_FILE}`);
+  }
 
   const configPath = path.join(root, CONFIG_FILE);
   const configText = await readFile(configPath, 'utf8');
@@ -1213,7 +1400,7 @@ export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = c
       log(`[INFO] Run node ${SCRIPT} with the source checkouts and commit the result.`);
       return 1;
     }
-    log(`[OK] ${pages} English pages and their French counterparts match the source guides`);
+    log(`[OK] ${pages} English pages and their French twins match the source guides`);
     return 0;
   }
 
@@ -1229,6 +1416,7 @@ export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = c
   }
   if (nextConfig !== configText) await writeFile(configPath, nextConfig);
   log(`[OK] ${pages} English pages, ${files.size - pages} other files, ${drift.length} change(s)`);
+  log(`[INFO] French: ${pages - usedGaps.size} translated, ${usedGaps.size} English-only gaps`);
   for (const product of products) log(`[INFO] ${product.name}: ${product.guides.length} guides`);
   log(`[INFO] Release notes: ${notes.length}`);
   return 0;

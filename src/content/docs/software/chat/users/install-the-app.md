@@ -5,10 +5,12 @@ title: 'Install the App'
 description: 'Install ZSoftly Chat as an app on your computer or phone.'
 sidebar:
   order: 90
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Install
+
+![The profile menu with Set a status, Availability, Settings, Install ZSoftly Chat and Log out.](/images/software/chat/img/users/install-the-app-1.png)
 
 ZSoftly Chat installs from your browser. There is no app store app.
 

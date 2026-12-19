@@ -19,7 +19,7 @@ lastUpdated: 2026-12-17
 
 ## Où recevez-vous les notifications?
 
-![Page des notifications non lues avec des filtres par type, application et date.](/images/software/northstar/img/users/notifications-1.png)
+![Page des notifications non lues avec des filtres par type, application et date.](/images/software/northstar/fr/img/users/notifications-1.png)
 
 - Dans les notifications de NorthStar.
 - Par courriel, si votre organisation a activé cette option pour tout le monde. L’objet commence par
