@@ -12,7 +12,7 @@ lastUpdated: 2026-12-17
 
 ## Lancer une rétrospective
 
-![Page des rétrospectives avec deux fiches indiquant le sprint, la date et les mesures de suivi en cours.](/images/software/northstar/img/users/retrospectives-1.png)
+![Page des rétrospectives avec deux fiches indiquant le sprint, la date et les mesures de suivi en cours.](/images/software/northstar/fr/img/users/retrospectives-1.png)
 
 1. Ouvrez **Retrospectives** et sélectionnez **New retro**.
 2. Saisissez le titre dans **Title** et choisissez le tableau dans **Board**. Vous pouvez aussi

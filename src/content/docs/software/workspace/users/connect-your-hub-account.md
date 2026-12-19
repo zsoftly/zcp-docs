@@ -7,21 +7,32 @@ description:
   previews.'
 sidebar:
   order: 10
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Why Connect
 
 Connecting lets Workspace show your ZSoftly Chat and NorthStar items in the inbox, search and link
-previews, and open Chat and NorthStar inside Workspace. It reads only what you see in the Hub.
+previews. It reads only what you see in the Hub. Chat and NorthStar open inside Workspace with your
+own Hub sign-in, connected or not.
 
 ## Connect
 
+Workspace connects by itself. When you open it and it is not connected, your browser goes to the Hub
+and comes straight back to the same page, with no screen to approve. Workspace says **Hub
+connected**, and the account menu shows **Connected as** and your Hub account.
+
+If that did not work, connect by hand:
+
 1. Open your account menu and select **Hub connection**, then **Connect**. Or select **Connect Hub**
    where Workspace offers it.
-2. Your browser goes to the Hub and comes straight back. There is no extra screen to approve.
-3. Workspace says **Hub connected**, and the account menu shows **Connected as** and your Hub
-   account.
+2. Your browser goes to the Hub and comes straight back.
+
+If Chat or NorthStar takes a while to open, Workspace says **Still loading** and keeps loading it.
+Select **Retry** to load it again, or **Sign in to the Hub** if your Hub session has ended.
+
+If Chat or NorthStar shows a sign-in page inside Workspace, select **Signed out of the Hub?** above
+it. Your browser goes to the Hub and comes back to the same page.
 
 Your Hub profile photo is also copied to Workspace.
 
@@ -34,5 +45,8 @@ Your Hub profile photo is also copied to Workspace.
 
 ## Disconnect
 
+![The account menu with Hub connection open, showing the connected account and Disconnect.](/images/software/workspace/img/users/connect-your-hub-account-1.png)
+
 Open **Hub connection** and select **Disconnect**. Workspace stops reading Chat and NorthStar for
-you. A connection you have not used for 90 days is removed automatically.
+you. Workspace does not connect by itself again, in any tab or after a reload, until you select
+**Connect**. A connection you have not used for 90 days is removed automatically.

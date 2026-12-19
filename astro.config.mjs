@@ -129,35 +129,8 @@ const frSidebarLabels = {
   // BEGIN GENERATED software-fr-labels (scripts/sync-software-guides.mjs). Do not edit by hand.
   Admins: 'Administrateurs',
   Agents: 'Agents',
-  'Audit Log': 'Journal d’audit',
-  'Backlog and Sprints': 'Carnet de travail et sprints',
-  'Board Roles': 'Rôles des tableaux',
-  'Configure Zxtra': 'Configurer Zxtra',
-  'Create an Issue': 'Créer un ticket',
-  'Daily Standup and Scrum of Scrums': 'Mêlée quotidienne et mêlée des mêlées',
-  'Dashboards and Reports': 'Tableaux de bord et rapports',
-  'GitHub Sync': 'Synchronisation avec GitHub',
-  'My Work and To Do': 'Mon travail et ma liste de tâches',
-  Notifications: 'Notifications',
-  'OKRs, Portfolio, Risks, Meetings, Documents and Timesheets':
-    'Objectifs, portefeuille, risques, réunions, documents et feuilles de temps',
-  'Project Overview': 'Vue d’ensemble du projet',
-  'Project Settings': 'Paramètres de projet',
-  'Project Templates': 'Modèles de projet',
-  'Projects and Boards': 'Projets et tableaux',
-  'Recurring Tasks': 'Tâches récurrentes',
   'Release Notes': 'Notes de version',
-  'Release Settings': 'Paramètres de livraison',
-  Releases: 'Versions',
-  Retrospectives: 'Rétrospectives',
-  'Roadmap and Epics': 'Feuille de route et épopées',
-  'Roles and Permissions': 'Rôles et autorisations',
   Software: 'Logiciels',
-  'Teams, Release Trains and Program Increments':
-    'Équipes, trains de livraison et incréments de programme',
-  'Views and Filters': 'Vues et filtres',
-  'Work on an Issue': 'Travailler sur un ticket',
-  'Work Types': 'Types de travail',
   // END GENERATED software-fr-labels
 };
 
@@ -171,7 +144,7 @@ function translateSidebar(items) {
 
     const translation = frSidebarLabels[item.label];
     const translated = translation
-      ? { ...item, translations: { ...(item.translations ?? {}), fr: translation } }
+      ? { ...item, translations: { 'fr-CA': translation, ...(item.translations ?? {}) } }
       : { ...item };
 
     if ('items' in translated && Array.isArray(translated.items)) {
@@ -224,7 +197,7 @@ export default defineConfig({
       },
       locales: {
         root: { label: 'English', lang: 'en' },
-        fr: { label: 'Français', lang: 'fr' },
+        fr: { label: 'Français', lang: 'fr-CA' },
       },
       // Fails the build on broken internal links (404s, bad anchors).
       // errorOnRelativeLinks: false — our content uses relative links (./page,
@@ -284,13 +257,13 @@ export default defineConfig({
             { label: 'Overview', slug: 'tutorials' },
             ...tutorialCategories.map((category) => ({
               label: category.label.en,
-              translations: { fr: category.label.fr },
+              translations: { 'fr-CA': category.label.fr },
               collapsed: true,
               items: tutorialCatalog
                 .filter((tutorial) => tutorial.category === category.id)
                 .map((tutorial) => ({
                   label: tutorial.sidebarLabel.en,
-                  translations: { fr: tutorial.sidebarLabel.fr },
+                  translations: { 'fr-CA': tutorial.sidebarLabel.fr },
                   slug: `tutorials/${tutorial.slug}`,
                 })),
             })),
@@ -796,64 +769,106 @@ export default defineConfig({
                   collapsed: true,
                   items: [
                     { label: 'Overview', slug: 'software/northstar/users' },
-                    { label: 'Create an Issue', slug: 'software/northstar/users/create-an-issue' },
+                    {
+                      label: 'Create an Issue',
+                      slug: 'software/northstar/users/create-an-issue',
+                      translations: { 'fr-CA': 'Créer un ticket' },
+                    },
                     {
                       label: 'Projects and Boards',
                       slug: 'software/northstar/users/projects-and-boards',
+                      translations: { 'fr-CA': 'Projets et tableaux' },
                     },
                     {
                       label: 'Project Overview',
                       slug: 'software/northstar/users/project-overview',
+                      translations: { 'fr-CA': 'Vue d’ensemble du projet' },
                     },
                     {
                       label: 'Project Templates',
                       slug: 'software/northstar/users/project-templates',
+                      translations: { 'fr-CA': 'Modèles de projet' },
                     },
                     {
                       label: 'Daily Standup and Scrum of Scrums',
                       slug: 'software/northstar/users/coordination',
+                      translations: { 'fr-CA': 'Mêlée quotidienne et mêlée des mêlées' },
                     },
                     {
                       label: 'Views and Filters',
                       slug: 'software/northstar/users/views-and-filters',
+                      translations: { 'fr-CA': 'Vues et filtres' },
                     },
                     {
                       label: 'Work on an Issue',
                       slug: 'software/northstar/users/work-on-an-issue',
+                      translations: { 'fr-CA': 'Travailler sur un ticket' },
                     },
                     {
                       label: 'Backlog and Sprints',
                       slug: 'software/northstar/users/backlog-and-sprints',
+                      translations: { 'fr-CA': 'Carnet de travail et sprints' },
                     },
                     {
                       label: 'Teams, Release Trains and Program Increments',
                       slug: 'software/northstar/users/teams-trains-and-pis',
+                      translations: {
+                        'fr-CA': 'Équipes, trains de livraison et incréments de programme',
+                      },
                     },
                     {
                       label: 'Roadmap and Epics',
                       slug: 'software/northstar/users/roadmap-and-epics',
+                      translations: { 'fr-CA': 'Feuille de route et épopées' },
                     },
-                    { label: 'Releases', slug: 'software/northstar/users/releases' },
-                    { label: 'Recurring Tasks', slug: 'software/northstar/users/recurring-tasks' },
+                    {
+                      label: 'Releases',
+                      slug: 'software/northstar/users/releases',
+                      translations: { 'fr-CA': 'Versions' },
+                    },
+                    {
+                      label: 'Recurring Tasks',
+                      slug: 'software/northstar/users/recurring-tasks',
+                      translations: { 'fr-CA': 'Tâches récurrentes' },
+                    },
                     {
                       label: 'My Work and To Do',
                       slug: 'software/northstar/users/my-work-and-to-do',
+                      translations: { 'fr-CA': 'Mon travail et ma liste de tâches' },
                     },
                     {
                       label: 'Dashboards and Reports',
                       slug: 'software/northstar/users/dashboards-and-reports',
+                      translations: { 'fr-CA': 'Tableaux de bord et rapports' },
                     },
-                    { label: 'Retrospectives', slug: 'software/northstar/users/retrospectives' },
+                    {
+                      label: 'Retrospectives',
+                      slug: 'software/northstar/users/retrospectives',
+                      translations: { 'fr-CA': 'Rétrospectives' },
+                    },
                     {
                       label: 'OKRs, Portfolio, Risks, Meetings, Documents and Timesheets',
                       slug: 'software/northstar/users/leadership',
+                      translations: {
+                        'fr-CA':
+                          'Objectifs, portefeuille, risques, réunions, documents et feuilles de temps',
+                      },
                     },
-                    { label: 'Notifications', slug: 'software/northstar/users/notifications' },
+                    {
+                      label: 'Notifications',
+                      slug: 'software/northstar/users/notifications',
+                      translations: { 'fr-CA': 'Notifications' },
+                    },
                     {
                       label: 'Roles and Permissions',
                       slug: 'software/northstar/users/roles-and-permissions',
+                      translations: { 'fr-CA': 'Rôles et autorisations' },
                     },
-                    { label: 'Ask Zxtra', slug: 'software/northstar/users/ask-zxtra' },
+                    {
+                      label: 'Ask Zxtra',
+                      slug: 'software/northstar/users/ask-zxtra',
+                      translations: { 'fr-CA': 'Utiliser Ask Zxtra' },
+                    },
                   ],
                 },
                 {
@@ -861,19 +876,41 @@ export default defineConfig({
                   collapsed: true,
                   items: [
                     { label: 'Overview', slug: 'software/northstar/admins' },
-                    { label: 'Board Roles', slug: 'software/northstar/admins/board-roles' },
+                    {
+                      label: 'Board Roles',
+                      slug: 'software/northstar/admins/board-roles',
+                      translations: { 'fr-CA': 'Rôles des tableaux' },
+                    },
                     {
                       label: 'Project Settings',
                       slug: 'software/northstar/admins/project-settings',
+                      translations: { 'fr-CA': 'Paramètres de projet' },
                     },
-                    { label: 'Work Types', slug: 'software/northstar/admins/work-types' },
+                    {
+                      label: 'Work Types',
+                      slug: 'software/northstar/admins/work-types',
+                      translations: { 'fr-CA': 'Types de travail' },
+                    },
                     {
                       label: 'Release Settings',
                       slug: 'software/northstar/admins/release-settings',
+                      translations: { 'fr-CA': 'Paramètres de livraison' },
                     },
-                    { label: 'GitHub Sync', slug: 'software/northstar/admins/github-sync' },
-                    { label: 'Audit Log', slug: 'software/northstar/admins/audit-log' },
-                    { label: 'Configure Zxtra', slug: 'software/northstar/admins/zxtra' },
+                    {
+                      label: 'GitHub Sync',
+                      slug: 'software/northstar/admins/github-sync',
+                      translations: { 'fr-CA': 'Synchronisation avec GitHub' },
+                    },
+                    {
+                      label: 'Audit Log',
+                      slug: 'software/northstar/admins/audit-log',
+                      translations: { 'fr-CA': 'Journal d’audit' },
+                    },
+                    {
+                      label: 'Configure Zxtra',
+                      slug: 'software/northstar/admins/zxtra',
+                      translations: { 'fr-CA': 'Configurer Zxtra' },
+                    },
                   ],
                 },
               ],
@@ -1013,6 +1050,10 @@ export default defineConfig({
                       slug: 'software/northstar-itsm/admins/request-types-and-approvers',
                     },
                     {
+                      label: 'Request Statuses and Colours',
+                      slug: 'software/northstar-itsm/admins/request-statuses',
+                    },
+                    {
                       label: 'Response-Time Alerts',
                       slug: 'software/northstar-itsm/admins/response-time-alerts',
                     },
@@ -1023,6 +1064,10 @@ export default defineConfig({
                     {
                       label: 'Data Retention',
                       slug: 'software/northstar-itsm/admins/data-retention',
+                    },
+                    {
+                      label: 'Conversation Intake',
+                      slug: 'software/northstar-itsm/admins/conversation-intake',
                     },
                   ],
                 },
@@ -1040,7 +1085,12 @@ export default defineConfig({
                     { label: 'Overview', slug: 'software/chat/users' },
                     { label: 'Layout and Display', slug: 'software/chat/users/layout-and-display' },
                     { label: 'Conversations', slug: 'software/chat/users/conversations' },
+                    {
+                      label: 'Reminders and Saved Messages',
+                      slug: 'software/chat/users/reminders-and-saved-messages',
+                    },
                     { label: 'Mentions', slug: 'software/chat/users/mentions' },
+                    { label: 'GIFs and Stickers', slug: 'software/chat/users/gifs-and-stickers' },
                     { label: 'Huddles', slug: 'software/chat/users/huddles' },
                     {
                       label: 'Meetings and Meeting Notes',
@@ -1055,6 +1105,7 @@ export default defineConfig({
                       label: 'Status, Availability and Remote Work',
                       slug: 'software/chat/users/status-and-remote-work',
                     },
+                    { label: 'Apps and / Commands', slug: 'software/chat/users/apps-and-commands' },
                     { label: 'Install the App', slug: 'software/chat/users/install-the-app' },
                   ],
                 },
@@ -1068,6 +1119,12 @@ export default defineConfig({
                       slug: 'software/chat/admins/user-groups-and-mentions',
                     },
                     { label: 'Apps and Alerts', slug: 'software/chat/admins/apps-and-alerts' },
+                    { label: 'GIFs and Stickers', slug: 'software/chat/admins/gifs-and-stickers' },
+                    {
+                      label: 'Status From Approved Leave',
+                      slug: 'software/chat/admins/status-from-leave',
+                    },
+                    { label: 'Read Receipts', slug: 'software/chat/admins/read-receipts' },
                   ],
                 },
               ],
@@ -1096,12 +1153,27 @@ export default defineConfig({
                       label: 'Mail, Calendar and Documents',
                       slug: 'software/workspace/users/mail-calendar-and-documents',
                     },
+                    {
+                      label: 'Move Your Calendar and Contacts From Zoho to Workspace',
+                      slug: 'software/workspace/users/move-from-zoho',
+                    },
+                    { label: 'Your Settings', slug: 'software/workspace/users/settings' },
                   ],
                 },
                 {
                   label: 'Admins',
                   collapsed: true,
-                  items: [{ label: 'Overview', slug: 'software/workspace/admins' }],
+                  items: [
+                    { label: 'Overview', slug: 'software/workspace/admins' },
+                    {
+                      label: 'The Workspace Admin Console',
+                      slug: 'software/workspace/admins/admin-console',
+                    },
+                    {
+                      label: 'Settings and Policies',
+                      slug: 'software/workspace/admins/settings-and-policies',
+                    },
+                  ],
                 },
               ],
             },
@@ -1124,6 +1196,48 @@ export default defineConfig({
                   collapsed: true,
                   items: [{ label: 'Overview', slug: 'software/crm/admins' }],
                 },
+              ],
+            },
+            {
+              label: 'ZSoftly Hub',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'software/hub' },
+                {
+                  label: 'Users',
+                  collapsed: true,
+                  items: [
+                    { label: 'Overview', slug: 'software/hub/users' },
+                    { label: 'Your Inbox', slug: 'software/hub/users/your-inbox' },
+                    {
+                      label: 'Your Week and Time Off',
+                      slug: 'software/hub/users/your-week-and-time-off',
+                    },
+                    { label: 'Pay Calendar', slug: 'software/hub/users/pay-calendar' },
+                    { label: 'Company Figures', slug: 'software/hub/users/company-figures' },
+                    { label: 'My Settings', slug: 'software/hub/users/my-settings' },
+                  ],
+                },
+                {
+                  label: 'Admins',
+                  collapsed: true,
+                  items: [{ label: 'Overview', slug: 'software/hub/admins' }],
+                },
+              ],
+            },
+            {
+              label: 'Release Notes',
+              collapsed: true,
+              items: [
+                { label: 'Hub v0.10.38', slug: 'changelog/hub-v0-10-38' },
+                { label: 'Hub v0.10.35', slug: 'changelog/hub-v0-10-35' },
+                { label: 'Hub v0.10.34', slug: 'changelog/hub-v0-10-34' },
+                { label: 'Hub v0.10.31', slug: 'changelog/hub-v0-10-31' },
+                { label: 'Hub v0.10.30', slug: 'changelog/hub-v0-10-30' },
+                { label: 'Hub v0.10.25', slug: 'changelog/hub-v0-10-25' },
+                { label: 'Hub v0.10.22', slug: 'changelog/hub-v0-10-22' },
+                { label: 'Hub v0.10.19', slug: 'changelog/hub-v0-10-19' },
+                { label: 'Hub v0.10.18', slug: 'changelog/hub-v0-10-18' },
               ],
             },
           ],

@@ -10,7 +10,7 @@ lastUpdated: 2026-12-17
 
 ## Publier un bilan quotidien
 
-![Mêlée quotidienne avec les tâches de chaque membre classées par jour et par obstacle.](/images/software/northstar/img/users/coordination-1.png)
+![Mêlée quotidienne avec les tâches de chaque membre classées par jour et par obstacle.](/images/software/northstar/fr/img/users/coordination-1.png)
 
 1. Sous **Collaborate**, ouvrez **Daily Standup**. Choisissez un projet ou une vue enregistrée et
    vérifiez la date.
@@ -26,7 +26,7 @@ tableau de la vue.
 
 ## Coordonner le travail des équipes
 
-![Mêlée des mêlées avec l’avancement, les responsables et les dépendances des équipes au-dessus des bilans individuels.](/images/software/northstar/img/users/coordination-2.png)
+![Mêlée des mêlées avec l’avancement, les responsables et les dépendances des équipes au-dessus des bilans individuels.](/images/software/northstar/fr/img/users/coordination-2.png)
 
 Sous **Collaborate**, ouvrez **Scrum of Scrums**. Vérifiez qui représente chaque équipe, l’état des
 travaux, l’avancement du sprint, les risques et les prochains jalons. Les identifiants des tickets
@@ -64,7 +64,7 @@ Choisissez une date sous **History** pour consulter les bilans et les notes de r
 affichent leurs données actuelles. Un changement de droits ou de projets dans la vue peut masquer
 des entrées antérieures. Sélectionnez **Today** pour revenir à la date du jour.
 
-![Présences, notes de réunion et mesures de suivi.](/images/software/northstar/img/users/coordination-4.png)
+![Présences, notes de réunion et mesures de suivi.](/images/software/northstar/fr/img/users/coordination-4.png)
 
 ## Inviter des participants
 
@@ -72,7 +72,7 @@ Sur un site connecté, les responsables de réunion peuvent sélectionner **Sche
 Choisissez un titre qui convient à tous les membres du canal de clavardage. Indiquez l’heure de
 début, la durée, le canal et jusqu’à 50 invités.
 
-![Aperçu de l’invitation avec l’heure, les invités, le canal et un rappel sur la visibilité.](/images/software/northstar/img/users/coordination-3.png)
+![Aperçu de l’invitation avec l’heure, les invités, le canal et un rappel sur la visibilité.](/images/software/northstar/fr/img/users/coordination-3.png)
 
 Sélectionnez **Review invitations**. Vérifiez le fuseau horaire et les destinataires. **Confirm and
 send** crée un événement dans Calendar avec un lien Meet, invite les participants et publie une

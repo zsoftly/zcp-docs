@@ -6,7 +6,7 @@ description:
   'Choose the sidebar layout, arrange its sections, pin conversations and set how messages look.'
 sidebar:
   order: 10
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Choose a Sidebar Layout
@@ -44,6 +44,8 @@ A red **New** line marks the first message you have not read.
   conversation pins it too. Each list holds up to 30 pins.
 
 ## Display Settings
+
+![Settings, Display with the Theme choices Automatic, Light and Dark, the Navigation sidebar layout choices Classic and Slack-style, and Sidebar section order.](/images/software/chat/img/users/layout-and-display-1.png)
 
 Go to **Settings**, **Display**:
 

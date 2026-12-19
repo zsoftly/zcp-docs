@@ -21,7 +21,7 @@ page **Automation** indique si l’application est installée.
 
 ## Activer la synchronisation pour un tableau
 
-![Page Automation d’un tableau avec le mode de synchronisation, le dernier événement, les options du tableau, les dépôts liés et les règles.](/images/software/northstar/img/admin/github-sync-1.png)
+![Page Automation d’un tableau avec le mode de synchronisation, le dernier événement, les options du tableau, les dépôts liés et les règles.](/images/software/northstar/fr/img/admin/github-sync-1.png)
 
 1. Ouvrez **Automation** et choisissez un tableau dans **Board**.
 2. Activez **Sync GitHub activity to this board**. Les règles s’appliquent uniquement lorsque cette

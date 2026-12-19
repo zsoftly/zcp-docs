@@ -15,7 +15,7 @@ Pour administrer Zxtra sur le site, vous devez avoir le rôle **System Manager**
 service d’IA est installé et que votre organisation autorise le fournisseur à traiter les données
 concernées.
 
-![Paramètres de Zxtra en mode simulation avec des données fictives et sans clé visible.](/images/software/northstar/img/admin/zxtra-1.png)
+![Paramètres de Zxtra en mode simulation avec des données fictives et sans clé visible.](/images/software/northstar/fr/img/admin/zxtra-1.png)
 
 1. Sous **Settings**, ouvrez **AI · Zxtra**, puis **Providers**. Activez **Enable Zxtra for this
    site**.
@@ -40,7 +40,7 @@ masquer les adresses courriel, les adresses IP et les noms d’hôte dans le tex
 manquer. Évitez d’inclure des données confidentielles dans une question, même si une règle protège
 le champ d’origine.
 
-![Paramètres de confidentialité par défaut, exceptions par fournisseur et recherche de règles par champ.](/images/software/northstar/img/admin/zxtra-privacy.png)
+![Paramètres de confidentialité par défaut, exceptions par fournisseur et recherche de règles par champ.](/images/software/northstar/fr/img/admin/zxtra-privacy.png)
 
 1. Vérifiez **Enable privacy mode by default** pour le site.
 2. Sous **Provider overrides**, choisissez **Site default** pour suivre le réglage du site. **Always

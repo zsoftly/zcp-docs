@@ -43,7 +43,7 @@ Vérifiez le projet, le ticket et les champs sous **Review change**. Sélectionn
 uniquement si l’aperçu est exact. Si votre rôle ou vos accès changent, rouvrez le projet et vérifiez
 le ticket d’origine avant de réessayer.
 
-![Vérification d’un récit proposé avant de confirmer sa création](/images/software/northstar/img/users/ask-zxtra-1.png)
+![Vérification d’un récit proposé avant de confirmer sa création](/images/software/northstar/fr/img/users/ask-zxtra-1.png)
 
 ## Pourquoi une conversation a-t-elle disparu?
 

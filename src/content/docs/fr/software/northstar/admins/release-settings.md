@@ -12,7 +12,7 @@ lastUpdated: 2026-12-07
 
 ## Valeurs par défaut des versions
 
-![Page Release settings avec les règles par défaut pour les tickets enfants et le travail terminé ou inachevé.](/images/software/northstar/img/admin/release-settings-1.png)
+![Page Release settings avec les règles par défaut pour les tickets enfants et le travail terminé ou inachevé.](/images/software/northstar/fr/img/admin/release-settings-1.png)
 
 Ces valeurs s’appliquent aux nouvelles versions. Pour modifier les règles d’une version en
 particulier, ouvrez son onglet **Scope and rules**.

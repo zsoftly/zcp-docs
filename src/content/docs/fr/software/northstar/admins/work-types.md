@@ -19,7 +19,7 @@ NorthStar propose les types **Initiative** (désactivé par défaut), **Epic**, 
 
 ## Modifier la liste
 
-![Page Work types avec le niveau, l’icône et la couleur des types Initiative, Epic, Story, Task, Bug et Sub-task.](/images/software/northstar/img/admin/work-types-1.png)
+![Page Work types avec le niveau, l’icône et la couleur des types Initiative, Epic, Story, Task, Bug et Sub-task.](/images/software/northstar/fr/img/admin/work-types-1.png)
 
 Seuls les administrateurs de NorthStar modifient les types de travail. Sélectionnez **Add type**.
 Précisez le nom (**Name**), le niveau (**Level**), l’icône (**Icon**), la couleur (**Colour**) et

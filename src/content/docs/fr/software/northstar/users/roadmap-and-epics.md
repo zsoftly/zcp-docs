@@ -10,7 +10,7 @@ lastUpdated: 2026-12-17
 
 ## Feuille de route
 
-![Feuille de route mensuelle avec des barres pour les tickets et des repères pour les sprints.](/images/software/northstar/img/users/roadmap-and-epics-1.png)
+![Feuille de route mensuelle avec des barres pour les tickets et des repères pour les sprints.](/images/software/northstar/fr/img/users/roadmap-and-epics-1.png)
 
 Sélectionnez **Timeline** dans un projet ou **Roadmap** dans la barre latérale. Une barre représente
 chaque ticket, de sa date de début à son échéance. Si le ticket n’a pas de dates, la feuille de

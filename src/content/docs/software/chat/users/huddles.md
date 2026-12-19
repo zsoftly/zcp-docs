@@ -7,7 +7,7 @@ description:
   settings.'
 sidebar:
   order: 40
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-08
 ---
 
 ## Start or Join
@@ -21,11 +21,22 @@ lastUpdated: 2026-12-01
 Huddles are for members of the conversation from your organisation. They are not available in
 threads or in archived channels.
 
+A huddle holds 50 people. When it is full, the button says **Full** and you see "This huddle is full
+(50 people). Try again when someone leaves." Join when someone has left.
+
 ## In the Huddle
 
 - **Turn on microphone**, **Mute** and **Unmute**.
-- **Turn on camera** and **Turn off camera**.
-- **Share screen** and **Stop sharing**. Phones and iPads cannot share a screen.
+- **Turn on camera** and **Turn off camera**. 25 people can have their camera on at once. After that
+  the camera button is off for everyone else until someone turns theirs off. Sharing a screen does
+  not count.
+- **Share screen** and **Stop sharing**. Two people can share at the same time. While two others
+  share, the button is off and says "Two people are already sharing their screen. Try again when one
+  of them stops." Phones and iPads cannot share a screen; they see both shares and hear their sound.
+- To share sound, use Chrome or Edge and tick the browser's own option in its picker: **Also share
+  tab audio** for a tab, or **Also share system audio** for a whole screen where your browser offers
+  it. Others hear it even while your microphone is muted. A share with sound shows **Sound** on its
+  tile. Firefox and Safari share without sound.
 - **Leave huddle**.
 
 Change the window with **Expand huddle to full screen**, **Minimize huddle to a bar** or **Hide
@@ -38,6 +49,8 @@ huddle**. **Show huddle** brings it back.
 - **Full screen** and **Exit full screen**.
 - When someone shares a screen, it is spotlighted for everyone else. Your own share is labelled
   **Your screen**.
+- When two people share, both screens fill the huddle together. Use **Spotlight** on one of them to
+  show it alone, and Esc to go back to the grid.
 
 ## Reactions and Stickers
 
@@ -58,14 +71,23 @@ listed in order, so the host knows who is next.
 
 The person who started the huddle, a channel admin or an administrator is allowed to select **Record
 the huddle**. It records audio only, in the recording person's browser, and saves the file privately
-on the conversation. Recording stops when the recording person leaves. People joining later see a
-notice saying the huddle is being recorded before they join.
+on the conversation. When the recording person has connected ZSoftly Workspace, the file then moves
+to their ZSoftly Drive, in the folder **Huddle recordings**, shared read-only with the people in the
+conversation at that time. The huddle's summary and its thread link to it. Someone who joins the
+conversation later is not added. When the recording person has not connected the Workspace, the
+recording stays in Chat and the thread says so. Recording stops when the recording person leaves.
+People joining later see a notice saying the huddle is being recorded before they join, whichever
+way they join: the **Join** button, **Answer** on an incoming call, or a huddle link. **Cancel**
+keeps them out of the huddle; on an incoming call it also declines the call.
 
 ## Annotate a Shared Screen
 
 Select **Annotate** on a shared screen to draw on it: pen, highlighter, arrow, line, rectangle,
 circle, text, laser pointer and eraser, with undo and redo. **More options** has colours, sizes and
 **Save PNG**.
+
+Marks fade: a mark shows for five seconds after you finish drawing it, then it is gone for everyone.
+Use **Save PNG** to keep what is on the screen. With two shares, each screen has its own marks.
 
 The presenter chooses **Who can draw**: everyone, approved people, or only the presenter. Others
 select **Request access**. The presenter also pauses drawing, hides marks or clears them.

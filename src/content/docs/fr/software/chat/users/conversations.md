@@ -3,8 +3,8 @@
 # Do not edit: run the sync. See docs/software-guides.md.
 title: 'Conversations'
 description:
-  "Channels, direct messages, group conversations and threads, and the actions in a conversation's
-  header."
+  "Channels, direct messages, group conversations and threads, read receipts, mark as unread, and
+  the actions in a conversation's header."
 pagefind: false
 sidebar:
   order: 20

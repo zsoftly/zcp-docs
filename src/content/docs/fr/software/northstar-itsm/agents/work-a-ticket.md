@@ -3,7 +3,8 @@
 # Do not edit: run the sync. See docs/software-guides.md.
 title: 'Work a Ticket'
 description:
-  'Reply to the requester, change the status, assign the ticket and see linked engineering work.'
+  'Read the conversation, reply to the requester, add an internal note, and change the status,
+  assignees and other properties.'
 pagefind: false
 sidebar:
   order: 20

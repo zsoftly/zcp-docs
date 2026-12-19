@@ -7,10 +7,12 @@ description:
   apps which post or call.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-02
 ---
 
 ## Guides
 
 - [User groups and broadcast mentions](/software/chat/admins/user-groups-and-mentions/)
 - [Apps and alerts](/software/chat/admins/apps-and-alerts/)
+- [GIFs and stickers](/software/chat/admins/gifs-and-stickers/)
+- [Status from approved leave](/software/chat/admins/status-from-leave/)
