@@ -132,24 +132,25 @@ on every pull request.
 every Monday and on demand from the Actions tab. It fails when the committed pages no longer match
 the source guides. It never writes or commits.
 
-The source repositories are private, so the workflow needs a read token. Until an admin adds it, the
-workflow skips its steps and passes, with a notice on the run pointing here.
+The source repositories are private, so the workflow reads them with a one-hour installation token
+from the docs-sync GitHub App (ZCP-1930). Until the App secrets exist, the workflow skips its steps
+and passes, with a notice on the run pointing here.
 
-### Admin Setup
+### The Docs-Sync GitHub App
 
-1. In GitHub, create a fine-grained personal access token, or a GitHub App installation token, owned
-   by the `zsoftly` organization:
-   - **Repository access**: only `zsoftly/zs-northstar` and `zsoftly/zs-crm`.
-   - **Permissions**: **Contents: Read-only**. GitHub adds Metadata: Read-only automatically.
-     Nothing else.
-   - **Expiration**: per the organization's token policy. Note the date and rotate it before then.
-2. In `zsoftly/zcp-docs`, open **Settings > Secrets and variables > Actions** and add a repository
-   secret named `SOFTWARE_GUIDES_READ_TOKEN` with the token as its value.
-3. Open **Actions > 50: Software guides drift check > Run workflow** and confirm the run passes.
+- **Access:** installed on `zsoftly/zs-northstar` and `zsoftly/zs-crm` only, with **Contents:
+  Read-only** and the Metadata read GitHub adds. Nothing else.
+- **Token:** the job mints it with `actions/create-github-app-token`, limited to those two
+  repositories and `contents: read`. The action revokes the token when the job ends.
+- **Secrets:** `DOCS_SYNC_APP_CLIENT_ID` and `DOCS_SYNC_APP_PRIVATE_KEY` are secrets of the
+  `software-guides` environment. Only `main` has access to it. The source of truth is corp OpenBao,
+  `corp-kv/apps/04-prd/zcp-docs/github-app`. zs-cl-identity owns them and rotates them.
+- **Exposure:** only the checkout steps use the token, with `persist-credentials: false`. The
+  workflow runs on a schedule and on manual dispatch, never on pull requests, so pull requests from
+  forks cannot reach the environment.
 
-Only the checkout steps of the workflow use the token, with `persist-credentials: false`. The
-workflow runs on a schedule and on manual dispatch, never on pull requests, so pull requests from
-forks cannot read it.
+To check it, open **Actions > 50: Software guides drift check > Run workflow** and confirm the run
+passes.
 
 ## Release Notes
 
