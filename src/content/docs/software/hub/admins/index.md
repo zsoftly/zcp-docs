@@ -7,7 +7,7 @@ description:
   staff API keys.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-07
+lastUpdated: 2026-12-18
 ---
 
 ## The App List
@@ -18,6 +18,11 @@ apps.
 
 **ZSoftly Workspace** has its own entry in the list. Set who sees it with **Enabled** and **Roles**
 on the ZSoftly Workspace record in **ZS App**.
+
+Open **Selling** in **ZS App** to change its **Name** or clear **Enabled** to hide it from **All
+apps**. The default role covers every staff account. People also need read access to **Sales Order**
+or **Quotation**. These settings leave the icon in the classic admin screens, **Sales** order list
+and **CRM** unchanged.
 
 ## The Pay Calendar
 

@@ -9,5 +9,7 @@ La page d’accueil et le lanceur des applications d’affaires de ZSoftly.
 
 ## Guides par public
 
-- [Utilisateurs](/fr/software/hub/users/)
-- [Administrateurs](/fr/software/hub/admins/)
+- [Utilisateurs](/fr/software/hub/users/): Retrouvez votre boîte de réception, vos congés, le
+  calendrier de paie et vos applications sur la page d’accueil du Hub.
+- [Administrateurs](/fr/software/hub/admins/): Gérez les applications et leur visibilité, le
+  calendrier de paie, les annonces, les courriels de l’entreprise et les clés d’API du personnel.
