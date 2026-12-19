@@ -5,7 +5,7 @@ title: 'Getting Started With ZSoftly CRM'
 description: 'What ZSoftly CRM holds, who is allowed to use it, and how leads become deals.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## What the CRM Is For
@@ -20,6 +20,8 @@ ZSoftly CRM tracks the people and companies you sell to, through to a won deal.
 - **Dashboard:** how your pipeline is doing.
 
 ## Open the CRM
+
+![The CRM Leads list with the columns Full Name, Organization, Status, Email and Assigned To, filled with demo data.](/images/software/crm/img/users/overview-1.png)
 
 Open **CRM** from the Hub home or the app launcher. The CRM is for sales staff. If you do not see
 it, ask your manager for access. **New lead** in the Hub's quick actions takes you straight to your

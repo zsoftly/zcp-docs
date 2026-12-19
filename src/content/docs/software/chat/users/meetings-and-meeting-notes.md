@@ -6,10 +6,12 @@ description:
   'Schedule a meeting from a conversation, join it, and keep shared and private notes with actions.'
 sidebar:
   order: 50
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Schedule a Meeting
+
+![The Schedule a meeting dialog with Title, Date, Start, Duration, Guests and Description.](/images/software/chat/img/users/meetings-and-meeting-notes-1.png)
 
 1. In a conversation, select the calendar button in the message box. On a phone, choose **Meeting**.
    Remote Work also has **Schedule meeting**.

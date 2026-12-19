@@ -23,7 +23,7 @@ Vous pouvez aussi accéder à ces paramètres à l’aide de l’icône d’engr
 
 ## Statuts
 
-![Page Project settings avec la catégorie, la couleur, la limite et l’ordre des colonnes au-dessus des jalons et des champs personnalisés.](/images/software/northstar/img/admin/project-settings-1.png)
+![Page Project settings avec la catégorie, la couleur, la limite et l’ordre des colonnes au-dessus des jalons et des champs personnalisés.](/images/software/northstar/fr/img/admin/project-settings-1.png)
 
 L’ordre des statuts détermine l’ordre des colonnes du tableau. Sélectionnez **Add status**, puis
 précisez le nom (**Name**), la catégorie (**Category**), la couleur (**Colour**) et la limite de

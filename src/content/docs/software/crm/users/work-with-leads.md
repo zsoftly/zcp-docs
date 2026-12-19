@@ -5,10 +5,12 @@ title: 'Work With Leads'
 description: 'Record a lead, keep its activity together, and convert it to a deal.'
 sidebar:
   order: 10
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Open a Lead
+
+![A lead page with the tabs Activity, Emails, Comments, Data, Calls, Tasks, Notes and Attachments, the details panel on the right and Convert to Deal at the top, filled with demo data.](/images/software/crm/img/users/work-with-leads-1.png)
 
 Open **Leads** and select a lead, or create a new one. A lead from the website contact form arrives
 on its own.

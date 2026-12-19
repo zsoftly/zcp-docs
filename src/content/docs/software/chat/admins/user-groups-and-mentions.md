@@ -6,10 +6,12 @@ description:
   'Create user groups people mention, and decide who is allowed to use @channel and @here.'
 sidebar:
   order: 10
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## User Groups
+
+![A user group form with Title, Handle, Workspace and the Members table, shown with test data.](/images/software/chat/img/admin/user-groups-and-mentions-1.png)
 
 A user group lets people mention a whole team at once, for example `@oncall`. Mentioning a group
 notifies its members who are in the channel.

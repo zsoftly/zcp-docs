@@ -5,10 +5,12 @@ title: 'Work With Deals'
 description: 'Move a deal toward won, manage its contacts, and prepare quotations.'
 sidebar:
   order: 20
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Open a Deal
+
+![A deal page with its tabs, the stage at the top right, and the Contacts and Organization Details panels, filled with demo data.](/images/software/crm/img/users/work-with-deals-1.png)
 
 Open **Deals** and select a deal. Like a lead, a deal keeps its **Activity**, **Emails**,
 **Comments**, **Data**, **Calls**, **Tasks**, **Notes** and **Attachments** together.

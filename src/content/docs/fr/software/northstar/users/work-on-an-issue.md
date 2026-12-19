@@ -12,7 +12,7 @@ lastUpdated: 2026-12-07
 
 ## Ouvrir un ticket
 
-![Page d’un ticket avec le titre et une liste de vérification à gauche, les détails et la planification à droite.](/images/software/northstar/img/users/work-on-an-issue-1.png)
+![Page d’un ticket avec le titre et une liste de vérification à gauche, les détails et la planification à droite.](/images/software/northstar/fr/img/users/work-on-an-issue-1.png)
 
 Sélectionnez un ticket pour l’ouvrir dans un panneau latéral ou en pleine page. En pleine page,
 appuyez sur **]** pour afficher ou masquer les détails.

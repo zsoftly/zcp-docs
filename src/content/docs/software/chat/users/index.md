@@ -5,7 +5,7 @@ title: 'Getting Started With ZSoftly Chat'
 description: 'Open ZSoftly Chat, find your way around, and set it up the way you like.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## What ZSoftly Chat Is
@@ -15,6 +15,8 @@ messages, huddles for voice, video and screen sharing, meetings, and notes. Cust
 no access to it.
 
 ## Open Chat
+
+![ZSoftly Chat with the sidebar of shortcuts, channels and direct messages on the left and the announcements channel open on the right.](/images/software/chat/img/users/overview-1.png)
 
 Open **Chat** from the Hub home. You see it if your account has access to Chat. Chat conversations
 with unread messages and mentions also appear in the Workspace inbox.
@@ -26,10 +28,13 @@ To use Chat like a desktop or phone app, see
 
 - [Layout and display](/software/chat/users/layout-and-display/)
 - [Conversations](/software/chat/users/conversations/)
+- [Reminders and saved messages](/software/chat/users/reminders-and-saved-messages/)
 - [Mentions](/software/chat/users/mentions/)
+- [GIFs and stickers](/software/chat/users/gifs-and-stickers/)
 - [Huddles](/software/chat/users/huddles/)
 - [Meetings and meeting notes](/software/chat/users/meetings-and-meeting-notes/)
 - [Notes](/software/chat/users/notes/)
 - [Notifications and sounds](/software/chat/users/notifications-and-sounds/)
 - [Status, availability and remote work](/software/chat/users/status-and-remote-work/)
+- [Apps and / commands](/software/chat/users/apps-and-commands/)
 - [Install the app](/software/chat/users/install-the-app/)

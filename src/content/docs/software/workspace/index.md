@@ -9,7 +9,8 @@ Drive, Docs, Mail, Calendar and Meet, with one inbox and one search across your 
 
 ## Guides by Audience
 
-- [Users](/software/workspace/users/): What ZSoftly Workspace is, how it is laid out, and how tabs
-  and split view work.
-- [Admins](/software/workspace/admins/): How Workspace secures the Hub connection, and what
-  administrators see and revoke.
+- [Users](/software/workspace/users/): What ZSoftly Workspace is, how it is laid out, the Settings
+  button, the Workspace and Compact navigation, how tabs and split view work, and the keyboard
+  shortcuts.
+- [Admins](/software/workspace/admins/): How Workspace secures the Hub connection, what
+  administrators see and revoke, and the sharing levels.

@@ -15,7 +15,7 @@ Sous **All projects**, choisissez **Open project**. Le projet s’ouvre dans **O
 autre vue de départ a été définie. Les liens vers le tableau mènent toujours au tableau. Utilisez
 les onglets du projet pour changer de vue.
 
-![Vue d’ensemble avec le nombre de tickets et des graphiques distincts pour les auteurs et les responsables.](/images/software/northstar/img/users/project-overview-1.png)
+![Vue d’ensemble avec le nombre de tickets et des graphiques distincts pour les auteurs et les responsables.](/images/software/northstar/fr/img/users/project-overview-1.png)
 
 1. Sous **Key metrics**, sélectionnez **Overdue** pour voir les tickets en retard auxquels vous avez
    accès.
@@ -38,9 +38,9 @@ Les personnes autorisées à modifier les paramètres du projet peuvent choisir 
 puis **Save and share**. Les administrateurs du site gèrent **Organisation template**. Vérifiez la
 portée avant d’enregistrer ou de réinitialiser les dispositions.
 
-![Confirmation avant la réinitialisation des tableaux de bord](/images/software/northstar/img/users/project-overview-2.png)
+![Confirmation avant la réinitialisation des tableaux de bord](/images/software/northstar/fr/img/users/project-overview-2.png)
 
-![Tickets en retard affichés à partir du tableau de bord](/images/software/northstar/img/users/project-overview-3.png)
+![Tickets en retard affichés à partir du tableau de bord](/images/software/northstar/fr/img/users/project-overview-3.png)
 
 ## Pourquoi un graphique est-il vide?
 
