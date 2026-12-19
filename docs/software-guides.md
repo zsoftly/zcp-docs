@@ -28,6 +28,9 @@ audience is listed in `EXCLUDED_AUDIENCES` in the script:
 - `operators`: guides to run the software yourself. They stay out until ZSoftly makes the licence
   decision.
 
+French guides live in a `fr` folder under each guides root, with the English file names. See
+[Canadian French](#canadian-french).
+
 A link from a published guide to an excluded one keeps its text and loses the link. The sync maps
 the other source audiences onto the three audiences the site shows:
 
@@ -44,11 +47,12 @@ the script.
 
 - `src/content/docs/software/**`: one page per guide, an overview page per product, and the Software
   overview with one card per product.
-- `src/content/docs/fr/software/**`: NorthStar uses Canadian French guides from `docs/fr-CA/guides/`
-  in the product repository. Match the English file name, audience, help keys and update date. Other
-  products keep their English-only notices.
+- `src/content/docs/fr/software/**`: one Canadian French page per English page, from the guide's
+  French twin. NorthStar keeps its twins in `docs/fr-CA/guides/` in its repository; other products
+  use `fr/` under their guides folder. A twin must match the English guide's audience, help keys and
+  update date. A guide on the gaps list gets an "English only for now" marker instead.
 - `public/images/software/**`: images the guides and release notes reference.
-- `src/content/docs/changelog/<product>-vX-Y-Z.md` and its French marker: one page per release note.
+- `src/content/docs/changelog/<product>-vX-Y-Z.md` and its French page: one page per release note.
   See [Release Notes](#release-notes). The sync leaves other files in `changelog/` alone.
 - `astro.config.mjs`: only the lines between the `BEGIN GENERATED` and `END GENERATED` markers (the
   Software sidebar and its French labels). The script stops if formatting would change any other
@@ -73,6 +77,33 @@ While converting, the sync:
   Public names such as `docs.zcp.zsoftly.ca` are fine.
 - refuses the framework names Frappe, ERPNext and Desk as product wording. "Service desk" and "help
   desk" are fine. A page with a refused name stops the sync and fails the check.
+
+## Canadian French
+
+English and Canadian French are both required for every guide and release note (Ditah, 2026-12-17).
+The site's French locale is `fr-CA`, so French pages carry `lang="fr-CA"`, the language switch and
+`hreflang` links to their English pages.
+
+- **Source:** the French twin sits in `fr/` under the same guides root, with the same path and file
+  name, for example `docs/guides/fr/users/10-create-an-issue.md` next to
+  `docs/guides/users/10-create-an-issue.md`. Release notes use `docs/release-notes/fr/vX.Y.Z.md`.
+  Change both languages in the same pull request.
+- **Frontmatter:** the twin has its own `title` and `summary` in French, and the same `audience` as
+  the English guide.
+- **Headings:** French titles and headings keep the sentence case the author writes. Only English
+  gets Title Case.
+- **Links and images:** links between guides become `/fr/software/...` routes. A link to a guide
+  with no twin yet opens its French marker. Image paths are relative to the French file. A twin
+  reuses the English screenshots (`../../img/...`) or uses its own.
+- **Gaps:** [`scripts/software-guides-fr-gaps.json`](../scripts/software-guides-fr-gaps.json) lists
+  the English sources with no French twin when this rule started (ZCP-1929). An English guide
+  without a twin stops the sync unless it is on the list. Never add an entry. Remove an entry in the
+  pull request for its twin. The sync prints a warning for each translated entry.
+- **Errors:** the sync also stops on a French file with no English guide, and on any other language
+  folder such as `fr-CA/`.
+
+The sync writes the Software overview and the product overview pages in French itself, from the
+product list in the script.
 
 Product icons on the Software overview come from `zsoftly/zcp-media` and live in
 `public/icons/software/<product>.svg`. A product without an icon file gets a card without an icon.

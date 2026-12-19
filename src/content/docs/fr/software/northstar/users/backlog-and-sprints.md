@@ -12,7 +12,7 @@ lastUpdated: 2026-12-17
 
 ## Carnet de travail
 
-![Page du carnet de travail avec les tickets classés par rang, leur statut, leur type, leur priorité, leur responsable et leur projet.](/images/software/northstar/img/users/backlog-and-sprints-1.png)
+![Page du carnet de travail avec les tickets classés par rang, leur statut, leur type, leur priorité, leur responsable et leur projet.](/images/software/northstar/fr/img/users/backlog-and-sprints-1.png)
 
 **Backlog** présente le travail à commencer dans l’ordre établi par l’équipe.
 

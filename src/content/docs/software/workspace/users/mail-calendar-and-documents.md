@@ -3,14 +3,16 @@
 # Do not edit: change the source guide and run the sync. See docs/software-guides.md.
 title: 'Mail, Calendar and Documents'
 description:
-  'Mail and Calendar in Workspace, how they connect to ZSoftly Chat, and Drive, Docs, Sheets and
-  Slides.'
+  'Mail and Calendar in Workspace, how they connect to ZSoftly Chat, sharing a mail to Chat, and
+  Drive, Docs, Sheets and Slides, including who can view, comment or edit.'
 sidebar:
   order: 50
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-15
 ---
 
 ## Mail and Calendar
+
+![Mail with the folder list, the Inbox list and an open test mail. The Share to Chat button is in the mail's header.](/images/software/workspace/img/users/mail-calendar-and-documents-1.png)
 
 Mail and Calendar open once your ZSoftly mailbox is set up. Until then they say **Mail isn't set up
 yet** and **Calendar isn't set up yet**, and you keep using your current email. Drive, Docs, Sheets,
@@ -19,6 +21,41 @@ Slides and Meet work right away.
 Emails from Workspace, such as sharing notices and invitations, come from ZSoftly Mail, ZSoftly
 Drive, ZSoftly Calendar or ZSoftly Meet.
 
+## Manage Mail Folders
+
+Right-click a folder in Mail's folder list, or select its **…** button on hover or keyboard focus.
+With a folder focused, Shift+F10 or the context-menu key also opens its menu.
+
+- **Mark folder as read** marks the folder's unread messages as read.
+- **Create a subfolder** makes a folder inside the selected one. **Edit folder** opens its name and
+  settings. **Place under** moves it under another folder or back to **Top level**. Subfolders
+  appear beneath their parent. Folders inside a system folder show their path.
+- **Apply a filter** opens the existing **Automation** tab. Set sender addresses or subject words to
+  sort incoming messages into the folder. The tab shows how to enable folder automation when it is
+  off.
+- **Add to favourites** pins the folder at the top of your list. The pin is yours and stays after
+  you sign in again. **Remove from favourites** removes the pin and keeps the folder.
+- **Folder details** shows message and unread counts, conversations, subfolders and size. Size
+  includes messages directly in the folder. Mail shows **Unavailable** if the folder changes during
+  the count or the server cannot provide a complete size.
+- **Empty folder** removes the messages from the selected folder and keeps its subfolders. Messages
+  also filed in another folder stay there. Mail permanently deletes messages filed only in the
+  selected folder. The same rules apply when emptying Trash or Junk.
+- **Delete folder** removes the selected folder and its subfolders. Mail keeps messages filed
+  outside those folders and permanently deletes messages left without a folder. If you were reading
+  a deleted folder, Mail opens Inbox for that account.
+
+Both actions ask for confirmation. If an operation stops partway through, Mail reports what it
+removed. Refresh the folder list before retrying.
+
+Inbox, Sent, Drafts, Junk/Spam, Trash and Archive keep their names and locations and cannot be
+deleted. Their menus show the supported actions for each folder. Folder sharing requires mail-server
+ACL support. Shared group mailboxes remain available.
+
+To act on selected messages, keep using Mail's selection toolbar for moving, archiving, marking read
+and other bulk actions. The list filters and the folder's Automation rules keep their existing
+behavior.
+
 ## Calendar and ZSoftly Chat
 
 - A meeting scheduled from a Chat conversation goes on your Workspace calendar with a ZSoftly Meet
@@ -26,7 +63,75 @@ Drive, ZSoftly Calendar or ZSoftly Meet.
 - While a busy event runs, Chat shows you as **In a meeting**. When your mailbox has a vacation
   auto-reply, Chat shows **Out of office**. Chat sees only the status, never the event's details.
 
+## Create Events, Tasks and Time Blocks
+
+Select **Create** at the top right of Calendar, or the round button on your phone, and choose what
+to add.
+
+- **Event** opens the usual new event dialog.
+- **Task** opens the NorthStar **New task** dialog. Calendar does not show tasks yet.
+- **Out of office** marks you as away for whole days or for set hours. With **Decline new
+  invitations during this time** on, Calendar declines an invitation for a meeting inside that time,
+  and only the organizer gets your reply. Your optional message stays on the block, so only you see
+  it. Approved leave from the Hub already shows as Out of office, so you don't need to add it again.
+- **Focus time** blocks hours for focused work. Turn on **Decline new meetings during focus time**
+  to decline invitations inside it.
+- **Working location** sets Home, Office or another place for one day or for chosen weekdays. It
+  shows as a small label under the date in the Day and Week views. Only you see it.
+
+Other people see Out of office and Focus time as busy time. A meeting series is never declined for
+you. Answer it yourself.
+
+## Share a Calendar and Check Availability
+
+- Under **My Calendars**, open **Calendar options** for a calendar you own and select **Share
+  Calendar**. Choose a staff member and select **See event details** or **See only free/busy**. You
+  can revoke a share from the same dialog.
+- Open **Shared Calendars** to see calendars shared with you. Select someone's **Availability** or
+  **Out of office** calendar when you need it. Calendar keeps your selection in this browser.
+- Private events show as **Busy** to other people with access. Secret events stay hidden. Your
+  assigned holidays and approved leave appear in separate calendars.
+
+## Share a Mail to ZSoftly Chat
+
+**Share to Chat…** posts one of your mails to a Chat channel or a direct message, as you. The
+conversation gets one message with your note and a card for the mail.
+
+![The Share to Chat dialog with the To search and its list of channels and direct messages, the optional Note, the preview under What the conversation will see, and Send.](/images/software/workspace/img/users/mail-calendar-and-documents-2.png)
+
+1. Open the mail in Mail, or preview it in the Inbox or in the side pane.
+2. Select **Share to Chat…** in the mail's header or in the Inbox action bar. While a mail is open
+   or previewed, the command menu (Ctrl+K) has it too.
+3. Under **To**, search for a channel or a person and pick one. The list holds the channels you are
+   a member of and your direct messages.
+4. Add a note if you want one, up to 1,000 characters.
+5. Check the card under **What the conversation will see**, then select **Send** or press
+   Ctrl+Enter.
+
+The card shows the subject, the sender, the date, a short extract and **Open in Workspace**. The
+extract leaves out quoted replies, signatures and images. The mail's full text, its recipients and
+its attachments stay in your Mail.
+
+- For you, **Open in Workspace** opens the thread in Mail, also after you archive the mail. Other
+  people see **This mail is not yours**.
+- The mail's details list where you shared it and when.
+- Sharing needs your Hub account connected. See
+  [Connect your Hub account](/software/workspace/users/connect-your-hub-account/).
+
 ## Drive, Docs, Sheets and Slides
+
+### Share to View, Comment or Edit
+
+When you share a document, a folder or a sheet, choose what the person can do:
+
+- **Can view**: read it. They see comments but cannot add any.
+- **Can comment**: read it and add comments, reply to comments and resolve them. They cannot change
+  the content.
+- **Can edit**: change it.
+
+**Can comment** is offered for Docs, Sheets and folders. Slides has no comments, so you share slides
+to view or edit. Someone who can comment opens the document or sheet read-only, with the comment
+tools available. In Sheets, the bar at the top shows **Can comment**.
 
 - **Docs** has **Undo** and **Redo** in its toolbar. In a shared document, undo takes back only your
   own changes.

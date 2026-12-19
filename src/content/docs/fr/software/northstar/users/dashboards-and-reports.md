@@ -12,7 +12,7 @@ lastUpdated: 2026-12-17
 
 ## Tableau de bord
 
-![Tableau de bord avec les projets en cours, les tâches terminées, le temps consigné, un graphique et la répartition du travail.](/images/software/northstar/img/users/dashboards-and-reports-1.png)
+![Tableau de bord avec les projets en cours, les tâches terminées, le temps consigné, un graphique et la répartition du travail.](/images/software/northstar/fr/img/users/dashboards-and-reports-1.png)
 
 **Dashboard** présente les projets actifs (**Running projects**), les tâches terminées (**Tasks
 done**), celles en cours (**In progress**) et les heures consignées cette semaine (**Time tracked
@@ -24,7 +24,7 @@ graphique pour voir les tickets correspondants.
 
 ## Tableau de bord personnel
 
-![Éditeur permettant d’ajouter, de redimensionner et de déplacer les widgets.](/images/software/northstar/img/users/dashboards-and-reports-2.png)
+![Éditeur permettant d’ajouter, de redimensionner et de déplacer les widgets.](/images/software/northstar/fr/img/users/dashboards-and-reports-2.png)
 
 Sélectionnez **Customise** pour ouvrir votre tableau de bord personnel. Vous seul y avez accès.
 
@@ -43,7 +43,7 @@ tous les tableaux. Des graphiques les répartissent par statut, type, responsabl
 
 ## Rapports
 
-![Graphique du travail restant et totaux quotidiens du sprint.](/images/software/northstar/img/users/dashboards-and-reports-3.png)
+![Graphique du travail restant et totaux quotidiens du sprint.](/images/software/northstar/fr/img/users/dashboards-and-reports-3.png)
 
 Dans **Reports**, choisissez **Sprint Burndown** pour le travail restant, **Sprint Burnup** pour le
 travail accompli, **Sprint Report** pour le bilan du sprint ou **Workload by Assignee** pour la

@@ -12,7 +12,7 @@ lastUpdated: 2026-12-07
 
 ## Créer un ticket
 
-![Fenêtre de création d’une tâche avec les champs du projet, les dates, la description et l’option de répétition.](/images/software/northstar/img/users/create-an-issue-1.png)
+![Fenêtre de création d’une tâche avec les champs du projet, les dates, la description et l’option de répétition.](/images/software/northstar/fr/img/users/create-an-issue-1.png)
 
 1. Sélectionnez **New task** dans la barre latérale ou appuyez sur **C**.
 2. Saisissez un titre dans **Title** et choisissez un projet dans **Project**. Ces deux champs sont

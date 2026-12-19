@@ -30,6 +30,8 @@ Then add or remove modules one at a time.
 - **Service Requests:** tickets, queues and the workspace. Most other modules build on it.
 - **Service Catalogue:** the help center and its request types. Needs Service Requests.
 - **SLA Warnings and Breaches:** response-time alerts. Needs Service Catalogue.
+- **Conversation Intake:** sorts new conversations by channel, category and customer type. Needs
+  Service Requests. See [Conversation intake](/software/northstar-itsm/admins/conversation-intake/).
 - **Service workflows:** rules for which status changes are allowed, and which need approval.
 - **Incidents**, **Problems** (needs Incidents and Knowledge), **Changes**.
 - **Incident Rooms:** a chat room per incident. Needs Incidents and ZSoftly Chat.

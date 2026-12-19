@@ -3,8 +3,8 @@
 # Do not edit: run the sync. See docs/software-guides.md.
 title: 'Mail, Calendar and Documents'
 description:
-  'Mail and Calendar in Workspace, how they connect to ZSoftly Chat, and Drive, Docs, Sheets and
-  Slides.'
+  'Mail and Calendar in Workspace, how they connect to ZSoftly Chat, sharing a mail to Chat, and
+  Drive, Docs, Sheets and Slides, including who can view, comment or edit.'
 pagefind: false
 sidebar:
   order: 50

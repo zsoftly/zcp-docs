@@ -34,7 +34,7 @@ vérifie les modèles une fois par jour.
 
 ## Gérer les modèles
 
-![Page des tâches récurrentes avec la fréquence, le tableau, la prochaine date de création et les commandes de trois modèles.](/images/software/northstar/img/users/recurring-tasks-1.png)
+![Page des tâches récurrentes avec la fréquence, le tableau, la prochaine date de création et les commandes de trois modèles.](/images/software/northstar/fr/img/users/recurring-tasks-1.png)
 
 En haut à droite, basculez entre **Grid** et **List**. Chaque modèle indique sa fréquence, son
 tableau et la date de création de la prochaine tâche. Ouvrez-le pour le modifier ou consulter les

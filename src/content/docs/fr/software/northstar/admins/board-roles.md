@@ -18,7 +18,7 @@ différents selon le tableau. NorthStar propose trois rôles de départ, **Board
 
 ## Droits d’accès
 
-![Page Board roles avec les valeurs par défaut de l’organisation et une colonne de droits par rôle.](/images/software/northstar/img/admin/board-roles-1.png)
+![Page Board roles avec les valeurs par défaut de l’organisation et une colonne de droits par rôle.](/images/software/northstar/fr/img/admin/board-roles-1.png)
 
 | Droit                                                       | Opération permise                                                                                                     |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |

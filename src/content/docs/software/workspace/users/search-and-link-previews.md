@@ -5,17 +5,20 @@ title: 'Search and Link Previews'
 description: 'Search every app at once, and preview links without leaving what you are doing.'
 sidebar:
   order: 30
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Search
 
+![Search workspace results for one word, with the app filters, one Chat result and See all.](/images/software/workspace/img/users/search-and-link-previews-1.png)
+
 Type in **Search workspace** at the top. Results appear as you type. **See all** opens the full
 search page.
 
-- Filter by app: **All**, Chat, NorthStar, Drive, Docs, Sheets, Slides, Mail or Calendar.
-- Use the arrow keys to move and **Enter** to open. **Ctrl+Enter** (⌘+Enter) or **Open to the side**
-  opens a result in the side pane.
+- Filter by app: **All**, Chat, NorthStar, Drive, Docs, Sheets, Slides, Mail or Calendar. An app you
+  do not have access to is not listed.
+- Use the arrow keys to move and **Enter** to open. **Shift+Enter**, **Ctrl+Enter** (⌘+Enter) or
+  **Open to the side** opens a result in the side pane.
 
 What is searched:
 
@@ -27,6 +30,30 @@ What is searched:
 
 Chat and NorthStar are searched once you
 [connect your Hub account](/software/workspace/users/connect-your-hub-account/).
+
+## Search Operators
+
+Add operators to narrow a search, in the search box or in the command menu (**Ctrl+K**, ⌘K). Each
+one becomes a chip in the box: click its **×**, or press **Backspace** in an empty box, to take it
+off.
+
+| Operator         | Finds                                                                   | Example                               |
+| ---------------- | ----------------------------------------------------------------------- | ------------------------------------- |
+| `from:`          | items from a person: the start of their name or email                   | `from:ditah`, `from:"Ditah Kumbong"`  |
+| `in:`            | one app: chat, northstar, drive, docs, sheets, slides, mail or calendar | `in:mail`                             |
+| `type:`          | one kind: message, task, doc, sheet, slide, file, folder, mail or event | `type:task`                           |
+| `after:`         | on or after a day                                                       | `after:2026-11-01`, `after:yesterday` |
+| `before:`        | before a day                                                            | `before:today`                        |
+| `has:attachment` | items with an attachment                                                | `has:attachment budget`               |
+
+- Typing `in:`, `type:` or `has:` lists the values: use the arrow keys and **Enter** or **Tab**.
+- Dates are `YYYY-MM-DD`, `today` or `yesterday`, in your own time zone.
+- Use quotes for a name with spaces. Several operators all apply: `from:ana in:mail has:attachment`
+  finds Ana's mail with attachments.
+- Operators alone also search: `from:ana` lists what Ana sent, created or owns.
+- An app that cannot check an operator is not searched, and the results say so. For example, Drive,
+  Docs, Sheets, Slides and Calendar cannot tell whether an item has an attachment.
+- Anything that is not an operator, such as `label:urgent`, is searched as words.
 
 ## Link Previews
 

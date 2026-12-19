@@ -11,7 +11,7 @@ lastUpdated: 2026-12-17
 
 ## Projets et tableaux
 
-![Page des projets avec quatre fiches indiquant la clé, le nombre de tâches, le statut et les membres.](/images/software/northstar/img/users/projects-and-boards-1.png)
+![Page des projets avec quatre fiches indiquant la clé, le nombre de tâches, le statut et les membres.](/images/software/northstar/fr/img/users/projects-and-boards-1.png)
 
 **All projects** affiche les projets auxquels vous avez accès sous forme de fiches ou de liste.
 Sélectionnez un projet pour ouvrir sa vue par défaut, généralement **Overview**. La barre de

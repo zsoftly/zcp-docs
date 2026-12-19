@@ -12,7 +12,7 @@ lastUpdated: 2026-12-07
 
 ## Lire le journal
 
-![Journal d’audit avec les dernières entrées et les colonnes de l’utilisateur, de l’action, de la catégorie, de la référence, des détails et de l’heure.](/images/software/northstar/img/admin/audit-log-1.png)
+![Journal d’audit avec les dernières entrées et les colonnes de l’utilisateur, de l’action, de la catégorie, de la référence, des détails et de l’heure.](/images/software/northstar/fr/img/admin/audit-log-1.png)
 
 **Audit log** présente les activités de NorthStar, de la plus récente à la plus ancienne. Chaque
 entrée indique la date et l’heure (**Time**), l’utilisateur (**User**) ou **System** pour une

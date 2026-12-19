@@ -18,7 +18,7 @@ vous aident à suivre les progrès.
 
 ## Barre latérale
 
-![Page d’accueil de NorthStar avec la barre latérale à gauche et le nombre de tâches ouvertes, en retard et en cours à droite.](/images/software/northstar/img/users/overview-1.png)
+![Page d’accueil de NorthStar avec la barre latérale à gauche et le nombre de tâches ouvertes, en retard et en cours à droite.](/images/software/northstar/fr/img/users/overview-1.png)
 
 En haut de la barre latérale, vous trouverez **Home** (accueil), **Dashboard** (tableau de bord) et
 **My Work** (mon travail). Les autres pages se trouvent dans les sections suivantes.

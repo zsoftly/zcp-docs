@@ -5,7 +5,7 @@ title: 'Raise a Request'
 description: 'Find the right request type in the help center, fill in the form and submit it.'
 sidebar:
   order: 10
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-14
 ---
 
 ## Find the Request Type
@@ -26,7 +26,15 @@ posted there.
 2. **Description**: the details. Say what you tried, what you expected and what happened instead.
 3. Fill in any extra fields the request type asks for. Fields marked with * are required.
 4. While you type, **Suggested articles** sometimes appear. Open one if it looks like your problem.
-5. Select **Submit request**. Select **Cancel** to leave without sending anything.
+5. Paste a screenshot into the form, drop files onto **Attachments**, or choose files with **Add
+   attachments**. Preview images and remove files before submitting.
+6. Select **Submit request** to send the request and see upload progress. Select **Cancel** to leave
+   without sending the request.
+
+Add up to 20 PNG, JPEG, GIF, WebP, or PDF files, with a 10 MiB total limit. Your site's upload limit
+may be lower.
+
+You and the assigned support agents can open attachments from the request.
 
 After you submit, the request opens for you to follow. If your connection drops while you submit,
 submit again: the help center does not create the request twice.

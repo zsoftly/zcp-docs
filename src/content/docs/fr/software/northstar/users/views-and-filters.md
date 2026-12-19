@@ -12,7 +12,7 @@ lastUpdated: 2026-12-17
 
 ## Modes d’affichage
 
-![Vue en lignes avec ses onglets, ses filtres, ses modes d’affichage et les tickets regroupés par statut.](/images/software/northstar/img/users/views-and-filters-1.png)
+![Vue en lignes avec ses onglets, ses filtres, ses modes d’affichage et les tickets regroupés par statut.](/images/software/northstar/fr/img/users/views-and-filters-1.png)
 
 Utilisez les boutons de mise en page pour changer de mode.
 
