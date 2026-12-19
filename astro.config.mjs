@@ -1158,6 +1158,11 @@ export default defineConfig({
                       slug: 'software/workspace/users/move-from-zoho',
                     },
                     { label: 'Your Settings', slug: 'software/workspace/users/settings' },
+                    {
+                      label: 'Calendar Sharing',
+                      slug: 'software/workspace/users/calendar-sharing',
+                      translations: { 'fr-CA': 'Partage de calendrier' },
+                    },
                   ],
                 },
                 {
@@ -1172,6 +1177,11 @@ export default defineConfig({
                     {
                       label: 'Settings and Policies',
                       slug: 'software/workspace/admins/settings-and-policies',
+                    },
+                    {
+                      label: 'Calendar Sharing',
+                      slug: 'software/workspace/admins/calendar-sharing',
+                      translations: { 'fr-CA': 'Partage de calendrier' },
                     },
                   ],
                 },

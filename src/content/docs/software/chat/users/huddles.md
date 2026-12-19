@@ -42,6 +42,9 @@ A huddle holds 50 people. When it is full, the button says **Full** and you see 
 Change the window with **Expand huddle to full screen**, **Minimize huddle to a bar** or **Hide
 huddle**. **Show huddle** brings it back.
 
+In full screen, two people appear side by side in landscape and one above the other in portrait. In
+larger calls, scroll through the tiles while the call controls stay in reach.
+
 ## Layout
 
 - Click or double-click a person's tile, or use **Spotlight**, to show one person large. **Back to
