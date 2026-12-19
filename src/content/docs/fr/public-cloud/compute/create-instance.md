@@ -53,6 +53,16 @@ Consultez les catalogues complets : [images de SE](https://zsoftly.ca/marketplac
 
 ![Choix du type d'allocation CPU](../../../../../assets/compute/create-instance-choose-the-type-of-cpu-allocation.webp)
 
+## Choisir un disque racine
+
+À l'étape **OS Disk Offering**, choisissez d'abord le niveau qui convient à votre charge de travail,
+par exemple `b2.g1` (NVMe répliqué partagé) pour un usage général ou `b2.g2` (SSD répliqué partagé)
+pour un disque économique. Entrez ensuite la taille. Les plans couvrent seulement le CPU et la
+mémoire. Le disque racine est donc facturé séparément, au Go. Le minimum correspond à la taille de
+l'image du système. Vous pouvez agrandir le disque racine en tout temps, mais pas le réduire.
+Consultez [Types d'instances](/fr/public-cloud/compute/instance-types#disque-racine) pour les tarifs
+au Go.
+
 ## Choisir un plan
 
 - **General Compute (GC)** : charges de travail équilibrées avec un mélange de CPU, mémoire,
@@ -64,9 +74,10 @@ Consultez les catalogues complets : [images de SE](https://zsoftly.ca/marketplac
   comme les bases de données en mémoire, le traitement de mégadonnées et les systèmes de cache en
   temps réel.
 
-Consultez [Types d'instances](/fr/public-cloud/compute/instance-types) pour les familles et niveaux
-de stockage, ainsi que la [page de tarification](https://zsoftly.ca/pricing) pour les
-caractéristiques et prix par taille.
+Les plans personnalisés ne sont plus offerts. Choisissez une taille fixe. Consultez
+[Types d'instances](/fr/public-cloud/compute/instance-types) pour les familles et niveaux de
+stockage, et la [page de tarification](https://zsoftly.ca/pricing) pour les caractéristiques et prix
+par taille.
 
 ![Choix d'un plan](../../../../../assets/compute/create-instance-choose-a-plan.webp)
 
@@ -116,7 +127,9 @@ Fournissez un **Server Name** unique et un **Server Hostname** valide.
 ## Vérifier et déployer
 
 - Choisissez le **cycle de facturation** souhaité : horaire, mensuel ou annuel.
-- Vérifiez tous les détails de configuration, puis cliquez sur **Review & Deploy**.
+- Vérifiez tous les détails de configuration. Le sommaire de vérification présente le calcul, le
+  réseau, l'IP publique et le disque racine (stockage par blocs) sur des lignes distinctes.
+- Cliquez sur **Review & Deploy**.
 
 ## Se connecter à votre instance
 

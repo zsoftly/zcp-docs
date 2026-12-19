@@ -5,7 +5,7 @@ title: 'Work Types'
 description: 'Choose the kinds of work every board tracks and how they nest.'
 sidebar:
   order: 30
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Levels
@@ -18,9 +18,23 @@ NorthStar comes with **Initiative** (turned off), **Epic**, **Story**, **Task**,
 
 ## Change the List
 
+![The Work types page: Initiative, Epic, Story, Task, Bug and Sub-task, each with its level, icon and colour.](/images/software/northstar/img/admin/work-types-1.png)
+
 Only NorthStar admins are allowed to change work types. For each type set its **Name**, **Level**,
 **Icon**, **Colour**, **Order**, whether it is **In use**, and which is the **Default**. Select
 **Add type**, then **Save work types**.
 
 - Renaming a type keeps its issues: they carry the new name.
 - You remove a type only when no issue uses it.
+
+## Frequently Asked Questions
+
+### Why Is the Default Option Disabled?
+
+Select **In use** for the type. Choosing **Default** replaces the previous default at that level
+only.
+
+### How Do I Retire a Type Without Deleting Existing Issues?
+
+Clear **In use** and choose another default for that level if needed. Select **Save work types**,
+then check [Project settings](/software/northstar/admins/project-settings/) for the affected boards.

@@ -27,6 +27,10 @@ jobs:
     name: CI
     uses: ./.github/workflows/00-ci.yml
     secrets: inherit
+    # The Core docs pin check reads a private package.
+    permissions:
+      contents: read
+      packages: read
 
   # The image is the checked CI build with the prd site URL. GitOps promotes the
   # same digest from dev to stg and prd (zs-website #202). It does not wait for
@@ -49,6 +53,12 @@ jobs:
         with:
           name: zcp-docs-release
           path: ${{ runner.temp }}/site-artifact
+
+      # Core's docs-only image is read with this job's token (ZCP-1804).
+      - name: '01a: Add the Core docs under /docs'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/add-core-docs.sh "$RUNNER_TEMP/site-artifact/zcp-docs-release.tar.gz"
 
       - name: '02: Build and push the image'
         uses: ./.github/actions/push-image

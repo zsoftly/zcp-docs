@@ -104,21 +104,23 @@ zcp template list --region yow-1 | grep -i openclaw
 Note the **SLUG** (for example `zmi-openclaw-202668-ubuntu2404-100`). The template slug differs by
 region, so always take it from your own `template list`.
 
-You also need a **project**, a **plan**, a **network plan**, and a **storage category**. List them
-the same way:
+You also need a **project**, a **plan**, a **root storage plan**, a **network plan**, and a
+**storage category**. List them the same way:
 
 ```bash
 zcp project list                  # note the SLUG, e.g. default-9 (not just "default")
-zcp plan vm --region yow-1        # CPU/memory/price, e.g. ci1l
+zcp plan vm --region yow-1        # CPU/memory/price, e.g. ci1cl
 zcp plan network --region yow-1   # e.g. pnet-yow
-zcp plan storage --region yow-1   # use a value from the STORAGE CATEGORY column, e.g. nvme
+zcp plan storage --region yow-1   # SLUG = root storage plan, e.g. b1g1; STORAGE CATEGORY, e.g. nvme
 ```
 
 :::note
 
 The project slug is **not** the word `default`. A new account's first project has a slug like
 `default-9`. The storage category is region-specific (`nvme` in `yow-1`, while other regions may
-expose `pro-nvme` or `premium-ssd`). Check the `list` output for your region.
+expose `pro-nvme` or `premium-ssd`). Check the `list` output for your region. Plans cover CPU and
+memory only. You set the root disk with `--blockstorage-plan` (the root storage plan) and
+`--root-disk-size` (in GB, at least the template's size).
 
 :::
 
@@ -161,7 +163,9 @@ zcp instance create \
   --project default-9 \
   --region yow-1 \
   --template zmi-openclaw-202668-ubuntu2404-100 \
-  --plan ci1l \
+  --plan ci1cl \
+  --blockstorage-plan b1g1 \
+  --root-disk-size 40 \
   --billing-cycle hourly \
   --network-type Isolated \
   --network-plan pnet-yow \
@@ -297,7 +301,8 @@ zcp ssh-key import --name my-key --key-file ~/.ssh/id_ed25519.pub \
 # 4. Deploy OpenClaw (pre-installed Marketplace image)
 zcp instance create \
   --name openclaw --project default-9 --region yow-1 \
-  --template zmi-openclaw-202668-ubuntu2404-100 --plan ci1l --billing-cycle hourly \
+  --template zmi-openclaw-202668-ubuntu2404-100 --plan ci1cl \
+  --blockstorage-plan b1g1 --root-disk-size 40 --billing-cycle hourly \
   --network-type Isolated --network-plan pnet-yow \
   --storage-category nvme --ssh-key my-key --wait
 

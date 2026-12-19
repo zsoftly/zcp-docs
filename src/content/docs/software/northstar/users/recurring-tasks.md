@@ -5,7 +5,7 @@ title: 'Recurring Tasks'
 description: 'Create routine work once and let NorthStar make a new task on a schedule.'
 sidebar:
   order: 90
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## What a Recurring Task Is
@@ -31,6 +31,8 @@ once a day.
 8. Select **Create recurring task**.
 
 ## Manage Templates
+
+![The Recurring Tasks page with three templates, each with its schedule, board, next ticket date and the Create now, Pause and Delete buttons.](/images/software/northstar/img/users/recurring-tasks-1.png)
 
 Switch between **Grid** and **List** at the top right. For each template you see how often it runs,
 its board and when the next task is created. Open a template to edit it and to see the tasks it

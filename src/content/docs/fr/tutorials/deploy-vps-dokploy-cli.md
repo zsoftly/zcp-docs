@@ -109,8 +109,8 @@ export ZCP_PROJECT=default-9   # voir : zcp project list (c'est « default-9 »,
 ## Étape 3 : Explorer
 
 Avant de créer quoi que ce soit, listez ce qui est disponible pour votre compte. Il vous faut un
-slug de **région**, un slug de **projet**, un **plan**, un **modèle** (image système) et une
-**catégorie de stockage**.
+slug de **région**, un slug de **projet**, un **plan de calcul**, un **plan de stockage racine**, un
+**modèle** (image système) et une **catégorie de stockage**.
 
 ```bash
 # Régions où déployer (colonne SLUG, p. ex. yow-1)
@@ -125,15 +125,17 @@ zcp plan vm --region yow-1
 # Modèles système de votre région (colonne SLUG, p. ex. ubuntu-2404-lts)
 zcp template list --region yow-1
 
-# Catégories de stockage (une valeur de la colonne STORAGE CATEGORY, p. ex. nvme)
+# Plans de stockage racine : colonne SLUG pour --blockstorage-plan (p. ex. b1g1)
+# et colonne STORAGE CATEGORY pour --storage-category (p. ex. nvme)
 zcp plan storage --region yow-1
 ```
 
 :::note
 
 Les plans sont propres à une région, donc `zcp plan` exige une région (`--region` ou `ZCP_REGION`).
-Un plan d'une autre région ne se déploiera pas. YOW offre les plans Intel `ci1*`; YUL offre
-maintenant les plans Intel `ci2*` et `cim2*`, en plus de sa famille AMD `ca2*`.
+Un plan d'une autre région ne se déploiera pas. Les plans couvrent seulement le CPU et la mémoire.
+Vous choisissez le disque racine avec `--blockstorage-plan` et `--root-disk-size`. Consultez
+[Noms des plans](/fr/public-cloud/compute/plan-names).
 
 :::
 
@@ -142,18 +144,20 @@ différentes.** Le slug de projet, les modèles disponibles et les catégories d
 varient selon le compte et la région ; utilisez donc les valeurs qu'affichent vos propres commandes
 `list`.
 
-| Valeur                | Exemple           | Comment la trouver               |
-| --------------------- | ----------------- | -------------------------------- |
-| Région                | `yow-1`           | `zcp region list`                |
-| Projet                | `default-9`       | `zcp project list`               |
-| Plan                  | `ci1l`            | `zcp plan vm --region <r>`       |
-| Modèle                | `ubuntu-2404-lts` | `zcp template list --region <r>` |
-| Catégorie de stockage | `nvme`            | `zcp plan storage --region <r>`  |
+| Valeur                  | Exemple           | Comment la trouver               |
+| ----------------------- | ----------------- | -------------------------------- |
+| Région                  | `yow-1`           | `zcp region list`                |
+| Projet                  | `default-9`       | `zcp project list`               |
+| Plan                    | `ci1cl`           | `zcp plan vm --region <r>`       |
+| Plan de stockage racine | `b1g1`            | `zcp plan storage --region <r>`  |
+| Modèle                  | `ubuntu-2404-lts` | `zcp template list --region <r>` |
+| Catégorie de stockage   | `nvme`            | `zcp plan storage --region <r>`  |
 
 :::caution
 
-`ci1l` est un exemple. Lancez `zcp plan vm` et choisissez un plan avec au moins **2 Go de mémoire**
-et **30 Go de stockage**, sinon l'installation de Dokploy échouera.
+`ci1cl` est un exemple (4 vCPU, 8 Go). Lancez `zcp plan vm` et choisissez un plan avec au moins **2
+Go de mémoire**. Réglez `--root-disk-size` à au moins **30** (Go), sinon l'installation de Dokploy
+échouera.
 
 :::
 
@@ -252,7 +256,9 @@ zcp instance create \
   --project default-9 \
   --region yow-1 \
   --template ubuntu-2404-lts \
-  --plan ci1l \
+  --plan ci1cl \
+  --blockstorage-plan b1g1 \
+  --root-disk-size 40 \
   --billing-cycle hourly \
   --network-type Isolated \
   --network-plan pnet-yow \
@@ -406,7 +412,8 @@ zcp ssh-key import --name my-key --key-file ~/.ssh/id_ed25519.pub \
 # 3. Créer le VPS (provisionne son propre réseau + IP source-NAT)
 zcp instance create \
   --name dokploy --project default-9 --region yow-1 \
-  --template ubuntu-2404-lts --plan ci1l --billing-cycle hourly \
+  --template ubuntu-2404-lts --plan ci1cl --blockstorage-plan b1g1 \
+  --root-disk-size 40 --billing-cycle hourly \
   --network-type Isolated --network-plan pnet-yow \
   --storage-category nvme --ssh-key my-key --wait
 

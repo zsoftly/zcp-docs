@@ -5,10 +5,12 @@ title: 'Create an Issue'
 description: 'Create a task, bug, story or other issue, and understand issue keys and types.'
 sidebar:
   order: 10
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Create One
+
+![The New task dialog with Title, Project, Type, Status, Priority, Assignee, Sprint, Start date, Due date, Description and the Repeat this task tick box.](/images/software/northstar/img/users/create-an-issue-1.png)
 
 1. Select **New task** in the sidebar, or press **C**.
 2. Enter a **Title** and choose a **Project**. Both are required. You choose only boards where you
@@ -21,6 +23,10 @@ A message confirms the new issue's key, with **Open** to go to it.
 
 New issues start in the board's first ready column and at **Medium** priority, unless you choose
 otherwise.
+
+To start an issue from a link, add `?new=1` to a NorthStar address, for example `/northstar?new=1`.
+**New task** opens, on the board in the address when there is one, if you are allowed to create
+tasks there.
 
 :::note
 

@@ -40,8 +40,8 @@ The Cluster Overview page provides a summary and management options for your Kub
 
 ## Upgrade Your Cluster
 
-Use **Upgrade Kubernetes Version** in the portal. Upgrade one minor version at a time, such as 1.34
-to 1.35, then 1.35 to 1.36. You can also apply a patch upgrade within the same minor line.
+Use **Upgrade Kubernetes Version** in the portal. Upgrade one minor version at a time. Patch
+upgrades within the same minor line are also available.
 
 Before each upgrade:
 

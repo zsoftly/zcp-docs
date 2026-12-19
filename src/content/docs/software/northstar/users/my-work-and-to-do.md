@@ -5,10 +5,12 @@ title: 'My Work and To Do'
 description: 'See everything assigned to you, and tick off your tasks by due date.'
 sidebar:
   order: 100
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## My Work
+
+![My Work: tabs for Open, In review, Overdue and Done above the list of your tasks.](/images/software/northstar/img/users/my-work-and-to-do-1.png)
 
 **My Work** lists every task assigned to you, the most recently changed first.
 

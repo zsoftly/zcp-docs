@@ -13,8 +13,8 @@ in your cluster.
 
 ### Download kubectl
 
-ZSoftly Cloud Platform supports Kubernetes **1.34**, **1.35**, **1.36**, and **1.37**. New clusters
-default to **1.36.4**.
+The console lists the available Kubernetes versions when you create a cluster. Your cluster's
+version is in the **Cluster Information** panel on the **Cluster Overview** page.
 
 Install the latest stable `kubectl` release, and keep the client within one minor version of your
 cluster. See the [version skew policy](https://kubernetes.io/releases/version-skew-policy/) for

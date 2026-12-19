@@ -5,13 +5,28 @@ title: 'Audit Log'
 description: 'See a dated record of what people and automation changed in NorthStar.'
 sidebar:
   order: 60
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Read the Log
+
+![The Audit log: the latest entries with user, action, kind, reference, detail and time.](/images/software/northstar/img/admin/audit-log-1.png)
 
 **Audit log** is a dated record of activity across NorthStar, newest first. Each entry shows the
 **Time**, the **User** (or **System** for automation), the **Action**, the **Kind** of record, its
 **Reference** and the **Detail**.
 
 Pick a **Project** to see only its entries.
+
+## Frequently Asked Questions
+
+### Why Can’t I Find a Recent Change?
+
+Select **All projects** to clear a project filter. If there is a lot of activity, select the
+specific project to narrow the latest 200 entries. Check **Reference** against the issue key.
+
+### How Do I Investigate an Automated Change?
+
+Compare **Time** and **Reference** with the event in
+[GitHub sync](/software/northstar/admins/github-sync/). The sync log also explains skipped events
+that left the issue unchanged.

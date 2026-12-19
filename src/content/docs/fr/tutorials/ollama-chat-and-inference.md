@@ -42,8 +42,9 @@ Les valeurs du catalogue de référence étaient :
 ```text
 region: yul-1
 project: default-9
-VM plan display name: ci2.4xl
-VM plan CLI slug: ci24xl
+VM plan display name: ci2c.4xl
+VM plan CLI slug: ci2c4xl
+root disk tier: b2.g1 (CLI slug b2g1), 320 GB
 network plan: pnet-yul
 storage category: pro-nvme
 Ollama template: zmi-ollama-0.31.2-ubuntu2404-1.0.0
@@ -60,24 +61,34 @@ zcp plan storage --region yul-1
 zcp template list --region yul-1 | grep -i ollama
 ```
 
-Le plan de référence `ci2.4xl` fournit 16 vCPU, 64 Go de RAM et un disque racine de 320 Go. Un
-modèle 70B en Q4 utilise environ 42 Go. La mémoire restante est limitée après le démarrage du
-service, du contexte et du système.
+Le plan de référence initial, `ci2.4xl`, regroupait 16 vCPU, 64 Go de RAM et un disque racine de 320
+Go. Les plans couvrent désormais seulement le calcul. Utilisez `ci2c.4xl` (slug CLI `ci2c4xl`) pour
+le même CPU et la même mémoire. Choisissez un disque racine d’au moins 320 Go sur `b2.g1` à l’étape
+**OS Disk Offering**. Un modèle 70B en Q4 utilise environ 42 Go. La mémoire restante est limitée
+après le démarrage du service, du contexte et du système.
 
 ## Coût de référence dans YUL-1
 
-Le catalogue actuel affiche les montants suivants en dollars canadiens :
+Le catalogue, vérifié le 11 octobre 2026, affiche les prix de référence suivants en dollars
+canadiens. Le disque racine de 320 Go sur `b2.g1` (NVMe répliqué partagé) coûte 0,14 $ CA le Go par
+mois, soit 44,80 $ CA par mois.
 
-| Ressource               |   À l’heure |          Au mois |
-| ----------------------- | ----------: | ---------------: |
-| VM `ci2.4xl`            |   0,80 $ CA |         576 $ CA |
-| Réseau isolé `pnet-yul` | 0,0041 $ CA |           3 $ CA |
-| Une adresse IPv4 YUL    | 0,0041 $ CA |           3 $ CA |
-| Sous-total de référence | 0,8082 $ CA | Environ 582 $ CA |
+| Ressource                     |   À l’heure |          Au mois |
+| ----------------------------- | ----------: | ---------------: |
+| VM `ci2c.4xl` (calcul)        |  0,738 $ CA |      531,20 $ CA |
+| Disque racine 320 Go, `b2.g1` | 0,0622 $ CA |       44,80 $ CA |
+| VM et disque racine           |   0,80 $ CA |         576 $ CA |
+| Réseau isolé `pnet-yul`       | 0,0041 $ CA |           3 $ CA |
+| Une adresse IPv4 YUL          | 0,0041 $ CA |           3 $ CA |
+| Sous-total de référence       | 0,8082 $ CA | Environ 582 $ CA |
 
 Cette estimation concerne une VM, un réseau isolé et une adresse IPv4 publique dans YUL-1. Elle
-exclut les taxes, les volumes bloc optionnels, les instantanés, les sauvegardes et les remises. Le
-disque racine de 320 Go est inclus dans le plan VM. Consultez le catalogue avant tout test payant :
+exclut les taxes, les volumes de stockage par blocs optionnels, les instantanés, les sauvegardes et
+les remises. Avec un plan de calcul seulement, le disque racine est une ligne distincte, au Go.
+Consultez [Types d’instances](/fr/public-cloud/compute/instance-types#disque-racine). Le total
+correspond à l’ancien prix groupé.
+
+Consultez le catalogue avant tout test payant, car les prix et la disponibilité changent :
 
 ```bash
 zcp plan vm --region yul-1 --project default-9
@@ -109,7 +120,9 @@ zcp instance create \
   --project default-9 \
   --region yul-1 \
   --template <ollama-template> \
-  --plan ci24xl \
+  --plan ci2c4xl \
+  --blockstorage-plan b2g1 \
+  --root-disk-size 320 \
   --billing-cycle hourly \
   --network-plan pnet-yul \
   --storage-category pro-nvme \

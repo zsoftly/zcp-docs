@@ -5,10 +5,12 @@ title: 'Views and Filters'
 description: 'Show a board as a table, a board or a roadmap, filter it, and save the view.'
 sidebar:
   order: 30
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-17
 ---
 
 ## Layouts
+
+![A board in the Table layout: the view tabs, the filter box, the Table, Board and Roadmap switch, and issues grouped by status.](/images/software/northstar/img/users/views-and-filters-1.png)
 
 NorthStar shows every board three ways. Switch with the layout buttons:
 
@@ -17,7 +19,8 @@ NorthStar shows every board three ways. Switch with the layout buttons:
 - **Roadmap:** bars on a timeline. See
   [Roadmap and epics](/software/northstar/users/roadmap-and-epics/).
 
-**All Issues** shows the issues of every board you have access to in one place.
+Open **All Issues** in the sidebar to see issues across accessible projects. The **All Issues** tab
+in a project shows only that project’s issues.
 
 ## Views
 
@@ -49,15 +52,18 @@ Type in the filter bar, or press **/** to jump to it. A filter is made of terms:
 
 Useful terms:
 
-| Term                                                             | Finds                             |
-| ---------------------------------------------------------------- | --------------------------------- |
-| `assignee:@me`                                                   | issues assigned to you            |
-| `is:open`, `is:done`, `is:overdue`, `is:blocked`                 | issues by state                   |
-| `sprint:@current`, `sprint:@next`, `sprint:@current..@current+2` | issues by sprint                  |
-| `updated:>=@today-7d`                                            | issues changed in the last 7 days |
-| `due:2026-01-01..2026-03-31`                                     | issues due in a date range        |
-| `label:*bug*`, `title:API*`                                      | partial matches with `*`          |
-| `no:parent-issue`, `has:sprints`                                 | issues with or without a value    |
+| Term                                                             | Finds                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------- |
+| `assignee:@me`                                                   | issues assigned to you                                     |
+| `is:open`, `is:done`, `is:overdue`                               | issues by state                                            |
+| `is:blocked`                                                     | issues with the blocked label                              |
+| `has:blocker`, `no:blocker`                                      | an unfinished blocker visible to you, or no such blocker   |
+| `link:OPS-12`                                                    | issues sharing a link with the given key, either direction |
+| `sprint:@current`, `sprint:@next`, `sprint:@current..@current+2` | issues by sprint                                           |
+| `updated:>=@today-7d`                                            | issues changed in the last 7 days                          |
+| `due:2026-01-01..2026-03-31`                                     | issues due in a date range                                 |
+| `label:*bug*`, `title:API*`                                      | partial matches with `*`                                   |
+| `no:parent-issue`, `has:sprints`                                 | issues with or without a value                             |
 
 Filter by any field: status, type, priority, labels, sprint, project, parent issue, epic, release,
 milestone, dates, and your custom fields.

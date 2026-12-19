@@ -29,16 +29,16 @@ déploiement changent à des moments différents.
 Les plus petits plans généralistes configurés fournissent un point de départ pour une VM Debian de
 base :
 
-| Région  | Plan     | CPU    | Mémoire | Stockage racine | Niveau de stockage |
-| ------- | -------- | ------ | ------- | --------------- | ------------------ |
-| `yow-1` | `ci1.xs` | 1 vCPU | 1 Gio   | 40 Gio          | NVMe               |
-| `yul-1` | `ca2.xs` | 1 vCPU | 1 Gio   | 40 Gio          | Pro-NVMe           |
+| Région  | Plan      | CPU    | Mémoire | Niveau de stockage |
+| ------- | --------- | ------ | ------- | ------------------ |
+| `yow-1` | `ci1c.xs` | 1 vCPU | 1 Go    | `b1.g1`            |
+| `yul-1` | `ca2c.xs` | 1 vCPU | 1 Go    | `b2.g1`            |
 
-La valeur de 40 Gio provient des définitions actuelles des forfaits `ci1.xs` et `ca2.xs`. Il s'agit
-de la base de disque racine de ces forfaits d'entrée, et non d'une exigence de Debian. Elle laisse
-de la place pour l'image de base, les métadonnées des paquets, cloud-init, les journaux et les mises
-à jour normales du système. Ajoutez des ressources pour les paquets applicatifs, les bases de
-données, les agents de surveillance, les sauvegardes et la concurrence. Consultez les
+Le disque racine se choisit à la création de l'instance. Le minimum correspond à la taille de
+l'image du système. Un disque racine de 40 Go laisse de la place pour l'image de base, les
+métadonnées des paquets, cloud-init, les journaux et les mises à jour normales du système. Ajoutez
+des ressources pour les paquets applicatifs, les bases de données, les agents de surveillance, les
+sauvegardes et la concurrence. Consultez les
 [types d'instances](/fr/public-cloud/compute/instance-types) et la
 [page de tarification ZCP](https://zsoftly.ca/pricing) pour connaître la disponibilité et les prix
 actuels.

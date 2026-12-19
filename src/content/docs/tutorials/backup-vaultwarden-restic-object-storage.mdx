@@ -43,7 +43,7 @@ client-side protection.
 
 :::note
 
-The slugs in this tutorial (region `yul-1`, project `default-9`, plan `ca2sm`, template
+The slugs in this tutorial (region `yul-1`, project `default-9`, plan `ca2scm`, template
 `zmi-vaultwarden-1360-ubuntu2404-100-1`, and so on) are examples from one account. Yours will
 differ. Every step shows the `zcp` command that prints the right value for your account. Use those
 rather than copying the examples.
@@ -81,6 +81,7 @@ outside the failure domain of the VM it protects.
 zcp region list                                      # regions, including the os- ones
 zcp project list                                     # your project slug
 zcp plan vm --region yul-1                           # compute plans
+zcp plan storage --region yul-1                      # root storage plans
 zcp plan network --region yul-1                      # network plans
 zcp plan ip --region yul-1                           # public IP plans
 zcp storage-category list --region yul-1             # VM disk categories
@@ -103,7 +104,7 @@ terraform {
   required_providers {
     zcp = {
       source  = "zsoftly/zcp"
-      version = "~> 0.2"
+      version = "~> 1.3"
     }
   }
 }
@@ -140,16 +141,18 @@ resource "zcp_network" "vault" {
 }
 
 resource "zcp_instance" "vault" {
-  name             = "vault-01"
-  cloud_provider   = data.zcp_region.compute.cloud_provider
-  region           = data.zcp_region.compute.slug
-  template         = "zmi-vaultwarden-1360-ubuntu2404-100-1"
-  plan             = "ca2sm"
-  billing_cycle    = "hourly"
-  network          = zcp_network.vault.id
-  storage_category = "premium-ssd"
-  ssh_key          = zcp_ssh_key.vault.name
-  assign_public_ip = false
+  name              = "vault-01"
+  cloud_provider    = data.zcp_region.compute.cloud_provider
+  region            = data.zcp_region.compute.slug
+  template          = "zmi-vaultwarden-1360-ubuntu2404-100-1"
+  plan              = "ca2scm"
+  blockstorage_plan = "b2g2"
+  root_disk_size    = 80
+  billing_cycle     = "hourly"
+  network           = zcp_network.vault.id
+  storage_category  = "premium-ssd"
+  ssh_key           = zcp_ssh_key.vault.name
+  assign_public_ip  = false
 }
 
 resource "zcp_ip_address" "vault" {
@@ -283,6 +286,11 @@ CIDRs once you know which hosts you need.
 This is specific to managing the network yourself. A network auto-created by the VM, through
 `network_plan` or the CLI's `--network-plan`, is provisioned with working outbound access. Taking
 ownership of the network for a clean `destroy` means taking ownership of its egress rules too.
+
+**The root disk is set separately from the plan.** Plans cover CPU and memory only.
+`blockstorage_plan` names the root storage plan, here `b2g2`. Take it from `zcp plan storage`.
+`root_disk_size` sets the size in GB and must be at least the template's size. Changing either one
+replaces the VM.
 
 **Ingress goes through port forwards, not static NAT.** The first public IP allocated into a fresh
 network becomes that network's source-NAT address, and the platform refuses to put static NAT on it.

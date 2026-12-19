@@ -20,7 +20,7 @@ Aucun modèle n'est préchargé. Téléchargez les modèles nécessaires au prem
 ## Prérequis
 
 Ollama fonctionne avec **CPU et RAM**. Un GPU est facultatif et accélère l'inférence. Deux éléments
-déterminent le forfait nécessaire:
+déterminent le plan nécessaire:
 
 - La **RAM** doit contenir le modèle exécuté (environ la taille du fichier modèle plus une marge
   pour le contexte). Un modèle qui ne tient pas en RAM ne s'exécute pas.
@@ -39,32 +39,34 @@ quantification Q4, le réglage par défaut d'Ollama.
 | 32-34B           | Qwen 2.5 32B  | 20 Go                    | 32 Go        | 60 Go          |
 | 70B              | Llama 3.3 70B | 40 Go                    | 64 Go        | 100 Go         |
 
-## Forfaits recommandés par région
+## Plans recommandés par région
 
-Les noms de forfaits et les niveaux de stockage varient selon la région. Les forfaits généraux
-ci-dessous fournissent assez de RAM pour chaque modèle, et leur disque racine contient les fichiers
-de modèles. Consultez [Types d'instances](/fr/public-cloud/compute/instance-types/) et la
+Les noms de plans et les niveaux de stockage varient selon la région. Les plans généraux ci-dessous
+fournissent assez de RAM pour chaque modèle. Les plans couvrent seulement le CPU et la mémoire.
+Ajoutez un disque racine pour les fichiers de modèles à l'étape **OS Disk Offering**, en partant des
+tailles du tableau précédent. Consultez
+[Types d'instances](/fr/public-cloud/compute/instance-types/) et la
 [page de tarification](https://zsoftly.ca/pricing) pour les spécifications et prix actuels.
 
-| Taille du modèle | YOW-1 (Ottawa)                     | YUL-1 (Montréal)                   |
-| ---------------- | ---------------------------------- | ---------------------------------- |
-| 1-8B             | `ci1.l` (4 vCPU, 8 Go, 120 Go)     | `ca2.l` (4 vCPU, 8 Go, 120 Go)     |
-| 13-14B           | `ci1.xl` (4 vCPU, 16 Go, 160 Go)   | `ca2.xl` (4 vCPU, 16 Go, 160 Go)   |
-| 32-34B           | `ci1.2xl` (8 vCPU, 32 Go, 200 Go)  | `ca2.2xl` (8 vCPU, 32 Go, 200 Go)  |
-| 70B              | `ci1.4xl` (16 vCPU, 64 Go, 320 Go) | `ca2.4xl` (16 vCPU, 64 Go, 320 Go) |
+| Taille du modèle | YOW-1 (Ottawa)              | YUL-1 (Montréal)            |
+| ---------------- | --------------------------- | --------------------------- |
+| 1-8B             | `ci1c.l` (4 vCPU, 8 Go)     | `ca2c.l` (4 vCPU, 8 Go)     |
+| 13-14B           | `ci1c.xl` (4 vCPU, 16 Go)   | `ca2c.xl` (4 vCPU, 16 Go)   |
+| 32-34B           | `ci1c.2xl` (8 vCPU, 32 Go)  | `ca2c.2xl` (8 vCPU, 32 Go)  |
+| 70B              | `ci1c.4xl` (16 vCPU, 64 Go) | `ca2c.4xl` (16 vCPU, 64 Go) |
 
 Ajustez ensuite:
 
 - **Même RAM, coût inférieur**: la famille axée mémoire fournit la même RAM avec moins de vCPU, ce
-  qui convient aux usages occasionnels. Utilisez `cim1.*` dans YOW-1 ou `cam2.*` dans YUL-1 (par
-  exemple `cim1.xl` ou `cam2.xl` pour 64 Go).
-- **Réponses plus rapides**: ajoutez des vCPU avec la famille axée CPU (`cac1.*` dans YOW-1,
-  `cac2.*` dans YUL-1). L'inférence GPU sur VM de cloud public n'est pas offerte pour le moment dans
-  YOW-1 ni YUL-1. Pour de grands modèles interactifs, contactez ZSoftly au sujet d'une capacité GPU
-  privée ou dédiée, ou utilisez un service d'inférence géré.
+  qui convient aux usages occasionnels. Utilisez `cim1c.*` dans YOW-1 ou `cam2c.*` dans YUL-1 (par
+  exemple `cim1c.xl` ou `cam2c.xl` pour 64 Go).
+- **Réponses plus rapides**: ajoutez des vCPU avec la famille axée CPU (`cac1c.*` dans YOW-1,
+  `cac2c.*` dans YUL-1). L'inférence GPU sur VM de cloud public n'est pas offerte pour le moment
+  dans YOW-1 ni YUL-1. Pour de grands modèles interactifs, contactez ZSoftly au sujet d'une capacité
+  GPU privée ou dédiée, ou utilisez un service d'inférence géré.
 - **Plusieurs grands modèles sur une instance**: attachez un
   [volume de stockage bloc](/fr/public-cloud/compute/settings/block-storage/) au lieu de passer à un
-  forfait plus grand.
+  plan plus grand.
 
 ## Démarrage
 

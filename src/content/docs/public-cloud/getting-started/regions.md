@@ -25,10 +25,10 @@ each region.
 - **Workload type:** run production and business-critical workloads in YUL. Use YOW for development,
   testing, and private cloud demos.
 - **Latency:** pick the region closest to your users.
-- **Processor:** both YOW and YUL offer Intel and AMD. YUL Intel capacity uses the `ci2` and `cim2`
-  families with the `b2.g1` storage category.
-- **Storage:** both regions add a budget tier for cost-sensitive workloads. `b2.g2` in YUL, `b1.g3`
-  in YOW.
+- **Processor:** both YOW and YUL offer Intel and AMD. The processor does not set the storage tier.
+- **Storage:** each plan series has a default root disk tier. Pick any tier the console lists for
+  your region. Budget series default to `b2.g2` in YUL and `b1.g3` in YOW. See
+  [Instance Types](/public-cloud/compute/instance-types#storage-tiers).
 - **Data residency:** both regions are in Canada.
 
 ## See also

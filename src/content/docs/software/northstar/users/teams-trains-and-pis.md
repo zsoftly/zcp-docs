@@ -7,10 +7,14 @@ description:
   train.'
 sidebar:
   order: 60
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Teams
+
+![Team sprint plan and capacity for the selected boards.](/images/software/northstar/img/users/teams-trains-and-pis-2.png)
+
+![The Teams page with one team card showing its people, its boards and Plan sprints.](/images/software/northstar/img/users/teams-trains-and-pis-1.png)
 
 A team is a group of people and the boards they work on. A team plans one sprint across all its
 boards.
@@ -38,6 +42,8 @@ a product manager.
   creates a sprint for every team.
 
 ## Program Increments
+
+![Planning board showing iterations and dependencies.](/images/software/northstar/img/users/teams-trains-and-pis-3.png)
 
 A program increment (PI) is a planning period of several sprints.
 
