@@ -7,10 +7,12 @@ description:
   feature flags.'
 sidebar:
   order: 40
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## Release Defaults
+
+![Release settings: the release defaults for child issues, unfinished work and done work.](/images/software/northstar/img/admin/release-settings-1.png)
 
 New releases start with these defaults. Each release sets its own on its **Scope and rules** tab.
 
@@ -33,3 +35,16 @@ through a webhook. They show on each release's **Deployments and flags** tab.
 
 **Replace token** makes a new one. Services using the old token stop working until they get the new
 one. **Turn off** stops the webhook.
+
+## Frequently Asked Questions
+
+### Why Did Deployment Updates Stop After a Token Change?
+
+Check that the webhook is on. Update the secret in each sending service and confirm it sends the new
+value in `X-NorthStar-Token`. Check **Deployments and flags** after the next deployment. Keep tokens
+out of logs and tickets.
+
+### Why Does a Release Handle Unfinished Work Differently?
+
+Check **Scope and rules** on the release itself. Organisation defaults apply to new releases. For
+editing access, check [Board roles](/software/northstar/admins/board-roles/).

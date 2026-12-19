@@ -16,6 +16,10 @@ Complex changes may take longer. We'll say so on the issue or PR.
 
 ## A note on languages
 
+For NorthStar, update the English and Canadian French guides together in the product repository.
+Follow [the guide sync procedure](docs/software-guides.md). Verify both generated pages and
+screenshots before review. The remaining language guidance applies to other products.
+
 The docs are bilingual (English + French). **English is the source of truth.** Contribute in
 **English**. You do not need to touch the French version. We machine-translate changes to French and
 a dedicated native bilingual reviewer reviews them before they ship. (If you do submit French edits,

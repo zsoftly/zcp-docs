@@ -5,7 +5,7 @@ title: 'Releases'
 description: 'Group the work you ship together, follow its progress and blockers, and release it.'
 sidebar:
   order: 80
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## What a Release Is
@@ -14,6 +14,8 @@ A release groups the work you ship together, across one or more boards. A releas
 **Draft**, **Planned**, **In Progress**, **Ready**, **Released** and **Archived**.
 
 ## The Releases List
+
+![The Releases page with status tabs and one release card showing its version, target date, owner and progress bar.](/images/software/northstar/img/users/releases-1.png)
 
 **Releases** lists each release with its state, dates, owner and progress. Select **New release** to
 create one. Release tags found on GitHub with no release yet are listed too. Select **Make a

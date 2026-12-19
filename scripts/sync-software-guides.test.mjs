@@ -158,6 +158,22 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
   try {
     const northstar = path.join(root, 'src-northstar');
     const crm = path.join(root, 'src-crm');
+    const translations = path.join(northstar, 'docs/fr-CA/guides/users');
+    await mkdir(translations, { recursive: true });
+    await writeFile(
+      path.join(translations, '00-overview.md'),
+      guide(
+        { title: 'Premiers pas', product: 'northstar', audience: 'users', order: 0 },
+        'Lisez [Créer un ticket](10-create-an-issue.md).'
+      )
+    );
+    await writeFile(
+      path.join(translations, '10-create-an-issue.md'),
+      guide(
+        { title: 'Créer un ticket', product: 'northstar', audience: 'users', order: 10 },
+        '## Créer un ticket\n\nVoir [le guide](00-overview.md).'
+      )
+    );
     const users = path.join(northstar, 'docs/guides/users');
     await mkdir(users, { recursive: true });
     await mkdir(path.join(northstar, 'itsm/docs/guides/admin/internal'), { recursive: true });
@@ -243,8 +259,8 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
       path.join(root, FR_DIR, 'northstar/users/create-an-issue.md'),
       'utf8'
     );
-    assert.match(marker, /English only for now/);
-    assert.match(marker, /\(\/software\/northstar\/users\/create-an-issue\/\)/);
+    assert.match(marker, /## Créer un ticket/);
+    assert.match(marker, /\(\/fr\/software\/northstar\/users\/\)/);
 
     const config = await readFile(path.join(root, 'astro.config.mjs'), 'utf8');
     assert.match(config, /slug: "software\/northstar\/users\/create-an-issue"/);
@@ -304,6 +320,14 @@ test('a sync writes pages and markers, and --check catches a hand edit', async (
         'Boards live in ERPNext.'
       )
     );
+    await assert.rejects(run({ root, sourceDirs, check: true, log: quiet }), /20-boards.md/);
+    await writeFile(
+      path.join(translations, '20-boards.md'),
+      guide(
+        { title: 'Tableaux', product: 'northstar', audience: 'users', order: 20 },
+        'Gérer un tableau.'
+      )
+    );
     await assert.rejects(
       run({ root, sourceDirs, check: true, log: quiet }),
       /framework product name/
@@ -332,5 +356,30 @@ test('committed Software pages all carry the generated header', async () => {
   for (const name of ['software-fr-labels', 'software-sidebar']) {
     assert.match(config, new RegExp(`// BEGIN GENERATED ${name} `));
     assert.match(config, new RegExp(`// END GENERATED ${name}\\n`));
+  }
+});
+
+test('NorthStar ships matching guides with real French text and local image assets', async () => {
+  const pages = async (dir) =>
+    (await readdir(path.join(repoRoot, dir, 'northstar'), { recursive: true }))
+      .filter((p) => p.endsWith('.md'))
+      .sort();
+  const english = await pages(EN_DIR);
+  assert.ok(english.length > 0);
+  assert.deepEqual(await pages(FR_DIR), english);
+  for (const file of english) {
+    const read = (dir) => readFile(path.join(repoRoot, dir, 'northstar', file), 'utf8');
+    const [en, fr] = await Promise.all([read(EN_DIR), read(FR_DIR)]);
+    assert.doesNotMatch(fr, /English only for now|English-only marker/, file);
+    assert.notEqual(
+      fr.split('---').slice(2).join('---').trim(),
+      en.split('---').slice(2).join('---').trim(),
+      file
+    );
+    for (const [, src] of (en + fr).matchAll(
+      /!\[[^\]]*\]\((\/images\/software\/northstar\/[^)]+)\)/g
+    )) {
+      assert.ok((await readFile(path.join(repoRoot, 'public', src))).length, src);
+    }
   }
 });

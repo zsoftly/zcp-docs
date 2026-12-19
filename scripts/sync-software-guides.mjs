@@ -14,7 +14,7 @@
  *
  * Writes:
  *   src/content/docs/software/**     English pages, one per guide, plus overview pages
- *   src/content/docs/fr/software/**  one English-only marker page per English page
+ *   src/content/docs/fr/software/**  NorthStar translations and markers for other products
  *   public/images/software/**        images the guides reference
  *   astro.config.mjs                 only the lines between the BEGIN/END GENERATED markers
  *
@@ -29,6 +29,7 @@
  * See docs/software-guides.md.
  */
 import { execFileSync } from 'node:child_process';
+import { Buffer } from 'node:buffer';
 import { mkdtemp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -237,12 +238,18 @@ export function parseFrontmatter(text, file = '<input>') {
   const match = /^---\n([\s\S]*?)\n---\n?/.exec(source);
   if (!match) throw new Error(`${file}: no frontmatter`);
   const data = {};
-  for (const line of match[1].split('\n')) {
+  // Prettier wraps long summaries and inline lists onto indented continuation lines.
+  for (const line of match[1]
+    .replace(
+      /^(summary|help_keys):((?:\n +[^\n]+)+)/gm,
+      (all, key, value) => key + ': ' + value.trim().replace(/\n +/g, ' ')
+    )
+    .split('\n')) {
     if (!line.trim() || line.trimStart().startsWith('#')) continue;
     const kv = /^([A-Za-z_][\w-]*):(?:\s+(.*))?$/.exec(line);
     if (!kv) throw new Error(`${file}: unsupported frontmatter line: ${line}`);
     const raw = (kv[2] ?? '').trim();
-    let value = raw;
+    let value;
     if (raw.startsWith('[') && raw.endsWith(']')) {
       value = raw
         .slice(1, -1)
@@ -498,7 +505,9 @@ export function transformBody(body, context) {
     .map((part) =>
       part.code
         ? part.text
-        : titleCaseHeadings(rewriteLinks(convertAsides(part.text), context)).replace(/^# .*\n+/, '')
+        : (context.french ? (text) => text : titleCaseHeadings)(
+            rewriteLinks(convertAsides(part.text), context)
+          ).replace(/^# .*\n+/, '')
     )
     .join('\n');
   const result = canadianExamples(out).trim() + '\n';
@@ -563,7 +572,23 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
       }
       const bucket = AUDIENCE_BUCKETS[data.audience];
       if (!bucket) throw new Error(`${where}: unknown audience "${data.audience}"`);
-      guides.push({ rel, data, body, bucket, folder: path.posix.dirname(rel) });
+      let french;
+      if (product.id === 'northstar') {
+        const file = path.join(sourceDirs.northstar, 'docs/fr-CA/guides', rel);
+        french = parseFrontmatter(await readFile(file, 'utf8'), file);
+        if (
+          !french.data.title ||
+          !french.body.trim() ||
+          french.body.trim() === body.trim() ||
+          french.data.audience !== data.audience ||
+          french.data.product !== data.product ||
+          french.data.updated !== data.updated ||
+          JSON.stringify(french.data.help_keys) !== JSON.stringify(data.help_keys)
+        ) {
+          throw new Error(file + ': missing or stale Canadian French translation');
+        }
+      }
+      guides.push({ rel, data, body, bucket, french, folder: path.posix.dirname(rel) });
     }
     if (!guides.length) {
       log(
@@ -823,9 +848,15 @@ function existingFrKeys(text) {
   return keys;
 }
 
-export function frLabelsBlock(configText) {
+export function frLabelsBlock(configText, products = []) {
+  const labels = { ...FR_LABELS };
+  for (const product of products) {
+    for (const guide of product.guides) {
+      if (guide.french && !guide.isIndex) labels[guide.data.title] = guide.french.data.title;
+    }
+  }
   const taken = existingFrKeys(configText);
-  return Object.entries(FR_LABELS)
+  return Object.entries(labels)
     .filter(([key]) => !taken.has(key))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, value]) => `${jsString(key)}: ${jsString(value)},`)
@@ -847,7 +878,7 @@ function outsideMarkers(text) {
 /** Replace both generated blocks, format, and prove nothing outside the markers changed. */
 export async function spliceConfig(configText, products, format, notes = []) {
   const blocks = {
-    'software-fr-labels': frLabelsBlock(configText),
+    'software-fr-labels': frLabelsBlock(configText, products),
     'software-sidebar': sidebarBlock(products, notes),
   };
   let text = configText;
@@ -958,12 +989,30 @@ export async function build(
     pages.push({
       docs: `software/${product.id}/index.md`,
       text: productIndex(product),
+      french:
+        product.id === 'northstar'
+          ? [
+              frontmatter(OVERVIEW_HEADER, [['title', 'NorthStar']]),
+              'Planifiez le travail de votre équipe et suivez les projets, les sprints et les versions.',
+              '',
+              '## Guides par public',
+              '',
+              ...bucketsOf(product).map(
+                (bucket) =>
+                  '- [' +
+                  (bucket.id === 'users' ? 'Utilisateurs' : 'Administrateurs') +
+                  '](/fr' +
+                  entryRoute(product, bucket.id) +
+                  ')'
+              ),
+            ].join('\n')
+          : undefined,
       title: product.name,
       description: product.description,
     });
     const resolveLink = resolverFor(product.source, product.dir, products);
     for (const guide of product.guides) {
-      const body = transformBody(guide.body, {
+      const context = {
         from: guide.rel,
         warn,
         resolveLink,
@@ -975,19 +1024,33 @@ export async function build(
           images.set(target, source);
           return `${IMAGE_ROUTE}/${product.id}/${rel}`;
         },
-      });
+      };
       const updated = /^\d{4}-\d{2}-\d{2}$/.test(guide.data.updated ?? '')
         ? guide.data.updated
         : undefined;
-      const text =
-        frontmatter(header(product, guide.rel), [
-          ['title', guide.data.title],
-          ['description', guide.data.summary],
-          ['sidebar', { order: guide.order }],
-          ['lastUpdated', updated],
-        ]) + body;
+      const renderGuide = ({ data, body }, french = false) => {
+        const localized = french ? { ...product, dir: 'docs/fr-CA/guides' } : product;
+        return (
+          frontmatter(header(localized, guide.rel), [
+            ['title', data.title],
+            ['description', data.summary],
+            ['sidebar', { order: guide.order }],
+            ['lastUpdated', updated],
+          ]) +
+          transformBody(body, {
+            ...context,
+            french,
+            resolveLink: (rel) => {
+              const route = resolveLink(rel);
+              return french && route?.startsWith('/software/northstar/') ? '/fr' + route : route;
+            },
+          })
+        );
+      };
+      const text = renderGuide(guide);
       pages.push({
         docs: `software/${guide.file}`,
+        french: guide.french && renderGuide(guide.french, true),
         text,
         title: guide.data.title,
         description: guide.data.summary,
@@ -1034,7 +1097,7 @@ export async function build(
     const en = await format(page.text, `src/content/docs/${page.docs}`);
     checkForbidden(en, page.docs);
     add(`src/content/docs/${page.docs}`, en);
-    const marker = frMarker(page.docs, page.title, page.description, page.order);
+    const marker = page.french ?? frMarker(page.docs, page.title, page.description, page.order);
     add(
       `src/content/docs/fr/${page.docs}`,
       await format(marker, `src/content/docs/fr/${page.docs}`)
@@ -1150,7 +1213,7 @@ export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = c
       log(`[INFO] Run node ${SCRIPT} with the source checkouts and commit the result.`);
       return 1;
     }
-    log(`[OK] ${pages} English pages and their French markers match the source guides`);
+    log(`[OK] ${pages} English pages and their French counterparts match the source guides`);
     return 0;
   }
 

@@ -7,7 +7,7 @@ description:
   organisation get.'
 sidebar:
   order: 10
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-07
 ---
 
 ## What a Board Role Is
@@ -17,47 +17,50 @@ boards. NorthStar comes with **Board Admin**, **Member** and **Viewer**.
 
 ## Permissions
 
-| Permission                                      | What it allows                          |
-| ----------------------------------------------- | --------------------------------------- |
-| See the board                                   | Open the board and its issues           |
-| Comment                                         | Comment on issues                       |
-| Create tasks                                    | Create issues                           |
-| Edit any task                                   | Edit every issue                        |
-| Edit only tasks they created or are assigned to | Edit only their own issues              |
-| Delete tasks                                    | Delete issues                           |
-| Assign people                                   | Change assignees                        |
-| Create and close sprints                        | Manage sprints                          |
-| Change board settings                           | Statuses, fields, rules and milestones  |
-| Add, remove and change members                  | Manage the board's members              |
-| Change who can see the board                    | Switch between private and organisation |
-| Copy the board or save it as a template         | Copy the board                          |
-| Archive the board                               | Archive it                              |
+![The Board roles page: organisation defaults, and a table of permissions with a column for each role.](/images/software/northstar/img/admin/board-roles-1.png)
+
+| Permission                                                  | What it allows                                                                           |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| See the board                                               | Open the board and its issues                                                            |
+| Comment                                                     | Comment on issues                                                                        |
+| Create tasks                                                | Create issues                                                                            |
+| Edit any task                                               | Edit every issue                                                                         |
+| Edit only tasks they created or are assigned to             | Edit only their own issues                                                               |
+| Delete tasks                                                | Delete issues                                                                            |
+| Assign people                                               | Change assignees                                                                         |
+| Create and close sprints                                    | Manage sprints                                                                           |
+| Change board settings (statuses, fields, rules, milestones) | Statuses, fields, rules and milestones                                                   |
+| Add, remove and change members                              | Manage the board's members                                                               |
+| Change who can see the board                                | Switch between private and organisation                                                  |
+| Copy the board or save it as a template                     | Copy the board                                                                           |
+| Archive the board                                           | Archive it                                                                               |
+| Manage releases and feature flags that include the board    | Manage [releases and flags](/software/northstar/admins/release-settings/) for this board |
 
 ## Organisation Defaults
 
-- **Owner role:** the role a board's creator gets.
-- **Default for new members:** the role people get when they are added to a board.
-- **Organisation: everyone can view:** the role everyone else gets on boards open to the whole
-  organisation.
+- **Owner role** applies to the person who creates the board.
+- **Default for new members** sets the suggested role for new members.
+- **On an Organisation board, everyone else gets** sets the role for people outside the board’s
+  membership when the whole organisation has access.
 
 These three roles cannot be deleted.
 
-:::note
-
-Managing releases is also a board permission. It does not show on this screen yet. It is coming.
-Board admins have it.
-
-:::
-
 ## Change Roles
 
-Only NorthStar admins are allowed to change board roles. Select **New role**, give it a **Role
+Only NorthStar admins are allowed to change board roles. Select **Add role**, give it a **Role
 name** and a description, tick its permissions, and select **Save**. Every role needs a unique name.
 
-:::note
+## Frequently Asked Questions
 
-NorthStar's own roles still limit board roles. A NorthStar Viewer only sees and comments, whatever
-board role they hold. Junior developers and interns see only the tasks they created or are assigned
+### Why Can a Member Edit Only Some Issues?
+
+Check which board role the person holds on this board. **Edit only tasks they created or are
+assigned to** limits editing to those issues. NorthStar Viewer access still limits a person to
+viewing and commenting. Junior developers and interns see only issues they created or are assigned
 to.
 
-:::
+### Why Is a Role Unavailable for Deletion?
+
+Check the three default selections and the usage count under the role name. Choose a replacement for
+any default and reassign members in [board settings](/software/northstar/admins/project-settings/)
+before removing the role.

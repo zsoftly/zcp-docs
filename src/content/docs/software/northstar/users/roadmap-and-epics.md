@@ -5,13 +5,16 @@ title: 'Roadmap and Epics'
 description: 'See work on a timeline and group issues into epics.'
 sidebar:
   order: 70
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-17
 ---
 
 ## Roadmap
 
-**Roadmap** shows issues as bars on a timeline, from their start date to their due date. An issue
-without dates uses its sprint's dates.
+![The Roadmap layout: issues as bars on a timeline by month, with sprint markers.](/images/software/northstar/img/users/roadmap-and-epics-1.png)
+
+Open **Timeline** from a project or **Roadmap** from the sidebar. The roadmap shows issues as bars
+on a timeline, from their start date to their due date. An issue without dates uses its sprint's
+dates.
 
 - Drag a bar to move it. Drag its ends to change the dates.
 - Zoom from days to years.
