@@ -7,7 +7,7 @@ description:
   navigation, how tabs and split view work, and the keyboard shortcuts.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-15
+lastUpdated: 2026-12-17
 ---
 
 ## What Workspace Is
@@ -21,6 +21,16 @@ across all of them. Everything you see is read as you, with your own permissions
 Sign in with your company account. From **Home**, search your workspace or open an app. Workspace
 connects your Hub account automatically so Chat and NorthStar appear. See
 [Connect your Hub account](/software/workspace/users/connect-your-hub-account/).
+
+## Ask Zxtra on Home
+
+Enter a question in the Home search box. Use quotation marks around a search phrase, such as
+“Summarize the files about "winter launch"”. Press Enter for regular search. Select **Ask Zxtra** to
+send the question and matching titles and excerpts to your organisation’s selected AI provider.
+
+Zxtra uses your access to Drive, Docs, Sheets, Slides, Mail and Calendar. Open a source to check the
+answer. Zxtra cannot change Workspace records. If the button is missing, check your Hub connection
+and ask an administrator whether your role has Workspace AI access.
 
 ## The Layout
 

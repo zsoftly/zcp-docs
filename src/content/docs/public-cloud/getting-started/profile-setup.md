@@ -61,8 +61,11 @@ New accounts start with these limits:
 - **2** instances
 - **2** public IP addresses
 
-Starting limits stop abuse of promotional credit. They fit most first projects, and we raise them
-for any customer who asks. Raising a limit is free.
+Starting limits stop abuse of promotional credit and fit most first projects. An account keeps these
+limits until it has a successful payment: a settled invoice, or prepaid credit covering the expected
+usage. After that payment, our team reviews each request for more. Large increases are reviewed one
+by one. Some are temporary. An increase costs nothing. You pay the usual rates for the added
+resources.
 
 To view your limits or ask for more:
 

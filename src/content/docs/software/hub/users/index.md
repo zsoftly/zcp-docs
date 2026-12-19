@@ -5,7 +5,7 @@ title: 'The Hub Home Page'
 description: 'What the Hub home page shows you, from your inbox and time off to the pay calendar.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-07
+lastUpdated: 2026-12-18
 ---
 
 ## What Home Is
@@ -40,7 +40,12 @@ Home refreshes itself when you come back to the tab.
 - **All apps** (Alt+A) opens the app launcher. Search by name or description, open an app, open it
   in a new tab, or **Pin to the sidebar** (up to 12 pins).
 
-You see the apps your role gives you. If an app you need is missing, ask your manager.
+In **All apps**, search for **Selling** to open the sales dashboard. It appears under **Business and
+Finance** if you have permission to read sales orders or quotations. In the classic admin screens,
+choose **Selling** at the top level.
+
+Choose **Sales** to go straight to the order list or **CRM** to work on leads and deals. If an app
+you need is missing, ask your manager.
 
 ## Your Account Menu
 
