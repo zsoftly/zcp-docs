@@ -74,6 +74,34 @@ jobs:
       - name: '02: Run dependency audit'
         run: pnpm audit --audit-level=high
 
+  # The deploy adds Core's private docs-only image under /docs (ZCP-1804). Prove
+  # this repo can still read the pinned digest before merge. Fork PRs skip it so
+  # their code never gets a token that reads the package.
+  core-docs-pin:
+    name: Core docs pin
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: '00: Checkout'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: '01: Inspect the pinned manifest'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          source core-docs.env
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker-config"
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
+          docker manifest inspect "$CORE_DOCS_IMAGE@$CORE_DOCS_DIGEST" >/dev/null
+          echo "[OK] read $CORE_DOCS_IMAGE@$CORE_DOCS_DIGEST (Core ${CORE_DOCS_RELEASE:0:8})"
+
   build:
     name: Build
     needs: [lint, typecheck, security-audit]
