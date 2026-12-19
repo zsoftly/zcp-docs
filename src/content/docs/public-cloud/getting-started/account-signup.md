@@ -172,7 +172,8 @@ credit card through Stripe to continue.
 ### Starting Resource Limits
 
 New accounts start with 4 vCPUs, 8 GB of memory, 2 instances, and 2 public IP addresses. These
-limits stop abuse of promotional credit and fit most first projects. To raise them at no charge, see
+limits stop abuse of promotional credit and fit most first projects. They stay in place until your
+first successful payment. To ask for more after that, see
 [Set Account Limits](/public-cloud/getting-started/profile-setup#set-account-limits).
 
 ### Sign in to the portal

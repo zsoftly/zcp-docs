@@ -62,9 +62,11 @@ Les nouveaux comptes commencent avec ces limites :
 - **2** instances
 - **2** adresses IP publiques
 
-Les limites de départ empêchent l'abus du crédit promotionnel. Elles suffisent à la plupart des
-premiers projets, et nous les augmentons pour tout client qui le demande. L'augmentation d'une
-limite est gratuite.
+Les limites de départ empêchent l'abus du crédit promotionnel et suffisent à la plupart des premiers
+projets. Un compte garde ces limites jusqu'à un premier paiement accepté : une facture payée, ou un
+crédit prépayé couvrant l'utilisation prévue. Après ce paiement, notre équipe examine chaque demande
+d'augmentation. Les augmentations importantes sont examinées une à une. Certaines sont temporaires.
+Une augmentation est sans frais. Les ressources ajoutées sont facturées aux tarifs habituels.
 
 Pour consulter vos limites ou en demander davantage :
 
