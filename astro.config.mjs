@@ -864,11 +864,6 @@ export default defineConfig({
                       slug: 'software/northstar/users/roles-and-permissions',
                       translations: { 'fr-CA': 'Rôles et autorisations' },
                     },
-                    {
-                      label: 'Ask Zxtra',
-                      slug: 'software/northstar/users/ask-zxtra',
-                      translations: { 'fr-CA': 'Utiliser Ask Zxtra' },
-                    },
                   ],
                 },
                 {
