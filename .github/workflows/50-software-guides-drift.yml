@@ -9,8 +9,8 @@ name: '50: Software guides drift check'
 # reads them with a one-hour installation token from the docs-sync GitHub App (ZCP-1930), limited to
 # zs-northstar and zs-crm with read-only Contents. Its credentials are secrets of the environment
 # software-guides, which only main can use; zs-cl-identity rotates them from OpenBao. The job runs
-# on schedule and workflow_dispatch only, never for a pull request. Until the secrets exist, it skips
-# its steps and passes with a notice. See docs/software-guides.md.
+# on schedule and workflow_dispatch only, never for a pull request. Without the secrets it fails, so
+# a lost credential is noticed. See docs/software-guides.md.
 
 on:
   workflow_dispatch:
@@ -37,20 +37,16 @@ jobs:
     env:
       HAS_APP: ${{ secrets.DOCS_SYNC_APP_CLIENT_ID != '' && secrets.DOCS_SYNC_APP_PRIVATE_KEY != '' }}
     steps:
-      # Without the App secrets the job skips every step and stays green, with a notice on the run.
+      # A missing App secret fails the job: the check must never pass without reading the sources.
       - name: '00: Look for the App secrets'
-        id: token
         run: |
-          if [ "$HAS_APP" = "true" ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Drift check skipped::The software-guides environment has no docs-sync App secrets yet. See docs/software-guides.md."
+          if [ "$HAS_APP" != "true" ]; then
+            echo "::error title=Docs-sync App secrets missing::The software-guides environment needs DOCS_SYNC_APP_CLIENT_ID and DOCS_SYNC_APP_PRIVATE_KEY. See docs/software-guides.md."
+            exit 1
           fi
 
       - name: '00a: Get a read-only token for the source repositories'
         id: app-token
-        if: steps.token.outputs.present == 'true'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.DOCS_SYNC_APP_CLIENT_ID }}
@@ -62,13 +58,11 @@ jobs:
           permission-contents: read
 
       - name: '01: Checkout'
-        if: steps.token.outputs.present == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: '02: Checkout zs-northstar guides'
-        if: steps.token.outputs.present == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: zsoftly/zs-northstar
@@ -82,7 +76,6 @@ jobs:
             itsm/docs/guides
 
       - name: '03: Checkout zs-crm guides'
-        if: steps.token.outputs.present == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: zsoftly/zs-crm
@@ -96,11 +89,9 @@ jobs:
             workspace/docs/guides
 
       - name: '04: Setup Node.js'
-        if: steps.token.outputs.present == 'true'
         uses: ./.github/actions/setup-node
 
       - name: '05: Check generated pages against the source guides'
-        if: steps.token.outputs.present == 'true'
         env:
           ZS_NORTHSTAR_DIR: ${{ github.workspace }}/.sources/zs-northstar
           ZS_CRM_DIR: ${{ github.workspace }}/.sources/zs-crm

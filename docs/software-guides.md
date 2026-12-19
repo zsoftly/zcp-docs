@@ -133,8 +133,8 @@ every Monday and on demand from the Actions tab. It fails when the committed pag
 the source guides. It never writes or commits.
 
 The source repositories are private, so the workflow reads them with a one-hour installation token
-from the docs-sync GitHub App (ZCP-1930). Until the App secrets exist, the workflow skips its steps
-and passes, with a notice on the run pointing here.
+from the docs-sync GitHub App (ZCP-1930). If either App secret is missing, the workflow fails with
+an error pointing here.
 
 ### The Docs-Sync GitHub App
 
