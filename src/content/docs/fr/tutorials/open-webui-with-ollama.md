@@ -84,8 +84,9 @@ nommé conserve le compte et les données de l’application lors des redémarra
 
 Open WebUI s’exécute sur la même VM qu’Ollama. Il n’ajoute donc pas une deuxième facturation de VM
 ZCP. Le déploiement YUL-1 de référence coûte environ 0,8082 $ CA par heure, ou 582 $ CA par mois,
-avant taxes. Cela couvre la VM `ci2.4xl`, un réseau isolé et une adresse IPv4 publique. Les volumes
-optionnels, sauvegardes, instantanés et remises sont séparés. Consultez
+avant taxes. Cela couvre la VM `ci2c.4xl` avec son disque racine de 320 Go, un réseau isolé et une
+adresse IPv4 publique. Les volumes optionnels, sauvegardes, instantanés et remises sont séparés.
+Consultez
 [Exécuter Ollama pour le chat et l’inférence sur ZCP](/fr/tutorials/ollama-chat-and-inference) pour
 le détail des coûts et les commandes du catalogue.
 
