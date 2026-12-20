@@ -38,7 +38,7 @@ jobs:
   image:
     name: Push image
     needs: [ci]
-    runs-on: zsoftly-yow
+    runs-on: zsoftly-yow-arc
     permissions:
       contents: read
       packages: write
