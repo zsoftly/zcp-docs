@@ -21,6 +21,8 @@ const frSidebarLabels = {
   Configuration: 'Configuration',
   Reference: 'Référence',
   Authentication: 'Authentification',
+  'Signed native requests': 'Requêtes natives signées',
+  'Previous portal': 'Ancien portail',
   'Getting Started': 'Premiers pas',
   Introduction: 'Introduction',
   'Account Signup': 'Création de compte',
@@ -287,10 +289,17 @@ export default defineConfig({
           label: 'API',
           collapsed: true,
           items: [
-            { label: 'Authentication', slug: 'public-cloud/api/authentication' },
-            { label: 'Quickstart', slug: 'public-cloud/api/quickstart' },
-            { label: 'Terraform & OpenTofu', slug: 'public-cloud/api/terraform-opentofu' },
-            { label: 'Reference', slug: 'public-cloud/api/reference' },
+            { label: 'Signed native requests', slug: 'public-cloud/api/native-api' },
+            {
+              label: 'Previous portal',
+              collapsed: true,
+              items: [
+                { label: 'Authentication', slug: 'public-cloud/api/authentication' },
+                { label: 'Quickstart', slug: 'public-cloud/api/quickstart' },
+                { label: 'Terraform & OpenTofu', slug: 'public-cloud/api/terraform-opentofu' },
+                { label: 'Reference', slug: 'public-cloud/api/reference' },
+              ],
+            },
           ],
         },
 

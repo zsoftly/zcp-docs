@@ -1,9 +1,12 @@
 ---
-title: API Reference
+title: Previous Portal API Reference
 sidebar_position: 3
 ---
 
-The full interactive API reference is hosted as a Swagger UI:
+This page covers the previous portal’s bearer-token API. To use a key pair with the native API, see
+[Sign a Native API Request](/public-cloud/api/native-api/).
+
+## Interactive Reference
 
 - **Cloud Platform API**: [Open the Swagger UI](https://api.zcp.zsoftly.ca/api/docs/nimbo)
 - **Object Storage API**: [Open the Swagger UI](https://api.zcp.zsoftly.ca/api/docs/ceph)
