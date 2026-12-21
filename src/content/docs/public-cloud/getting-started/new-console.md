@@ -15,9 +15,9 @@ volumes and networks keep running through the move. Nothing is deleted.
 | December 26 to 30 | Your account moves. We email the account owner when it is done. |
 | December 30       | The old portal at `cloud.zcp.zsoftly.ca` closes.                |
 
-The new console opens for your account once it has moved. For some accounts, the team gets access
-after the owner signs in and accepts the current terms. Until then, keep using the old portal. Team
-members see the change the next time they sign in.
+The new address opens on December 26, and the new console opens for your account once it has moved.
+For some accounts, the team gets access after the owner signs in and accepts the current terms.
+Until then, keep using the old portal. Team members see the change the next time they sign in.
 
 ## Before Your Account Moves
 

@@ -17,10 +17,10 @@ supprimé.
 | Du 26 au 30 décembre | Votre compte est transféré. Nous écrivons au propriétaire du compte quand c’est fait. |
 | 30 décembre          | L’ancien portail, `cloud.zcp.zsoftly.ca`, ferme.                                      |
 
-La nouvelle console s’ouvre pour votre compte une fois le transfert terminé. Pour certains comptes,
-l’équipe y a accès après que le propriétaire s’est connecté et a accepté les conditions en vigueur.
-D’ici là, continuez d’utiliser l’ancien portail. Les membres de l’équipe voient le changement à leur
-prochaine connexion.
+La nouvelle adresse ouvre le 26 décembre, et la nouvelle console s’ouvre pour votre compte une fois
+le transfert terminé. Pour certains comptes, l’équipe y a accès après que le propriétaire s’est
+connecté et a accepté les conditions en vigueur. D’ici là, continuez d’utiliser l’ancien portail.
+Les membres de l’équipe voient le changement à leur prochaine connexion.
 
 ## Avant le transfert de votre compte
 
