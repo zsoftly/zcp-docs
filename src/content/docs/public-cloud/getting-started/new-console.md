@@ -35,7 +35,9 @@ Your old password doesn't carry over. These steps are the same however you sign 
 1. Go to `https://cloud.zsoftly.ca` and enter the email address you use with us today.
 2. Enter the one-time code we email you.
 3. If the console asks, set up an authenticator app by scanning the QR code. The console asks
-   organization owners, and people who use two-factor sign-in today. You do this once.
+   organization owners, and people who use two-factor sign-in today. You do this once. Turn on
+   backup in the app, or scan the same QR code with a second device, so a lost phone doesn't lock
+   you out.
 
 The console shows the updated terms to the account owner at their next sign-in.
 
@@ -90,7 +92,9 @@ still doesn't arrive, write to [support@zsoftly.ca](mailto:support@zsoftly.ca).
 
 ### I Lost My Authenticator App. What Do I Do?
 
-Write to [support@zsoftly.ca](mailto:support@zsoftly.ca). Our staff will help you sign in again.
+If you turned on backup or added a second device, use that. Support can't reset a lost authenticator
+for customer accounts at this time. This protects your account from someone who has access to your
+mailbox.
 
 ### Something Looks Wrong After the Move. What Do I Do?
 
