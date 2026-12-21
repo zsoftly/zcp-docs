@@ -17,10 +17,10 @@ supprimé.
 | Du 26 au 30 décembre | Votre compte est transféré. Nous écrivons au propriétaire du compte quand c’est fait. |
 | 30 décembre          | L’ancien portail, `cloud.zcp.zsoftly.ca`, ferme.                                      |
 
-La nouvelle console s’ouvre pour votre compte une fois le transfert terminé. Pour certains comptes,
-l’équipe y a accès après que le propriétaire s’est connecté et a accepté les conditions en vigueur.
-D’ici là, continuez d’utiliser l’ancien portail. Les membres de l’équipe voient le changement à leur
-prochaine connexion.
+La nouvelle adresse ouvre le 26 décembre, et la nouvelle console s’ouvre pour votre compte une fois
+le transfert terminé. Pour certains comptes, l’équipe y a accès après que le propriétaire s’est
+connecté et a accepté les conditions en vigueur. D’ici là, continuez d’utiliser l’ancien portail.
+Les membres de l’équipe voient le changement à leur prochaine connexion.
 
 ## Avant le transfert de votre compte
 
@@ -43,7 +43,9 @@ de vous connecter aujourd’hui.
 2. Entrez le code à usage unique que nous vous envoyons par courriel.
 3. Si la console le demande, configurez une application d’authentification en balayant le code QR.
    La console le demande aux propriétaires d’organisation et aux personnes qui utilisent aujourd’hui
-   l’authentification à deux facteurs. Cela ne se fait qu’une fois.
+   l’authentification à deux facteurs. Cela ne se fait qu’une fois. Activez la sauvegarde dans
+   l’application, ou balayez le même code QR avec un deuxième appareil, pour ne pas perdre l’accès
+   si vous perdez votre téléphone.
 
 La console présente les conditions mises à jour au propriétaire du compte à sa prochaine connexion.
 
@@ -101,8 +103,9 @@ que vous utilisez avec nous. Si le code n’arrive toujours pas, écrivez à
 
 ### J’ai perdu mon application d’authentification. Que faire?
 
-Écrivez à [support@zsoftly.ca](mailto:support@zsoftly.ca). Notre personnel vous aidera à vous
-reconnecter.
+Si vous avez activé la sauvegarde ou ajouté un deuxième appareil, servez-vous-en. Le soutien ne peut
+pas réinitialiser une application d’authentification perdue pour les comptes clients à l’heure
+actuelle. Cela protège votre compte contre une personne qui aurait accès à votre boîte de courriel.
 
 ### Quelque chose semble anormal après le transfert. Que faire?
 
