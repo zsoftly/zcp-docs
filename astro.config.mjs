@@ -23,6 +23,7 @@ const frSidebarLabels = {
   Authentication: 'Authentification',
   'Getting Started': 'Premiers pas',
   Introduction: 'Introduction',
+  'Move to the New Console': 'Passer à la nouvelle console',
   'Account Signup': 'Création de compte',
   'Profile Setup': 'Configuration du profil',
   Regions: 'Régions',
@@ -304,6 +305,10 @@ export default defineConfig({
               collapsed: false,
               items: [
                 { label: 'Introduction', slug: 'public-cloud/getting-started/introduction' },
+                {
+                  label: 'Move to the New Console',
+                  slug: 'public-cloud/getting-started/new-console',
+                },
                 { label: 'Account Signup', slug: 'public-cloud/getting-started/account-signup' },
                 { label: 'Profile Setup', slug: 'public-cloud/getting-started/profile-setup' },
                 { label: 'Regions', slug: 'public-cloud/getting-started/regions' },
