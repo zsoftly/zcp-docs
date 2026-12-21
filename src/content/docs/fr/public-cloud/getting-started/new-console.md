@@ -92,8 +92,9 @@ premier courriel que nous vous avons envoyé au sujet du transfert précise votr
 
 ### Mon compte est suspendu. Que devient-il?
 
-Il reste suspendu après le transfert. Écrivez à [support@zsoftly.ca](mailto:support@zsoftly.ca) pour
-savoir comment le réactiver.
+Les comptes suspendus ne sont pas transférés avec les autres. Écrivez à
+[support@zsoftly.ca](mailto:support@zsoftly.ca) avant le 30 décembre pour savoir comment réactiver
+le vôtre.
 
 ### Je ne reçois pas le code à usage unique. Que faire?
 

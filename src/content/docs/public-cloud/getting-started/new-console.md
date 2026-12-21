@@ -82,8 +82,8 @@ your account.
 
 ### My Account Is Suspended. What Happens to It?
 
-It stays suspended after the move. Write to [support@zsoftly.ca](mailto:support@zsoftly.ca) to ask
-how to reactivate it.
+Suspended accounts don't move with the others. Write to
+[support@zsoftly.ca](mailto:support@zsoftly.ca) before December 30 to ask how to reactivate yours.
 
 ### I Don't Receive the One-Time Code. What Do I Do?
 
