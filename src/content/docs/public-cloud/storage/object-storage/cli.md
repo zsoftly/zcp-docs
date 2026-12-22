@@ -213,7 +213,14 @@ even on a private bucket.
 
 ## Optional server-side encryption
 
-Optional SSE-S3 and service-managed SSE-KMS are available in YUL and YOW for new and existing
+:::caution
+
+Server-side encryption with SSE-S3 or SSE-KMS is not available yet in the new console. Do not set a
+bucket encryption default.
+
+:::
+
+On the legacy CMP, optional SSE-S3 and service-managed SSE-KMS were offered for new and existing
 buckets. Prefer bucket defaults for subsequent uploads. Changing or removing a default leaves
 existing objects and versions unchanged.
 

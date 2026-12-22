@@ -7,6 +7,13 @@ description:
 
 :::caution
 
+Server-side encryption with SSE-S3 or SSE-KMS is not available yet in the new console. Do not set a
+bucket encryption default or follow these steps until this page says it is available.
+
+:::
+
+:::caution
+
 The `zcp` command line tool, the Terraform provider and the legacy API work with the legacy CMP
 only. The new console does not support them. To read this page for the legacy CMP, choose **V1
 Legacy CMP** in the version menu. See
