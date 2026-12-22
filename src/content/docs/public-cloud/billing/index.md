@@ -36,7 +36,8 @@ described in [Pay in Advance by Bank Transfer](#pay-in-advance-by-bank-transfer)
 used only for the no-charge check when you activate a paid plan and for domains and other
 third-party products that you buy.
 
-<!-- TODO(ZCP-2046): add the billing period and the invoice date once confirmed. -->
+ZCP invoices your usage monthly in arrears, early in the following month, for the calendar month
+just ended. Domains and other third-party products are invoiced separately when you buy them.
 
 ## Pay in Advance by Bank Transfer
 

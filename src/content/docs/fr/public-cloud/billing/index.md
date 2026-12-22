@@ -40,7 +40,9 @@ comme le décrit la section
 enregistrée sert seulement à la vérification sans frais lorsque vous activez un forfait payant, et à
 l'achat de domaines et d'autres produits de tiers.
 
-<!-- TODO(ZCP-2046): ajouter la période de facturation et la date de facture une fois confirmées. -->
+ZCP facture votre utilisation chaque mois, à terme échu, au début du mois suivant, pour le mois
+civil qui vient de se terminer. Les domaines et les autres produits de tiers sont facturés
+séparément au moment de l'achat.
 
 ## Payer d'avance par virement bancaire
 
