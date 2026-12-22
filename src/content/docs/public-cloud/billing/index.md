@@ -4,6 +4,17 @@ title: Billing
 
 ### Billing Summary
 
+:::note[Upcoming Free Plan V2]
+
+Free Plan V2 is upcoming. Eligible new accounts receive CA$150 at registration and CA$150 after
+successful enhanced identity verification. The credits share a 180-day period from registration.
+There is no spend requirement or request. Billable usage is suspended when credits are exhausted or
+expire. Successful verification can restore access before the original deadline. The offer does not
+charge a payment method automatically. Paid usage is available only when you explicitly choose a
+paid plan. Existing customers keep their current terms and credits after V2 launches.
+
+:::
+
 Navigate to **Billing → Summary** for an overview of your account's financial status.
 
 - **Active Services**: count and cost breakdown by service type (VMs, IPs, Networks, etc.)

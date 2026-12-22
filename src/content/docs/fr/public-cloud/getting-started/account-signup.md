@@ -18,6 +18,19 @@ valide pendant **60 jours**, pour un total de crédit promotionnel de lancement 
 
 :::
 
+:::note[Prochaine offre gratuite V2]
+
+L’offre gratuite V2 est à venir. Les nouveaux comptes admissibles reçoivent 150 $ CA à l’inscription
+et 150 $ CA après une vérification d’identité renforcée réussie. Les crédits partagent une période
+de 180 jours à compter de l’inscription. Aucun seuil de dépenses ni demande n’est nécessaire.
+L’utilisation facturable est suspendue lorsque les crédits sont épuisés ou expirent. Une
+vérification réussie peut rétablir l’accès avant l’échéance initiale. L’offre ne débite pas
+automatiquement un moyen de paiement. L’utilisation payante est disponible uniquement lorsque vous
+choisissez explicitement un forfait payant. Les clients existants conservent leurs conditions et
+leurs crédits actuels après le lancement de V2.
+
+:::
+
 ### Structure des comptes et des projets
 
 **Une adresse courriel, un compte.** Chaque adresse courriel correspond à un seul compte ZCP. Vous
