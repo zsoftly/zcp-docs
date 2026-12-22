@@ -7,9 +7,9 @@ description:
 
 :::caution
 
-L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
-fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
-Consultez
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancienne CMP fonctionnent
+seulement avec l’ancienne CMP. La nouvelle console ne les prend pas en charge. Pour lire cette page
+pour l’ancienne CMP, choisissez **V1 Legacy CMP** dans le menu des versions. Consultez
 [API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
 
 :::

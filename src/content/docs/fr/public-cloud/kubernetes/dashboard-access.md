@@ -5,8 +5,8 @@ sidebar_position: 4
 
 :::caution
 
-La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit l’ancien portail,
-qui ferme le 30 décembre 2026. Consultez
+La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit encore l’ancienne
+CMP. Vous pouvez aussi la lire sous **V1 Legacy CMP** dans le menu des versions. Consultez
 [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
 
 :::

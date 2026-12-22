@@ -5,8 +5,9 @@ sidebar_position: 4
 
 :::caution
 
-The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
-account moves to the new console. Use the console instead. See
+The `zcp` command line tool, the Terraform provider and the legacy API work with the legacy CMP
+only. The new console does not support them. To read this page for the legacy CMP, choose **V1
+Legacy CMP** in the version menu. See
 [API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
 
 :::

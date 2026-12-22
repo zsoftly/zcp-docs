@@ -4,8 +4,8 @@ title: Auto Scaling
 
 :::caution
 
-The new ZSoftly Cloud console does not offer auto-scaling yet. This page describes the old portal,
-which closes on December 30, 2026. See
+The new ZSoftly Cloud console does not offer auto-scaling yet. This page still describes the legacy
+CMP. You can also read it under **V1 Legacy CMP** in the version menu. See
 [Move to the new console](/public-cloud/getting-started/new-console).
 
 :::

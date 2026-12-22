@@ -5,8 +5,8 @@ title: Mise à l'échelle automatique
 :::caution
 
 La nouvelle console ZSoftly Cloud n’offre pas encore la mise à l’échelle automatique. Cette page
-décrit l’ancien portail, qui ferme le 30 décembre 2026. Consultez
-[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
+décrit encore l’ancienne CMP. Vous pouvez aussi la lire sous **V1 Legacy CMP** dans le menu des
+versions. Consultez [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
 
 :::
 
