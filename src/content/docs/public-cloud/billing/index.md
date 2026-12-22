@@ -4,14 +4,12 @@ title: Billing
 
 ### Billing Summary
 
-:::note[Upcoming Free Plan V2]
+:::note[Free Plan]
 
-Free Plan V2 is upcoming. Eligible new accounts receive CA$150 at registration and CA$150 after
-successful enhanced identity verification. The credits share a 180-day period from registration.
-There is no spend requirement or request. Billable usage is suspended when credits are exhausted or
-expire. Successful verification can restore access before the original deadline. The offer does not
-charge a payment method automatically. Paid usage is available only when you explicitly choose a
-paid plan. Existing customers keep their current terms and credits after V2 launches.
+Eligible new accounts receive CA$150 in credit at registration. They receive another CA$150 after
+they pass enhanced identity verification. Both credits expire 183 days after registration. See
+[Free Plan credit](/public-cloud/getting-started/account-signup#free-plan-credit). Accounts opened
+before the Free Plan keep their launch promotional credit terms.
 
 :::
 
@@ -39,7 +37,7 @@ Choose **Prepaid** if you want to fund account credit before provisioning a new 
 Each Postpaid billing cycle starts with an initial billing threshold of **CAD 100** for a personal
 account and **CAD 300** for an organization account. When usage reaches this threshold, ZCP
 generates an invoice and automatically charges your saved card. This threshold is not a spending
-limit and is separate from Prepaid account credit and launch promotional credit.
+limit and is separate from Prepaid account credit and promotional credit.
 
 Choose Prepaid or Postpaid during signup. After you create your account, it remains in that billing
 mode for the life of the account. Postpaid accepts only a credit card saved through Stripe.
@@ -91,4 +89,4 @@ its own invoice, and your credit balance stays the same.
 ### Account Statement
 
 **Billing → Account Statement**: comprehensive summary of all transactions, payments, and usage over
-a specific period. Includes invoices, usage details, and launch promotional-credit information.
+a specific period. Includes invoices, usage details, and promotional-credit information.

@@ -10,21 +10,9 @@ up billing, and verify your account.
 
 :::tip[Start building for free]
 
-Eligible new accounts receive **CA$100 in launch promotional credit** at signup, valid for **30
-days**. After spending **CA$200** on eligible compute plans, you can request an additional **CA$200
-in launch promotional credit**, valid for **60 days**, for up to **CA$300 in total launch
-promotional credit**.
-
-:::
-
-:::note[Upcoming Free Plan V2]
-
-Free Plan V2 is upcoming. Eligible new accounts receive CA$150 at registration and CA$150 after
-successful enhanced identity verification. The credits share a 180-day period from registration.
-There is no spend requirement or request. Billable usage is suspended when credits are exhausted or
-expire. Successful verification can restore access before the original deadline. The offer does not
-charge a payment method automatically. Paid usage is available only when you explicitly choose a
-paid plan. Existing customers keep their current terms and credits after V2 launches.
+With the Free Plan, eligible new accounts receive **CA$150 in credit** at registration and another
+**CA$150** after they pass enhanced identity verification. Both credits share one validity period of
+**183 days** from registration. See [Free Plan credit](#free-plan-credit).
 
 :::
 
@@ -86,21 +74,30 @@ Once verified, ZSoftly Public Cloud sends a welcome email confirming your accoun
 
 - If you have a coupon, redeem it at checkout to receive a discount or promotional offer.
 
-### Launch Promotional Credit
+### Free Plan Credit
 
-Eligible new accounts receive **CA$100 in launch promotional credit** automatically at sign-up,
-valid for **30 days**. Launch promotional credit is separate from your billing option, account
-credit, and Postpaid billing threshold.
+Eligible new accounts receive **CA$150 in credit** automatically at registration. After you pass
+enhanced identity verification, ZCP adds another **CA$150**. Both credits share one validity period
+of **183 days** from the date you registered. There is no spend requirement, and you don't need to
+request either credit. Each account receives the Free Plan credit once.
 
-After you spend **CA$200 on eligible compute plans**, you can claim an additional **CA$200 in launch
-promotional credit**: request it from your account email address through our
-[contact page](https://zsoftly.ca/contact?source=docs&topic=billing), including your **account
-number** and referencing **"$200 Credit Request"**. We'll apply the additional launch promotional
-credit to your account. It is valid for **60 days**, bringing your total launch promotional credit
-to up to **CA$300**.
+ZCP suspends billable usage when your credit runs out or the 183 days end. If your first credit runs
+out before you verify, pass verification to get the second credit and restore access. The end date
+does not change. The Free Plan does not charge your payment method automatically. Paid usage starts
+only when you choose a paid plan.
 
-The additional **CA$200 in launch promotional credit** applies to eligible Small through XLarge
-compute plans. The offer is available until **December 31, 2026**.
+Free Plan credit is separate from your billing option, account credit, and Postpaid billing
+threshold.
+
+#### Accounts Opened Before the Free Plan
+
+If you opened your account before the Free Plan launched, you keep your launch promotional credit
+terms. You received **CA$100** at sign-up, valid for **30 days**. After you spend **CA$200 on
+eligible compute plans**, you can request an additional **CA$200**, valid for **60 days**. Your
+total is up to **CA$300**. Request the additional credit from your account email address through our
+[contact page](https://zsoftly.ca/contact?source=docs&topic=billing). Include your **account
+number** and the reference **"$200 Credit Request"**. The additional credit applies to eligible
+Small through XLarge compute plans. Request it by **December 31, 2026**.
 
 ### Payment Methods
 

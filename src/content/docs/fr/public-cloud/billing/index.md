@@ -4,16 +4,14 @@ title: Facturation
 
 ### Sommaire de facturation
 
-:::note[Prochaine offre gratuite V2]
+:::note[Offre gratuite]
 
-L’offre gratuite V2 est à venir. Les nouveaux comptes admissibles reçoivent 150 $ CA à l’inscription
-et 150 $ CA après une vérification d’identité renforcée réussie. Les crédits partagent une période
-de 180 jours à compter de l’inscription. Aucun seuil de dépenses ni demande n’est nécessaire.
-L’utilisation facturable est suspendue lorsque les crédits sont épuisés ou expirent. Une
-vérification réussie peut rétablir l’accès avant l’échéance initiale. L’offre ne débite pas
-automatiquement un moyen de paiement. L’utilisation payante est disponible uniquement lorsque vous
-choisissez explicitement un forfait payant. Les clients existants conservent leurs conditions et
-leurs crédits actuels après le lancement de V2.
+Les nouveaux comptes admissibles reçoivent 150 $ CA de crédit à l'inscription. Ils reçoivent 150 $
+CA de plus une fois la vérification d'identité renforcée réussie. Les deux crédits expirent 183
+jours après l'inscription. Consultez
+[Crédit de l'offre gratuite](/fr/public-cloud/getting-started/account-signup#crédit-de-loffre-gratuite).
+Les comptes ouverts avant l'offre gratuite conservent leurs conditions de crédit promotionnel de
+lancement.
 
 :::
 
@@ -44,7 +42,7 @@ Chaque cycle de facturation postpayée commence avec un seuil de facturation ini
 pour un compte personnel et de **300 CAD** pour un compte d'organisation. Lorsque votre utilisation
 atteint ce seuil, ZCP génère une facture et prélève automatiquement votre carte enregistrée. Ce
 seuil n'est pas une limite de dépenses. Il est distinct du crédit à votre compte prépayé et du
-crédit promotionnel de lancement.
+crédit promotionnel.
 
 Choisissez Prépayé ou Postpayé pendant l'inscription. Après la création de votre compte, il reste
 dans ce mode de facturation pendant toute sa durée de vie. Le mode postpayé accepte uniquement une
@@ -102,4 +100,4 @@ détails.
 
 **Billing → Relevé de compte** fournit un sommaire complet des transactions, paiements et usages sur
 une période donnée. Il comprend les factures, les détails d'utilisation et l'information sur les
-crédits promotionnels de lancement.
+crédits promotionnels.

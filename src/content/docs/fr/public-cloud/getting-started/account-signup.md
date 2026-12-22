@@ -10,24 +10,10 @@ facturation et vérifier votre compte.
 
 :::tip[Commencer à bâtir gratuitement]
 
-Les nouveaux comptes admissibles reçoivent **100 $ CA de crédit promotionnel de lancement** à
-l'inscription, valide pendant **30 jours**. Après avoir dépensé **200 $ CA sur des plans de calcul
-admissibles**, vous pouvez demander **200 $ CA de crédit promotionnel de lancement supplémentaire**,
-valide pendant **60 jours**, pour un total de crédit promotionnel de lancement pouvant atteindre
-**300 $ CA**.
-
-:::
-
-:::note[Prochaine offre gratuite V2]
-
-L’offre gratuite V2 est à venir. Les nouveaux comptes admissibles reçoivent 150 $ CA à l’inscription
-et 150 $ CA après une vérification d’identité renforcée réussie. Les crédits partagent une période
-de 180 jours à compter de l’inscription. Aucun seuil de dépenses ni demande n’est nécessaire.
-L’utilisation facturable est suspendue lorsque les crédits sont épuisés ou expirent. Une
-vérification réussie peut rétablir l’accès avant l’échéance initiale. L’offre ne débite pas
-automatiquement un moyen de paiement. L’utilisation payante est disponible uniquement lorsque vous
-choisissez explicitement un forfait payant. Les clients existants conservent leurs conditions et
-leurs crédits actuels après le lancement de V2.
+Avec l'offre gratuite, les nouveaux comptes admissibles reçoivent **150 $ CA de crédit** à
+l'inscription. Ils reçoivent **150 $ CA** de plus une fois la vérification d'identité renforcée
+réussie. Les deux crédits partagent une même période de validité de **183 jours** à compter de
+l'inscription. Consultez [Crédit de l'offre gratuite](#crédit-de-loffre-gratuite).
 
 :::
 
@@ -94,23 +80,34 @@ que votre compte est prêt.
 - Si vous avez un coupon, appliquez-le au paiement pour recevoir un rabais ou une offre
   promotionnelle.
 
-### Crédit promotionnel de lancement
+### Crédit de l'offre gratuite
 
-Les nouveaux comptes admissibles reçoivent automatiquement **100 $ CA de crédit promotionnel de
-lancement** à l'inscription, valide pendant **30 jours**. Le crédit promotionnel de lancement est
-distinct de votre option de facturation, du crédit à votre compte et du seuil de facturation
-postpayée.
+Les nouveaux comptes admissibles reçoivent automatiquement **150 $ CA de crédit** à l'inscription.
+Une fois la vérification d'identité renforcée réussie, ZCP ajoute **150 $ CA**. Les deux crédits
+partagent une même période de validité de **183 jours** à compter de la date d'inscription. Aucune
+dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaque compte reçoit le
+crédit de l'offre gratuite une seule fois.
 
-Après avoir dépensé **200 $ CA sur des plans de calcul admissibles**, vous pouvez demander **200 $
-CA de crédit promotionnel de lancement supplémentaire**. Faites la demande depuis l'adresse courriel
-de votre compte au moyen de notre
-[page de contact](https://zsoftly.ca/contact?source=docs&topic=billing), en indiquant votre **numéro
-de compte** et la mention **"$200 Credit Request"**. Nous appliquerons directement ce crédit
-promotionnel de lancement supplémentaire à votre compte. Il est valide pendant **60 jours**, pour un
-total de crédit promotionnel de lancement pouvant atteindre **300 $ CA**.
+ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'échéance des 183 jours. Si
+votre premier crédit est épuisé avant la vérification, réussissez celle-ci pour obtenir le second
+crédit et rétablir l'accès. La date de fin ne change pas. L'offre gratuite ne débite pas
+automatiquement votre moyen de paiement. L'utilisation payante commence seulement lorsque vous
+choisissez un forfait payant.
 
-Le crédit promotionnel de lancement supplémentaire de **200 $ CA** s'applique aux plans de calcul
-admissibles allant de Small à XLarge. L'offre est disponible jusqu'au **31 décembre 2026**.
+Le crédit de l'offre gratuite est distinct de votre option de facturation, du crédit à votre compte
+et du seuil de facturation postpayée.
+
+#### Comptes ouverts avant l'offre gratuite
+
+Si vous avez ouvert votre compte avant le lancement de l'offre gratuite, vous conservez vos
+conditions de crédit promotionnel de lancement. Vous avez reçu un crédit de **100 $ CA** à
+l'inscription, valide pendant **30 jours**. Après avoir dépensé **200 $ CA sur des plans de calcul
+admissibles**, vous pouvez demander un crédit supplémentaire de **200 $ CA**, valide pendant **60
+jours**. Le total peut atteindre **300 $ CA**. Faites la demande depuis l'adresse courriel de votre
+compte au moyen de notre [page de contact](https://zsoftly.ca/contact?source=docs&topic=billing).
+Indiquez votre **numéro de compte** et la mention **« $200 Credit Request »**. Ce crédit
+supplémentaire s'applique aux plans de calcul admissibles, de Small à XLarge. Demandez-le au plus
+tard le **31 décembre 2026**.
 
 ### Modes de paiement
 
