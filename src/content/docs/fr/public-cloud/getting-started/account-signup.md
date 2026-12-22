@@ -109,13 +109,12 @@ tard le **31 décembre 2026**.
 ZSoftly Public Cloud accepte :
 
 - **Carte** : Visa, Mastercard et American Express, traitées de façon sécurisée par **Stripe**.
-- **PayPal** : paiement depuis votre solde PayPal ou un compte lié.
 - **Bank Transfer / Wire** : pour les paiements manuels, communiquez avec notre
   [équipe des ventes](https://zsoftly.ca/contact?source=docs&topic=billing). Elle organisera le
   transfert et appliquera les fonds à votre compte sous forme de crédit à votre compte.
 
-Les paiements par carte et PayPal sont en libre-service dans le portail. Les virements bancaires
-sont organisés avec l'équipe des ventes.
+Les paiements par carte sont en libre-service dans la console. Les virements bancaires sont
+organisés avec l'équipe des ventes.
 
 ### Passer à un forfait payant
 
@@ -132,11 +131,10 @@ compte. Pour les factures et les paiements par la suite, consultez
 
 ### Limites de ressources de départ
 
-Les nouveaux comptes commencent avec 4 vCPU, 8 Go de mémoire, 2 instances et 2 adresses IP
-publiques. Ces limites empêchent l'abus du crédit promotionnel et suffisent à la plupart des
-premiers projets. Elles restent en place jusqu'à votre premier paiement accepté. Pour en demander
-davantage après ce paiement, consultez
-[Définir les limites du compte](/fr/public-cloud/getting-started/profile-setup#définir-les-limites-du-compte).
+Les comptes de l'offre gratuite commencent avec des limites sur les instances, les vCPU, la mémoire
+et les adresses IP publiques. Ces limites empêchent l'abus du crédit gratuit et suffisent à la
+plupart des premiers projets. Pour voir vos limites et votre utilisation actuelles, ouvrez **Limites
+du compte** dans la console. Les limites augmentent lorsque vous activez un forfait payant.
 
 ### Se connecter au portail
 

@@ -101,12 +101,11 @@ Small through XLarge compute plans. Request it by **December 31, 2026**.
 ZSoftly Public Cloud accepts:
 
 - **Card**: Visa, Mastercard, and American Express, processed securely through **Stripe**.
-- **PayPal**: pay from your PayPal balance or a linked account.
 - **Bank Transfer / Wire**: for manual payments, contact our
   [Sales team](https://zsoftly.ca/contact?source=docs&topic=billing) and they will arrange the
   transfer and apply the funds to your account as account credit.
 
-Card and PayPal are self-serve in the portal. Bank transfer and wire are arranged with Sales.
+Card payments are self-serve in the console. Bank transfer and wire are arranged with Sales.
 
 ### Move to a Paid Plan
 
@@ -122,10 +121,9 @@ Free Plan credit you have left stays on your account. For invoices and payments 
 
 ### Starting Resource Limits
 
-New accounts start with 4 vCPUs, 8 GB of memory, 2 instances, and 2 public IP addresses. These
-limits stop abuse of promotional credit and fit most first projects. They stay in place until your
-first successful payment. To ask for more after that, see
-[Set Account Limits](/public-cloud/getting-started/profile-setup#set-account-limits).
+Free Plan accounts start with limits on instances, vCPUs, memory, and public IP addresses. These
+limits prevent abuse of the free credit and fit most first projects. To see your current limits and
+usage, open **Account limits** in the console. The limits rise when you activate a paid plan.
 
 ### Sign in to the portal
 
