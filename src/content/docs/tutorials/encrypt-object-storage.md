@@ -3,6 +3,14 @@ title: Encrypt Object Storage with the CLI
 description: Verify SSE-S3 and managed SSE-KMS bucket defaults with the ZCP CLI.
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 Use ZCP CLI v1.3.0 and an existing object-storage instance in YUL or YOW. This three-part tutorial
 creates a private test bucket, verifies SSE-S3 and service-managed SSE-KMS, then cleans up. Existing
 buckets also support encryption. Changing defaults leaves existing objects unchanged. There are no

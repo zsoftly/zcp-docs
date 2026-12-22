@@ -4,6 +4,14 @@ description:
   Create a private test bucket and upload objects under SSE-S3 and service-managed SSE-KMS defaults.
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 Continue in the Bash session from [Prepare Credentials](/tutorials/encrypt-object-storage/). Use a
 new bucket for this walkthrough, without changing an existing bucket's policy or defaults.
 
