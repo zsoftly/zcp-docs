@@ -15,7 +15,7 @@ you can install software, run applications, or host websites.
 The page has the sections below and a **Summary** that shows your choices and the price before
 anything is created.
 
-![The Launch an instance page shows Name and tags, the Quick Start tiles under Application and OS images, and the Summary with the estimated price.](../../../../assets/compute/new-console/01-create-instance-top.webp)
+![The Launch an instance page shows Name and tags and the Quick Start tiles under Application and OS images.](../../../../assets/compute/new-console/01-create-instance-top.webp)
 
 ## Name and Tags
 
@@ -81,12 +81,12 @@ the [Volumes page](/public-cloud/storage/block-storage/create-volume).
 
 ## Advanced Details (Optional)
 
-- **Affinity groups**: tick the groups the instance joins. The list appears only for accounts that
-  are offered [affinity groups](/public-cloud/affinity-groups).
 - **First-boot user data**: paste a cloud-init script of up to 24 KiB. The instance can read it, so
   keep passwords and keys out of it.
 
-You cannot choose the boot mode, boot type, or dynamic scaling.
+You cannot choose the boot mode, boot type, or dynamic scaling. To add the instance to an
+[affinity group](/public-cloud/affinity-groups), stop it after launch, then add it from its
+**Affinity** tab.
 
 ## Review and Launch
 

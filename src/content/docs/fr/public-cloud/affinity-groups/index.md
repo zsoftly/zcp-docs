@@ -32,8 +32,9 @@ La liste présente les règles offertes à votre compte :
 
 ## Ajouter ou retirer des instances
 
-Une instance peut rejoindre des groupes à son lancement, sous **Détails avancés**. Par la suite,
-elle doit être arrêtée avant que vous modifiiez ses groupes.
+Une instance rejoint un groupe après son lancement. Créez le groupe, lancez l'instance, arrêtez-la,
+ajoutez-la au groupe, puis redémarrez-la. L'instance doit être arrêtée chaque fois que vous modifiez
+ses groupes.
 
 - À la page du groupe : sous **Ajouter une instance**, choisissez une **Instance arrêtée** et
   cliquez sur **Ajouter au groupe**. Pour retirer un membre, cliquez sur **Retirer** sous

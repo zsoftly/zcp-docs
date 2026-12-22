@@ -16,7 +16,7 @@ héberger des sites Web.
 La page comprend les sections ci-dessous et un **Résumé** qui présente vos choix et le prix avant
 toute création.
 
-![La page Lancer une instance affiche Nom et étiquettes, les tuiles Démarrage rapide et le Résumé avec le prix estimé.](../../../../../assets/compute/new-console/fr/01-create-instance-top.webp)
+![La page Lancer une instance affiche Nom et étiquettes et les tuiles Démarrage rapide.](../../../../../assets/compute/new-console/fr/01-create-instance-top.webp)
 
 ## Nom et étiquettes
 
@@ -88,13 +88,12 @@ après le lancement, à la [page Volumes](/fr/public-cloud/storage/block-storage
 
 ## Détails avancés (facultatif)
 
-- **Groupes d’affinité (facultatif)** : cochez les groupes que l'instance rejoint. La liste ne
-  s'affiche que pour les comptes auxquels les [groupes d'affinité](/fr/public-cloud/affinity-groups)
-  sont offerts.
 - **Données utilisateur au premier démarrage (facultatif)** : collez un script cloud-init de 24 Kio
   maximum. L'instance peut le lire. N'y mettez aucun mot de passe ni aucune clé.
 
-Le mode d'amorçage, le type d'amorçage et la mise à l'échelle dynamique ne peuvent pas être choisis.
+Vous ne pouvez pas choisir le mode d'amorçage, le type d'amorçage ni la mise à l'échelle dynamique.
+Pour ajouter l'instance à un [groupe d'affinité](/fr/public-cloud/affinity-groups), arrêtez-la après
+son lancement, puis ajoutez-la depuis son onglet **Affinité**.
 
 ## Vérifier et lancer
 

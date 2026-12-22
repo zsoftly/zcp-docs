@@ -31,8 +31,8 @@ The list shows the rules your account can use:
 
 ## Add or Remove Instances
 
-An instance can join groups when you launch it, under **Advanced details**. After that, the instance
-must be stopped before you change its groups.
+An instance joins a group after launch. Create the group, launch the instance, stop it, add it to
+the group, then start it again. The instance must be stopped whenever you change its groups.
 
 - On the group page: under **Add an instance**, choose a **Stopped instance** and click **Add to
   group**. To remove a member, click **Remove** in **Members**.
