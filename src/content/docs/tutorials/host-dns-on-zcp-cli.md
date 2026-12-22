@@ -7,6 +7,14 @@ sidebar:
   label: 'Host DNS on ZCP (CLI)'
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 This tutorial takes a domain you already own and makes ZSoftly the authoritative DNS host for it.
 You create the zone, read the name servers, add records, delegate the domain at your registrar, and
 confirm it resolves on the public internet. Every step runs from your terminal with the `zcp` CLI.

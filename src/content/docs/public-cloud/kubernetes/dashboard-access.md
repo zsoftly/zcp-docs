@@ -3,6 +3,14 @@ title: Dashboard Access
 sidebar_position: 4
 ---
 
+:::caution
+
+The new ZSoftly Cloud console does not offer Kubernetes yet. This page describes the old portal,
+which closes on December 30, 2026. See
+[Move to the new console](/public-cloud/getting-started/new-console).
+
+:::
+
 ## Kubernetes Dashboard UI Access
 
 The Kubernetes Dashboard is a web-based UI for managing and monitoring your cluster.

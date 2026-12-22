@@ -3,6 +3,14 @@ title: Vue d'ensemble du cluster
 sidebar_position: 2
 ---
 
+:::caution
+
+La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit l’ancien portail,
+qui ferme le 30 décembre 2026. Consultez
+[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
+
+:::
+
 ## Vue d'ensemble du cluster Kubernetes
 
 La page de vue d'ensemble du cluster présente un sommaire et les options de gestion de votre cluster

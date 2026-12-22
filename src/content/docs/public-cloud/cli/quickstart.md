@@ -3,6 +3,14 @@ title: CLI Quickstart
 sidebar_position: 2
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 ## CLI Quickstart
 
 Get authenticated and manage your first resource from the terminal.

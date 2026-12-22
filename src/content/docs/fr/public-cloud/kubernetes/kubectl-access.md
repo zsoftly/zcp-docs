@@ -3,6 +3,14 @@ title: Accès kubectl
 sidebar_position: 3
 ---
 
+:::caution
+
+La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit l’ancien portail,
+qui ferme le 30 décembre 2026. Consultez
+[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
+
+:::
+
 `kubectl` est l'outil en ligne de commande de Kubernetes. Utilisez-le pour inspecter, gérer et
 dépanner les ressources de votre cluster.
 

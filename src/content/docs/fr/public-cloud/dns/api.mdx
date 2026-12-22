@@ -7,6 +7,15 @@ description:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 Gérez les enregistrements DNS avec l'API REST. Chaque requête emploie l'URL de base
 `https://api.zcp.zsoftly.ca/api` et envoie un jeton Bearer dans l'en-tête `Authorization`. Consultez
 [Authentification](/fr/public-cloud/api/authentication) pour créer un jeton.

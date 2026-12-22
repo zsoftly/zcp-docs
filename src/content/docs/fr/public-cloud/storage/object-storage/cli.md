@@ -3,6 +3,15 @@ title: CLI et fonctionnalités avancées
 sidebar_position: 4
 ---
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 Le CLI `zcp` gère le stockage objet de bout en bout. Le cycle de vie de l'instance (création,
 redimensionnement, suppression, identifiants) et la **création/liste des compartiments** passent par
 le plan de contrôle ZSoftly ; tout ce qui concerne le **niveau compartiment et objet** est effectué

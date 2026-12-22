@@ -3,6 +3,14 @@ title: Authentication
 sidebar_position: 1
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 ## API Authentication
 
 The ZSoftly Public Cloud API uses Bearer token authentication.

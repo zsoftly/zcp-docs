@@ -3,6 +3,15 @@ title: Configuration
 sidebar_position: 3
 ---
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 ## Configuration de la CLI
 
 La CLI ZCP utilise un fichier de configuration YAML pour stocker les profils d'identifiants.

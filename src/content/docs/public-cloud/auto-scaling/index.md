@@ -2,6 +2,14 @@
 title: Auto Scaling
 ---
 
+:::caution
+
+The new ZSoftly Cloud console does not offer auto-scaling yet. This page describes the old portal,
+which closes on December 30, 2026. See
+[Move to the new console](/public-cloud/getting-started/new-console).
+
+:::
+
 Auto-scaling automatically adjusts the number of VM instances in response to real-time demand,
 ensuring availability while minimizing costs.
 

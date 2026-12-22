@@ -2,6 +2,14 @@
 title: Mise à l'échelle automatique
 ---
 
+:::caution
+
+La nouvelle console ZSoftly Cloud n’offre pas encore la mise à l’échelle automatique. Cette page
+décrit l’ancien portail, qui ferme le 30 décembre 2026. Consultez
+[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
+
+:::
+
 La mise à l'échelle automatique ajuste automatiquement le nombre d'instances VM selon la demande en
 temps réel, afin d'assurer la disponibilité tout en réduisant les coûts.
 

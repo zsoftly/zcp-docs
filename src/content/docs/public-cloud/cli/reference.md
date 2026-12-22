@@ -3,6 +3,14 @@ title: CLI Reference
 sidebar_position: 4
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 Full command reference for the ZCP CLI.
 
 For the interactive reference with search, see the

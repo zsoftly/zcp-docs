@@ -3,6 +3,14 @@ title: Terraform and OpenTofu Provider
 description: Use version 1.3.0 of the ZCP provider for Terraform and CLI profile authentication.
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 The ZCP provider lets Terraform and OpenTofu manage instances, networks, Kubernetes, DNS, storage,
 and related platform resources. The
 [v1.3.0](https://github.com/zsoftly/terraform-provider-zcp/releases/tag/v1.3.0) provider adds CLI

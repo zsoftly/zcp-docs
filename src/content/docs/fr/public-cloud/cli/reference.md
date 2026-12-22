@@ -3,6 +3,15 @@ title: Référence CLI
 sidebar_position: 4
 ---
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 Référence complète des commandes de la CLI ZCP v0.0.19.
 
 Pour la référence interactive avec recherche, consultez la

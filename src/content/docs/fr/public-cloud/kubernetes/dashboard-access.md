@@ -3,6 +3,14 @@ title: Accès au tableau de bord
 sidebar_position: 4
 ---
 
+:::caution
+
+La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit l’ancien portail,
+qui ferme le 30 décembre 2026. Consultez
+[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
+
+:::
+
 ## Accès à l'interface Web du tableau de bord Kubernetes
 
 Le tableau de bord Kubernetes est une interface Web permettant de gérer et de surveiller votre

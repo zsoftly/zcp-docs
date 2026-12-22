@@ -3,6 +3,15 @@ title: Référence API
 sidebar_position: 3
 ---
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 La référence API interactive complète est hébergée dans Swagger UI :
 
 - **API Cloud Platform** : [Ouvrir Swagger UI](https://api.zcp.zsoftly.ca/api/docs/nimbo)

@@ -5,6 +5,15 @@ description:
   depuis le terminal avec la CLI zcp.
 ---
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 La CLI `zcp` gère vos zones et enregistrements DNS depuis le terminal. Cette page couvre chaque
 étape : créer une zone, consulter les serveurs de noms auxquels la déléguer, ajouter ou supprimer
 des enregistrements, puis vérifier le résultat.

@@ -5,6 +5,14 @@ description:
   with the zcp CLI.
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 The `zcp` CLI manages your DNS zones and records from the terminal. This page covers each step:
 create a zone, read the name servers to delegate to, add and remove records, and verify the result.
 

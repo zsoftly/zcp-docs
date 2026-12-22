@@ -3,6 +3,15 @@ title: Authentification
 sidebar_position: 1
 ---
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 ## Authentification de l'API
 
 L'API ZSoftly Public Cloud utilise l'authentification par jeton Bearer.

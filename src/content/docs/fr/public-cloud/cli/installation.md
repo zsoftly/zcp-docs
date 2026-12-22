@@ -3,6 +3,15 @@ title: Installation
 sidebar_position: 1
 ---
 
+:::caution
+
+L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancien portail cessent de
+fonctionner lorsque votre compte est transféré vers la nouvelle console. Utilisez plutôt la console.
+Consultez
+[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
+
+:::
+
 ## Installer la CLI ZCP
 
 La CLI ZCP (`zcp`) est l'interface en ligne de commande officielle de ZSoftly Public Cloud. Elle

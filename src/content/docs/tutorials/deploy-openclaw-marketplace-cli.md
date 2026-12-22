@@ -7,6 +7,14 @@ sidebar:
   label: 'Deploy OpenClaw (Marketplace, CLI)'
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 This tutorial takes you from a brand-new ZSoftly Public Cloud account to a running
 [OpenClaw](https://openclaw.ai) instance, a self-hosted **personal AI assistant** that answers you
 on the messaging channels you already use (WhatsApp, Telegram, Slack, Discord, and more). OpenClaw

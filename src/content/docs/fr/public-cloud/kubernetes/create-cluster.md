@@ -3,6 +3,14 @@ title: Créer un cluster Kubernetes
 sidebar_position: 1
 ---
 
+:::caution
+
+La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit l’ancien portail,
+qui ferme le 30 décembre 2026. Consultez
+[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
+
+:::
+
 Kubernetes géré sur ZSoftly Public Cloud vous donne un cluster Kubernetes standard et en amont, sans
 avoir à exploiter vous-même le plan de contrôle. Provisionnez-le depuis le portail, mettez-le à
 l'échelle à la demande, et connectez-vous avec les outils `kubectl` et Helm que votre équipe utilise

@@ -3,6 +3,14 @@ title: CLI & Advanced Features
 sidebar_position: 4
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 The `zcp` CLI manages object-storage instances through the ZSoftly control plane and performs bucket
 and object operations against the S3 endpoint. Released CLI commands still look up the control-plane
 instance and validate its access-key metadata. Encryption commands also resolve the control-plane

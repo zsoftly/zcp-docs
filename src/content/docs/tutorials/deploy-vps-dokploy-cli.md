@@ -7,6 +7,14 @@ sidebar:
   label: 'Deploy a VPS with Dokploy (CLI)'
 ---
 
+:::caution
+
+The `zcp` command line tool, the Terraform provider and the old portal's API stop working when your
+account moves to the new console. Use the console instead. See
+[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
+
+:::
+
 This tutorial takes you from a brand-new ZSoftly Public Cloud account to a working VPS that runs
 [Dokploy](https://dokploy.com), a self-hosted platform for deploying apps and databases. You do
 every step from your terminal with the `zcp` CLI.

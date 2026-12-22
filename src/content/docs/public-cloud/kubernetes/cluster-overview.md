@@ -3,6 +3,14 @@ title: Cluster Overview
 sidebar_position: 2
 ---
 
+:::caution
+
+The new ZSoftly Cloud console does not offer Kubernetes yet. This page describes the old portal,
+which closes on December 30, 2026. See
+[Move to the new console](/public-cloud/getting-started/new-console).
+
+:::
+
 ## Kubernetes Cluster Overview
 
 The Cluster Overview page provides a summary and management options for your Kubernetes cluster.
