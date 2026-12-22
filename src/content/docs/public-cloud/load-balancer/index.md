@@ -3,7 +3,7 @@ title: Load Balancer
 ---
 
 A network load balancer spreads traffic that arrives on a public port across several instances. You
-create it on a public IP address of an isolated network.
+create it on a public IP address of an isolated network or a VPC.
 
 Open **Networking**, then **Load balancers**, then **Network load balancers** to see the load
 balancers in the current region. **Create on a public IP** opens the address list.
@@ -17,8 +17,8 @@ an existing load balancer yet.
 
 ## Create a Load Balancer
 
-1. Open **Networking**, then **Public access**, then **Public IPs**. Click the address. To get
-   another address, see
+1. Open **Networking**, then **Public access**, then **Public IPs**. Click the address. For a VPC,
+   you can also open the VPC and select the **Public IPs** tab. To get another address, see
    [Acquire a Public IP](/public-cloud/networking/public-network/public-ips#acquire-a-public-ip).
 2. Select the **Load balancing** tab. An address with static NAT cannot also take load balancer
    rules.
@@ -26,7 +26,8 @@ an existing load balancer yet.
 4. Choose the **Algorithm**: **Round robin**, **Least connections**, or **Source address**.
 5. Choose the **Protocol**: tcp or udp. HTTPS/TLS rules are not available yet.
 6. Enter the **Public port** and the **Private port**.
-7. Keep **Also open the firewall for this port** selected to allow traffic from the internet.
+7. On an isolated network, keep **Also open the firewall for this port** selected to allow traffic
+   from the internet. In a VPC, the tier's network ACL controls this traffic instead.
 8. Click **Review load balancer rule**, then **Create this rule**.
 
 ## Add Instances

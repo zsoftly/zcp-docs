@@ -22,6 +22,9 @@ You cannot change or delete these two lists.
 1. Under **Create an ACL list**, enter a **Name** and an optional **Description**.
 2. Click **Create list**.
 
+A new list has no rules. A tier that uses a list with no inbound rules blocks all inbound traffic.
+Outbound traffic stays open until you add an egress rule.
+
 ## Add Rules
 
 1. In the list table, click **Show rules** for your list.

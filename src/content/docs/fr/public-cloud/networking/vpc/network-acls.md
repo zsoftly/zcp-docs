@@ -22,6 +22,9 @@ Vous ne pouvez ni modifier ni supprimer ces deux listes.
 1. Sous **Créer une liste ACL**, saisissez un **Nom** et, au besoin, une **Description**.
 2. Cliquez sur **Créer la liste**.
 
+Une nouvelle liste n'a aucune règle. Un niveau qui utilise une liste sans règle entrante bloque tout
+le trafic entrant. Le trafic sortant reste ouvert jusqu'à ce que vous ajoutiez une règle de sortie.
+
 ## Ajouter des règles
 
 1. Dans le tableau des listes, cliquez sur **Afficher les règles** pour votre liste.

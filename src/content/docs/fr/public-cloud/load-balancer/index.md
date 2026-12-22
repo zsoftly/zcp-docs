@@ -3,7 +3,7 @@ title: Équilibreur de charge
 ---
 
 Un équilibreur de charge réseau répartit le trafic reçu sur un port public entre plusieurs
-instances. Vous le créez sur une adresse IP publique d'un réseau isolé.
+instances. Vous le créez sur une adresse IP publique d'un réseau isolé ou d'un VPC.
 
 Ouvrez **Réseau**, puis **Équilibreurs de charge**, puis **Équilibreurs de charge réseau** pour voir
 les équilibreurs de charge de la région sélectionnée. **Créer sur une IP publique** ouvre la liste
@@ -18,8 +18,9 @@ internes ni la modification de l'algorithme d'un équilibreur existant.
 
 ## Créer un équilibreur de charge
 
-1. Ouvrez **Réseau**, puis **Accès public**, puis **IP publiques**. Cliquez sur l'adresse. Pour
-   obtenir une autre adresse, voir
+1. Ouvrez **Réseau**, puis **Accès public**, puis **IP publiques**. Cliquez sur l'adresse. Pour un
+   VPC, vous pouvez aussi ouvrir le VPC et sélectionner l'onglet **IP publiques**. Pour obtenir une
+   autre adresse, voir
    [Obtenir une IP publique](/fr/public-cloud/networking/public-network/public-ips#obtenir-une-ip-publique).
 2. Sélectionnez l'onglet **Répartition de charge**. Une adresse avec la NAT statique ne peut pas
    recevoir de règles de répartition de charge.
@@ -27,7 +28,8 @@ internes ni la modification de l'algorithme d'un équilibreur existant.
 4. Choisissez l'**Algorithme** : **Tourniquet**, **Moins de connexions** ou **Adresse source**.
 5. Choisissez le **Protocole** : tcp ou udp. Les règles HTTPS/TLS ne sont pas encore offertes.
 6. Saisissez le **Port public** et le **Port privé**.
-7. Laissez **Ouvrir aussi le pare-feu pour ce port** cochée pour autoriser le trafic d'Internet.
+7. Sur un réseau isolé, laissez la case **Ouvrir aussi le pare-feu pour ce port** cochée pour
+   autoriser le trafic d'Internet. Dans un VPC, c'est la liste ACL du niveau qui contrôle ce trafic.
 8. Cliquez sur **Vérifier la règle d'équilibrage**, puis sur **Créer cette règle**.
 
 ## Ajouter des instances
