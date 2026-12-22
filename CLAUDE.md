@@ -28,18 +28,18 @@ Read-only git operations (`git status`, `git diff`, `git log`, `git show`) are f
 
 ### Pull Request Review and Merge
 
-Agents open pull requests under the maintainer's account, so a code owner
-approval cannot come from the author. Follow these steps for every pull request:
+Agents open pull requests under the maintainer's account, so a code owner approval cannot come from
+the author. Follow these steps for every pull request:
 
 1. Comment `@coderabbitai full review` on the pull request.
-2. Evaluate every CodeRabbit finding. Reply to each comment, fix the legitimate
-   ones and resolve the threads.
-3. After the fixes, comment `@coderabbitai review` for an incremental review.
-   Every required check must pass.
-4. Ask the maintainer, for each pull request, whether to use an administrative
-   merge or the standard code owner approval.
-5. An administrative merge needs the maintainer's explicit approval for that
-   pull request. It never carries over to another one.
+2. Evaluate every CodeRabbit finding. Reply to each comment, fix the legitimate ones and resolve the
+   threads.
+3. After the fixes, comment `@coderabbitai review` for an incremental review. Every required check
+   must pass.
+4. Ask the maintainer, for each pull request, whether to use an administrative merge or the standard
+   code owner approval.
+5. An administrative merge needs the maintainer's explicit approval for that pull request. It never
+   carries over to another one.
 6. Never disable branch protection or change repository permissions to merge.
 
 ### No AI Attribution
