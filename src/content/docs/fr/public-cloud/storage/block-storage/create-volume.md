@@ -27,6 +27,8 @@ le sélecteur de région dans l'en-tête de la console. Le volume est créé dan
 7. Cliquez sur **Vérifier la création du volume**. Vérifiez le résumé et l'estimation du prix.
 8. Cliquez sur **Confirmer l’opération de stockage**.
 
+![Le panneau Créer un volume affiche les champs Nom du volume, Région, Type de stockage, Taille (Gio) et Attacher à une instance.](../../../../../../assets/storage/new-console/fr/02-create-volume-panel.webp)
+
 Le panneau **Tâche de stockage** affiche la progression. Un nouveau volume qui n'est pas attaché a
 l'état **Non attaché**. Son stockage est réservé lorsque vous l'attachez. Si vous avez choisi une
 instance, la console crée d'abord le volume, puis l'attache. Gardez une page de stockage en mode
@@ -46,6 +48,8 @@ par type de volume, niveau de stockage, chiffrement, attachement, propriétaire 
 Cliquez sur le nom d'un volume pour ouvrir sa page. Le menu d'une ligne offre **Ouvrir les
 détails**, **Attacher le volume**, **Détacher le volume**, **Créer un instantané**,
 **Redimensionner** et **Supprimer le volume**.
+
+![L’onglet Volumes de la page Stockage par blocs liste un volume racine et un volume de données attachés à une instance.](../../../../../../assets/storage/new-console/fr/01-volume-list.webp)
 
 La page d'un volume comprend les onglets **Aperçu**, **Instantanés**, **Planification**,
 **Activité** et **Mesures**. Modifiez un disque géré par un service, comme le disque d'un nœud

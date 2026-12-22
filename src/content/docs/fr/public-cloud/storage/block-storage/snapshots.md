@@ -37,6 +37,8 @@ Pour prendre un instantané de plusieurs volumes, sélectionnez-les dans la list
    conservés**.
 6. Cliquez sur **Vérifier la planification**, puis sur **Enregistrer cette planification**.
 
+![L’onglet Planification d’un volume affiche le formulaire Ajouter une planification d’instantanés avec Intervalle, Fuseau horaire et Instantanés conservés.](../../../../../../assets/storage/new-console/fr/04-volume-snapshot-schedule.webp)
+
 Un volume a une seule planification par intervalle. Enregistrer une planification pour le même
 intervalle la remplace. Les instantanés les plus anciens sont supprimés lorsque le nombre conservé
 est atteint. La plateforme refuse un nombre supérieur à sa limite. Pour retirer une planification,
@@ -48,6 +50,10 @@ pris sont conservés.
 Ouvrez **Sauvegarde et reprise → Instantanés → Instantanés de volumes** pour voir les instantanés de
 volume de la région. **Planifications d'instantanés** dresse la liste de toutes les planifications.
 L'onglet **Instantanés** de la page d'un volume affiche les instantanés de ce volume.
+
+![L’onglet Instantanés de volumes liste un instantané avec son volume, son état, son intervalle et sa date de création.](../../../../../../assets/storage/new-console/fr/03-volume-snapshots.webp)
+
+![L’onglet Planifications d’instantanés affiche les colonnes Volume, Intervalle, Quand, Fuseau horaire et Instantanés conservés, sans planification pour le moment.](../../../../../../assets/storage/new-console/fr/05-snapshot-schedules.webp)
 
 ## Rétablir un volume
 

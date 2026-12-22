@@ -33,6 +33,8 @@ now.
 5. Enter the **Time zone**, for example `America/Toronto`, and **Snapshots kept**.
 6. Click **Review schedule**, then **Save this schedule**.
 
+![The Schedule tab of a volume shows the Add a snapshot schedule form with Interval, Time zone, and Snapshots kept.](../../../../../assets/storage/new-console/04-volume-snapshot-schedule.webp)
+
 A volume has one schedule per interval. Saving a schedule for the same interval replaces it. When
 you reach the number you keep, the platform deletes the oldest snapshots. The platform refuses a
 number above its limit. To remove a schedule, click **Delete** on its row, then **Confirm delete**.
@@ -43,6 +45,10 @@ Snapshots already taken stay.
 Open **Backup & recovery → Snapshots → Volume snapshots** to see the volume snapshots in the region.
 **Snapshot schedules** lists every schedule. The **Snapshots** tab of a volume page lists the
 snapshots of that volume.
+
+![The Volume snapshots tab lists a snapshot with its volume, state, interval, and creation date.](../../../../../assets/storage/new-console/03-volume-snapshots.webp)
+
+![The Snapshot schedules tab shows the columns Volume, Interval, When, Time zone, and Snapshots kept, with no schedule yet.](../../../../../assets/storage/new-console/05-snapshot-schedules.webp)
 
 ## Revert a Volume
 

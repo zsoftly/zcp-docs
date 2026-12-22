@@ -26,6 +26,8 @@ Dans le menu latéral, ouvrez **Sauvegarde et reprise → Sauvegardes**. La page
 - **Forfaits de sauvegarde** : les forfaits offerts dans la région et s'ils permettent les
   sauvegardes manuelles.
 
+![L’onglet Instances protégées liste une instance Non protégée, avec un lien pour gérer ses sauvegardes.](../../../../../assets/backups-snapshots/new-console/fr/06-backups-protected-instances.webp)
+
 Si une région n'offre aucun forfait, vous ne pouvez pas y protéger d'instances. Communiquez avec le
 [soutien](/fr/troubleshooting#joindre-le-soutien).
 

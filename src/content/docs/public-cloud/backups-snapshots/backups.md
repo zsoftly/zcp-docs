@@ -21,6 +21,8 @@ In the sidebar, open **Backup & recovery → Backups**. The page has these tabs:
 - **All backups**: every backup in the account, including backups of deleted instances.
 - **Backup plans**: the plans the region offers, and whether they allow manual backups.
 
+![The Protected instances tab lists an instance that is Not protected, with a link to manage its backups.](../../../../assets/backups-snapshots/new-console/06-backups-protected-instances.webp)
+
 If a region offers no plan, you cannot protect instances there. Contact
 [support](/troubleshooting#contact-support).
 

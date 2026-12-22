@@ -23,6 +23,8 @@ the region with the region switcher in the console header. The volume is created
 7. Click **Review volume creation**. Check the summary and the price estimate.
 8. Click **Confirm storage operation**.
 
+![The Create volume panel shows the Volume name, Region, Storage type, Size (GiB), and Attach to an instance fields.](../../../../../assets/storage/new-console/02-create-volume-panel.webp)
+
 The **Storage job** panel shows the progress. A new volume that is not attached shows the state
 **Not attached**. Its storage is set aside when you attach it. If you chose an instance, the console
 creates the volume first and then attaches it. Keep a Block storage page open until both steps
@@ -41,6 +43,8 @@ The **Volumes** list shows every volume in the region. You can search by name an
 type, storage tier, encryption, attachment, owner, or resource ID. Click a volume name to open its
 page. Use the menu on a row for **Open details**, **Attach volume**, **Detach volume**, **Create
 snapshot**, **Resize**, and **Delete volume**.
+
+![The Volumes tab of the Block storage page lists a root volume and a data volume attached to an instance.](../../../../../assets/storage/new-console/01-volume-list.webp)
 
 The volume page has the tabs **Overview**, **Snapshots**, **Schedule**, **Activity**, and
 **Metrics**. Change a disk managed by a service, such as a Kubernetes node disk, through that
