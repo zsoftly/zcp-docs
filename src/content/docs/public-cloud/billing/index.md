@@ -2,7 +2,7 @@
 title: Billing
 ---
 
-### Billing Summary
+## Billing Overview
 
 :::note[Free Plan]
 
@@ -13,62 +13,45 @@ before the Free Plan keep their launch promotional credit terms.
 
 :::
 
-Navigate to **Billing → Summary** for an overview of your account's financial status.
+Open **Billing** in the console. It has four sections:
 
-- **Active Services**: count and cost breakdown by service type (VMs, IPs, Networks, etc.)
-- **Cost Reports**: detailed expense breakdown per resource
-- **Postpaid Billing Threshold**: view the amount that triggers an invoice and saved-card payment,
-  then set billing alerts
-- **Billing Type**: Prepaid or Postpaid; shows all-time consumption, monthly usage, and projected
-  spend
-- **Invoices**: view all past and pending invoices
-- **Recent Transactions**: detailed record of recent payments
+- **Overview**: your plan, your credit, and what you owe
+- **Usage**: what your services used and what that usage costs
+- **Transactions**: payments, credits, and charges on your account
+- **My orders**: domains and other products you bought
 
-## Choose a Billing Option When You Sign Up
+## How Billing Works
 
-Choose **Prepaid** if you want to fund account credit before provisioning a new service. Choose
-**Postpaid** if you want to use services first and pay invoices later.
+Every new account starts on the Free Plan. You don't choose a billing option at signup.
 
-| Option       | How it works                                                                                                                                                                                                                                                                                                   | Choose it when                                                                |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| **Prepaid**  | Add account credit before you provision a new service. Usage reduces that balance, and you cannot create a new service without enough credit. Active usage or a renewal can still leave the balance negative. Your next top-up clears a negative balance before adding usable credit.                          | You want to fund usage in advance or use a quarterly or longer billing cycle. |
-| **Postpaid** | Save a credit card through Stripe, then use hourly or monthly services before paying invoices. When usage reaches your billing threshold, ZCP generates an invoice and charges that card. A new threshold cycle then begins. PayPal, bank transfers, wires, and manual payments are not accepted for Postpaid. | You want to pay after using services with a Stripe-saved credit card.         |
+To use services beyond the Free Plan, choose **Activate paid plan** in the console and save a card
+through **Stripe**. ZCP verifies the card without charging it. Any Free Plan credit you have left
+stays on your account.
 
-Each Postpaid billing cycle starts with an initial billing threshold of **CAD 100** for a personal
-account and **CAD 300** for an organization account. When usage reaches this threshold, ZCP
-generates an invoice and automatically charges your saved card. This threshold is not a spending
-limit and is separate from Prepaid account credit and promotional credit.
+If you are on a paid plan, ZCP measures your usage and invoices you for it. ZCP applies your account
+credit to your invoices first.
 
-Choose Prepaid or Postpaid during signup. After you create your account, it remains in that billing
-mode for the life of the account. Postpaid accepts only a credit card saved through Stripe.
+ZCP does not charge your card for invoices. Pay whatever remains on an invoice by bank transfer, as
+described in [Pay in Advance by Bank Transfer](#pay-in-advance-by-bank-transfer). Your saved card is
+used only for the no-charge check when you activate a paid plan and for domains and other
+third-party products that you buy.
 
-You can add account credit through **Billing → Payment Methods** when you use Prepaid.
+<!-- TODO(ZCP-2046): add the billing period and the invoice date once confirmed. -->
 
-### Subscriptions
+## Pay in Advance by Bank Transfer
 
-**Billing → Subscriptions** shows all subscribed services:
+Buy account credit in advance by wire or bank transfer. You cannot buy account credit by card.
 
-- **Active**: currently running and being billed
-- **Inactive**: canceled; not billed from cancellation date
-- **Scheduled for Deletion**: marked for termination; will stop billing once removed
+1. Open **Billing → Pay by bank transfer**. Copy the bank details and **Your payment reference**.
+2. Send the transfer in Canadian dollars, with your payment reference in the transfer's memo field.
+3. Choose **Report a bank transfer** and enter the amount and the date you sent it.
 
-### Payment Methods
+Your balance does not change when you report a transfer. Our staff check each transfer against our
+bank records. The confirmed amount pays any open invoices first, and the rest stays as account
+credit for future invoices. When you close your account, we refund any purchased account credit you
+have not used.
 
-**Billing → Payment Methods**: for Prepaid accounts, manage payment preferences and top up account
-credit. Enter the top-up amount and it charges to your default payment method.
-
-We accept:
-
-- **Card**: Visa, Mastercard, and American Express, processed securely through **Stripe**.
-- **PayPal**: pay from your PayPal balance or a linked account.
-- **Bank Transfer / Wire**: for manual payments, contact our
-  [Sales team](https://zsoftly.ca/contact?source=docs&topic=billing) and they will set up the
-  transfer and apply the funds to your account as account credit.
-
-Card and PayPal payments are self-serve in the portal. Bank transfer and wire are arranged with
-Sales.
-
-### What Account Credit Does Not Pay For
+## What Account Credit Does Not Pay For
 
 Account credit and promotional credit pay for ZSoftly's own cloud services. They do not pay for
 products and services that ZSoftly buys from another company on your behalf:
@@ -79,14 +62,18 @@ products and services that ZSoftly buys from another company on your behalf:
 - Commercial SSL certificates from an external provider
 - Third-party marketplace licences and other externally purchased products
 
-You pay for these separately with a saved payment method. The charge is for the full price, it has
-its own invoice, and your credit balance stays the same.
+You pay for these by card when you buy them. The charge is for the full price, it has its own
+invoice, and your credit balance stays the same.
 
-### Transactions
+## Accounts Moved from the Legacy Console
 
-**Billing → Transactions**: complete history of all transactions including amounts and details.
+If your account moved from the legacy console, it no longer has a Prepaid or Postpaid billing mode.
+Your money, credit, and subscriptions move as follows:
 
-### Account Statement
+- Money you prepaid into your wallet becomes purchased account credit.
+- Any unpaid balance appears on your account as a single opening charge.
+- Unexpired promotional credit stays and keeps its original expiry date.
+- Yearly and monthly subscriptions keep their term and price until the end of the period you already
+  paid for.
 
-**Billing → Account Statement**: comprehensive summary of all transactions, payments, and usage over
-a specific period. Includes invoices, usage details, and promotional-credit information.
+To read the legacy console version of this page, choose **V1 Legacy CMP** in the version menu.

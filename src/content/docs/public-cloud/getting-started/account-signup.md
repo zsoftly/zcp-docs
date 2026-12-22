@@ -66,10 +66,8 @@ Once verified, ZSoftly Public Cloud sends a welcome email confirming your accoun
 ### Set Up Billing
 
 After you verify your email, your account starts on the Free Plan with the credit described in
-[Free Plan credit](#free-plan-credit). You don't choose a payment plan at signup, and ZCP charges
+[Free Plan credit](#free-plan-credit). You don't choose a billing option at signup, and ZCP charges
 nothing.
-
-<!-- TODO(ZCP-2046): add new-console screenshots of signup and Activate, taken on QA. -->
 
 ### Free Plan Credit
 
@@ -83,8 +81,7 @@ out before you verify, pass verification to get the second credit and restore ac
 does not change. The Free Plan does not charge your payment method automatically. Paid usage starts
 only when you choose a paid plan. ZCP then verifies your card without charging it.
 
-Free Plan credit is separate from your billing option, account credit, and Postpaid billing
-threshold.
+Free Plan credit is separate from purchased account credit.
 
 #### Accounts Opened Before the Free Plan
 
@@ -101,11 +98,11 @@ Small through XLarge compute plans. Request it by **December 31, 2026**.
 ZSoftly Public Cloud accepts:
 
 - **Card**: Visa, Mastercard, and American Express, processed securely through **Stripe**.
-- **Bank Transfer / Wire**: for manual payments, contact our
-  [Sales team](https://zsoftly.ca/contact?source=docs&topic=billing) and they will arrange the
-  transfer and apply the funds to your account as account credit.
+- **Bank Transfer / Wire**: see
+  [Pay in Advance by Bank Transfer](/public-cloud/billing#pay-in-advance-by-bank-transfer).
 
-Card payments are self-serve in the console. Bank transfer and wire are arranged with Sales.
+You use a card to activate a paid plan and to buy domains and other third-party products. You pay
+invoices and buy account credit by bank transfer or wire.
 
 ### Move to a Paid Plan
 
@@ -149,7 +146,5 @@ out, and you can sign back in anytime.
 
 ![ZCP portal logout confirmation page](../../../../assets/account-signup/portal-logout.webp)
 
-Setting up your ZSoftly Public Cloud account is a straightforward process. Register, verify your
-email, configure billing, and choose a payment plan that best suits your needs. Once completed,
-you'll have full access to the ZSoftly Public Cloud dashboard and its features, enabling you to
-manage your resources efficiently.
+Register and verify your email. Your account then starts on the Free Plan, and you manage your
+resources in the console.

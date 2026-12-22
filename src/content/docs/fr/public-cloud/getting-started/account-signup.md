@@ -10,10 +10,10 @@ facturation et vérifier votre compte.
 
 :::tip[Commencer à bâtir gratuitement]
 
-Avec l'offre gratuite, les nouveaux comptes admissibles reçoivent **150 $ CA de crédit** à
+Avec le forfait gratuit, les nouveaux comptes admissibles reçoivent **150 $ CA de crédit** à
 l'inscription. Ils reçoivent **150 $ CA** de plus une fois la vérification d'identité renforcée
 réussie. Les deux crédits partagent une même période de validité de **183 jours** à compter de
-l'inscription. Consultez [Crédit de l'offre gratuite](#crédit-de-loffre-gratuite).
+l'inscription. Consultez [Crédit du forfait gratuit](#crédit-du-forfait-gratuit).
 
 :::
 
@@ -69,32 +69,29 @@ que votre compte est prêt.
 
 ### Configurer la facturation
 
-Après la vérification de votre courriel, votre compte commence avec l'offre gratuite et le crédit
-décrit dans [Crédit de l'offre gratuite](#crédit-de-loffre-gratuite). Vous ne choisissez pas de plan
-de paiement à l'inscription, et ZCP ne vous débite rien.
+Après la vérification de votre courriel, votre compte commence avec le forfait gratuit et le crédit
+décrit dans [Crédit du forfait gratuit](#crédit-du-forfait-gratuit). Vous ne choisissez pas d'option
+de facturation à l'inscription, et ZCP ne vous débite rien.
 
-<!-- TODO(ZCP-2046): add new-console screenshots of signup and Activate, taken on QA. -->
-
-### Crédit de l'offre gratuite
+### Crédit du forfait gratuit
 
 Les nouveaux comptes admissibles reçoivent automatiquement **150 $ CA de crédit** à l'inscription.
 Une fois la vérification d'identité renforcée réussie, ZCP ajoute **150 $ CA**. Les deux crédits
 partagent une même période de validité de **183 jours** à compter de la date d'inscription. Aucune
 dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaque titulaire de compte
-reçoit le crédit de l'offre gratuite une seule fois.
+reçoit le crédit du forfait gratuit une seule fois.
 
 ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'échéance des 183 jours. Si
 votre premier crédit est épuisé avant la vérification, réussissez celle-ci pour obtenir le second
-crédit et rétablir l'accès. La date de fin ne change pas. L'offre gratuite ne débite pas
+crédit et rétablir l'accès. La date de fin ne change pas. Le forfait gratuit ne débite pas
 automatiquement votre moyen de paiement. L'utilisation payante commence seulement lorsque vous
 choisissez un forfait payant. ZCP vérifie alors votre carte sans la débiter.
 
-Le crédit de l'offre gratuite est distinct de votre option de facturation, du crédit à votre compte
-et du seuil de facturation postpayée.
+Le crédit du forfait gratuit est distinct du crédit de compte acheté.
 
-#### Comptes ouverts avant l'offre gratuite
+#### Comptes ouverts avant le forfait gratuit
 
-Si vous avez ouvert votre compte avant le lancement de l'offre gratuite, vous conservez vos
+Si vous avez ouvert votre compte avant le lancement du forfait gratuit, vous conservez vos
 conditions de crédit promotionnel de lancement. Vous avez reçu un crédit de **100 $ CA** à
 l'inscription, valide pendant **30 jours**. Après avoir dépensé **200 $ CA sur des plans de calcul
 admissibles**, vous pouvez demander un crédit supplémentaire de **200 $ CA**, valide pendant **60
@@ -109,18 +106,17 @@ tard le **31 décembre 2026**.
 ZSoftly Public Cloud accepte :
 
 - **Carte** : Visa, Mastercard et American Express, traitées de façon sécurisée par **Stripe**.
-- **Bank Transfer / Wire** : pour les paiements manuels, communiquez avec notre
-  [équipe des ventes](https://zsoftly.ca/contact?source=docs&topic=billing). Elle organisera le
-  transfert et appliquera les fonds à votre compte sous forme de crédit à votre compte.
+- **Bank Transfer / Wire** : consultez
+  [Payer d'avance par virement bancaire](/fr/public-cloud/billing#payer-davance-par-virement-bancaire).
 
-Les paiements par carte sont en libre-service dans la console. Les virements bancaires sont
-organisés avec l'équipe des ventes.
+Votre carte sert à activer un forfait payant et à acheter des domaines et d'autres produits de
+tiers. Vous payez les factures et achetez du crédit de compte par virement bancaire.
 
 ### Passer à un forfait payant
 
-Pour aller au-delà de l'offre gratuite, choisissez **Activer le forfait payant** dans la console et
+Pour aller au-delà du forfait gratuit, choisissez **Activer le forfait payant** dans la console et
 enregistrez une carte au moyen de **Stripe**. ZCP vérifie la carte sans la débiter, puis fait passer
-votre compte à un forfait payant. Le crédit de l'offre gratuite qui vous reste demeure dans votre
+votre compte à un forfait payant. Le crédit du forfait gratuit qui vous reste demeure dans votre
 compte. Pour les factures et les paiements par la suite, consultez
 [Facturation](/fr/public-cloud/billing).
 
@@ -131,7 +127,7 @@ compte. Pour les factures et les paiements par la suite, consultez
 
 ### Limites de ressources de départ
 
-Les comptes de l'offre gratuite commencent avec des limites sur les instances, les vCPU, la mémoire
+Les comptes du forfait gratuit commencent avec des limites sur les instances, les vCPU, la mémoire
 et les adresses IP publiques. Ces limites empêchent l'abus du crédit gratuit et suffisent à la
 plupart des premiers projets. Pour voir vos limites et votre utilisation actuelles, ouvrez **Limites
 du compte** dans la console. Les limites augmentent lorsque vous activez un forfait payant.
@@ -161,7 +157,5 @@ portail confirme que vous êtes déconnecté, et vous pouvez vous reconnecter à
 
 ![Page de confirmation de déconnexion du portail ZCP](../../../../../assets/account-signup/portal-logout.webp)
 
-La configuration d'un compte ZSoftly Public Cloud est un processus simple : inscrivez-vous, vérifiez
-votre courriel, configurez la facturation et choisissez le plan de paiement qui correspond à vos
-besoins. Une fois ces étapes terminées, vous aurez accès au tableau de bord ZSoftly Public Cloud et
-à ses fonctionnalités pour gérer vos ressources efficacement.
+Inscrivez-vous et vérifiez votre courriel. Votre compte commence alors avec le forfait gratuit, et
+vous gérez vos ressources dans la console.

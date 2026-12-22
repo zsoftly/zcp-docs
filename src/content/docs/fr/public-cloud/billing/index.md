@@ -2,84 +2,65 @@
 title: Facturation
 ---
 
-### Sommaire de facturation
+## Aperçu de la facturation
 
-:::note[Offre gratuite]
+:::note[Forfait gratuit]
 
 Les nouveaux comptes admissibles reçoivent 150 $ CA de crédit à l'inscription. Ils reçoivent 150 $
 CA de plus une fois la vérification d'identité renforcée réussie. Les deux crédits expirent 183
 jours après l'inscription. Consultez
-[Crédit de l'offre gratuite](/fr/public-cloud/getting-started/account-signup#crédit-de-loffre-gratuite).
-Les comptes ouverts avant l'offre gratuite conservent leurs conditions de crédit promotionnel de
-lancement.
+[Crédit du forfait gratuit](/fr/public-cloud/getting-started/account-signup#crédit-du-forfait-gratuit).
+Les comptes ouverts avant le lancement du forfait gratuit conservent leurs conditions de crédit
+promotionnel de lancement.
 
 :::
 
-Accédez à **Billing → Summary** pour obtenir une vue d'ensemble de la situation financière de votre
-compte.
+Ouvrez **Facturation** dans la console. Cette section comprend quatre volets :
 
-- **Services actifs** : nombre et ventilation des coûts par type de service (VM, IP, réseaux, etc.).
-- **Cost Reports** : ventilation détaillée des dépenses par ressource.
-- **Seuil de facturation postpayée** : consultez le montant qui déclenche une facture et un
-  prélèvement sur votre carte enregistrée, puis configurez des alertes de facturation.
-- **Type de facturation** : prépayé ou postpayé. Il affiche la consommation totale, l'utilisation
-  mensuelle et les dépenses prévues.
-- **Factures** : consultez les factures passées et en attente.
-- **Recent Transactions** : registre détaillé des paiements récents.
+- **Aperçu** : votre forfait, votre crédit et le montant que vous devez
+- **Utilisation** : la consommation de vos services et son coût
+- **Transactions** : les paiements, les crédits et les frais de votre compte
+- **Mes commandes** : les domaines et les autres produits que vous avez achetés
 
-## Choisir une option de facturation à l'inscription
+## Fonctionnement de la facturation
 
-Choisissez **Prépayé** si vous souhaitez ajouter du crédit à votre compte avant de provisionner un
-nouveau service. Choisissez **Postpayé** si vous souhaitez utiliser des services d'abord et payer
-les factures plus tard.
+Chaque nouveau compte commence avec le forfait gratuit. Vous ne choisissez pas d'option de
+facturation à l'inscription.
 
-| Option       | Fonctionnement                                                                                                                                                                                                                                                                                                                                                                                             | À choisir si                                                                                                       |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Prépayé**  | Ajoutez du crédit à votre compte avant de provisionner un nouveau service. Votre utilisation réduit ce solde et vous ne pouvez pas créer un nouveau service sans crédit suffisant. Une utilisation active ou un renouvellement peut tout de même rendre le solde négatif. Votre prochain ajout de crédit règle le solde négatif avant d'ajouter du crédit utilisable.                                      | Vous souhaitez financer votre utilisation à l'avance ou utiliser un cycle de facturation trimestriel ou plus long. |
-| **Postpayé** | Enregistrez une carte de crédit dans Stripe, puis utilisez des services horaires ou mensuels avant de payer les factures. Lorsque votre utilisation atteint votre seuil de facturation, ZCP génère une facture et prélève cette carte. Un nouveau cycle de seuil commence ensuite. PayPal, les virements bancaires, les télévirements et les paiements manuels ne sont pas acceptés pour le mode postpayé. | Vous souhaitez payer après avoir utilisé des services avec une carte de crédit enregistrée dans Stripe.            |
+Pour utiliser des services au-delà du forfait gratuit, choisissez **Activer le forfait payant** dans
+la console et enregistrez une carte au moyen de **Stripe**. ZCP vérifie la carte sans la débiter. Le
+crédit du forfait gratuit qui vous reste demeure dans votre compte.
 
-Chaque cycle de facturation postpayée commence avec un seuil de facturation initial de **100 CAD**
-pour un compte personnel et de **300 CAD** pour un compte d'organisation. Lorsque votre utilisation
-atteint ce seuil, ZCP génère une facture et prélève automatiquement votre carte enregistrée. Ce
-seuil n'est pas une limite de dépenses. Il est distinct du crédit à votre compte prépayé et du
-crédit promotionnel.
+Avec un forfait payant, ZCP mesure votre utilisation et émet des factures. ZCP applique d'abord le
+crédit de compte à vos factures.
 
-Choisissez Prépayé ou Postpayé pendant l'inscription. Après la création de votre compte, il reste
-dans ce mode de facturation pendant toute sa durée de vie. Le mode postpayé accepte uniquement une
-carte de crédit enregistrée dans Stripe.
+ZCP ne débite pas votre carte pour les factures. Payez le solde d'une facture par virement bancaire,
+comme le décrit la section
+[Payer d'avance par virement bancaire](#payer-davance-par-virement-bancaire). Votre carte
+enregistrée sert seulement à la vérification sans frais lorsque vous activez un forfait payant, et à
+l'achat de domaines et d'autres produits de tiers.
 
-Vous pouvez ajouter du crédit à votre compte dans **Billing → Modes de paiement** si vous utilisez
-le mode prépayé.
+<!-- TODO(ZCP-2046): ajouter la période de facturation et la date de facture une fois confirmées. -->
 
-### Abonnements
+## Payer d'avance par virement bancaire
 
-**Billing → Abonnements** affiche tous les services abonnés :
+Vous pouvez acheter du crédit de compte d'avance par virement bancaire. Le crédit de compte ne
+s'achète pas par carte.
 
-- **Actif** : service en cours d'exécution et facturé.
-- **Inactive** : service annulé, non facturé à partir de la date d'annulation.
-- **Scheduled for Deletion** : service marqué pour suppression. La facturation cesse lorsque ZCP le
-  retire.
+1. Ouvrez **Facturation → Payer par virement bancaire**. Copiez les coordonnées bancaires et **Votre
+   référence de paiement**.
+2. Envoyez le virement en dollars canadiens, avec votre référence de paiement dans le champ de note
+   du virement.
+3. Choisissez **Signaler un virement bancaire**, puis entrez le montant et la date d'envoi.
 
-### Modes de paiement
+Votre solde ne change pas lorsque vous signalez un virement. Notre personnel vérifie chaque virement
+dans nos relevés bancaires. Le montant confirmé sert d'abord à payer les factures impayées. Le reste
+est conservé sous forme de crédit de compte pour les prochaines factures. À la fermeture de votre
+compte, nous remboursons le crédit de compte acheté que vous n'avez pas utilisé.
 
-**Billing → Modes de paiement** permet aux comptes prépayés de gérer leurs préférences de paiement
-et d'ajouter du crédit à leur compte. Entrez le montant de l'ajout de crédit. ZCP le facture à votre
-mode de paiement par défaut.
+## Ce que le crédit de compte ne paie pas
 
-Les modes de paiement acceptés sont :
-
-- **Carte** : Visa, Mastercard et American Express, traitées de façon sécurisée par **Stripe**.
-- **PayPal** : paiement depuis votre solde PayPal ou un compte lié.
-- **Bank Transfer / Wire** : pour les paiements manuels, communiquez avec notre
-  [équipe des ventes](https://zsoftly.ca/contact?source=docs&topic=billing). Elle organisera le
-  transfert et appliquera les fonds à votre compte sous forme de crédit à votre compte.
-
-Les paiements par carte et PayPal sont en libre-service dans le portail. Les virements bancaires
-sont organisés avec l'équipe des ventes.
-
-### Ce que le crédit du compte ne paie pas
-
-Le crédit du compte et le crédit promotionnel paient les services infonuagiques de ZSoftly. Ils ne
+Le crédit de compte et le crédit promotionnel paient les services infonuagiques de ZSoftly. Ils ne
 paient pas les produits et services que ZSoftly achète pour vous auprès d'une autre entreprise :
 
 - L'enregistrement, le transfert, le renouvellement et la restauration de noms de domaine
@@ -88,16 +69,20 @@ paient pas les produits et services que ZSoftly achète pour vous auprès d'une 
 - Les certificats SSL commerciaux d'un fournisseur externe
 - Les licences de la place de marché de tiers et les autres produits achetés à l'externe
 
-Vous payez ces achats séparément avec un mode de paiement enregistré. Le montant facturé est le prix
-complet, l'achat a sa propre facture, et le solde de votre crédit ne change pas.
+Vous payez ces achats par carte au moment de l'achat. Le montant facturé est le prix complet,
+l'achat a sa propre facture, et le solde de votre crédit ne change pas.
 
-### Transactions
+## Comptes transférés de l'ancienne console
 
-**Billing → Transactions** affiche l'historique complet des transactions, avec les montants et les
-détails.
+Si votre compte provient de l'ancienne console, il n'a plus de mode de facturation prépayé ou
+postpayé. Votre argent, vos crédits et vos abonnements sont transférés comme suit :
 
-### Relevé de compte
+- L'argent que vous avez versé d'avance dans votre portefeuille devient du crédit de compte acheté.
+- Un solde impayé est inscrit dans votre compte comme un seul montant à payer, à titre de solde
+  d'ouverture.
+- Le crédit promotionnel non expiré demeure, avec sa date d'expiration d'origine.
+- Les abonnements annuels et mensuels conservent leur durée et leur prix jusqu'à la fin de la
+  période déjà payée.
 
-**Billing → Relevé de compte** fournit un sommaire complet des transactions, paiements et usages sur
-une période donnée. Il comprend les factures, les détails d'utilisation et l'information sur les
-crédits promotionnels.
+Pour consulter la version de cette page sur l'ancienne console, choisissez **V1 Legacy CMP** dans le
+menu des versions.
