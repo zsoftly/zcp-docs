@@ -11,7 +11,8 @@ façon dont votre application lit et écrit les données.
 
 - **Stockage bloc** : attachez un volume à une machine virtuelle lorsqu’une application a besoin
   d’un disque monté. Utilisez-le pour les systèmes de fichiers, bases de données et données
-  d’application qui s’exécutent sur une instance.
+  d’application qui s’exécutent sur une instance. Dans la console, ouvrez **Stockage → Stockage en
+  mode bloc → Volumes**.
 - **Stockage objet** : stockez les données dans des compartiments lorsqu’une application accède aux
   objets avec une API compatible S3. Utilisez-le pour les téléversements, sauvegardes, médias et
   données d’application partagées.

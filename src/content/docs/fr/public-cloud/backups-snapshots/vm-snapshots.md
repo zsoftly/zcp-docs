@@ -3,26 +3,48 @@ title: Instantanés de VM
 sidebar_position: 1
 ---
 
-Les instantanés d'instance capturent l'état actuel d'une VM, y compris sa configuration et ses
-données, à un moment précis. Utilisez-les pour la sauvegarde, la reprise après sinistre et les
-tests.
+Un instantané de VM capture tous les disques d'une instance au même instant, et sa mémoire si vous
+l'incluez. Utilisez-le avant un changement risqué ou pour des essais. Pour une copie conservée à
+part de l'instance, utilisez les [sauvegardes](/fr/public-cloud/backups-snapshots/backups). Les
+instantanés de VM sont facturés à l'heure tant que vous les conservez.
 
-### Créer un instantané de VM
+## Prendre un instantané de VM
 
-- Dans le menu de gauche, cliquez sur **Instantanés** → onglet **Instances Snapshot**.
-- Cliquez sur **Take Snapshot** ou sur l'icône **+**.
+L'instance doit être en marche ou arrêtée.
 
-![Créer un instantané de VM](../../../../../assets/backups-snapshots/vm-snapshots-create-a-vm-snapshot.webp)
+1. Dans le menu latéral, ouvrez **Calcul → Machines virtuelles → Instances** et sélectionnez
+   l'instance.
+2. Sélectionnez l'onglet **Instantanés**.
+3. Sous **Prendre un instantané de VM**, saisissez au besoin un **Nom de l’instantané** et une
+   **Description**. Chacun peut compter au plus 255 caractères.
+4. Au besoin, cochez **Inclure la mémoire**. Cette option est offerte seulement lorsque l'instance
+   est en marche.
+5. Au besoin, cochez **Mettre l’instance au repos** pour suspendre les écritures sur ses systèmes de
+   fichiers pendant la prise de l'instantané.
+6. Cliquez sur **Vérifier l’instantané de VM**, puis sur **Prendre cet instantané**.
 
-### Étapes
+## Consulter les instantanés de VM
 
-1. **Emplacement** : sélectionnez le centre de données.
-2. **Projet** : assignez l'instantané à un projet.
-3. **Instance** : sélectionnez la VM à instantané.
-4. **Nom de l'instantané** : fournissez un nom unique.
-5. **Créer** : facturation : Hourly seulement, règle Fixed Prorata. Cliquez sur **Take Snapshot**.
+Ouvrez **Sauvegarde et reprise → Instantanés → Instantanés de MV** pour voir les instantanés de VM
+de toutes les instances. Pour en prendre un nouveau, ouvrez l'instance.
 
-![Étapes de création d'un instantané de VM](../../../../../assets/backups-snapshots/vm-snapshots-steps.webp)
+## Restaurer une instance
+
+La restauration remplace les disques de l'instance par l'instantané. Les données écrites après
+l'instantané sont perdues et ne peuvent pas être récupérées. L'instance revient aussi à l'offre de
+calcul qu'elle avait au moment de l'instantané.
+
+- Pour un instantané sans mémoire, arrêtez d'abord l'instance.
+- Pour un instantané avec mémoire, l'instance doit être en marche.
+
+1. Sur la ligne de l'instantané, cliquez sur **Restaurer**.
+2. Saisissez le nom ou l'identifiant demandé pour confirmer.
+3. Cliquez sur **Restaurer cette instance**.
+
+## Supprimer un instantané de VM
+
+Cliquez sur **Supprimer** sur la ligne de l'instantané, puis sur **Supprimer cet instantané de VM**.
+Cette action est irréversible. L'instance elle-même ne change pas.
 
 Voir aussi : [Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots),
 [Sauvegardes](/fr/public-cloud/backups-snapshots/backups)
