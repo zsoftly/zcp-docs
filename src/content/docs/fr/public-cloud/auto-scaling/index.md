@@ -18,8 +18,6 @@ temps réel, afin d'assurer la disponibilité tout en réduisant les coûts.
 - Dans le menu de gauche, cliquez sur **Auto-Scaling**.
 - Cliquez sur **Create New**.
 
-![Formulaire de création d'un groupe de mise à l'échelle automatique](../../../../../assets/auto-scaling/auto-scaling-create-an-auto-scaling-group.webp)
-
 ### Étapes
 
 1. **Project** : sélectionnez le projet.

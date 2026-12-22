@@ -57,8 +57,6 @@ client `kubectl` à la version mineure du cluster. Voir
 - Dans le menu de gauche, cliquez sur **Kubernetes**.
 - Cliquez sur **Créer un cluster** ou sur l'icône **+**.
 
-![Page Kubernetes avec le bouton Créer un cluster (+)](../../../../../assets/kubernetes/create-cluster-create-a-cluster.webp)
-
 ### Étapes
 
 1. **Emplacement** : sélectionnez le centre de données.
@@ -75,8 +73,6 @@ client `kubectl` à la version mineure du cluster. Voir
 7. **Créer** :
    - Cycles de facturation : horaire, mensuel ou annuel.
    - Cliquez sur **Créer un cluster**
-
-![Formulaire de création de cluster Kubernetes : emplacement, projet, réseau, capacité, paramètres avancés, nom et facturation](../../../../../assets/kubernetes/create-cluster-steps.webp)
 
 ## Après la création
 

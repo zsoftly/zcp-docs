@@ -26,8 +26,6 @@ to distribute traffic, and user-bound VMs cannot coexist with an autoscale group
 - From the left-hand menu, click **Auto-Scaling**.
 - Click **Create New**.
 
-![Create an Auto-Scaling Group form](../../../../assets/auto-scaling/auto-scaling-create-an-auto-scaling-group.webp)
-
 ### Steps
 
 1. **Project**: select the project.
