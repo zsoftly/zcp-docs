@@ -16,6 +16,8 @@ The console opens in a new browser tab. The instance must be running. If no tab 
 the console in a new tab.** on the page. The link works for about a minute. If it expired, click
 **Connect** again.
 
+![The instance page shows the Connect button and the link Open the console in a new tab.](../../../../assets/compute/new-console/15-instance-console-access.webp)
+
 ## Sign In
 
 Enter the username and password at the login prompt.
@@ -24,6 +26,8 @@ Enter the username and password at the login prompt.
   `Administrator` on Windows.
 - **Password**: the password that the console showed once, at creation or at the last reset. If you
   do not have it, stop the instance, click **Actions → Reset password**, then start the instance.
+
+![The browser console shows the login prompt of a Debian instance among boot messages.](../../../../assets/compute/new-console/18-instance-console.webp)
 
 ## Console Toolbar
 

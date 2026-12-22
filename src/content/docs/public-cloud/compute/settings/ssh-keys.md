@@ -8,6 +8,8 @@ sidebar_position: 10
 Go to **Security → Access keys → SSH key pairs**. The **SSH keys** page lists each key pair with its
 fingerprint and the instances in the current region that use it.
 
+![The SSH keys page lists a key pair next to the Create a key pair and Import a public key forms.](../../../../../assets/compute/new-console/10-ssh-key-pairs.webp)
+
 ### Create a Key Pair
 
 1. Under **Create a key pair**, enter the **Key pair name**.
@@ -45,5 +47,7 @@ On the **Launch an instance** page, choose the key pair in **SSH key**. See
 5. Start the instance. It receives the key at its next start.
 
 The panel also shows the key that is on the instance now.
+
+![The Reset password and Reset SSH key panels show the key on the instance and the SSH key pair list.](../../../../../assets/compute/new-console/11-instance-reset-password-ssh-key.webp)
 
 See also: [Connect With SSH](/public-cloud/compute/connect-ssh)

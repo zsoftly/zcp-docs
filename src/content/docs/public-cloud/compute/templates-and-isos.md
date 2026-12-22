@@ -20,11 +20,15 @@ image that you attach to an instance. Go to **Compute → Templates & ISOs**. Th
 
 The platform downloads the file. Wait until the list shows **Ready** before you use it.
 
+![The Templates tab shows the template list next to the Register template form.](../../../../assets/compute/new-console/06-templates-register.webp)
+
 ## Register an ISO
 
 1. Open the **ISOs** tab and find **Register ISO**.
 2. Enter a **Name**, **URL**, and **OS type**.
 3. Click **Review ISO**, then **Register this ISO**.
+
+![The ISOs tab shows the ISO list next to the Register ISO form.](../../../../assets/compute/new-console/07-isos-register.webp)
 
 ## Attach an ISO to an Instance
 

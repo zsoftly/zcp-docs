@@ -32,6 +32,8 @@ them, click **Start**, **Stop**, or **Reboot**, and confirm.
 In the schedule list you can edit, disable, enable, or delete a schedule. To change the action of a
 schedule, delete it and add a new one.
 
+![The Schedules tab shows the Add a schedule form above the Schedules list.](../../../../assets/compute/new-console/12-instance-schedules.webp)
+
 ## See Also
 
 - [Instance Overview](/public-cloud/compute/instance-overview)

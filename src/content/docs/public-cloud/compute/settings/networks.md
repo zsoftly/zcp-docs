@@ -8,6 +8,8 @@ sidebar_position: 9
 The **Network** tab of an instance lists its network interfaces (NICs). Each NIC connects the
 instance to one network. The default NIC carries the default route and primary address.
 
+![The Network tab lists the default NIC with its IP address, gateway, MAC address, and the Add secondary IP button.](../../../../../assets/compute/new-console/16-instance-network.webp)
+
 ### Add a Network
 
 1. Open the instance and select the **Network** tab.

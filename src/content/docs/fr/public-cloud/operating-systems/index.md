@@ -45,6 +45,8 @@ existante vers une image différente, consultez
 Chaque image possède un utilisateur administratif par défaut. La console affiche le nom
 d'utilisateur par défaut quand vous choisissez une image.
 
+![La liste Image et l’encadré Image choisie affichent le Nom d’utilisateur par défaut de l’image retenue.](../../../../../assets/compute/new-console/fr/08-os-image-list.webp)
+
 | Image        | Utilisateur par défaut | Se connecter avec                            |
 | ------------ | ---------------------- | -------------------------------------------- |
 | Ubuntu       | `ubuntu`               | [SSH](/fr/public-cloud/compute/connect-ssh/) |

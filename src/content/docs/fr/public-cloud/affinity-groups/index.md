@@ -17,6 +17,8 @@ page l'indique.
 3. Au besoin, entrez une **Description (facultative)**.
 4. Cliquez sur **Créer le groupe d’affinité**.
 
+![Le formulaire Créer un groupe d’affinité affiche les champs Nom du groupe, Règle de placement et Description (facultative).](../../../../../assets/compute/new-console/fr/21-affinity-group-create.webp)
+
 La liste présente les règles offertes à votre compte :
 
 | Règle de placement               | Comportement                                                                                  |
@@ -25,6 +27,8 @@ La liste présente les règles offertes à votre compte :
 | Anti-affinité d’hôte             | Chaque membre s'exécute sur un hôte différent. Sans hôte libre, le membre n'est pas déployé.  |
 | Affinité d’hôte non stricte      | Préfère un seul hôte et en utilise un autre quand celui-ci est plein.                         |
 | Anti-affinité d’hôte non stricte | Préfère des hôtes différents et en partage un quand aucun autre n'est libre.                  |
+
+![La page Groupes d’affinité liste un groupe avec sa règle de placement, ses membres, sa description et le bouton Supprimer le groupe.](../../../../../assets/compute/new-console/fr/22-affinity-groups-list.webp)
 
 ## Ajouter ou retirer des instances
 
@@ -36,6 +40,8 @@ elle doit être arrêtée avant que vous modifiiez ses groupes.
   **Membres**.
 - À la page de l'instance : ouvrez l'onglet **Affinité**, cochez les groupes et cliquez sur
   **Enregistrer les groupes d’affinité**.
+
+![L’onglet Affinité d’une instance arrêtée affiche les cases à cocher des groupes et le bouton Enregistrer les groupes d’affinité.](../../../../../assets/compute/new-console/fr/20-instance-affinity.webp)
 
 ## Supprimer un groupe d'affinité
 

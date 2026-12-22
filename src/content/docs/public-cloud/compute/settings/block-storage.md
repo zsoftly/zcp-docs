@@ -10,6 +10,8 @@ Block storage volumes are disks that you attach to an instance to hold applicati
 1. Open the instance and select the **Storage** tab.
 2. The table lists each disk with its **Name**, type (boot disk or data disk), size, and state.
 
+![The Storage tab lists a boot disk and a data disk with their type, size, and state.](../../../../../assets/compute/new-console/17-instance-storage.webp)
+
 ## Add, Attach, or Snapshot a Volume
 
 Use **Storage → Block storage → Volumes** to create volumes and attach them to instances. Volume

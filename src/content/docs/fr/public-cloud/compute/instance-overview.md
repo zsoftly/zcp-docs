@@ -18,6 +18,8 @@ confirmation.
 
 Cliquez sur le nom d'une instance pour ouvrir sa page.
 
+![La page Machines virtuelles affiche les compteurs d’instances, la recherche et les filtres, et une instance en marche avec son bouton Accéder.](../../../../../assets/compute/new-console/fr/04-instance-list.webp)
+
 ## En-tête et actions
 
 L'en-tête présente le nom, l'état, le forfait, l'image et la région.
@@ -45,6 +47,8 @@ Une action impossible pour le moment est désactivée et en indique la raison.
 | Activité       | Historique des actions                                                                       |
 | Métriques      | Utilisation sur 1 heure, 6 heures, 24 heures ou 7 jours                                      |
 
+![L’onglet Aperçu affiche Informations sur l’instance, Informations de connexion, Utilisation des ressources, Protection et Facturation et utilisation.](../../../../../assets/compute/new-console/fr/05-instance-overview.webp)
+
 L'onglet **Paramètres** affiche les étiquettes de l'instance. La console ne permet pas encore d'en
 ajouter ni d'en modifier.
 
@@ -53,6 +57,8 @@ ajouter ni d'en modifier.
 Sous **Paramètres → Haute disponibilité**, cochez **Redémarrer cette instance sur un autre hôte si
 son hôte tombe en panne**, puis cliquez sur **Enregistrer la haute disponibilité**. La modification
 n'est acceptée que si le type d'instance offre la haute disponibilité.
+
+![L’onglet Paramètres affiche les panneaux de gestion de l’instance, dont ISO, Réinstaller à partir d’une image, Réinitialiser le mot de passe et Étiquettes.](../../../../../assets/compute/new-console/fr/13-instance-settings.webp)
 
 ## Détruire une instance
 

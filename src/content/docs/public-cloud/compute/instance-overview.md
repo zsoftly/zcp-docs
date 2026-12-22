@@ -17,6 +17,8 @@ use **Start**, **Stop**, or **Reboot**. The console asks you to confirm.
 
 Click an instance name to open its page.
 
+![The Virtual machines page shows the instance counts, the search and filters, and one running instance with its Connect button.](../../../../assets/compute/new-console/04-instance-list.webp)
+
 ## Header and Actions
 
 The header shows the name, status, plan, image, and region.
@@ -44,6 +46,8 @@ An action that cannot run now is disabled and says why.
 | Activity  | History of actions                                                   |
 | Metrics   | Usage over 1 hour, 6 hours, 24 hours, or 7 days                      |
 
+![The Overview tab shows Instance information, Connection information, Resource utilization, Protection, and Billing and usage.](../../../../assets/compute/new-console/05-instance-overview.webp)
+
 The **Settings** tab shows the instance's tags. The console cannot add or edit tags yet.
 
 ## High Availability
@@ -51,6 +55,8 @@ The **Settings** tab shows the instance's tags. The console cannot add or edit t
 In **Settings → High availability**, tick **Restart this instance on another host if its host
 fails** and click **Save high availability**. The change is accepted only if the instance type
 offers high availability.
+
+![The Settings tab shows the ISO, Name, High availability, User data, Reinstall from an image, Reset password, Reset SSH key, and Tags panels.](../../../../assets/compute/new-console/13-instance-settings.webp)
 
 ## Delete an Instance
 

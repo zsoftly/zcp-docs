@@ -39,6 +39,8 @@ switch an existing instance to a different image, see
 Each image has a default administrative user. The console shows the default username when you choose
 an image.
 
+![The Image list and the Selected image box show the Default username of the chosen image.](../../../../assets/compute/new-console/08-os-image-list.webp)
+
 | Image        | Default user    | Connect with                              |
 | ------------ | --------------- | ----------------------------------------- |
 | Ubuntu       | `ubuntu`        | [SSH](/public-cloud/compute/connect-ssh/) |

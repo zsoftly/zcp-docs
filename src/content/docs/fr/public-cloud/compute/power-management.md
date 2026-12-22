@@ -34,6 +34,8 @@ confirmez.
 Dans la liste des planifications, vous pouvez modifier, désactiver, activer ou supprimer une
 planification. Pour changer l'action d'une planification, supprimez-la et ajoutez-en une nouvelle.
 
+![L’onglet Planifications affiche le formulaire Ajouter une planification au-dessus de la liste Planifications.](../../../../../assets/compute/new-console/fr/12-instance-schedules.webp)
+
 ## Voir aussi
 
 - [Vue d'ensemble des instances](/fr/public-cloud/compute/instance-overview)

@@ -16,6 +16,8 @@ héberger des sites Web.
 La page comprend les sections ci-dessous et un **Résumé** qui présente vos choix et le prix avant
 toute création.
 
+![La page Lancer une instance affiche Nom et étiquettes, les tuiles Démarrage rapide et le Résumé avec le prix estimé.](../../../../../assets/compute/new-console/fr/01-create-instance-top.webp)
+
 ## Nom et étiquettes
 
 Sous **Nom**, entrez de 1 à 63 lettres, chiffres ou traits d'union. Commencez par une lettre et
@@ -31,6 +33,8 @@ terminez par une lettre ou un chiffre. Par exemple, `serveur-web-1`.
 L'encadré **Image choisie** indique le système d'exploitation, l'architecture et le nom
 d'utilisateur par défaut.
 
+![La liste Image affiche des images marquées Vérifiée par ZSoftly et l’encadré Image choisie avec Système d’exploitation, Architecture et Nom d’utilisateur par défaut.](../../../../../assets/compute/new-console/fr/08-os-image-list.webp)
+
 La liste contient les images prêtes dans la région courante. Les images ISO et les images de disque
 de données ne permettent pas de lancer une instance. Pour ajouter votre propre image, consultez
 [Modèles et ISO](/fr/public-cloud/compute/templates-and-isos).
@@ -43,6 +47,8 @@ déploiement.
 Choisissez d'abord une image. Choisissez ensuite une entrée sous **Type d’instance**. Chaque entrée
 indique le code du forfait, son nom, sa taille et son prix. Cliquez sur **Comparer les types
 d’instance** pour les chercher et les comparer dans un tableau, avec les prix mensuel et horaire.
+
+![La section Type d’instance affiche le forfait choisi avec ses prix au mois et à l’heure, ainsi que le bouton Comparer les types d’instance.](../../../../../assets/compute/new-console/fr/02-create-instance-plan.webp)
 
 Les forfaits couvrent le CPU et la mémoire. Le disque racine est facturé séparément. Consultez
 [Types d'instances](/fr/public-cloud/compute/instance-types) et
@@ -77,6 +83,8 @@ Sous **Réseau**, gardez **Réseau par défaut** ou choisissez l'un de vos rése
 
 Un type d'instance sans disque racine propre exige un niveau. Les volumes de données s'ajoutent
 après le lancement, à la [page Volumes](/fr/public-cloud/storage/block-storage/create-volume).
+
+![Les sections Paire de clés (connexion), Paramètres réseau et Configurer le stockage affichent la clé SSH, le réseau et le disque racine.](../../../../../assets/compute/new-console/fr/03-create-instance-disk-network.webp)
 
 ## Détails avancés (facultatif)
 

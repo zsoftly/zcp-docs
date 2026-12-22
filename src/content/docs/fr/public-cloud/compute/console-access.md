@@ -17,6 +17,8 @@ La console s'ouvre dans un nouvel onglet. L'instance doit être en marche. Si au
 s'ouvre, cliquez sur **Ouvrir la console dans un nouvel onglet.** dans la page. Le lien fonctionne
 environ une minute. S'il a expiré, cliquez de nouveau sur **Accéder**.
 
+![La page de l’instance affiche le bouton Accéder et le lien Ouvrir la console dans un nouvel onglet.](../../../../../assets/compute/new-console/fr/15-instance-console-access.webp)
+
 ## Se connecter
 
 Saisissez le nom d'utilisateur et le mot de passe à l'invite de connexion.
@@ -26,6 +28,8 @@ Saisissez le nom d'utilisateur et le mot de passe à l'invite de connexion.
 - **Mot de passe** : le mot de passe que la console a affiché une seule fois, à la création ou à la
   dernière réinitialisation. Si vous ne l'avez pas, arrêtez l'instance, cliquez sur **Actions →
   Réinitialiser le mot de passe**, puis démarrez l'instance.
+
+![La console dans le navigateur affiche l’invite de connexion d’une instance Debian parmi les messages de démarrage.](../../../../../assets/compute/new-console/fr/18-instance-console.webp)
 
 ## Barre d'outils de la console
 

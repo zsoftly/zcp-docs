@@ -22,11 +22,15 @@ propres images dans la région courante.
 
 La plateforme télécharge le fichier. Attendez que la liste indique **Prêt** avant de l'utiliser.
 
+![L’onglet Modèles affiche la liste des modèles à côté du formulaire Enregistrer un modèle.](../../../../../assets/compute/new-console/fr/06-templates-register.webp)
+
 ## Enregistrer un ISO
 
 1. Ouvrez l'onglet **ISO** et repérez **Enregistrer un ISO**.
 2. Entrez le **Nom**, l'**URL** et le **Type de SE**.
 3. Cliquez sur **Vérifier l’ISO**, puis sur **Enregistrer cet ISO**.
+
+![L’onglet ISO affiche la liste des ISO à côté du formulaire Enregistrer un ISO.](../../../../../assets/compute/new-console/fr/07-isos-register.webp)
 
 ## Joindre une ISO à une instance
 

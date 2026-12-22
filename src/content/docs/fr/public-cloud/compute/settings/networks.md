@@ -8,6 +8,8 @@ sidebar_position: 9
 L'onglet **Réseau** d'une instance liste ses interfaces réseau. Chaque carte relie l'instance à un
 réseau. La carte par défaut porte la route par défaut et l'adresse principale.
 
+![L’onglet Réseau liste la carte réseau par défaut avec son adresse IP, sa passerelle, son adresse MAC et le bouton Ajouter une IP secondaire.](../../../../../../assets/compute/new-console/fr/16-instance-network.webp)
+
 ### Ajouter un réseau
 
 1. Ouvrez l'instance et sélectionnez l'onglet **Réseau**.

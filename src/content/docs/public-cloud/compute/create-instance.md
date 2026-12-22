@@ -15,6 +15,8 @@ you can install software, run applications, or host websites.
 The page has the sections below and a **Summary** that shows your choices and the price before
 anything is created.
 
+![The Launch an instance page shows Name and tags, the Quick Start tiles under Application and OS images, and the Summary with the estimated price.](../../../../assets/compute/new-console/01-create-instance-top.webp)
+
 ## Name and Tags
 
 In **Name**, enter 1 to 63 letters, digits, or hyphens. Start with a letter and end with a letter or
@@ -29,6 +31,8 @@ digit. For example, `web-server-1`.
 
 The **Selected image** box shows the operating system, architecture, and default username.
 
+![The Image list shows images marked Verified by ZSoftly and the Selected image box with Operating system, Architecture, and Default username.](../../../../assets/compute/new-console/08-os-image-list.webp)
+
 The list contains the images ready in the current region. ISO images and data disk images cannot
 launch an instance. To add your own image, see
 [Templates and ISOs](/public-cloud/compute/templates-and-isos).
@@ -40,6 +44,8 @@ The **Marketplace apps** tiles open the Marketplace, which has its own deploymen
 Choose an image first. Then choose an entry in **Instance type**. Each entry shows the plan code,
 name, size, and price. Click **Compare instance types** to search and compare them in a table, with
 monthly and hourly prices.
+
+![The Instance type section shows the selected plan with its monthly and hourly prices and the Compare instance types button.](../../../../assets/compute/new-console/02-create-instance-plan.webp)
 
 Plans cover CPU and memory. The root disk is priced separately. See
 [Instance Types](/public-cloud/compute/instance-types) and
@@ -70,6 +76,8 @@ In **Network**, keep **Default network** or choose one of your networks.
 
 An instance type without a root disk of its own requires a tier. Add data volumes after launch on
 the [Volumes page](/public-cloud/storage/block-storage/create-volume).
+
+![The Key pair (login), Network settings, and Configure storage sections show the SSH key, Network, Root disk tier, and Root disk size (GiB) fields.](../../../../assets/compute/new-console/03-create-instance-disk-network.webp)
 
 ## Advanced Details (Optional)
 

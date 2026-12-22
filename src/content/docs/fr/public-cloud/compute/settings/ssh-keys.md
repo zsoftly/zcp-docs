@@ -8,6 +8,8 @@ sidebar_position: 10
 Allez à **Sécurité → Clés d'accès → Paires de clés SSH**. La page **Clés SSH** liste chaque paire de
 clés avec son empreinte et les instances de la région courante qui l'utilisent.
 
+![La page Clés SSH liste une paire de clés à côté des formulaires Créer une paire de clés et Importer une clé publique.](../../../../../../assets/compute/new-console/fr/10-ssh-key-pairs.webp)
+
 ### Créer une paire de clés
 
 1. Sous **Créer une paire de clés**, entrez le **Nom de la paire de clés**.
@@ -49,5 +51,7 @@ plus l'utiliser.
 5. Démarrez l'instance. Elle reçoit la clé à son prochain démarrage.
 
 Le panneau indique aussi la clé actuellement sur l'instance.
+
+![Les panneaux Réinitialiser le mot de passe et Réinitialiser la clé SSH affichent la clé de l’instance et la liste Paire de clés SSH.](../../../../../../assets/compute/new-console/fr/11-instance-reset-password-ssh-key.webp)
 
 Voir aussi : [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh)
