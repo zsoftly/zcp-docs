@@ -92,7 +92,7 @@ ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'éc
 votre premier crédit est épuisé avant la vérification, réussissez celle-ci pour obtenir le second
 crédit et rétablir l'accès. La date de fin ne change pas. L'offre gratuite ne débite pas
 automatiquement votre moyen de paiement. L'utilisation payante commence seulement lorsque vous
-choisissez un forfait payant.
+choisissez un forfait payant. ZCP vérifie alors votre carte sans la débiter.
 
 Le crédit de l'offre gratuite est distinct de votre option de facturation, du crédit à votre compte
 et du seuil de facturation postpayée.

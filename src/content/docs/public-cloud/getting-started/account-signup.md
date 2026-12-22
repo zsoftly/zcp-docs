@@ -84,7 +84,7 @@ request either credit. Each account receives the Free Plan credit once.
 ZCP suspends billable usage when your credit runs out or the 183 days end. If your first credit runs
 out before you verify, pass verification to get the second credit and restore access. The end date
 does not change. The Free Plan does not charge your payment method automatically. Paid usage starts
-only when you choose a paid plan.
+only when you choose a paid plan. ZCP then verifies your card without charging it.
 
 Free Plan credit is separate from your billing option, account credit, and Postpaid billing
 threshold.
