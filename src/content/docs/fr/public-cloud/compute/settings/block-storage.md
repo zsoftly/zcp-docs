@@ -1,17 +1,22 @@
 ---
-title: Stockage bloc
+title: Stockage par blocs
 sidebar_position: 1
 ---
 
-Le stockage bloc vous permet d'attacher des volumes supplémentaires à votre VM. Ces volumes sont des
-disques indépendants qui stockent des données applicatives, des sauvegardes ou d'autres fichiers.
+Les volumes de stockage par blocs sont des disques que vous attachez à une instance pour conserver
+des données d'application ou des fichiers.
 
-- Allez à **VM Settings** → **Volume** pour voir le volume de l'instance et sa taille.
-- Cliquez sur l'icône de flèche vers la droite pour développer la liste et voir les instantanés
-  existants du volume.
-- Cliquez sur l'icône de caméra pour créer un nouvel instantané de l'état actuel du volume.
+## Voir les disques d'une instance
 
-![Paramètres de volume de stockage bloc](../../../../../../assets/compute/settings/block-storage-block-storage.webp)
+1. Ouvrez l'instance et sélectionnez l'onglet **Stockage**.
+2. Le tableau liste chaque disque avec son **Nom**, son type (disque de démarrage ou disque de
+   données), sa taille et son état.
+
+## Ajouter ou attacher un volume, ou en créer un instantané
+
+Utilisez **Stockage → Stockage en mode bloc → Volumes** pour créer des volumes et les attacher à des
+instances. Les instantanés de volumes se trouvent aussi sous **Sauvegarde et reprise → Instantanés →
+Instantanés de volumes**.
 
 Voir aussi : [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume),
-[Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots)
+[Instantanés de volumes](/fr/public-cloud/storage/block-storage/snapshots)

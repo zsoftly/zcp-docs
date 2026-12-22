@@ -23,9 +23,10 @@ Every OS image, Linux or Windows, behaves the same way on first boot:
   application-consistent VM snapshots. Each image is validated before publishing.
 - **First-boot setup**: the image sets a unique hostname and a unique administrator credential per
   instance automatically, so no two instances ship with the same password.
-- **Access**: Linux images accept an **SSH key** (recommended) or a portal-generated password.
-  Windows images use **RDP** with an auto-generated administrator password. Regenerate the password
-  from the portal at any time (it applies after the next reboot).
+- **Access**: Linux images accept an **SSH key** (recommended) or a generated password. Windows
+  images use **RDP** with a generated administrator password. The console shows a generated password
+  once. To get a new one, stop the instance and use **Reset password**. It applies at the next
+  start.
 - **Right-sized**: pick any [plan](/public-cloud/compute/instance-types/) that meets the image's
   needs. Linux runs comfortably on the smallest plans, Windows needs at least 4 GB RAM and 2 vCPUs.
 
@@ -35,8 +36,8 @@ switch an existing instance to a different image, see
 
 ## Default login user
 
-Each image has a default administrative user. Confirm the exact name in the portal when you create
-the instance.
+Each image has a default administrative user. The console shows the default username when you choose
+an image.
 
 | Image        | Default user    | Connect with                              |
 | ------------ | --------------- | ----------------------------------------- |

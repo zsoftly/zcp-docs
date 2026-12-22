@@ -63,7 +63,7 @@ charges de travail Linux sur ZCP :
 
 L'utilisateur par défaut est **`ubuntu`**, avec `sudo` pour l'administration. Connectez-vous par
 [SSH](/fr/public-cloud/compute/connect-ssh/) avec la clé que vous avez jointe lors de la création,
-ou avec le mot de passe généré par le portail.
+ou avec le mot de passe que la console affiche une seule fois après la création de l'instance.
 
 ```bash
 ssh ubuntu@<your-instance-ip>
@@ -71,12 +71,14 @@ ssh ubuntu@<your-instance-ip>
 
 ## Déployer une instance Ubuntu
 
-1. Allez à **Compute → Create Instance** (consultez
-   [Créer une instance](/fr/public-cloud/compute/create-instance/)).
-2. Choisissez une image **Ubuntu** et la version que vous voulez.
-3. Choisissez une région et un [forfait](/fr/public-cloud/compute/instance-types/), et joignez une
-   clé SSH.
-4. Rattachez l'instance à un réseau et créez-la.
+1. Choisissez la région dans l'en-tête de la page.
+2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
+   (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
+3. Sous **Images d’applications et de systèmes**, choisissez une image **Ubuntu** et la version
+   voulue.
+4. Choisissez un [type d'instance](/fr/public-cloud/compute/instance-types/), une clé SSH, un réseau
+   et un niveau de disque racine.
+5. Cliquez sur **Lancer l’instance**.
 
 ## Premières étapes recommandées
 

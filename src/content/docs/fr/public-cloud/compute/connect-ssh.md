@@ -9,15 +9,19 @@ Gérez votre instance à partir d'un terminal avec SSH pour un accès distant s�
 
 Avant de vous connecter, assurez-vous d'avoir :
 
-- **Adresse IP** : disponible sur la fiche de l'instance ou dans la vue d'ensemble.
-- **Nom d'utilisateur par défaut** : selon l'image du système d'exploitation. Voir le tableau
+- **Adresse IP** : affichée sous **Informations de connexion** à la page de l'instance.
+- **Utilisateur de connexion** : affiché dans la même section. Il dépend de l'image. Voir le tableau
   ci-dessous.
-- **Méthode d'authentification** : clé SSH, recommandée, ou le **Provisioning Password** affiché
-  dans l'onglet Overview de l'instance (voir ci-dessous).
+- **Authentification** : une clé SSH (recommandée) ou le mot de passe de l'instance (voir
+  ci-dessous).
+- **Accès réseau** : une IP publique et des règles qui autorisent le port TCP 22. Consultez
+  [Créer une instance](/fr/public-cloud/compute/create-instance).
+
+La ligne **SSH** sous **Informations de connexion** donne une commande que vous pouvez copier. Elle
+utilise l'IP publique si l'instance en a une, sinon l'IP privée.
 
 Le tableau ci-dessous présente des noms d'utilisateur par défaut courants. Il ne constitue pas un
-catalogue de disponibilité. Les images Debian utilisent `debian` comme nom d'utilisateur par défaut.
-Confirmez l'image et la région dans le portail avant de vous connecter.
+catalogue de disponibilité.
 
 ### Nom d'utilisateur par défaut selon le SE
 
@@ -31,17 +35,27 @@ Confirmez l'image et la région dans le portail avant de vous connecter.
 | Oracle Linux | `cloud-user`                 |
 | Fedora       | `fedora`                     |
 
-Si une image n'a pas d'utilisateur propre à la distribution, elle peut utiliser `root`. Le nom
-d'utilisateur exact est affiché dans **Instance Overview**. Les instances Windows utilisent le
+Si une image n'a pas d'utilisateur propre à la distribution, elle peut utiliser `root`. Pour vos
+propres modèles, utilisez l'utilisateur défini par le modèle. Les instances Windows utilisent le
 [RDP](/fr/public-cloud/compute/connect-rdp), pas le SSH.
 
 ### Où trouver le mot de passe
 
-Si vous avez déployé sans clé SSH, ouvrez l'onglet **Overview** de l'instance et révélez le
-**Provisioning Password** : cliquez sur l'icône en forme d'œil pour l'afficher, ou sur l'icône de
-copie pour le copier. Utilisez-le avec le nom d'utilisateur par défaut ci-dessus.
+La console affiche un mot de passe généré une seule fois : à la page de l'instance tout de suite
+après la création, et après une réinitialisation. Il n'est pas conservé et ne peut pas être affiché
+de nouveau.
 
-![Vue d'ensemble de la machine virtuelle avec le champ Provisioning Password mis en évidence](../../../../../assets/compute/provisioning-password.webp)
+Si vous ne l'avez plus :
+
+1. Arrêtez l'instance.
+2. Cliquez sur **Actions → Réinitialiser le mot de passe**, puis sur **Réinitialiser le mot de
+   passe**.
+3. Copiez le nouveau mot de passe.
+4. Cliquez sur **Démarrer l’instance**. Le nouveau mot de passe s'applique au prochain démarrage.
+
+**Réinitialiser le mot de passe** n'est offert que pour les images qui acceptent les mots de passe.
+Les instances créées avant le 11 octobre 2026 gardent leur mot de passe original de six caractères
+jusqu'à ce que vous le réinitialisiez.
 
 ## Générer une paire de clés SSH
 
@@ -71,9 +85,9 @@ Affichez la clé publique pour la copier :
 cat ~/.ssh/id_ed25519.pub
 ```
 
-Vous ajoutez la clé publique lors de la création de l'instance : dans **Server Settings**, cliquez
-sur **Add now** à côté de **Add SSH Key To Your Instance**. Dans la boîte de dialogue, entrez un nom
-et collez votre clé publique, ou sélectionnez une clé existante. Gardez la clé privée
+Ajoutez la clé publique à votre compte sous **Sécurité → Clés d'accès → Paires de clés SSH**, avec
+**Importer une clé publique**. Choisissez-la ensuite sous **Clé SSH** au lancement de l'instance.
+Consultez [Clés SSH](/fr/public-cloud/compute/settings/ssh-keys). Gardez la clé privée
 (`~/.ssh/id_ed25519`) secrète et ne la partagez jamais.
 
 ## Connexion
@@ -99,9 +113,7 @@ Exemple :
 ssh ubuntu@203.0.113.10
 ```
 
-Remplacez `203.0.113.10` par l'adresse IP publique affichée dans le portail.
-
-![Connexion à une VM en SSH depuis un terminal](../../../../../assets/compute/connect-ssh-connecting.webp)
+Remplacez `203.0.113.10` par l'adresse IP publique affichée dans la console.
 
 ## Voir aussi
 

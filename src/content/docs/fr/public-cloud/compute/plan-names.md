@@ -10,6 +10,10 @@ Chaque plan de calcul possède un ID court et structuré, comme `ca2c.l` ou `cam
 modèle compris, vous pouvez lire directement le processeur, la famille, la région, le niveau de
 stockage et la taille à partir du nom du plan. Aucune table de correspondance n'est nécessaire.
 
+Dans la console, la liste **Type d’instance** affiche le code du forfait avec chaque forfait. Les
+codes de niveaux de stockage, comme `b2.g1`, n'y sont pas affichés. La console liste les niveaux de
+disque racine par leur nom.
+
 Depuis le 11 octobre 2026, les plans couvrent seulement le CPU et la mémoire. Le disque racine est
 facturé séparément, au Go. Consultez [Types d'instances](/fr/public-cloud/compute/instance-types).
 

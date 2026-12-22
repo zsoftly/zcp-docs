@@ -3,17 +3,29 @@ title: Pare-feu
 sidebar_position: 7
 ---
 
-## Configuration du pare-feu
+## Règles de pare-feu
 
-Le paramètre de pare-feu vous permet de définir des règles de sécurité pour le trafic réseau entrant
-et sortant de votre VM. Autorisez ou refusez l'accès à des adresses IP, ports ou protocoles précis.
+Les règles de pare-feu se définissent sur le réseau ou le VPC, et non sur l'instance.
 
-- Allez à **VM Settings** → **Pare-feu**.
-- Cliquez sur **Gérer** pour modifier la configuration du pare-feu du réseau.
+**Réseau isolé**
 
-Exemple : bloquer tout le trafic sauf SSH (port 22) et le trafic Web (ports 80/443).
+1. Allez à **Réseau → Accès public → Adresses IP publiques** et ouvrez l'adresse IP publique.
+2. Sélectionnez l'onglet **Pare-feu**.
+3. Sous **Ajouter une règle de pare-feu**, indiquez le **Protocole**, le **Port de début**, le
+   **Port de fin** et le **CIDR source**.
+4. Cliquez sur **Ajouter la règle de pare-feu**.
 
-![Paramètres de configuration du pare-feu](../../../../../../assets/compute/settings/firewall-firewall-configuration.webp)
+Vous pouvez aussi partir de l'instance : à l'onglet **Réseau**, ouvrez le réseau dans la colonne
+**Réseau**.
+
+**Niveau de VPC**
+
+Utilisez une [liste de contrôle d'accès réseau](/fr/public-cloud/networking/vpc/network-acls), sous
+**Réseau → Sécurité réseau → Listes de contrôle d'accès réseau**.
+
+Par exemple, autorisez seulement les ports TCP 22, 80 et 443. N'utilisez `0.0.0.0/0` comme source
+que pour les ports qui doivent être joignables de partout. Pour SSH, entrez votre propre plage
+d'adresses.
 
 Voir aussi : [Réseaux](/fr/public-cloud/compute/settings/networks),
 [Redirection de ports](/fr/public-cloud/compute/settings/port-forwarding)

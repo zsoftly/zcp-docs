@@ -3,18 +3,32 @@ title: Réseaux
 sidebar_position: 9
 ---
 
-## Configuration réseau
+## Interfaces réseau
 
-Gérez les interfaces réseau de la VM, y compris les options privées et publiques. Les réseaux privés
-permettent la communication entre VM sans exposition à Internet. Les réseaux publics fournissent des
-adresses IP externes pour l'accès Internet.
+L'onglet **Réseau** d'une instance liste ses interfaces réseau. Chaque carte relie l'instance à un
+réseau. La carte par défaut porte la route par défaut et l'adresse principale.
 
-- Allez à **VM Settings** → **Réseaux**.
-- Cliquez sur **Ajouter Réseau** pour ajouter une interface réseau.
-- Cliquez sur un réseau pour modifier sa configuration, comme les limites de bande passante ou
-  l'assignation IP.
+### Ajouter un réseau
 
-![Paramètres de configuration réseau](../../../../../../assets/compute/settings/networks-network-configuration.webp)
+1. Ouvrez l'instance et sélectionnez l'onglet **Réseau**.
+2. Sous **Ajouter un réseau**, choisissez le **Réseau**. Vous pouvez ajouter un réseau public ou
+   privé (L2) de la même région.
+3. Cliquez sur **Vérifier la nouvelle carte**, puis sur **Ajouter cette carte**.
+
+Une instance en marche voit la nouvelle carte tout de suite. Il pourrait être nécessaire d'activer
+l'interface dans le système d'exploitation.
+
+### Autres changements
+
+- **Définir par défaut** : désigne une autre carte par défaut. L'instance doit être en marche ou
+  arrêtée.
+- **Ajouter une IP secondaire** : offert sur les réseaux publics et partagés. Laissez l'adresse vide
+  pour obtenir la prochaine adresse libre, puis configurez-la dans le système d'exploitation.
+- **Retirer la carte** : déconnecte l'instance de ce réseau. La carte par défaut ne peut pas être
+  retirée. Retirez d'abord les règles de NAT statique et de redirection de ports qui visent la
+  carte.
+
+Les cartes réseau ne peuvent pas être modifiées tant que l'instance a des instantanés de VM.
 
 Voir aussi : [Créer des réseaux VPC](/fr/public-cloud/networking/vpc/create-vpc),
-[Créer un réseau public](/fr/public-cloud/networking/public-network/create)
+[Créer des réseaux publics](/fr/public-cloud/networking/public-network/create)

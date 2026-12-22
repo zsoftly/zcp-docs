@@ -16,11 +16,12 @@ stockage. Pour comprendre comment un ID de plan encode ces informations, consult
 
 Depuis le 11 octobre 2026, chaque plan couvre seulement le CPU et la mémoire. Le disque racine est
 un volume de stockage par blocs distinct, dont vous choisissez la taille et que vous payez au Go. Le
-sommaire de vérification présente le calcul, le réseau, l'IP publique et le disque racine (stockage
-par blocs) sur des lignes distinctes.
+**Résumé** de la page de lancement présente les prix du calcul et du disque racine sur des lignes
+distinctes.
 
-Nous avons vérifié les prix de cette page le 11 octobre 2026. Les commandes `zcp plan vm` et
-`zcp plan storage` affichent les prix à jour.
+Nous avons vérifié les prix de cette page le 11 octobre 2026. La
+[page de tarification](https://zsoftly.ca/pricing) est la source de référence. La console affiche
+les prix à jour au lancement d'une instance.
 
 Les noms de plans portent un `c` avant la taille. `ca2c.m` offre 2 vCPU et 4 Go de mémoire à YUL
 pour 24,80 $ par mois, sans disque racine. Son disque racine utilise par défaut `b2.g1` (NVMe
@@ -32,10 +33,12 @@ existant ne modifie pas son disque racine.
 
 ## Disque racine
 
-Vous choisissez le disque racine à l'étape **OS Disk Offering** lors de la création de l'instance.
+Vous choisissez le disque racine dans la section **Configurer le stockage** au lancement de
+l'instance.
 
-- Le disque est facturé au Go par mois, selon le niveau choisi. L'étape présente des niveaux comme
-  `b2.g1` (YUL, NVMe répliqué partagé) et `b1.g1` (YOW, NVMe répliqué partagé).
+- Le disque est facturé au Go par mois, selon le niveau choisi. La liste **Niveau du disque racine**
+  présente chaque niveau par son nom, avec son prix. Les codes ci-dessous désignent les niveaux dans
+  cette page.
 - La taille minimale correspond à la taille de l'image du système. Vous ne pouvez pas choisir moins.
 - Vous pouvez agrandir le disque racine en tout temps, mais pas le réduire.
 
@@ -63,7 +66,7 @@ que la ligne de stockage.
 
 ## Tailles recommandées
 
-Le catalogue désigne ces plans comme recommandés. La page de création n'affiche pas encore cette
+Le catalogue marque ces forfaits comme recommandés. La page de lancement n'affiche pas encore cette
 étiquette.
 
 | Catégorie                | YOW (`b1.g1`, `b1.g3`) | YUL (`b2.g1`, `b2.g2`) |
@@ -89,8 +92,8 @@ une taille fixe. Les serveurs créés avec un plan personnalisé gardent ce plan
 
 Chaque série a un niveau de stockage par défaut, qui varie selon la région (consultez
 [Régions](/fr/public-cloud/getting-started/regions)). Ce niveau est celui prévu pour la série, mais
-ce n'est pas le seul choix. À l'étape **OS Disk Offering**, choisissez n'importe quel niveau que la
-console liste comme disponible dans votre région.
+ce n'est pas le seul choix. Dans **Configurer le stockage**, choisissez n'importe quel niveau que la
+console liste pour votre région.
 
 | Niveau par défaut               | Régions | Séries                                          |
 | ------------------------------- | ------- | ----------------------------------------------- |
@@ -105,8 +108,7 @@ console liste comme disponible dans votre région.
 Les tailles vont de `xs`, `s`, `m`, `l`, `xl`, `2xl`, `4xl` à `6xl`, de la plus petite à la plus
 grande. Certaines séries n'offrent pas toutes les tailles. La
 [page de tarification](https://zsoftly.ca/pricing) indique les vCPU et la RAM exactement offerts
-pour chaque taille. Le portail affiche aussi les options courantes lors de la création d'une
-instance.
+pour chaque taille. La console affiche aussi les options courantes au lancement d'une instance.
 
 ## Voir aussi
 

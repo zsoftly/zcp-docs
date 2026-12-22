@@ -3,22 +3,28 @@ title: Redimensionner le plan
 sidebar_position: 2
 ---
 
-## Changer le plan de la VM
+## Changer le type d'instance
 
-Cette option vous permet d'augmenter ou de modifier l'allocation de ressources de votre VM, comme
-les cœurs CPU et la RAM. Le changement de plan exige un redémarrage de la VM.
+Le redimensionnement change le nombre de vCPU et la mémoire d'une instance. Il ne modifie ni le
+disque racine ni son prix. L'instance doit être arrêtée.
 
-- Pour changer le plan, allez à **VM Settings**, puis ouvrez la section **Change Plan**.
-- Sélectionnez l'un des plans fixes offerts. Les plans personnalisés ne sont plus offerts.
-- Un changement de plan touche seulement le CPU et la mémoire. Il ne modifie pas le disque racine.
-  Vous pouvez agrandir le disque racine en tout temps, mais il ne se réduit jamais.
+1. Ouvrez l'instance et cliquez sur **Arrêter**.
+2. Cliquez sur **Actions**, puis sur **Redimensionner**. L'onglet **Paramètres** s'ouvre.
+3. Cliquez sur **Redimensionner l’instance**.
+4. Sous **Nouvelle offre de calcul**, choisissez le forfait.
+5. Cliquez sur **Vérifier le redimensionnement** et comparez l'offre actuelle et la nouvelle.
+6. Cliquez sur **Redimensionner cette instance**.
+7. Cliquez sur **Démarrer**.
 
-:::caution
+Le tarif de calcul et les quotas suivent le nouveau forfait. Les tailles personnalisées de CPU et de
+mémoire ne sont pas offertes.
 
-La réduction de plan n'est pas prise en charge actuellement. Réduire la taille du disque dur n'est
-pas possible sans risque de perte de données.
+:::note
+
+Une instance arrêtée peut passer à un autre forfait. Le disque racine ne rétrécit jamais.
 
 :::
 
-- Passez les détails en revue, puis cliquez sur **Review and Change Plan** pour appliquer le nouveau
-  plan.
+Pour agrandir le disque racine, consultez
+[Stockage par blocs](/fr/public-cloud/compute/settings/block-storage). Un disque racine ne peut pas
+être réduit.

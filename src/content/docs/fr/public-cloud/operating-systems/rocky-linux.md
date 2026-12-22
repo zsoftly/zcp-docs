@@ -50,7 +50,7 @@ avec RHEL, idéale lorsque vous voulez du Linux entreprise sans coûts d'abonnem
 
 L'utilisateur par défaut est **`rocky`**, avec `sudo` pour l'administration. Connectez-vous en
 [SSH](/fr/public-cloud/compute/connect-ssh/) avec la clé que vous avez attachée à la création, ou
-avec le mot de passe généré par le portail.
+avec le mot de passe que la console affiche une seule fois après la création de l'instance.
 
 ```bash
 ssh rocky@<your-instance-ip>
@@ -58,12 +58,13 @@ ssh rocky@<your-instance-ip>
 
 ## Déployer une instance Rocky Linux
 
-1. Allez dans **Compute → Create Instance** (voir
-   [Créer une instance](/fr/public-cloud/compute/create-instance/)).
-2. Choisissez l'image **Rocky Linux**.
-3. Sélectionnez une région et un [forfait](/fr/public-cloud/compute/instance-types/), et attachez
-   une clé SSH.
-4. Attachez-la à un réseau et créez l'instance.
+1. Choisissez la région dans l'en-tête de la page.
+2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
+   (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
+3. Sous **Images d’applications et de systèmes**, choisissez l'image **Rocky Linux**.
+4. Choisissez un [type d'instance](/fr/public-cloud/compute/instance-types/), une clé SSH, un réseau
+   et un niveau de disque racine.
+5. Cliquez sur **Lancer l’instance**.
 
 ## Premières étapes recommandées
 

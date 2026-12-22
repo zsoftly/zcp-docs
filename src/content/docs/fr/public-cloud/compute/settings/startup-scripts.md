@@ -3,13 +3,28 @@ title: Scripts de démarrage
 sidebar_position: 6
 ---
 
-## Modifier le script de démarrage
+## Données utilisateur
 
-Les scripts de démarrage s'exécutent automatiquement lorsque la VM est initialisée ou redémarrée.
-Ils servent souvent à installer des logiciels, appliquer des mises à jour système ou configurer des
-paramètres propres à une application.
+Les scripts de démarrage sont transmis à l'instance sous forme de **données utilisateur**,
+habituellement un script cloud-init. Utilisez-les pour installer des paquets ou configurer une
+application.
 
-- Allez à **VM Settings** → **Change Startup Script**.
-- Ajoutez le script voulu, puis cliquez sur **Change**.
+Pour exécuter un script au premier démarrage, collez-le dans **Données utilisateur au premier
+démarrage (facultatif)**, sous **Détails avancés**, au
+[lancement de l'instance](/fr/public-cloud/compute/create-instance). La limite est de 24 Kio.
 
-Vérifiez toujours la syntaxe du script avant de l'appliquer afin d'éviter les erreurs au démarrage.
+Pour modifier les données utilisateur d'une instance existante :
+
+1. Ouvrez l'instance et sélectionnez l'onglet **Paramètres**.
+2. Sous **Données utilisateur**, entrez le nouveau contenu.
+3. Cliquez sur **Enregistrer les données utilisateur**.
+
+L'enregistrement remplace les données utilisateur existantes. La console n'affiche pas l'ancien
+contenu. La plupart des étapes cloud-init ne s'exécutent qu'au premier démarrage. Une modification
+enregistrée pourrait donc ne pas s'exécuter de nouveau.
+
+:::caution
+
+L'instance peut lire ses données utilisateur. N'y mettez aucun mot de passe ni aucune clé.
+
+:::

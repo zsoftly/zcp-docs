@@ -3,35 +3,49 @@ title: Calcul
 description: Déployez et gérez des machines virtuelles dans ZCP.
 ---
 
-Le service Calcul fournit des machines virtuelles pour vos applications, environnements de
-développement et charges de travail qui ont besoin de ressources dédiées. Créez une instance,
-choisissez son plan et son image de système d’exploitation, puis connectez-vous avec SSH, RDP ou la
-console.
+Le calcul fournit des machines virtuelles pour les applications, les environnements de développement
+et les charges de travail qui exigent des ressources dédiées. Lancez une instance, choisissez son
+système d'exploitation et son type, puis connectez-vous par SSH, par RDP ou par la console dans le
+navigateur.
 
-## Choisir Votre Instance
+## Où trouver le calcul
 
-Lors de la création d’une instance, sélectionnez :
+Le menu de la console comporte une section **Calcul** :
 
-- Une région et un projet pour la charge de travail
-- Un plan qui fournit le CPU, la mémoire et le stockage requis
-- Une image de système d’exploitation ou une image d’application du Marketplace
-- Un réseau et une méthode d’accès
+- **Machines virtuelles** : **Instances**, **Métriques** et **Groupes d’affinité**. Les groupes
+  d'affinité ne sont accessibles qu'aux comptes auxquels ils sont offerts.
+- **Modèles et ISO** : vos propres images.
 
-Consultez [Créer une instance](/fr/public-cloud/compute/create-instance) pour le flux du portail.
-Consultez [Types d’instances](/fr/public-cloud/compute/instance-types) pour comparer les plans.
+Les paires de clés SSH se trouvent sous **Sécurité → Clés d'accès → Paires de clés SSH**.
 
-## Gérer Votre Instance
+La console affiche une région à la fois. Choisissez la région dans l'en-tête de la page avant de
+créer ou de chercher une ressource.
 
-Après le déploiement, utilisez la page de l’instance pour voir son état, son utilisation des
-ressources, ses adresses réseau et les actions disponibles. Vous pouvez démarrer, arrêter,
-redémarrer, redimensionner, modifier les paramètres et consulter l’activité dans le portail.
+## Choisir votre instance
 
-Consultez [Vue d’ensemble de l’instance](/fr/public-cloud/compute/instance-overview) pour les
-commandes disponibles.
+Au lancement d'une instance, vous choisissez :
 
-## Étapes Suivantes
+- Un nom
+- Une image de système d'exploitation ou votre propre image
+- Un type d'instance (vCPU et mémoire)
+- Une paire de clés pour la connexion SSH
+- Un réseau
+- Un niveau et une taille de disque racine
+
+Consultez [Créer une instance](/fr/public-cloud/compute/create-instance) pour chaque champ, et
+[Types d'instances](/fr/public-cloud/compute/instance-types) pour comparer les forfaits.
+
+## Gérer votre instance
+
+Ouvrez une instance pour voir ses adresses, son utilisation des ressources et sa protection. À
+partir de sa page, vous pouvez y accéder, la démarrer, l'arrêter, la redémarrer, la redimensionner,
+la réinstaller et la détruire. Consultez
+[Vue d'ensemble des instances](/fr/public-cloud/compute/instance-overview).
+
+## Prochaines étapes
 
 - [Créer une instance](/fr/public-cloud/compute/create-instance)
-- [Choisir une image de système d’exploitation](/fr/public-cloud/operating-systems)
-- [Connexion par SSH](/fr/public-cloud/compute/connect-ssh)
-- [Configurer les paramètres de l’instance](/fr/public-cloud/compute/settings/networks)
+- [Choisir une image de système d'exploitation](/fr/public-cloud/operating-systems)
+- [Enregistrer des modèles et des ISO](/fr/public-cloud/compute/templates-and-isos)
+- [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh)
+- [Configurer les paramètres d'une instance](/fr/public-cloud/compute/settings/networks)

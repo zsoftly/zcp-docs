@@ -3,14 +3,17 @@ title: Block Storage
 sidebar_position: 1
 ---
 
-Block Storage allows you to attach additional storage volumes to your VM. These volumes are
-independent disks that store application data, backups, or other files.
+Block storage volumes are disks that you attach to an instance to hold application data or files.
 
-- Go to **VM Settings** → **Volume** to view the instance volume and its size.
-- Click the right arrow icon to expand the list and see existing snapshots for the volume.
-- Click the camera icon to create a new snapshot of the current volume state.
+## View the Disks of an Instance
 
-![Block storage volume settings](../../../../../assets/compute/settings/block-storage-block-storage.webp)
+1. Open the instance and select the **Storage** tab.
+2. The table lists each disk with its **Name**, type (boot disk or data disk), size, and state.
+
+## Add, Attach, or Snapshot a Volume
+
+Use **Storage → Block storage → Volumes** to create volumes and attach them to instances. Volume
+snapshots are also under **Backup & recovery → Snapshots → Volume snapshots**.
 
 See also: [Create Volume](/public-cloud/storage/block-storage/create-volume),
 [Volume Snapshots](/public-cloud/storage/block-storage/snapshots)

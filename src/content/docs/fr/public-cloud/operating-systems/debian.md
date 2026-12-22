@@ -16,13 +16,11 @@ ZCP prend en charge deux images publiques Debian :
 
 YUL-1 est la région principale pour la production. Utilisez YOW-1 pour le développement et les
 tests; YOW-1 n'est pas recommandé pour les charges de production. La disponibilité dépend de la
-région. Confirmez la région cible et la version dans le portail avant d'automatiser le déploiement.
-Le portail constitue la vérification finale si la configuration du catalogue et l'état du
-déploiement changent à des moments différents.
+région. Confirmez la région cible et la version dans la console avant de déployer. La console
+constitue la vérification finale si la configuration du catalogue et l'état du déploiement changent
+à des moments différents.
 
 :::
-
-![Portail ZCP affichant Debian 13 (Trixie) et Debian 12 (Bookworm) dans le sélecteur d'images](../../../../../assets/public-cloud/debian-versions-portal.webp)
 
 ## Exigences et dimensionnement
 
@@ -45,7 +43,7 @@ actuels.
 
 ## Bonnes pratiques
 
-- Épinglez la version Debian et la région dans le code d'infrastructure.
+- Épinglez la version Debian et la région dans vos dossiers de déploiement.
 - Utilisez des clés SSH et le compte `debian` avec le principe du moindre privilège. Ne partagez pas
   les identifiants administratifs.
 - Rendez la configuration cloud-init idempotente et vérifiez la fin du premier démarrage.

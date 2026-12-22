@@ -78,12 +78,13 @@ Confirmez l'activation avec `slmgr /xpr` ou dans Paramètres → Activation.
 
 ## Déployer une instance Windows 11 Pro
 
-1. Allez à **Compute → Create Instance** (consultez
-   [Créer une instance](/fr/public-cloud/compute/create-instance/)).
-2. Choisissez l'image **Windows 11 Pro**.
-3. Sélectionnez une région et un forfait. Windows 11 nécessite au moins **4 Go de RAM et 2 vCPU**.
-   **8 Go de RAM** sont recommandés pour un bureau réactif.
-4. Rattachez à un réseau et créez l'instance.
+1. Choisissez la région dans l'en-tête de la page.
+2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
+   (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
+3. Sous **Images d’applications et de systèmes**, choisissez l'image **Windows 11 Pro**.
+4. Choisissez un type d'instance. Windows 11 exige au moins **4 Go de RAM et 2 vCPU**. **8 Go de
+   RAM** sont recommandés pour un bureau réactif.
+5. Choisissez un réseau et un niveau de disque racine, puis cliquez sur **Lancer l’instance**.
 
 L'instance démarre directement jusqu'au bureau Windows. Il n'y a pas d'assistant de configuration ni
 d'invites de région/clavier.
@@ -98,17 +99,18 @@ travail, et non pour le minimum.
 
 ## Première connexion
 
-1. Ouvrez votre instance et récupérez son **mot de passe admin généré automatiquement** depuis le
-   portail (l'image définit un mot de passe unique par instance au premier démarrage).
+1. Après la création, la page de l'instance affiche le mot de passe généré une seule fois, dans un
+   panneau **Mot de passe de** l'instance. Copiez-le avant de cliquer sur **Fermer**.
 2. Connectez-vous avec **Remote Desktop (RDP)** à l'IP publique de l'instance. Consultez
-   [Se connecter avec RDP](/fr/public-cloud/compute/connect-rdp/), ou utilisez
-   [Accès console](/fr/public-cloud/compute/console-access/) depuis le portail.
+   [Se connecter avec RDP](/fr/public-cloud/compute/connect-rdp/), ou cliquez sur **Accéder** à la
+   page de l'instance pour utiliser la
+   [console dans le navigateur](/fr/public-cloud/compute/console-access/).
 3. Connectez-vous en tant que **`Administrator`** avec ce mot de passe.
 
 :::tip
 
-Régénérez le mot de passe admin depuis le portail à tout moment. Le nouveau mot de passe s'applique
-après le redémarrage suivant. Gardez RDP verrouillé avec une
+Si vous perdez le mot de passe, arrêtez l'instance, cliquez sur **Actions → Réinitialiser le mot de
+passe**, puis démarrez-la. Gardez RDP verrouillé avec une
 [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) qui n'autorise le port 3389 que
 depuis vos propres IP.
 

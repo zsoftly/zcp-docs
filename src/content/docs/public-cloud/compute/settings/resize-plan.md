@@ -3,21 +3,26 @@ title: Resize Plan
 sidebar_position: 2
 ---
 
-## Change VM Plan
+## Change the Instance Type
 
-This option lets you upgrade your VM's resource allocation, such as CPU cores and RAM. The plan
-change process requires a reboot of the VM.
+Resizing changes the vCPU and memory of an instance. It does not change the root disk or its price.
+The instance must be stopped.
 
-- To change your plan, go to the **VM Settings** and navigate to the **Change Plan** section.
-- Select from the available fixed plans. Custom plans are retired.
-- A plan change affects CPU and memory only. It does not change the root disk. Grow the root disk at
-  any time. It never shrinks.
+1. Open the instance and click **Stop**.
+2. Click **Actions**, then **Resize**. This opens the **Settings** tab.
+3. Click **Resize instance**.
+4. In **New compute offering**, choose the plan.
+5. Click **Review resize** and check the current and new offering.
+6. Click **Resize this instance**.
+7. Click **Start**.
 
-:::caution
+Compute charges and quotas follow the new plan. Custom CPU and memory sizes are not offered.
 
-Downgrading is currently not supported. Shrinking the hard disk is not possible without risking data
-loss.
+:::note
+
+A stopped instance can move to another plan. The root disk never shrinks.
 
 :::
 
-- Review the details and click **Review and Change Plan** to apply the new plan.
+To grow the root disk, see [Block Storage](/public-cloud/compute/settings/block-storage). A root
+disk cannot be shrunk.

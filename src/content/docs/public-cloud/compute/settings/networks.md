@@ -3,17 +3,30 @@ title: Networks
 sidebar_position: 9
 ---
 
-## Network Configuration
+## Network Interfaces
 
-Manage the VM's network interfaces, including private and public network options. Private networks
-enable VM-to-VM communication without internet exposure. Public networks provide external IP
-addresses for internet access.
+The **Network** tab of an instance lists its network interfaces (NICs). Each NIC connects the
+instance to one network. The default NIC carries the default route and primary address.
 
-- Go to **VM Settings** → **Networks**.
-- Click **Add Network** to add a new network interface.
-- Click on a network to change its configuration (bandwidth limits, IP assignment).
+### Add a Network
 
-![Network configuration settings](../../../../../assets/compute/settings/networks-network-configuration.webp)
+1. Open the instance and select the **Network** tab.
+2. Under **Add a network**, choose the **Network**. You can add a public or private (L2) network in
+   the same region.
+3. Click **Review new NIC**, then **Add this NIC**.
+
+A running instance sees the new NIC at once. You might need to bring the interface up in the
+operating system.
+
+### Other Changes
+
+- **Make default**: makes another NIC the default. The instance must be running or stopped.
+- **Add secondary IP**: available on public and shared networks. Leave the address empty to get the
+  next free one, then configure it in the operating system.
+- **Remove NIC**: disconnects the instance from that network. You cannot remove the default NIC.
+  Remove static NAT and port forwarding rules that point at the NIC first.
+
+You cannot change NICs while the instance has VM snapshots.
 
 See also: [Create VPC Networks](/public-cloud/networking/vpc/create-vpc),
 [Create Public Networks](/public-cloud/networking/public-network/create)

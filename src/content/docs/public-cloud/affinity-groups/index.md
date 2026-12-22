@@ -2,25 +2,39 @@
 title: Affinity Groups
 ---
 
-Affinity Groups control the placement of VMs on hypervisor hosts within the cloud infrastructure.
-Use them to co-locate VMs for low-latency communication or spread them across hosts for fault
-tolerance.
+Affinity groups tell the platform where to place instances: on separate hosts, so one host failure
+does not take them all down, or on the same host, to keep them close.
 
-![Affinity Groups page in the ZCP portal](../../../../assets/affinity-groups/affinity-groups-affinity-groups.webp)
+Go to **Compute → Virtual machines → Affinity groups**. Affinity groups are not offered to every
+account. If yours does not include them, the menu entry is disabled or the page says so.
 
-### Create an Affinity Group
+## Create an Affinity Group
 
-- From the left-hand menu, click **Affinity Groups**.
-- Click **Create Affinity Groups** or the **+** icon.
-- Choose the **Project** and **Availability Zone**.
-- Enter a **Name** and **Description**.
-- Select the affinity group type:
+1. Under **Create an affinity group**, enter the **Group name**: up to 63 letters, digits, dots,
+   hyphens, or underscores, starting with a letter or digit.
+2. Choose the **Placement rule**.
+3. Optionally, enter a **Description**.
+4. Click **Create affinity group**.
 
-| Type                                | Behavior                                                                            |
-| ----------------------------------- | ----------------------------------------------------------------------------------- |
-| **Host Affinity (Strict)**          | VMs must always run on the same hypervisor host. If not possible, deployment fails. |
-| **Host Anti-Affinity (Strict)**     | VMs must always run on different hosts. If not possible, deployment fails.          |
-| **Host Anti-Affinity (Non-Strict)** | Prefers different hosts, but allows same host if capacity requires it.              |
-| **Host Affinity (Non-Strict)**      | Prefers same host, but allows different hosts if needed.                            |
+The list shows the rules your account can use:
 
-- Click **Submit**.
+| Placement rule                | Behaviour                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| Host affinity                 | All members run on the same host. A member that does not fit is not deployed.  |
+| Host anti-affinity            | Each member runs on a different host. Without a free host, it is not deployed. |
+| Non-strict host affinity      | Prefers one host and uses another when that one is full.                       |
+| Non-strict host anti-affinity | Prefers different hosts and shares one when no other is free.                  |
+
+## Add or Remove Instances
+
+An instance can join groups when you launch it, under **Advanced details**. After that, the instance
+must be stopped before you change its groups.
+
+- On the group page: under **Add an instance**, choose a **Stopped instance** and click **Add to
+  group**. To remove a member, click **Remove** in **Members**.
+- On the instance page: select the **Affinity** tab, tick the groups, and click **Save affinity
+  groups**.
+
+## Delete an Affinity Group
+
+Remove all members first. Then click **Delete group** and **Delete this group**.

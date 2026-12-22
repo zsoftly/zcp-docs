@@ -125,28 +125,30 @@ Confirm activation with `slmgr /xpr`.
 
 ## Deploy a Windows Server instance
 
-1. Go to **Compute → Create Instance** (see
+1. Choose the region in the page header.
+2. Go to **Compute → Virtual machines → Instances** and click **Create instance** (see
    [Create Instance](/public-cloud/compute/create-instance/)).
-2. Choose a **Windows Server** image. Available editions: Windows Server 2025 (Standard and
-   Datacenter) and Windows Server 2022 Standard. Windows Server 2022 Datacenter is in preparation.
-3. Pick a region and a plan. Windows Server needs at least **4 GB RAM and 2 vCPUs**. Size the plan
+3. Under **Application and OS images**, choose a **Windows Server** image. Available editions:
+   Windows Server 2025 (Standard and Datacenter) and Windows Server 2022 Standard. Windows Server
+   2022 Datacenter is in preparation.
+4. Choose an instance type. Windows Server needs at least **4 GB RAM and 2 vCPUs**. Size the plan
    for your workload, not the minimum.
-4. Attach to a network and create the instance.
+5. Choose a network and a root disk tier, then click **Launch instance**.
 
 ## First sign-in
 
-1. Open your instance and retrieve its **auto-generated admin password** from the portal (the image
-   sets a unique password per instance on first boot).
+1. After the instance is created, the instance page shows the generated password once, in a
+   **Password for** panel. Copy it before you click **Dismiss**.
 2. Connect with **Remote Desktop (RDP)** to the instance's public IP. See
-   [Connect via RDP](/public-cloud/compute/connect-rdp/), or use
-   [Console Access](/public-cloud/compute/console-access/) from the portal.
+   [Connect via RDP](/public-cloud/compute/connect-rdp/), or click **Connect** on the instance page
+   to use the [browser console](/public-cloud/compute/console-access/).
 3. Sign in as **`Administrator`** with that password.
 
 :::tip
 
-Regenerate the admin password from the portal at any time. The new password applies after the next
-reboot. Keep RDP locked down with a [firewall rule](/public-cloud/compute/settings/firewall/) that
-allows port 3389 only from your own IPs.
+If you lose the password, stop the instance, click **Actions → Reset password**, then start it. Keep
+RDP locked down with a [firewall rule](/public-cloud/compute/settings/firewall/) that allows port
+3389 only from your own IPs.
 
 :::
 

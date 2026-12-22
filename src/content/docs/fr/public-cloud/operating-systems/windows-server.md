@@ -141,27 +141,30 @@ Confirmez l'activation avec `slmgr /xpr`.
 
 ## Déployer une instance Windows Server
 
-1. Allez à **Compute → Create Instance** (consultez
-   [Créer une instance](/fr/public-cloud/compute/create-instance/)).
-2. Choisissez une image **Windows Server**. Éditions disponibles : Windows Server 2025 (Standard et
-   Datacenter) et Windows Server 2022 Standard. Windows Server 2022 Datacenter est en préparation.
-3. Sélectionnez une région et un forfait. Windows Server nécessite au moins **4 Go de RAM et 2
-   vCPU**. Dimensionnez le forfait pour votre charge de travail, et non pour le minimum.
-4. Rattachez à un réseau et créez l'instance.
+1. Choisissez la région dans l'en-tête de la page.
+2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
+   (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
+3. Sous **Images d’applications et de systèmes**, choisissez une image **Windows Server**. Éditions
+   disponibles : Windows Server 2025 (Standard et Datacenter) et Windows Server 2022 Standard.
+   Windows Server 2022 Datacenter est en préparation.
+4. Choisissez un type d'instance. Windows Server exige au moins **4 Go de RAM et 2 vCPU**.
+   Dimensionnez le forfait pour votre charge de travail, et non pour le minimum.
+5. Choisissez un réseau et un niveau de disque racine, puis cliquez sur **Lancer l’instance**.
 
 ## Première connexion
 
-1. Ouvrez votre instance et récupérez son **mot de passe admin généré automatiquement** depuis le
-   portail (l'image définit un mot de passe unique par instance au premier démarrage).
+1. Après la création, la page de l'instance affiche le mot de passe généré une seule fois, dans un
+   panneau **Mot de passe de** l'instance. Copiez-le avant de cliquer sur **Fermer**.
 2. Connectez-vous avec **Remote Desktop (RDP)** à l'IP publique de l'instance. Consultez
-   [Se connecter avec RDP](/fr/public-cloud/compute/connect-rdp/), ou utilisez
-   [Accès console](/fr/public-cloud/compute/console-access/) depuis le portail.
+   [Se connecter avec RDP](/fr/public-cloud/compute/connect-rdp/), ou cliquez sur **Accéder** à la
+   page de l'instance pour utiliser la
+   [console dans le navigateur](/fr/public-cloud/compute/console-access/).
 3. Connectez-vous en tant que **`Administrator`** avec ce mot de passe.
 
 :::tip
 
-Régénérez le mot de passe admin depuis le portail à tout moment. Le nouveau mot de passe s'applique
-après le redémarrage suivant. Gardez RDP verrouillé avec une
+Si vous perdez le mot de passe, arrêtez l'instance, cliquez sur **Actions → Réinitialiser le mot de
+passe**, puis démarrez-la. Gardez RDP verrouillé avec une
 [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) qui n'autorise le port 3389 que
 depuis vos propres IP.
 
