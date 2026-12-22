@@ -36,12 +36,13 @@ and ask an administrator whether your role has Workspace AI access.
 
 ![Workspace Home with the app rail on the left, Search workspace at the top, one open tab and the Continue working shortcuts.](/images/software/workspace/img/users/overview-1.png)
 
-- **Top bar:** **Hide sidebar** and **Search workspace**. At the right: the **Apps** button (nine
-  dots), **Settings** (the gear, which opens
-  [Quick settings](/software/workspace/users/settings/#quick-settings)), and your account menu with
-  **My Profile**, **Settings**, **Theme** (light, dark or system), **Style** (classic or clean),
-  **Navigation** (Workspace or Compact), **Open apps in their own tab**, **Command menu**,
-  **Keyboard shortcuts**, **Hub connection** and **Log out**.
+- The top bar has **Search workspace**, the **Apps** button (nine dots) and **Settings** (the gear,
+  which opens [Quick settings](/software/workspace/users/settings/#quick-settings)). On a phone, its
+  menu button opens the sidebar drawer. Your account menu sits at the bottom of the visible desktop
+  sidebar or at the right of the top bar. It has **My Profile**, **Settings**, **Theme** (light,
+  dark or system), **Style** (classic or clean), **Navigation** (Workspace, Compact or Hide
+  sidebar), **Open apps in their own tab**, **Command menu**, **Keyboard shortcuts**, **Hub
+  connection** and **Log out**.
 - **Settings** opens [your settings](/software/workspace/users/settings/): appearance, navigation,
   language and time zone, notifications, Mail, Calendar, storage and sign-in, in one place.
 - The sidebar has **Home**, **Inbox** with your unread count, and your apps, in
@@ -63,8 +64,7 @@ order, Pinned and Recent stay the same in both.
 
 ### The Apps Button
 
-The **Apps** button (nine dots) is at the top right, next to **Settings** and your picture, in both
-layouts.
+The **Apps** button (nine dots) is at the top right, next to **Settings**, in both layouts.
 
 - Click it to see all your apps: Home, Inbox, your Workspace apps in your sidebar order, Chat and
   NorthStar, then the other Hub apps.
@@ -80,9 +80,10 @@ layouts.
 
 ### Hide the Sidebar
 
-In the Workspace layout, click **Hide sidebar** at the top left, or press Ctrl+Shift+\ (⌘⇧\). Your
-pages use the full width. Click the button or press the keys again to show the sidebar. Workspace
-remembers this too. On a phone, the menu button still opens the sidebar.
+In the Workspace layout, open your account menu and choose **Navigation**, then check **Hide
+sidebar**. Your pages use the full width. Uncheck **Hide sidebar** or choose **Workspace** to show
+the sidebar again. You can also toggle it with Ctrl+Shift+\ (⌘⇧\) on desktop. On a phone, the top
+bar menu button opens the sidebar as a drawer.
 
 ## Your Sidebar Order
 
@@ -111,6 +112,9 @@ top, opens the same page in the full Workspace again.
 - With the focus on the app in the sidebar, press **Ctrl+Shift+Enter** (⌘⇧Enter).
 - To always open apps this way from the sidebar, turn on **Open apps in their own tab** in your
   account menu. It is off by default.
+
+Mail and Calendar opened this way are ZSoftly Mail and ZSoftly Calendar, each with its own top bar,
+and you can install them as apps: see ZSoftly Mail on its own and ZSoftly Calendar on its own.
 
 Ctrl-click (⌘-click) and middle-click still open the app in a new Workspace tab, and Shift+Enter
 still opens it to the side. Apps open on their own are never added to your Workspace tabs, Recent or

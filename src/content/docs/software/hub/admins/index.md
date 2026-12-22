@@ -7,7 +7,7 @@ description:
   staff API keys.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-19
 ---
 
 ## The App List
@@ -43,3 +43,12 @@ Hub emails are always each person's choice. Chat sends no email.
 
 System managers see every staff API key in **Staff API keys**: the user, the key's name, whether it
 is enabled, and its last use. Keys belong to their person. To stop one, revoke it.
+
+## API Request Logs
+
+The Hub writes one JSON line to standard output for each request under `/api/`. To turn logging off,
+set `api_request_attribution` to `false` in the site's `site_config.json`. The default is `true`.
+
+Each line includes `event` (`api_request`), `ts` (UTC), `site`, `user`, `auth_type`, `method`,
+`path`, HTTP `status`, client `ip` and `request_id`. The Hub omits query strings, authorization
+headers, cookies and bodies. If logging fails, each worker writes one warning to standard error.

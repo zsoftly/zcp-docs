@@ -5,7 +5,7 @@ title: 'Working as an Agent'
 description: 'Find your way around the ITSM workspace and work the tickets your team owns.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-01
+lastUpdated: 2026-12-20
 ---
 
 ## The ITSM Workspace
@@ -22,6 +22,11 @@ The sidebar groups the pages:
 - **People and channels:** Channels and Customers.
 
 You only see the pages for the modules your organisation turned on.
+
+Select **Collapse sidebar** below the account menu to switch to icons. To restore the labels, select
+**Expand sidebar**. On desktop, you can also press **⌘B** or **Ctrl+B**. On a narrow screen, use
+**Open navigation**. Press **Esc** to close the drawer. ITSM remembers its own sidebar setting in
+the Hub.
 
 ## Find Things Faster
 

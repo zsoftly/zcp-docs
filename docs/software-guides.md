@@ -43,6 +43,12 @@ the other source audiences onto the three audiences the site shows:
 An audience missing from this table stops the sync with an error. Add it to `AUDIENCE_BUCKETS` in
 the script.
 
+A guide merged in its source before its feature reaches production waits in
+[`scripts/software-guides-held.json`](../scripts/software-guides-held.json). The sync leaves a held
+guide and its French twin out, and links to it keep their text without a link. Remove the entry in
+the resync that follows the feature's production release. The sync warns when an entry no longer
+matches a source guide.
+
 ## What the Sync Writes
 
 - `src/content/docs/software/**`: one page per guide, an overview page per product, and the Software

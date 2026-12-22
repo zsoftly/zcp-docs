@@ -1148,7 +1148,11 @@ export default defineConfig({
                       label: 'Search and Link Previews',
                       slug: 'software/workspace/users/search-and-link-previews',
                     },
-                    { label: 'ZSoftly Meet', slug: 'software/workspace/users/zsoftly-meet' },
+                    {
+                      label: 'ZSoftly Meet',
+                      slug: 'software/workspace/users/zsoftly-meet',
+                      translations: { 'fr-CA': 'ZSoftly Meet' },
+                    },
                     {
                       label: 'Mail, Calendar and Documents',
                       slug: 'software/workspace/users/mail-calendar-and-documents',
