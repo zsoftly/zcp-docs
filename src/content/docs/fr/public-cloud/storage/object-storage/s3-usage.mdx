@@ -5,8 +5,9 @@ sidebar_position: 3
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Le stockage objet ZSoftly est compatible S3. Tout outil ou SDK prenant en charge S3 fonctionne avec
-celui-ci.
+Le stockage objet ZSoftly est compatible S3. Connectez-vous avec le point de terminaison S3
+régional, votre clé d'accès et votre clé secrète, et le nom exact du compartiment. Créez des clés à
+la [page Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys).
 
 **Points de terminaison :**
 
@@ -38,33 +39,11 @@ compartiment se trouve à Ottawa.
 
 ### Trouver le nom de votre compartiment
 
-Avant d'écrire une URL de point de terminaison, confirmez le véritable nom du compartiment. La
-plateforme ajoute un suffixe numérique au nom demandé lors de la création. Un compartiment demandé
-sous le nom `my-bucket` existe sous un nom du type `my-bucket-001024`. C'est cette valeur suffixée
-que l'API S3 reconnaît. Utiliser le nom que vous avez saisi renvoie `NoSuchBucket` même si le
-compartiment existe.
-
-```bash
-zcp object-storage bucket list <storage-slug> --region os-yul --project <project-slug>
-```
-
-```
-SLUG                NAME                OBJECTS  SIZE (GB)  STATUS
-my-bucket-001024    my-bucket-001024    0                   Inactive
-```
-
-Utilisez cette valeur partout ci-dessous à la place de `my-bucket`. Un compartiment affichant
-`Inactive` avec zéro objet est normal tant que rien n'y a été écrit.
-
-:::note
-
-Les sous-commandes de compartiment de la CLI sont réparties en deux groupes. Celles qui passent par
-la passerelle S3 (`object …`, `bucket versioning`, `bucket policy`, `bucket lifecycle`,
-`bucket cors`, `bucket tag`, `bucket empty`) prennent le **nom** du compartiment, même si leur aide
-indique `<bucket-slug>`. Seule `bucket delete`, qui passe par le plan de contrôle, prend le slug. En
-pratique, le nom et le slug sont généralement la même chaîne suffixée.
-
-:::
+Utilisez le nom S3 exact du compartiment. Dans la console, sous **Stockage**, ouvrez **Stockage
+objet (S3)**, puis **Compartiments**, et copiez la valeur de la colonne **Nom**. Un compartiment
+créé dans l'ancien portail porte un suffixe numérique, par exemple `my-bucket-001024`. Utilisez le
+nom complet à la place de `my-bucket` ci-dessous. Pour un compartiment créé directement avec S3,
+utilisez son nom S3.
 
 ### Se connecter et lister les compartiments
 
@@ -269,25 +248,13 @@ pas pris en charge.
 
 :::
 
-:::danger
+### Chiffrement facultatif côté serveur
 
-N'activez pas le chiffrement par défaut des compartiments (SSE-S3). La passerelle de stockage ne
-dispose pas encore de backend de clés de chiffrement, et un compartiment configuré avec le
-chiffrement par défaut rejette **tous** les téléversements suivants avec `InvalidArgument` jusqu'au
-retrait du paramètre. Cela vaut pour `PutBucketEncryption` depuis n'importe quel SDK ainsi que pour
-`aws s3api put-bucket-encryption`.
+:::caution
 
-Retirez le paramètre sur un compartiment déjà touché :
-
-```bash
-zcp object-storage bucket encryption status <storage-slug> <bucket-name>
-zcp object-storage bucket encryption disable <storage-slug> <bucket-name>
-```
-
-Pour chiffrer vos données, utilisez le [SSE-C](#chiffrement-avec-clé-fournie-par-le-client-sse-c) ou
-chiffrez côté client avant le téléversement. Voir
-[Sauvegarder Vaultwarden vers le stockage objet avec restic](/fr/tutorials/backup-vaultwarden-restic-object-storage/)
-pour un exemple complet.
+Le chiffrement côté serveur avec SSE-S3 ou SSE-KMS n'est pas encore offert dans la nouvelle console.
+Ne définissez pas de chiffrement par défaut sur un compartiment et n'envoyez pas d'en-têtes de
+chiffrement lors des téléversements tant que cette page n'indique pas qu'il est offert.
 
 :::
 
@@ -316,8 +283,8 @@ aws s3api get-object \
   --sse-customer-algorithm AES256 --sse-customer-key fileb://sse-c.key file-copy.txt
 ```
 
-Le CLI `zcp`, le portail et les applications web ne peuvent pas envoyer la clé, donc ils ne peuvent
-pas lire les objets SSE-C. Utilisez AWS CLI ou un SDK S3.
+La console et les applications web ne peuvent pas envoyer la clé. Elles ne peuvent donc pas lire les
+objets SSE-C. Utilisez AWS CLI ou un SDK S3.
 
 :::danger
 
