@@ -67,26 +67,21 @@ que votre compte est prêt.
 
 ![Courriel de bienvenue confirmant que le compte est prêt](../../../../../assets/account-signup/welcome-email.webp)
 
-### Configurer le mode de facturation
+### Configurer la facturation
 
-- Après la vérification du compte, vous serez invité à configurer vos renseignements de facturation.
-- Choisissez un type de compte :
-  - **Individual** : pour un usage personnel. Si vous choisissez le Postpayé, votre seuil de
-    facturation initial est de **100 CAD**. Entrez des renseignements comme votre adresse.
-  - **Company** : pour une organisation. Si vous choisissez le Postpayé, votre seuil de facturation
-    initial est de **300 CAD**. Fournissez des renseignements comme le nom de l'entreprise, le site
-    Web et l'adresse.
+Après la vérification de votre courriel, votre compte commence avec l'offre gratuite et le crédit
+décrit dans [Crédit de l'offre gratuite](#crédit-de-loffre-gratuite). Vous ne choisissez pas de plan
+de paiement à l'inscription, et ZCP ne vous débite rien.
 
-- Si vous avez un coupon, appliquez-le au paiement pour recevoir un rabais ou une offre
-  promotionnelle.
+<!-- TODO(ZCP-2046): add new-console screenshots of signup and Activate, taken on QA. -->
 
 ### Crédit de l'offre gratuite
 
 Les nouveaux comptes admissibles reçoivent automatiquement **150 $ CA de crédit** à l'inscription.
 Une fois la vérification d'identité renforcée réussie, ZCP ajoute **150 $ CA**. Les deux crédits
 partagent une même période de validité de **183 jours** à compter de la date d'inscription. Aucune
-dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaque compte reçoit le
-crédit de l'offre gratuite une seule fois.
+dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaque titulaire de compte
+reçoit le crédit de l'offre gratuite une seule fois.
 
 ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'échéance des 183 jours. Si
 votre premier crédit est épuisé avant la vérification, réussissez celle-ci pour obtenir le second
@@ -122,76 +117,18 @@ ZSoftly Public Cloud accepte :
 Les paiements par carte et PayPal sont en libre-service dans le portail. Les virements bancaires
 sont organisés avec l'équipe des ventes.
 
-### Choisir un plan de paiement
+### Passer à un forfait payant
 
-#### Prépayé
-
-- Le mode prépayé exige du crédit à votre compte avant de provisionner un nouveau service. Votre
-  utilisation réduit ce crédit et vous ne pouvez pas créer un nouveau service sans crédit suffisant.
-- Pour activer le mode prépayé, ajoutez du crédit à votre compte. Un paiement minimal de **1,00 $
-  CA** sert à vérifier et à valider votre compte. ZCP ajoute ce paiement au crédit de votre compte
-  et vous pouvez utiliser le montant complet.
-- Une utilisation active ou un renouvellement peut tout de même rendre le crédit à votre compte
-  négatif. Votre prochain ajout de crédit règle le solde négatif avant d'ajouter du crédit
-  utilisable.
-- Payez avec **Stripe** ou **PayPal**, puis cliquez sur **Proceed** pour terminer un ajout de
-  crédit. Pour payer par virement bancaire, communiquez avec
-  [l'équipe des ventes](https://zsoftly.ca/contact?source=docs&topic=billing).
-- Choisissez le mode prépayé pour un cycle de facturation trimestriel ou plus long.
-
-#### Postpayé
-
-- Le mode postpayé vous permet d'utiliser des services avant de payer les factures. Il s'applique
-  aux cycles de service horaires et mensuels.
-- Pour activer le mode postpayé, enregistrez une carte de crédit dans Stripe. Le mode postpayé
-  accepte uniquement cette carte enregistrée dans Stripe. PayPal, les virements bancaires, les
-  télévirements et les paiements manuels ne sont pas acceptés pour le mode postpayé.
-- Votre seuil de facturation postpayée initial est de **100 CAD** pour un compte personnel et de
-  **300 CAD** pour un compte d'organisation. Lorsque votre utilisation atteint ce seuil, ZCP génère
-  une facture et prélève automatiquement votre carte enregistrée. Un nouveau cycle de seuil commence
-  ensuite.
-
-Choisissez Prépayé ou Postpayé pendant l'inscription. Après la création de votre compte, il reste
-dans ce mode de facturation pendant toute sa durée de vie.
-
-![Choix d'un plan de paiement avec les options Prépayé et Postpayé](../../../../../assets/account-signup/payment-plan.webp)
-
-![Paiement Stripe de 1,00 $ CA pour un ajout de crédit de compte prépayé](../../../../../assets/account-signup/billing-stripe-checkout.webp)
-
-L'étape d'inscription postpayée affiche l'option Postpayé et Stripe comme seul mode de paiement.
-Enregistrez votre carte de crédit dans Stripe pour continuer.
-
-<div class="postpaid-signup-screenshot">
-  <img
-    class="postpaid-signup-screenshot__light"
-    src="/assets/account-signup/postpaid-signup-light.webp"
-    alt="Option Postpayé sélectionnée pendant l'inscription, avec Stripe comme seul mode de paiement et un bouton pour enregistrer une carte"
-    width="1600"
-    height="944"
-    loading="lazy"
-    decoding="async"
-  />
-  <img
-    class="postpaid-signup-screenshot__dark"
-    src="/assets/account-signup/postpaid-signup-dark.webp"
-    alt="Option Postpayé sélectionnée pendant l'inscription en mode sombre, avec Stripe comme seul mode de paiement et un bouton pour enregistrer une carte"
-    width="1600"
-    height="963"
-    loading="lazy"
-    decoding="async"
-  />
-</div>
+Pour aller au-delà de l'offre gratuite, choisissez **Activer le forfait payant** dans la console et
+enregistrez une carte au moyen de **Stripe**. ZCP vérifie la carte sans la débiter, puis fait passer
+votre compte à un forfait payant. Le crédit de l'offre gratuite qui vous reste demeure dans votre
+compte. Pour les factures et les paiements par la suite, consultez
+[Facturation](/fr/public-cloud/billing).
 
 ### Dernières étapes
 
 - Passez attentivement en revue les **Terms & Conditions** de la plateforme.
 - Acceptez les conditions pour terminer l'inscription.
-
-- **Utilisateurs prépayés** : l'état de votre compte s'affichera comme actif, avec l'option de
-  facturation Prépayé.
-
-- **Utilisateurs postpayés** : après la vérification, votre compte s'affichera comme actif, avec
-  l'option de facturation Postpayé.
 
 ### Limites de ressources de départ
 

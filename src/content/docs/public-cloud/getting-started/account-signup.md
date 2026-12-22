@@ -63,23 +63,20 @@ Once verified, ZSoftly Public Cloud sends a welcome email confirming your accoun
 
 ![Welcome email confirming the account is ready](../../../../assets/account-signup/welcome-email.webp)
 
-### Set Up Billing Method
+### Set Up Billing
 
-- After verifying your account, you'll be prompted to set up your billing information.
-- Choose an account type:
-  - **Individual**: For personal use. If you select Postpaid, your initial billing threshold is
-    **CAD 100**. Enter details like your address.
-  - **Company**: For organizational use. If you select Postpaid, your initial billing threshold is
-    **CAD 300**. Provide details such as your company name, website, and address.
+After you verify your email, your account starts on the Free Plan with the credit described in
+[Free Plan credit](#free-plan-credit). You don't choose a payment plan at signup, and ZCP charges
+nothing.
 
-- If you have a coupon, redeem it at checkout to receive a discount or promotional offer.
+<!-- TODO(ZCP-2046): add new-console screenshots of signup and Activate, taken on QA. -->
 
 ### Free Plan Credit
 
 Eligible new accounts receive **CA$150 in credit** automatically at registration. After you pass
 enhanced identity verification, ZCP adds another **CA$150**. Both credits share one validity period
 of **183 days** from the date you registered. There is no spend requirement, and you don't need to
-request either credit. Each account receives the Free Plan credit once.
+request either credit. Each account owner receives the Free Plan credit once.
 
 ZCP suspends billable usage when your credit runs out or the 183 days end. If your first credit runs
 out before you verify, pass verification to get the second credit and restore access. The end date
@@ -111,71 +108,17 @@ ZSoftly Public Cloud accepts:
 
 Card and PayPal are self-serve in the portal. Bank transfer and wire are arranged with Sales.
 
-### Choose a Payment Plan
+### Move to a Paid Plan
 
-#### Prepaid
-
-- Prepaid requires account credit before you provision a new service. Usage reduces your account
-  credit, and you cannot create a new service without enough credit.
-- To activate Prepaid, add account credit. A minimum **CA$1.00** payment verifies and validates your
-  account. ZCP adds that payment to your account credit, so you can spend the full amount.
-- Active usage or a renewal can still leave your account credit negative. Your next top-up clears a
-  negative balance before adding usable credit.
-- Pay with **Stripe** or **PayPal** and click **Proceed** to complete a top-up, or contact
-  [Sales](https://zsoftly.ca/contact?source=docs&topic=billing) to pay by bank transfer or wire.
-- Choose Prepaid for a quarterly or longer billing cycle.
-
-#### Postpaid
-
-- Postpaid lets you use services first and pay invoices later. It applies to hourly and monthly
-  service cycles.
-- To activate Postpaid, save a credit card through Stripe. Postpaid accepts only that Stripe-saved
-  credit card. PayPal, bank transfers, wires, and manual payments are not accepted for Postpaid.
-- Your initial Postpaid billing threshold is **CAD 100** for a personal account and **CAD 300** for
-  an organization account. When usage reaches the threshold, ZCP generates an invoice and
-  auto-charges your saved card. A new threshold cycle then begins.
-
-Choose Prepaid or Postpaid during signup. After you create your account, it remains in that billing
-mode for the life of the account.
-
-![Choosing a payment plan with Prepaid and Postpaid options](../../../../assets/account-signup/payment-plan.webp)
-
-![Stripe checkout for the CA$1.00 Prepaid account-credit top-up](../../../../assets/account-signup/billing-stripe-checkout.webp)
-
-The Postpaid signup step shows the Postpaid option and Stripe as the only payment method. Save your
-credit card through Stripe to continue.
-
-<div class="postpaid-signup-screenshot">
-  <img
-    class="postpaid-signup-screenshot__light"
-    src="/assets/account-signup/postpaid-signup-light.webp"
-    alt="Postpaid selected during signup, with Stripe as the only payment method and a Save Card button"
-    width="1600"
-    height="944"
-    loading="lazy"
-    decoding="async"
-  />
-  <img
-    class="postpaid-signup-screenshot__dark"
-    src="/assets/account-signup/postpaid-signup-dark.webp"
-    alt="Postpaid selected during signup in dark mode, with Stripe as the only payment method and a Save Card button"
-    width="1600"
-    height="963"
-    loading="lazy"
-    decoding="async"
-  />
-</div>
+To move beyond the Free Plan, choose **Activate paid plan** in the console and save a card through
+**Stripe**. ZCP verifies the card without charging it, then moves your account to a paid plan. Any
+Free Plan credit you have left stays on your account. For invoices and payments after that, see
+[Billing](/public-cloud/billing).
 
 ### Final Steps
 
 - Review the **Terms & Conditions** of the platform carefully.
 - Accept the terms to complete the registration process.
-
-- **Prepaid Users**: Your account status will display as active, with the billing option set to
-  Prepaid.
-
-- **Postpaid Users**: After verification, your account will display as active with the billing
-  option set to Postpaid.
 
 ### Starting Resource Limits
 
