@@ -17,6 +17,8 @@ réseau isolé ou d'un VPC.
    chevauche pas votre réseau.
 5. Cliquez sur **Activer ce VPN**.
 
+![Le panneau VPN d’accès à distance d’une IP publique affiche l’option Ouvrir aussi le pare-feu pour le VPN et le bouton Vérifier le VPN.](../../../../../../assets/networking/new-console/fr/09-public-ip-vpn.webp)
+
 L'onglet affiche ensuite l'état, la plage d'adresses des clients et la **Clé prépartagée** masquée.
 Cliquez sur **Afficher la clé** pour la lire.
 
@@ -28,6 +30,8 @@ Cliquez sur **Afficher la clé** pour la lire.
 3. Saisissez un **Mot de passe** : de 8 à 32 caractères, commençant par une lettre ou un chiffre.
    Les caractères `@ + = . _ -` sont aussi permis.
 4. Cliquez sur **Ajouter l’utilisateur VPN**.
+
+![L’onglet Utilisateurs VPN affiche la liste des utilisateurs, les champs Nom d’utilisateur et Mot de passe et le bouton Ajouter l’utilisateur VPN.](../../../../../../assets/networking/new-console/fr/10-vpn-users.webp)
 
 Le mot de passe n'est plus affiché. Transmettez à la personne l'IP publique, la clé prépartagée, le
 nom d'utilisateur et le mot de passe par un canal sécurisé.

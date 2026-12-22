@@ -30,6 +30,8 @@ an existing load balancer yet.
    from the internet. In a VPC, the tier's network ACL controls this traffic instead.
 8. Click **Review load balancer rule**, then **Create this rule**.
 
+![The Load balancing tab shows the Add load balancer rule form with the Name, Algorithm, Protocol, Public port, and Private port fields.](../../../../assets/load-balancer/new-console/04-public-ip-load-balancing.webp)
+
 ## Add Instances
 
 1. In the rule table, click **Manage instances**.

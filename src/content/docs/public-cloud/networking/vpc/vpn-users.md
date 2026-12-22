@@ -16,6 +16,8 @@ from site-to-site VPN. It runs on the default public IP of an isolated network o
    network.
 5. Click **Enable this VPN**.
 
+![The Remote access VPN panel of a public IP shows the Also open the firewall for the VPN option and the Review VPN button.](../../../../../assets/networking/new-console/09-public-ip-vpn.webp)
+
 The tab then shows the state, the client address range, and the hidden **Preshared key**. Click
 **Show key** to read it.
 
@@ -27,6 +29,8 @@ The tab then shows the state, the client address range, and the hidden **Preshar
 3. Enter a **Password**: 8 to 32 characters. Start with a letter or digit. You can also use
    `@ + = . _ -`.
 4. Click **Add VPN user**.
+
+![The VPN users tab shows the user list and the User name and Password fields with the Add VPN user button.](../../../../../assets/networking/new-console/10-vpn-users.webp)
 
 The password is not shown again. Give the user the public IP, preshared key, user name, and password
 through a secure channel.

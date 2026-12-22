@@ -19,6 +19,8 @@ has network ACLs on each tier, public IP addresses, and private network options.
 7. **DNS domain** is optional. It is the DNS suffix that instances in the VPC receive.
 8. Click **Review VPC**, then **Create this VPC**.
 
+![The Create a VPC page shows the Name, Description, IPv4 CIDR, VPC type, DNS domain, and Region fields.](../../../../../assets/networking/new-console/12-vpc-create.webp)
+
 The console opens the new VPC when it is ready. If you reached your VPC quota, the form says so.
 Delete a VPC or request a higher limit.
 
@@ -33,6 +35,8 @@ A new VPC has no tier and cannot host an instance yet. Add a tier next.
 The VPC page shows **State**, **IPv4 CIDR**, **Region**, **VPC type**, **DNS domain**, and **ID**.
 Its tabs are **Tiers**, **Network ACLs**, **Public IPs**, **Private gateways**, **Site-to-site
 VPN**, and **Instances**. Private gateways are not available yet.
+
+![The VPC page shows the VPC facts and the Rename, Restart, and Delete VPC buttons.](../../../../../assets/networking/new-console/13-vpc-overview.webp)
 
 - **Rename**: change the name and description, then click **Save name**.
 - **Restart**: applies the configuration again. Traffic through the gateway stops briefly. Click

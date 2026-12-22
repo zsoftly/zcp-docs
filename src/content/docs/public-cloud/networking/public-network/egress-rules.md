@@ -13,6 +13,8 @@ Open the network's **Overview** tab and read **Default outbound traffic**.
 - **Blocked until egress rules exist**: instances reach only the destinations your rules allow.
 - **Allowed**: outbound traffic is open. The console does not offer to add rules on this network.
 
+![The Egress rules tab of a network where outbound traffic is open by default shows an empty rule list.](../../../../../assets/networking/new-console/02-egress-rules.webp)
+
 When you create a network that blocks outbound traffic, **Allow all outbound traffic** is selected
 and adds one rule for all protocols. If you clear it, instances cannot reach package archives,
 registries, or other internet hosts until you add rules.

@@ -23,6 +23,8 @@ L'onglet **Aperçu** affiche **État**, **Type**, **CIDR IPv4**, **Passerelle**,
 requis**, **Créé** et **ID**. Le panneau **Adressage** ajoute les serveurs DNS, le format des noms
 internes et les renseignements IPv6.
 
+![L’onglet Aperçu d’un réseau isolé affiche les renseignements du réseau, le panneau Adressage et les actions sous Gérer le réseau.](../../../../../../assets/networking/new-console/fr/01-network-overview.webp)
+
 ## Gérer le réseau
 
 - **Renommer** : modifiez le nom et la description, puis cliquez sur **Enregistrer le nom**.

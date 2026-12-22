@@ -27,6 +27,8 @@ s'affichent lorsque votre rôle dans le compte le permet.
    NAT)** ou **Connexions séparées** (IKEv2 seulement).
 8. Cliquez sur **Vérifier la passerelle client**, puis sur **Ajouter la passerelle client**.
 
+![L’onglet Passerelles client affiche une liste vide et le bouton Ajouter une passerelle client.](../../../../../../assets/networking/new-console/fr/17-vpn-customer-gateways.webp)
+
 ## 2. Créer la passerelle VPN
 
 Ouvrez **RPV de site à site**, ou l'onglet **VPN site à site** de votre VPC. Dans le tableau des
@@ -39,6 +41,8 @@ de la passerelle à l'autre extrémité.
 2. Cochez **Passive : attendre que l'autre extrémité ouvre le tunnel** seulement si l'autre
    extrémité ouvre la connexion.
 3. Cliquez sur **Créer la connexion**.
+
+![L’onglet RPV de site à site affiche le tableau Passerelles VPN, le tableau Connexions VPN et le formulaire Ajouter une connexion VPN.](../../../../../../assets/networking/new-console/fr/11-site-to-site-vpn.webp)
 
 Configurez l'autre extrémité avec les mêmes paramètres. Le tableau des connexions affiche
 l'**État**.

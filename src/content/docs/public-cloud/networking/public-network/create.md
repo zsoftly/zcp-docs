@@ -27,6 +27,8 @@ one.
 9. Click **Review network**.
 10. Check the values, then click **Create this network**.
 
+![The network creation form shows the Name, Region, Network type, and Internet protocol fields and the Review network button.](../../../../../assets/networking/new-console/00-isolated-network-create.webp)
+
 When the network is ready, the console shows a link to open it. The address range, gateway, and
 netmask are assigned for you.
 

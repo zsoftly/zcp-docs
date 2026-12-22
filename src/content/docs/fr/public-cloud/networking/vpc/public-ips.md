@@ -17,6 +17,8 @@ Le tableau présente chaque adresse, son état, son type et son niveau. L'IP pub
 appartient au VPC et est libérée avec lui. Pour libérer une autre adresse, cliquez sur **Libérer**,
 vérifiez les règles retirées avec elle, puis confirmez.
 
+![Le tableau Adresses IP publiques d’un VPC affiche l’IP publique par défaut au-dessus du bouton Obtenir une IP.](../../../../../../assets/networking/new-console/fr/15-vpc-public-ips.webp)
+
 ## Rediriger un port ou utiliser la NAT statique
 
 Ouvrez **Réseau**, puis **Accès public**, puis **IP publiques**, et cliquez sur l'adresse du VPC.

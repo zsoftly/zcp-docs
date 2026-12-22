@@ -32,6 +32,8 @@ internes ni la modification de l'algorithme d'un équilibreur existant.
    autoriser le trafic d'Internet. Dans un VPC, c'est la liste ACL du niveau qui contrôle ce trafic.
 8. Cliquez sur **Vérifier la règle d'équilibrage**, puis sur **Créer cette règle**.
 
+![L’onglet Répartition de charge affiche le formulaire Ajouter une règle de répartition de charge, avec l’algorithme, le protocole et les ports.](../../../../../assets/load-balancer/new-console/fr/04-public-ip-load-balancing.webp)
+
 ## Ajouter des instances
 
 1. Dans le tableau des règles, cliquez sur **Gérer les instances**.

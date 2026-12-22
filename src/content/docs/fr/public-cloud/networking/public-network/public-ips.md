@@ -11,6 +11,8 @@ Ouvrez **Réseau**, puis **Accès public**, puis **IP publiques**. La liste pré
 son réseau, son type, son état et son DNS inverse. L'**IP publique par défaut** d'un réseau
 appartient à ce réseau. Les autres adresses sont de type **Supplémentaire**.
 
+![L’onglet IP publiques liste une IP publique par défaut avec son réseau, son état et son DNS inverse.](../../../../../../assets/networking/new-console/fr/03-public-ips.webp)
+
 ## Obtenir une IP publique
 
 L'obtention d'une adresse peut être facturée.
@@ -20,6 +22,8 @@ L'obtention d'une adresse peut être facturée.
    [IP publiques d'un VPC](/fr/public-cloud/networking/vpc/public-ips).
 2. Cliquez sur **Vérifier l’obtention**.
 3. Cliquez sur **Confirmer l’obtention**.
+
+![Le panneau Obtenir une IP publique affiche la liste Réseau et le bouton Vérifier l’obtention.](../../../../../../assets/networking/new-console/fr/03b-acquire-public-ip.webp)
 
 Cliquez sur une adresse pour l'ouvrir. Ses onglets sont **Aperçu**, **Pare-feu**, **Redirection de
 ports**, **Répartition de charge**, **VPN** et **NAT statique**.
@@ -35,6 +39,8 @@ adresses d'un VPC utilisent plutôt les [ACL réseau](/fr/public-cloud/networkin
 4. Saisissez le **CIDR source**. La valeur par défaut, `0.0.0.0/0`, autorise toute source.
 5. Cliquez sur **Ajouter la règle de pare-feu**.
 
+![Le panneau Règles de pare-feu d’une IP publique affiche une liste vide avec les colonnes Protocole, Ports, Source et État.](../../../../../../assets/networking/new-console/fr/06-public-ip-firewall.webp)
+
 Pour retirer une règle, cliquez sur **Supprimer la règle**, puis sur **Confirmer la suppression**.
 Le trafic s'arrête immédiatement.
 
@@ -49,6 +55,8 @@ La redirection de ports envoie un port public de l'adresse vers une instance.
 4. Laissez **Ouvrir aussi le pare-feu pour ce port** cochée pour autoriser le trafic. Décochez-la
    pour gérer vous-même la règle de pare-feu.
 5. Cliquez sur **Ajouter la redirection de port**.
+
+![L’onglet Redirection de port affiche la liste des redirections au-dessus des formulaires Ajouter une règle de pare-feu et Ajouter une redirection de port.](../../../../../../assets/networking/new-console/fr/05-public-ip-port-forwarding.webp)
 
 Pour la retirer, cliquez sur **Supprimer la règle**, puis sur **Confirmer la suppression**. L'onglet
 **Redirection de port** de la page **Accès public** présente toutes les redirections de votre

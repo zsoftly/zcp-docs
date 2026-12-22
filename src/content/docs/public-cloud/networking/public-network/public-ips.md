@@ -10,6 +10,8 @@ Open **Networking**, then **Public access**, then **Public IPs**. The list shows
 network, its kind, its state, and its reverse DNS. A network's **Default public IP** belongs to the
 network. Other addresses are **Additional**.
 
+![The Public IPs tab lists a Default public IP with its network, state, and reverse DNS.](../../../../../assets/networking/new-console/03-public-ips.webp)
+
 ## Acquire a Public IP
 
 Acquiring an address may be billed.
@@ -18,6 +20,8 @@ Acquiring an address may be billed.
    For a VPC, see [VPC Public IPs](/public-cloud/networking/vpc/public-ips).
 2. Click **Review acquire**.
 3. Click **Confirm acquire**.
+
+![The Acquire a public IP panel shows the Network list and the Review acquire button.](../../../../../assets/networking/new-console/03b-acquire-public-ip.webp)
 
 Click an address to open it. Its tabs are **Overview**, **Firewall**, **Port forwarding**, **Load
 balancing**, **VPN**, and **Static NAT**.
@@ -33,6 +37,8 @@ Firewall rules allow inbound traffic to a public IP on an isolated network. VPC 
 4. Enter the **Source CIDR**. The default, `0.0.0.0/0`, allows any source.
 5. Click **Add firewall rule**.
 
+![The Firewall rules panel of a public IP shows an empty rule list with the Protocol, Ports, Source, and State columns.](../../../../../assets/networking/new-console/06-public-ip-firewall.webp)
+
 To remove a rule, click **Delete rule**, then **Confirm delete**. The traffic stops right away.
 
 ## Forward a Port
@@ -45,6 +51,8 @@ Port forwarding sends a public port on the address to one instance.
 4. Keep **Also open the firewall for this port** selected to allow the traffic. Clear it to manage
    the firewall rule yourself.
 5. Click **Add port forwarding**.
+
+![The Port forwarding tab shows the rule list above the Add firewall rule and Add port forwarding forms.](../../../../../assets/networking/new-console/05-public-ip-port-forwarding.webp)
 
 To remove it, click **Delete rule**, then **Confirm delete**. The **Port forwarding** tab of
 **Public access** lists every forwarding rule in your account.

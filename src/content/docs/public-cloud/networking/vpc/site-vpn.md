@@ -24,6 +24,8 @@ when your account role allows them.
    **Split connections** (IKEv2 only).
 8. Click **Review customer gateway**, then **Add customer gateway**.
 
+![The Customer gateways tab shows an empty list and the Add customer gateway button.](../../../../../assets/networking/new-console/17-vpn-customer-gateways.webp)
+
 ## 2. Create the VPN Gateway
 
 Open **Site-to-site VPN**, or the **Site-to-site VPN** tab of your VPC. In the VPN gateways table,
@@ -35,6 +37,8 @@ click **Create VPN gateway** for the VPC. Give the far end the gateway's **Publi
 2. Select **Passive: wait for the far end to start the tunnel** only if the far end starts the
    connection.
 3. Click **Create connection**.
+
+![The Site-to-site VPN tab shows the VPN gateways table, the VPN connections table, and the Add VPN connection form.](../../../../../assets/networking/new-console/11-site-to-site-vpn.webp)
 
 Configure the far end with the same settings. The connection table shows the **State**.
 

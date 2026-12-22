@@ -20,6 +20,8 @@ options de réseau privé.
 7. Le **Domaine DNS** est facultatif. C'est le suffixe DNS que reçoivent les instances du VPC.
 8. Cliquez sur **Vérifier le VPC**, puis sur **Créer ce VPC**.
 
+![La page Créer un VPC affiche les champs Nom, Description, CIDR IPv4, Type de VPC, Domaine DNS et Région.](../../../../../../assets/networking/new-console/fr/12-vpc-create.webp)
+
 La console ouvre le nouveau VPC quand il est prêt. Si vous avez atteint votre quota de VPC, le
 formulaire l'indique. Supprimez un VPC ou demandez une limite plus élevée.
 
@@ -35,6 +37,8 @@ niveau.
 La page du VPC affiche **État**, **CIDR IPv4**, **Région**, **Type de VPC**, **Domaine DNS** et
 **ID**. Ses onglets sont **Niveaux**, **ACL réseau**, **IP publiques**, **Passerelles privées**,
 **VPN site à site** et **Instances**. Les passerelles privées ne sont pas encore offertes.
+
+![La page du VPC affiche ses renseignements et les boutons Renommer, Redémarrer et Supprimer le VPC.](../../../../../../assets/networking/new-console/fr/13-vpc-overview.webp)
 
 - **Renommer** : modifiez le nom et la description, puis cliquez sur **Enregistrer le nom**.
 - **Redémarrer** : applique de nouveau la configuration. Le trafic qui passe par la passerelle

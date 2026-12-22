@@ -19,8 +19,12 @@ Dans la console, un sous-réseau de VPC s'appelle un niveau.
    accès.
 6. Cliquez sur **Ajouter le niveau**.
 
+![Le formulaire Ajouter un niveau affiche les champs Nom, CIDR du niveau, Type de sous-réseau et ACL réseau (option avancée).](../../../../../../assets/networking/new-console/fr/14-vpc-add-tier.webp)
+
 Le niveau apparaît dans le tableau avec son CIDR, sa passerelle, son état, sa liste ACL et son type
 de sous-réseau.
+
+![Le tableau Niveaux liste un niveau avec son CIDR IPv4, sa passerelle, son état, sa liste ACL et son type de sous-réseau.](../../../../../../assets/networking/new-console/fr/14b-vpc-tiers.webp)
 
 ## Supprimer un niveau
 

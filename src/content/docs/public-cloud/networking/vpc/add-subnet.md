@@ -17,7 +17,11 @@ A subnet in a VPC is called a tier in the console.
    instances reach the internet. **Restrict outbound traffic** blocks that access.
 6. Click **Add tier**.
 
+![The Add a tier form shows the Name, Tier CIDR, Subnet type, and Network ACL (advanced) fields.](../../../../../assets/networking/new-console/14-vpc-add-tier.webp)
+
 The tier appears in the table with its CIDR, gateway, state, ACL list, and subnet type.
+
+![The Tiers table lists a tier with its IPv4 CIDR, gateway, state, ACL list, and subnet type.](../../../../../assets/networking/new-console/14b-vpc-tiers.webp)
 
 ## Delete a Tier
 

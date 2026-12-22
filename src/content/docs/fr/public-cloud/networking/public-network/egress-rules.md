@@ -15,6 +15,8 @@ Ouvrez l'onglet **Aperçu** du réseau et consultez **Trafic sortant par défaut
 - **Autorisé** : le trafic sortant est ouvert. La console ne propose pas d'ajouter de règles à ce
   réseau.
 
+![L’onglet Règles de sortie d’un réseau où le trafic sortant est ouvert par défaut affiche une liste de règles vide.](../../../../../../assets/networking/new-console/fr/02-egress-rules.webp)
+
 Quand vous créez un réseau qui bloque le trafic sortant, **Autoriser tout le trafic sortant** est
 cochée et ajoute une règle pour tous les protocoles. Si vous la décochez, les instances ne peuvent
 joindre ni les dépôts de paquets, ni les registres, ni d'autres hôtes Internet tant que vous

@@ -28,6 +28,8 @@ pouvez pas en créer ni en modifier.
 9. Cliquez sur **Vérifier le réseau**.
 10. Vérifiez les valeurs, puis cliquez sur **Créer ce réseau**.
 
+![Le formulaire de création de réseau affiche les champs Nom, Région, Type de réseau et Protocole Internet, ainsi que le bouton Vérifier le réseau.](../../../../../../assets/networking/new-console/fr/00-isolated-network-create.webp)
+
 Quand le réseau est prêt, la console affiche un lien pour l'ouvrir. La plage d'adresses, la
 passerelle et le masque de réseau sont attribués automatiquement.
 

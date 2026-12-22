@@ -22,6 +22,8 @@ The **Overview** tab shows **State**, **Type**, **IPv4 CIDR**, **Gateway**, **Ne
 and **ID**. The **Addressing** panel adds the DNS servers, the internal name pattern, and IPv6
 details.
 
+![The Overview tab of an isolated network shows the network facts, the Addressing panel, and the Manage network actions.](../../../../../assets/networking/new-console/01-network-overview.webp)
+
 ## Manage the Network
 
 - **Rename**: change the name and description, then click **Save name**.

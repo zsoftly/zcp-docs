@@ -17,6 +17,8 @@ The table shows each address, its state, its kind, and its tier. The default pub
 the VPC and is released with it. To release another address, click **Release**, check the rules that
 are removed with it, then confirm.
 
+![The Public IP addresses table of a VPC shows the Default public IP above the Acquire IP button.](../../../../../assets/networking/new-console/15-vpc-public-ips.webp)
+
 ## Forward a Port or Use Static NAT
 
 Open **Networking**, then **Public access**, then **Public IPs**, and click the VPC address.
