@@ -10,6 +10,8 @@
 // and the quick links still filter.
 import config from 'virtual:starlight/user-config';
 import project from 'virtual:starlight/project-context';
+import versionsConfig from 'virtual:starlight-versions-config';
+import { pagefindVersions } from '../lib/doc-version';
 import { FDE_PAGE_URL, localePathPrefix, websiteUrl } from '../data/site';
 
 const t = Astro.locals.t;
@@ -99,9 +101,20 @@ const searchConfig = {
 };
 
 const triggerLabel = t('zs.search.trigger');
+
+// Search shows only the pages of the documentation version being read.
+const { id: pageId, entry } = Astro.locals.starlightRoute;
+const [pageVersion, ...sharedVersions] = pagefindVersions(versionsConfig, pageId, entry.filePath);
 ---
 
-<div class="zs-search" data-zs-search data-config={JSON.stringify(searchConfig)}>
+<div
+  class="zs-search"
+  data-zs-search
+  data-config={JSON.stringify(searchConfig)}
+  data-version={pageVersion}
+  data-pagefind-filter={`version:${pageVersion}`}
+>
+  {sharedVersions.map((version) => <span hidden data-pagefind-filter={`version:${version}`} />)}
   <button
     type="button"
     class="zs-search-trigger"
@@ -327,7 +340,10 @@ const triggerLabel = t('zs.search.trigger');
     options(options: Record<string, unknown>): Promise<void>;
     mergeIndex(url: string, options?: Record<string, unknown>): Promise<void>;
     init?: () => Promise<void>;
-    search(term: string): Promise<{ results: Array<{ data(): Promise<PagefindData> }> } | null>;
+    search(
+      term: string,
+      options?: { filters?: Record<string, string> }
+    ): Promise<{ results: Array<{ data(): Promise<PagefindData> }> } | null>;
   }
 
   type Range = [number, number];
@@ -585,7 +601,9 @@ const triggerLabel = t('zs.search.trigger');
         let total = 0;
         if (module) {
           try {
-            const response = await module.search(term);
+            const response = await module.search(term, {
+              filters: { version: root.dataset.version ?? 'current' },
+            });
             if (id !== searchId || !response) return;
             total = response.results.length;
             results = await Promise.all(

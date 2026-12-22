@@ -25,7 +25,8 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/starlight": "^0.42.5",
     "astro": "~7.4.7",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "starlight-versions": "0.10.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
@@ -75,6 +76,9 @@
         "GHSA-vfj7-8cjw-p6xm",
         "GHSA-fc5q-39xc-vjpf"
       ]
+    },
+    "patchedDependencies": {
+      "starlight-versions@0.10.2": "patches/starlight-versions@0.10.2.patch"
     }
   },
   "engines": {

@@ -209,7 +209,6 @@ body {
   margin-top: var(--zi-space-6);
 }
 
-
 /* Links are accent. Prose links keep a thin underline so they do not rely on
    colour alone: accent and ink are too close in luminance to tell apart. */
 .sl-markdown-content a:not(:where(.not-content *)) {
@@ -729,7 +728,8 @@ body {
     display: none;
   }
 
-  :root[data-zs-sidebar='rail']:not([data-zs-sidebar-peek]) .zs-nav
+  :root[data-zs-sidebar='rail']:not([data-zs-sidebar-peek])
+    .zs-nav
     :is(
       .zs-tree-label,
       .zs-tree-chevron,
@@ -746,7 +746,9 @@ body {
     padding-inline: 0.5rem;
   }
 
-  :root[data-zs-sidebar='rail']:not([data-zs-sidebar-peek]) .zs-nav :is(.zs-tree-row, .zs-nav-foot) {
+  :root[data-zs-sidebar='rail']:not([data-zs-sidebar-peek])
+    .zs-nav
+    :is(.zs-tree-row, .zs-nav-foot) {
     justify-content: center;
     padding-inline: 0;
   }
@@ -966,8 +968,7 @@ body {
 
   .zs-footbar:is([data-fit='1'], [data-fit='2'], [data-fit='3'], [data-fit='4'], [data-fit='5'])
     [data-zs-fit='1'],
-  .zs-footbar:is([data-fit='2'], [data-fit='3'], [data-fit='4'], [data-fit='5'])
-    [data-zs-fit='2'],
+  .zs-footbar:is([data-fit='2'], [data-fit='3'], [data-fit='4'], [data-fit='5']) [data-zs-fit='2'],
   .zs-footbar:is([data-fit='4'], [data-fit='5']) [data-zs-fit='4'],
   .zs-footbar[data-fit='5'] [data-zs-fit='5'] {
     display: none !important;
@@ -996,7 +997,6 @@ body {
     padding: 0.5rem 1rem;
   }
 }
-
 
 /* ============================================================
    Elastic content layout
@@ -1037,9 +1037,10 @@ body {
 
   /* Keep long-form text comfortable to scan while structured docs content
      uses the shared desktop canvas above. */
-  [data-has-sidebar] .main-pane .sl-markdown-content > :is(p, ul, ol):not(
-      :has(:is(iframe, img, picture, pre, svg, table, video))
-    ) {
+  [data-has-sidebar]
+    .main-pane
+    .sl-markdown-content
+    > :is(p, ul, ol):not(:has(:is(iframe, img, picture, pre, svg, table, video))) {
     max-width: var(--zi-reading-max);
   }
 
@@ -1847,4 +1848,9 @@ body {
 
 .pagination-links svg {
   --sl-icon-size: 1rem !important;
+}
+
+/* Room for the full version label ("V1 Legacy CMP") in the header version selector. */
+starlight-version-select select {
+  width: 11em;
 }

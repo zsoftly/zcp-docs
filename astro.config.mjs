@@ -4,6 +4,7 @@ import { defineConfig, passthroughImageService } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
+import starlightVersions from 'starlight-versions';
 import rehypeMermaid from 'rehype-mermaid';
 import aiReadableContent from './src/integrations/ai-readable-content.mjs';
 import remarkExplicitHeadingIds from './src/plugins/remark-explicit-heading-ids.mjs';
@@ -203,7 +204,28 @@ export default defineConfig({
       // Fails the build on broken internal links (404s, bad anchors).
       // errorOnRelativeLinks: false — our content uses relative links (./page,
       // ../section) which resolve correctly; we only want to catch real breakage.
-      plugins: [starlightLinksValidator({ errorOnRelativeLinks: false })],
+      // V1 keeps the legacy CMP docs unchanged at /v1/ (and /fr/v1/); the current docs at the
+      // unprefixed URLs describe the new CMP, so existing links keep resolving.
+      plugins: [
+        starlightVersions({
+          current: { label: 'V2 New CMP' },
+          // Pages that are the same for both CMPs stay unversioned.
+          exclude: ['', 'fr/'].flatMap((locale) =>
+            [
+              'index.mdx',
+              'sitemap.mdx',
+              'reported-link-regressions.test.mjs',
+              'changelog/**',
+              'community/**',
+              'private-cloud/**',
+              'cloud-storage/**',
+              'software/**',
+            ].map((pattern) => `${locale}${pattern}`)
+          ),
+          versions: [{ slug: 'v1', label: 'V1 Legacy CMP' }],
+        }),
+        starlightLinksValidator({ errorOnRelativeLinks: false }),
+      ],
       logo: {
         light: './public/logo.svg',
         dark: './public/logo-dark.svg',

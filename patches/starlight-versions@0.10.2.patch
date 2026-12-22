@@ -1,0 +1,31 @@
+diff --git a/libs/markdown.ts b/libs/markdown.ts
+index 18cdcdadfe9cc5f6e537864bb6ecf811543ca595..24c120c60a3228800d435859d63abe348a846ba8 100644
+--- a/libs/markdown.ts
++++ b/libs/markdown.ts
+@@ -114,16 +114,20 @@ function handleFrontmatter(tree: Root, file: VFile) {
+       }
+     }
+ 
+-    if (typeof frontmatter.prev === 'object' && frontmatter.prev.link) {
+-      frontmatter.prev.link = transformLink(frontmatter.prev.link, file)
++    // Starlight 0.42 types prev, next and hero loosely; narrow them before rewriting links.
++    const prev = frontmatter.prev as { link?: string } | boolean | string | null | undefined
++    if (typeof prev === 'object' && prev?.link) {
++      prev.link = transformLink(prev.link, file)
+     }
+ 
+-    if (typeof frontmatter.next === 'object' && frontmatter.next.link) {
+-      frontmatter.next.link = transformLink(frontmatter.next.link, file)
++    const next = frontmatter.next as { link?: string } | boolean | string | null | undefined
++    if (typeof next === 'object' && next?.link) {
++      next.link = transformLink(next.link, file)
+     }
+ 
+-    if (frontmatter.hero?.actions) {
+-      for (const action of frontmatter.hero.actions) {
++    const hero = frontmatter.hero as { actions?: { link: string }[] } | undefined
++    if (hero?.actions) {
++      for (const action of hero.actions) {
+         action.link = transformLink(action.link, file)
+       }
+     }
