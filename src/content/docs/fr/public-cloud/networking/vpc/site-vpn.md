@@ -3,23 +3,52 @@ title: Passerelle VPN
 sidebar_position: 6
 ---
 
-Une **passerelle VPN** permet une communication sécurisée entre votre VPC et des réseaux externes,
-comme des centres de données sur site ou d'autres réseaux cloud.
+Un VPN de site à site relie un VPC à un autre réseau, comme votre bureau, par un tunnel IPsec
+chiffré. Vous ajoutez une passerelle client pour l'autre extrémité, créez une passerelle VPN pour le
+VPC, puis reliez les deux.
 
-- Accédez à l'onglet **Passerelle VPN** pour gérer les connexions de passerelle VPN.
-- Prend en charge les connexions VPN site à site.
+Ouvrez **Réseau**, puis **RPV**. Les pages **RPV de site à site** et **Passerelles client**
+s'affichent lorsque votre rôle dans le compte le permet.
 
-![Onglet Passerelle VPN pour gérer les connexions VPN site à site](../../../../../../assets/networking/site-vpn-vpn-gateway.webp)
+## 1. Ajouter une passerelle client
 
-### Créer une connexion VPN site à site
+1. Ouvrez **Passerelles client** et cliquez sur **Ajouter une passerelle client**.
+2. Saisissez un **Nom** unique.
+3. Saisissez l'**Adresse de la passerelle** : l'adresse IPv4 publique ou le nom d'hôte de l'autre
+   extrémité.
+4. Saisissez les **Réseaux distants (CIDR)**, séparés par des virgules. Ils ne doivent pas
+   chevaucher le VPC.
+5. Saisissez la **Clé prépartagée**. Elle n'est plus affichée après l'enregistrement.
+6. Réglez les valeurs IKE et ESP selon l'autre extrémité. Le formulaire propose au départ AES 128,
+   SHA-1, le groupe IKE 2 (MODP 1024), la version IKE automatique et le groupe PFS 5 (MODP 1536).
+   Les durées de vie sont de 86400 secondes pour IKE et de 3600 secondes pour ESP. Utilisez des
+   algorithmes et des groupes plus robustes lorsque l'autre extrémité les prend en charge.
+7. Au besoin, cochez **Détection d'homologue inactif**, **Forcer l'encapsulation UDP (traversée
+   NAT)** ou **Connexions séparées** (IKEv2 seulement).
+8. Cliquez sur **Vérifier la passerelle client**, puis sur **Ajouter la passerelle client**.
 
-- Accédez à l'onglet **VPN Connections**.
-- Cliquez sur **Créer Site To Site VPN**.
-- Sélectionnez ou créez la **VPN Customer Gateway**.
-- Cochez **Passive** si nécessaire, puis cliquez sur **Soumettre**.
+## 2. Créer la passerelle VPN
 
-![Formulaire de création d'une connexion VPN site à site](../../../../../../assets/networking/site-vpn-create-a-site-to-site-vpn-connection.webp)
+Ouvrez **RPV de site à site**, ou l'onglet **VPN site à site** de votre VPC. Dans le tableau des
+passerelles VPN, cliquez sur **Créer une passerelle VPN** pour le VPC. Communiquez l'**IP publique**
+de la passerelle à l'autre extrémité.
 
-Voir aussi : [Vue d'ensemble du VPC](/fr/public-cloud/networking/vpc/create-vpc),
-[ACL réseau](/fr/public-cloud/networking/vpc/network-acls),
+## 3. Ajouter la connexion
+
+1. Sous **Ajouter une connexion VPN**, choisissez le **VPC** et la **Passerelle client**.
+2. Cochez **Passive : attendre que l'autre extrémité ouvre le tunnel** seulement si l'autre
+   extrémité ouvre la connexion.
+3. Cliquez sur **Créer la connexion**.
+
+Configurez l'autre extrémité avec les mêmes paramètres. Le tableau des connexions affiche
+l'**État**.
+
+## Réinitialiser ou supprimer
+
+- Cliquez sur **Réinitialiser** et confirmez pour rétablir le tunnel. Le trafic s'arrête jusqu'à son
+  retour.
+- Cliquez sur **Supprimer** et confirmez pour retirer une connexion.
+- Supprimez les connexions avant de supprimer la passerelle VPN ou la passerelle client.
+
+Voir aussi : [Créer un VPC](/fr/public-cloud/networking/vpc/create-vpc),
 [Utilisateurs VPN](/fr/public-cloud/networking/vpc/vpn-users)

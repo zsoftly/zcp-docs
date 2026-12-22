@@ -1,56 +1,40 @@
 ---
-title: Create Public Network
+title: Create Isolated Network
 sidebar_position: 1
 ---
 
-A **Public Network** provides internet-facing access to cloud resources. It allows VMs and services
-to communicate with external systems over the internet.
+An isolated network is a private subnet behind a network gateway. It provides outbound internet
+access, DHCP, DNS, and a firewall. Instances on it can have public IP addresses.
 
-### Create a Public Network
+In the console, isolated networks are listed on the **Isolated networks** tab. The create form calls
+this type a **Public network**. The **Public networks** tab is different: it lists shared networks
+that ZSoftly Cloud provides. You can deploy instances into them, but you cannot create or change
+one.
 
-- From the left-hand menu, click **Networks** → **Public Network** tab.
-- Click the **+** icon. The page title is **Create Isolated Network**.
+## Create the Network
 
-![Networks page on the Public Network tab with the add (+) button](../../../../../assets/networking/pub-net-add.webp)
+1. Choose the region in the region switcher in the header.
+2. Open **Networking**, then **Networks**, then **Isolated networks**.
+3. In the **Create a network** panel, click **Create network**.
+4. Under **Access**, keep **Public network**.
+5. Enter a **Name** of up to 255 characters.
+6. Check the **Region** field. It is read-only and follows the region switcher.
+7. Choose a **Network type**. It sets the services the network provides. The form then shows the
+   **Internet protocol**. A dual-stack type also gives the network an IPv6 prefix.
+8. Review the outbound traffic option. If the network type blocks outbound traffic, **Allow all
+   outbound traffic** is selected. Clear it to create the network with no egress rules. If the type
+   already allows outbound traffic, the box cannot be changed.
+9. Click **Review network**.
+10. Check the values, then click **Create this network**.
 
-### Choose Project
+When the network is ready, the console shows a link to open it. The address range, gateway, and
+netmask are assigned for you.
 
-Under **Choose Project**, select the project for the network.
+## If No Network Type Is Listed
 
-![Create Isolated Network: Choose Project](../../../../../assets/networking/pub-net-project.webp)
-
-### Select Location
-
-Under **Select Location**, choose the data center location for the network.
-
-![Create Isolated Network: Select Location](../../../../../assets/networking/pub-net-location.webp)
-
-### Network Details
-
-Enter a **Network Name**.
-
-![Create Isolated Network: Network Details and Network Name](../../../../../assets/networking/pub-net-name.webp)
-
-### Choose Network Plan
-
-Under **Choose Network Plan**, select a network plan.
-
-### Network Configuration
-
-ZSoftly has not verified whether **Gateway** and **Netmask** are required. If the portal populates a
-field with a value for the selected network, leave that value unchanged. If either field is blank or
-appears to show placeholder text, do not enter or infer a value. Record the field and any message
-shown, then contact [support](/troubleshooting#contact-support) with the project, location, any
-message shown, and non-sensitive resource details.
-
-![Create Isolated Network: gateway and network mask configuration](../../../../../assets/networking/pub-net-config.webp)
-
-### Create
-
-- Choose the **Billing Cycle**: Hourly, Monthly, or Yearly.
-- Review the **Price Summary** and click **Create Network**.
-
-![Create Isolated Network: billing cycle and price summary](../../../../../assets/networking/pub-net-billing.webp)
+The form explains why. The region can have no network type for your account, or no region can be
+selected. Contact [support](/troubleshooting#contact-support) with the region and the message shown.
 
 See also: [Network Overview](/public-cloud/networking/public-network/overview),
-[Public IPs](/public-cloud/networking/public-network/public-ips)
+[Public IPs](/public-cloud/networking/public-network/public-ips),
+[Egress Rules](/public-cloud/networking/public-network/egress-rules)

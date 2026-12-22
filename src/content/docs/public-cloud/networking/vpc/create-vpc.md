@@ -3,54 +3,43 @@ title: Create VPC
 sidebar_position: 1
 ---
 
-## Create VPC Network
+A Virtual Private Cloud (VPC) holds several subnets, called tiers, behind one network gateway. It
+has network ACLs on each tier, public IP addresses, and private network options.
 
-A **Virtual Private Cloud (VPC)** network provides an isolated, secure environment for cloud
-resources. It allows you to control traffic routing, IP addressing, subnets, and security within a
-private network.
+## Create a VPC
 
-### Create a VPC
+1. Choose the region in the region switcher in the header. A VPC and its resources live in one
+   region.
+2. Open **Networking**, then **Networks**, then **VPCs**.
+3. Click **Create VPC**.
+4. Enter a **Name** of up to 255 characters. **Description** is optional.
+5. Enter the **IPv4 CIDR**. Use a private block from /8 to /28 that starts on its first address, for
+   example `10.0.0.0/16`.
+6. Choose the **VPC type**.
+7. **DNS domain** is optional. It is the DNS suffix that instances in the VPC receive.
+8. Click **Review VPC**, then **Create this VPC**.
 
-- From the left-hand menu, click **Networks** → **VPC Network** tab.
-- Click the **+** icon to open the creation page.
-
-![Your Networks page on the VPC Network tab, with the add (+) button](../../../../../assets/networking/networks-list.webp)
-
-### Assign to a Project and choose a Location
-
-- Under **Choose Project**, select the project the VPC belongs to.
-- Under **Select Location**, pick the data center region (for example `YUL-1` or `YOW-1`). A VPC and
-  its resources live in a single region.
-
-![Create VPC Network form: Choose Project and Select Location](../../../../../assets/networking/create-vpc-project-location.webp)
-
-### Network configuration and name
-
-- **Network Address** and **Network Size**: set the base address (for example `10.0.0.10`) and the
-  subnet size (for example `/24`, 254 usable IP addresses) that define the VPC's IP range.
-- **Network Name** and **Network Description**: give the VPC a unique, identifiable name.
-
-![Create VPC Network form: Network Address, Network Size, Network Name, and Description](../../../../../assets/networking/create-vpc-config.webp)
-
-### Create
-
-- **Billing Cycles supported**: Hourly, Monthly, or Yearly.
-- Pick a **Billing Cycle**, review the **Price Summary**, and click **Create VPC**. A confirmation
-  dialog shows the price breakdown (subtotal, tax, and net payable) before you confirm.
-
-![Create VPC confirmation dialog with the price breakdown](../../../../../assets/networking/create-vpc-confirm.webp)
-
-Once created, the VPC's **Details** tab shows its ID, region, network domain, and CIDR.
-
-![VPC details page showing ID, region, network domain, and CIDR](../../../../../assets/networking/vpc-details.webp)
+The console opens the new VPC when it is ready. If you reached your VPC quota, the form says so.
+Delete a VPC or request a higher limit.
 
 :::note
 
-A VPC on its own has no usable subnet and cannot host a VM yet. Add at least one network (subnet)
-inside it next.
+A new VPC has no tier and cannot host an instance yet. Add a tier next.
 
 :::
 
-See also: [Add Subnet](/public-cloud/networking/vpc/add-subnet),
+## Open and Manage a VPC
+
+The VPC page shows **State**, **IPv4 CIDR**, **Region**, **VPC type**, **DNS domain**, and **ID**.
+Its tabs are **Tiers**, **Network ACLs**, **Public IPs**, **Private gateways**, **Site-to-site
+VPN**, and **Instances**. Private gateways are not available yet.
+
+- **Rename**: change the name and description, then click **Save name**.
+- **Restart**: applies the configuration again. Traffic through the gateway stops briefly. Click
+  **Restart this VPC**.
+- **Delete VPC**: delete all tiers first. Deleting a VPC releases its public IPs and removes its ACL
+  lists. You cannot undo this.
+
+See also: [Add a Tier](/public-cloud/networking/vpc/add-subnet),
 [Network ACLs](/public-cloud/networking/vpc/network-acls),
-[VPN Gateway](/public-cloud/networking/vpc/site-vpn)
+[Site-to-Site VPN](/public-cloud/networking/vpc/site-vpn)

@@ -28,6 +28,10 @@ transactionnel sur le port 587 ou 465, plutôt que directement sur le port 25. C
 ouverts par défaut. Un relais gère aussi les nouvelles tentatives de livraison, les rebonds et la
 réputation d'envoi.
 
+Votre réseau doit aussi autoriser ce trafic. Vérifiez ses
+[règles de sortie](/fr/public-cloud/networking/public-network/egress-rules), ou celles de
+l'[ACL réseau](/fr/public-cloud/networking/vpc/network-acls) d'un niveau de VPC.
+
 ## Demander l'ouverture du port 25
 
 Nous étudions les demandes d'ouverture du port 25 des clients vérifiés qui exploitent un serveur de
@@ -46,13 +50,14 @@ Incluez les éléments suivants dans votre demande :
 - Les adresses IP publiques pour lesquelles vous demandez l'ouverture.
 - Une brève description de l'usage prévu du courriel et du volume attendu.
 - La confirmation que SPF et DKIM sont configurés pour le domaine d'envoi.
-- Le nom d'hôte DNS inversé (PTR) souhaité pour chaque adresse IP.
+- Le nom d'hôte DNS inverse (PTR) souhaité pour chaque adresse IP.
 
 :::note
 
 Nous configurons l'enregistrement PTR pour chaque adresse IP approuvée. La plupart des serveurs de
 messagerie destinataires s'attendent à un enregistrement PTR valide qui correspond à votre domaine
-d'envoi.
+d'envoi. Pour le modifier par la suite, consultez la section
+[DNS inverse](/fr/public-cloud/networking/public-network/public-ips#définir-le-dns-inverse).
 
 :::
 

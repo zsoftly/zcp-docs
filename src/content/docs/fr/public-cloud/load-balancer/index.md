@@ -2,40 +2,70 @@
 title: Équilibreur de charge
 ---
 
-Un équilibreur de charge répartit le trafic entrant entre plusieurs serveurs afin d'assurer la haute
-disponibilité, la fiabilité et de meilleures performances.
+Un équilibreur de charge réseau répartit le trafic reçu sur un port public entre plusieurs
+instances. Vous le créez sur une adresse IP publique d'un réseau isolé.
 
-### Créer un équilibreur de charge
+Ouvrez **Réseau**, puis **Équilibreurs de charge**, puis **Équilibreurs de charge réseau** pour voir
+les équilibreurs de charge de la région sélectionnée. **Créer sur une IP publique** ouvre la liste
+des adresses.
 
-- Dans le menu de gauche, cliquez sur **Équilibreur de charge**.
-- Cliquez sur l'icône **+**.
+:::caution
 
-![Créer un équilibreur de charge](../../../../../assets/load-balancer/load-balancer-create-a-load-balancer.webp)
+La nouvelle console n'offre pas encore les vérifications de santé, les équilibreurs de charge
+internes ni la modification de l'algorithme d'un équilibreur existant.
 
-### Étapes
+:::
 
-1. **Emplacement** : sélectionnez le centre de données.
-2. **Projet** : assignez l'équilibreur de charge à un projet.
-3. **Réseau** : sélectionnez le réseau où l'équilibreur de charge fonctionnera.
-4. **IP** : choisissez une **Existing IP** ou **Acquire New IP** (crée une IP isolée par défaut dans
-   la zone sélectionnée).
-5. **Forwarding Rules** :
-   - **Nom de la règle**, **protocole** (TCP, UDP, HTTP, HTTPS), plage de ports
-   - **Algorithme** : Source IP, Round Robin ou Least Connections
-   - **Sessions persistantes** : LB Cookie, App Cookie, Source-Based ou None
-   - Sélectionnez les **instances VM** qui traiteront le trafic
-6. **Nom** : caractères alphanumériques, traits d'union et points seulement.
-7. **Créer** :
-   - Cycles de facturation : horaire, mensuel ou annuel.
-   - Un forfait par zone
-   - Cliquez sur **Créer Équilibreur de charge**
+## Créer un équilibreur de charge
 
-![Étapes de création d'un équilibreur de charge](../../../../../assets/load-balancer/load-balancer-steps.webp)
+1. Ouvrez **Réseau**, puis **Accès public**, puis **IP publiques**. Cliquez sur l'adresse. Pour
+   obtenir une autre adresse, voir
+   [Obtenir une IP publique](/fr/public-cloud/networking/public-network/public-ips#obtenir-une-ip-publique).
+2. Sélectionnez l'onglet **Répartition de charge**. Une adresse avec la NAT statique ne peut pas
+   recevoir de règles de répartition de charge.
+3. Sous **Ajouter une règle de répartition de charge**, saisissez un **Nom**.
+4. Choisissez l'**Algorithme** : **Tourniquet**, **Moins de connexions** ou **Adresse source**.
+5. Choisissez le **Protocole** : tcp ou udp. Les règles HTTPS/TLS ne sont pas encore offertes.
+6. Saisissez le **Port public** et le **Port privé**.
+7. Laissez **Ouvrir aussi le pare-feu pour ce port** cochée pour autoriser le trafic d'Internet.
+8. Cliquez sur **Vérifier la règle d'équilibrage**, puis sur **Créer cette règle**.
 
-### Attacher des VM supplémentaires
+## Ajouter des instances
 
-Après la création, cliquez sur l'équilibreur de charge, puis sur **Ajouter VM** pour attacher
-d'autres instances au backend.
+1. Dans le tableau des règles, cliquez sur **Gérer les instances**.
+2. Sous **Ajouter une instance**, choisissez une instance du même réseau.
+3. Cliquez sur **Vérifier l'instance**, puis sur **Ajouter cette instance**.
 
-Voir aussi : [Réseaux publics](/fr/public-cloud/networking/public-network/create/),
-[VPC](/fr/public-cloud/networking/vpc/create-vpc/)
+Pour en retirer une, cliquez sur **Retirer l'instance**, puis sur **Confirmer le retrait**.
+L'instance elle-même n'est pas modifiée.
+
+## Persistance de session
+
+Sous la liste des instances, choisissez une **Méthode** et un **Nom**, puis cliquez sur **Activer la
+persistance**.
+
+- **Par témoin (cookie)** : pour le trafic Web en HTTP.
+- **Par source (adresse IP du client)** : pour tout protocole.
+
+Pour la retirer, cliquez sur **Désactiver la persistance**, puis sur **Confirmer la désactivation**.
+Certains comptes n'offrent pas la persistance.
+
+## Supprimer un équilibreur de charge
+
+Cliquez sur **Supprimer la règle**, puis sur **Confirmer la suppression**.
+
+:::caution
+
+La nouvelle console n'offre pas encore la gestion des équilibreurs de charge avec Terraform.
+
+:::
+
+:::note
+
+Ce guide ne couvre pas encore les équilibreurs de charge dans un VPC. Communiquez avec le
+[soutien](/fr/troubleshooting#joindre-le-soutien) avant d'en configurer un.
+
+:::
+
+Voir aussi : [Créer un réseau isolé](/fr/public-cloud/networking/public-network/create),
+[IP publiques](/fr/public-cloud/networking/public-network/public-ips)

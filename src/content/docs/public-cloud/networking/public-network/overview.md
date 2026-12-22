@@ -3,20 +3,33 @@ title: Network Overview
 sidebar_position: 2
 ---
 
-## Public Network Overview
+Open **Networking**, then **Networks**, then **Isolated networks**. Click a network name to open it.
 
-A Public Network is a logically defined network within the cloud environment. The Overview tab
-shows:
+## Network Tabs
 
-- **Network ID**: The ID assigned to the network.
-- **Network Type**: Isolated (no external access) or Cached (temporary storage optimization).
-- **Traffic Types**: Guest (user-facing) or Public (internet access) traffic.
-- **Gateway**: Access point between networks.
-- **Netmask**: Defines the subnet IP range.
-- **CIDR**: Specifies the network's IP range.
-- **Account**: The account that owns the network.
+- **Overview**: network facts, addressing, and the **Manage network** actions.
+- **Instances**: the instances on this network, with their private IP addresses and internal names.
+- **Egress rules**: rules for outbound traffic. See
+  [Egress Rules](/public-cloud/networking/public-network/egress-rules).
+- **IPv6 firewall**: not available yet.
+- **Public IPs**: the public addresses associated with this network. The network gets its default
+  public IP when the first instance starts on it.
 
-![Public Network Overview tab showing network ID, type, traffic types, gateway, netmask, and CIDR](../../../../../assets/networking/overview-public-network-overview.webp)
+## Network Details
 
-See also: [Create Public Network](/public-cloud/networking/public-network/create),
+The **Overview** tab shows **State**, **Type**, **IPv4 CIDR**, **Gateway**, **Netmask**, **Region**,
+**Network type**, **DNS domain**, **Default outbound traffic**, **Restart required**, **Created**,
+and **ID**. The **Addressing** panel adds the DNS servers, the internal name pattern, and IPv6
+details.
+
+## Manage the Network
+
+- **Rename**: change the name and description, then click **Save name**.
+- **Restart network**: applies the network configuration again. Traffic through the gateway can stop
+  briefly. Select **Clean up: replace the network gateway with a new one** only when the gateway
+  misbehaves. Click **Restart this network**.
+- **Delete network**: remove all instances from the network first. Click **Delete network**, then
+  **Confirm delete network**. The network and its rules are removed.
+
+See also: [Create Isolated Network](/public-cloud/networking/public-network/create),
 [Public IPs](/public-cloud/networking/public-network/public-ips)
