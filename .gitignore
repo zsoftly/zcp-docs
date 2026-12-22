@@ -107,7 +107,7 @@ IMPLEMENTATION_SUMMARY_*.md
 ansible/roles/PowerDNS.*
 
 # Node.js
-node_modules/
+node_modules
 package-lock.json
 .claude
 
