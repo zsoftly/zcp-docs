@@ -1,93 +1,131 @@
 ---
 title: Users
 description:
-  Invite, manage, re-invite, and deactivate users in your ZSoftly Public Cloud organization.
+  Create an organization, invite members, and suspend, reactivate or remove them in the ZSoftly
+  Cloud console.
 ---
 
-The **Users** section is where you add people to your organization and control their access. Each
-user signs in with their own credentials and is assigned a [role](/public-cloud/iam/roles) that
-determines what they can do.
+A team shares an organization account. Each person in it is a member with one
+[role](/public-cloud/iam/roles). A personal account belongs to one person and has no team.
 
-## View users
+Only an owner invites, suspends, reactivates and removes members.
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Users** to see the complete list of active and inactive users in your organization.
+## Create an organization
 
-From the list, use the action buttons to **edit** a user's details or role, or **re-invite** a user
-whose invitation is still pending.
+1. On the **Organizations** page, select **Create organization**.
+2. Enter the **Organization name** and confirm.
+
+You are the owner of the new organization. ZSoftly reviews each new account before it can use paid
+services.
+
+## Invite a member
+
+1. Open **Team & access** for the organization and select **Invite member**.
+2. Enter the person's **Email address**.
+3. Choose **Member**, **Billing administrator** or **Custom**. For **Custom**, see
+   [Create a custom role](/public-cloud/iam/roles#create-a-custom-role).
+4. Enter a reason, review the email address and the role, then select **Create invitation**. If the
+   console asks, sign in again with your second factor.
+5. Select **Copy token**, then send the invitation token to the person yourself. ZCP does not send
+   it by email.
+
+The invitation lasts 7 days. It works only for a person whose verified email address matches the one
+you entered.
 
 :::caution
 
-The portal has no **delete user** button yet. Portal-based deletion is planned for a future release.
-
-To remove someone's access from the portal, **block** (deactivate) the user with the action buttons
-on the Users list. The account stays in your organization but loses access to the platform.
-
-To delete an account, use the [ZCP CLI](#manage-sub-users-from-the-cli) (`zcp sub-user delete`) or
-the API.
+Never paste an invitation token into a chat, ticket or tool that you do not control.
 
 :::
 
-![Users list in the Profile section showing name, email, roles, and last login columns](../../../../assets/iam/users-view-users.webp)
+## Accept an invitation
 
-## Add a new user
+1. Sign in to the console.
+2. Open the **Organizations** page.
+3. Under **Accept invitation**, paste the token into **Invitation token** and confirm.
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Users** and click **Add User**.
-- Enter the user's details and select their **Role** (see
-  [Roles & Permissions](/public-cloud/iam/roles) to create one first if the role you need doesn't
-  exist yet).
-- Click **Submit** to create the user.
+The organization then appears on your **Accounts** page.
 
-The user receives an invitation and, once accepted, can sign in with the permissions granted by
-their role.
+## Pending invitations
 
-![Add User dialog with fields for the user's details and role selection](../../../../assets/iam/users-add-a-new-user.webp)
+**Pending invitations** lists the invitations that nobody has accepted yet. To cancel one, select
+**Revoke invitation**.
 
-## Restrict a user to specific Projects
+## View users and their access
 
-You can limit a user to specific [Projects](/public-cloud/projects) so they only see and manage the
-resources in the Projects they're authorized for. This combines with their role: the role controls
-_what actions_ they can take, while the Project scope controls _which resources_ those actions apply
-to.
+1. Open **Team & access** for the organization, then the **Users** tab.
+2. Search by email address and open a name.
+3. Check the role, the effective permissions and the recent activity.
 
-:::tip
+The **MFA** column shows what the console recorded about a second factor:
 
-Pair a least-privilege role with a tight Project scope for sub-users. For example, a _Developer_
-role scoped to only the `dev` Project.
+- **Previously verified**: the person used a second factor in the past.
+- **Unknown**: the console has no record of one.
+
+Neither value proves that the person is enrolled today. To check current enrolment, open an active
+member's details as the account owner. **ZCP authenticator** shows **Enrolled**, **Not enrolled** or
+**Unknown**. **Unknown** means ZCP could not confirm the status. This check covers only the ZCP
+authenticator. It does not cover security settings at another provider the member uses to sign in.
+
+## Suspend or reactivate a member
+
+1. On the **Users** tab, open the actions menu on the person's row.
+2. Select **Suspend** or **Reactivate**, then confirm.
+
+Suspension keeps the person's role so that you can reactivate them. Reactivation restores their
+previous grants. It also restores their personal API tokens, except expired or revoked ones.
+
+## Remove a member
+
+1. On the **Users** tab, open the actions menu on the person's row.
+2. Select **Remove member**, enter the reason and confirm.
+
+Removal ends the membership. The person loses access to the organization at once. Existing cloud
+sessions end the next time the service checks access. Removing a member asks for a second factor
+from the last 15 minutes. You cannot remove the last owner of an organization.
+
+:::note
+
+Suspension and removal do not change credentials that you shared outside the console. Rotate those
+separately.
 
 :::
 
-## Manage sub-users from the CLI
+## Invite someone again
 
-The same actions are available in the [ZCP CLI](/public-cloud/cli/installation). Sub-user commands
-are account-level (no `--region`/`--project`), and a sub-user can be referenced by either its **ID**
-or its **email**.
+1. On the **Users** tab, open the actions menu on the inactive person's row.
+2. Select **Invite again**. The console fills the **Invite member** form with the person's email
+   address and previous role.
+3. Review the role, enter a reason and select **Create invitation**.
+4. Select **Copy token** and send the new token to the person.
 
-```bash
-# List sub-users (optionally filter by role or blocked state)
-zcp sub-user list
-zcp sub-user list --role service-administrator
-zcp sub-user list --blocked
+## Members in more than one account
 
-# Create a sub-user. --email must be a company address; --password needs 8+ chars
-# with mixed case, a number, and a symbol; --role is a role slug (see `zcp role list`);
-# --project is repeatable. New sub-users start blocked until you unblock them.
-zcp sub-user create --name "Jane Doe" --email jane@yourco.com \
-  --password 'S3cret!pass' --role service-viewer --project default-9
+A person can have a different role in each account. Access does not carry over from one account to
+another. To give someone access to another account, switch to that account and invite them there.
 
-# Change a sub-user's role or projects (referenced by email or ID)
-zcp sub-user update jane@yourco.com --role service-administrator
+## Read the team with the API
 
-# Revoke or restore access without deleting the account
-zcp sub-user block jane@yourco.com
-zcp sub-user unblock jane@yourco.com
+A personal API token can read the team of an organization you own. It cannot change the team:
 
-# Remove a sub-user entirely
-zcp sub-user delete jane@yourco.com
-```
+- `GET /v1/accounts/{id}/members` lists the members, their roles and whether each one is active.
+- `GET /v1/accounts/{id}/invitations` lists the open invitations. The invitation token is never in
+  this answer.
+
+You cannot yet use a token to create an organization or remove a member. You also cannot use it to
+invite, or to accept or revoke an invitation. These routes answer `403` with the code
+`token_not_permitted`.
+
+Owners can also suspend, reactivate and change roles through the API from a signed-in console
+session. For the requests, the responses and the error codes, select **Documentation** in the
+console navigation and open **Team and access**.
+
+## Pricing
+
+Members, invitations and roles cost nothing.
 
 ## Related
 
-- [Roles & Permissions](/public-cloud/iam/roles): define what a user is allowed to do.
-- [IAM Overview](/public-cloud/iam/overview): how the RBAC model fits together.
+- [Roles & Permissions](/public-cloud/iam/roles): what each role allows.
+- [IAM Overview](/public-cloud/iam/overview): accounts, roles and policies.
+- [Account Security](/public-cloud/iam/security): sign-in methods and API tokens.

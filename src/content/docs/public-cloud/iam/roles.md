@@ -1,182 +1,178 @@
 ---
 title: Roles & Permissions
 description:
-  Built-in roles, the full permissions catalog, and how to create custom roles in ZSoftly Public
-  Cloud.
+  The roles, ZCP managed policies and custom roles that control access in a ZSoftly Cloud
+  organization.
 ---
 
-A **role** is a named bundle of permissions. Rather than granting access to each user individually,
-you define roles once and assign them to [users](/public-cloud/iam/users). Change a role's
-permissions and the change reaches every user with that role.
+Each member of an organization has one role in it. The role decides what they can do in that
+account. A person can have a different role in each account.
 
-Every service in the platform exposes two permission levels:
+Open **Team & access** for the organization to see the roles. The **Roles** tab lists each role and
+the permissions it includes. The **Policies** tab lists the ZCP managed policies and your customer
+managed policies.
 
-- **Read**: view the resource, but not change it.
-- **Manage**: create, update, delete, and operate the resource (Manage includes everything Read
-  allows).
+## Roles
 
-## Built-in roles
+| Role                      | Managed policy        | What it allows                                                                                   |
+| ------------------------- | --------------------- | ------------------------------------------------------------------------------------------------ |
+| **Owner**                 | `AdministratorAccess` | Manages the team, uses cloud resources and manages billing. You cannot copy or assign this role. |
+| **Member**                | `PowerUserAccess`     | Uses cloud resources and views domains. Cannot manage the team or open billing.                  |
+| **Billing administrator** | `Billing`             | Manages payment methods and reads invoices and usage.                                            |
+| **Custom**                | Your selection        | Only the service actions you select.                                                             |
 
-Three roles ship with every account. You can assign them as-is or use them as a starting point for
-custom roles.
-
-| Role                      | Description                              | Access                                                                                                                             |
-| ------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **Owner**                 | The default role for the account holder. | Full **Read + Manage** on every service, including Users, Roles, Profile, Billing, and **Quota**. The only role with Quota access. |
-| **Service Administrator** | Can access and manage all services.      | **Manage** on all cloud services plus Users, Roles, Profile, and Billing. Does **not** include Quota.                              |
-| **Service Viewer**        | Can view all services.                   | **Read** on all services. No create, update, or delete.                                                                            |
+Only existing owners have the **Owner** role. You cannot remove the last owner of an organization.
 
 :::note
 
-Only the **Owner** role carries **Quota** permissions. If a sub-user needs to adjust resource
-quotas, that capability cannot be delegated through Service Administrator. Keep quota changes with
-the account owner.
+Some billing administrators already managed domains. They keep that access as a direct grant until
+an owner changes their role or removes them. New billing administrators do not get it.
 
 :::
+
+Check the full role before you assign it. Some resource operations can expose data or credentials.
+Account approval, spending limits and service checks still apply to every role.
+
+## Permissions
+
+A permission is one action on one service, written `service.action`. For example, `compute.read`
+lets a person view instances, and `dns.update` lets them change DNS records.
+
+The actions are **Read** (`read`), **Create** (`create`), **Update** (`update`), **Delete**
+(`delete`) and **Manage** (`manage`). Some services add their own actions, such as
+`secrets.getValue` to reveal a secret's value.
+
+The services are Compute, Storage, Networking, Backups, Object storage, KMS, Secrets Manager,
+Parameter Store, Database backups, DNS, Certificate Manager, Domains, Managed databases, Kubernetes,
+Container Apps, Jobs and Registry.
 
 ## Create a custom role
 
-When the built-in roles are broader than you need, create a role with exactly the permissions a job
-requires.
+1. Open **Team & access** for the organization and select **Invite member**.
+2. Enter the person's email address and choose **Custom**.
+3. Select a role such as `DatabaseReader`, or search for individual permissions.
+4. Review the email address, the account and the selected actions.
+5. Enter a reason and select **Create invitation**, then share the invitation token as described in
+   [Invite a member](/public-cloud/iam/users#invite-a-member).
 
-- Click your **username** (top-right) to open the **Profile** menu, then select **Roles**.
-- Click **Add New Role** (the **+** icon).
-- Enter a **Role Name** and **Description** (both required).
-- In the **Features** panel, pick a service (e.g. **Virtual Machine**).
-- In the **Select Permissions** panel, choose the permissions for that service (for example,
-  **Virtual Machine Read** or **Virtual Machine Manage**). Use **Select All** to grant every
-  permission for the selected feature.
-- Repeat for each service the role should cover.
-- Click **Create Role**.
+The console copies the permissions of the template once. If the template changes later, members and
+invitations keep their original permissions.
 
-The role is now available to assign when you [add or edit a user](/public-cloud/iam/users).
-
-:::tip
-
-Apply **least privilege**: start with no permissions and add only what the job needs. Grant **Read**
-where someone only needs visibility, and reserve **Manage** for the resources they operate. Combine
-the role with [Project scoping](/public-cloud/iam/users#restrict-a-user-to-specific-projects) to
-also limit _which_ resources it applies to.
-
-:::
-
-### Example
-
-An account owner creates an **Accountant** role granting **Billing Read**, **Billing Manage**, and
-**Store Read** only. A sub-user with that role works with invoices, payments, and the store. They
-have no access to create or delete instances, networks, or other infrastructure. A separate
-**Developer** role might grant **Virtual Machine Manage**, **Block Storage Manage**, and **Network
-Manage** while excluding billing.
-
-## Manage roles from the CLI
-
-Everything above is also available in the [ZCP CLI](/public-cloud/cli/installation). Role commands
-are account-level, so they need no `--region`/`--project`. Use the slugs from the
-[permissions reference](#permissions-reference) below. `zcp permission list` prints them.
-
-```bash
-# Discover permission slugs (filter by category if you like)
-zcp permission list
-zcp permission list --category "Virtual Machine"
-
-# Inspect the built-in roles and what they grant
-zcp role list
-zcp role get service-administrator
-
-# Create a custom role from permission slugs (at least one is required)
-zcp role create --name "Developer" --description "Compute and networking" \
-  --permission virtual-machine-read --permission virtual-machine-manage \
-  --permission block-storage-manage --permission network-manage
-
-# Update a role. --permission REPLACES the whole set (it is not additive), so list
-# every permission the role should end up with. Flags you omit are left unchanged.
-zcp role update developer \
-  --permission virtual-machine-read --permission virtual-machine-manage \
-  --permission block-storage-manage --permission network-manage --permission dns-read
-
-# Delete a custom role
-zcp role delete developer
-```
+To give the same person the same access in another account, switch to that account and repeat these
+steps.
 
 :::note
 
-The built-in **Owner**, **Service Administrator**, and **Service Viewer** roles cannot be edited or
-deleted. The CLI rejects those operations with a clear message.
+During an upgrade, an administrator can pause custom role assignments. The console shows **Custom
+role assignments are paused. Existing permissions still apply.** Until the pause ends, you cannot
+assign custom roles. You also cannot invite or reactivate people with a custom role, or accept an
+invitation that has one.
 
 :::
 
-## Permissions reference
+## ZCP managed policies
 
-The full catalog of permissions, grouped by area. Most services offer both **Read** and **Manage**;
-a few are read-only (noted below).
+Choose a managed policy as the starting point for a custom role.
 
-### Compute
+| Policy                    | What it allows                                                                                                                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ViewOnlyAccess`          | Shows names, states and other inventory fields for compute, storage, backups, object storage and networking.                                                   |
+| `ReadOnlyAccess`          | Adds database, Kubernetes, Registry, DNS, domain and certificate reads. Excludes secrets, parameters, key operations, object contents and app or job settings. |
+| `SystemAdministrator`     | Views, starts, stops, restarts and renames instances, and manages storage and backups. Cannot create or delete instances or change networks.                   |
+| `ComputeOperator`         | Reads, renames, starts, stops and restarts instances.                                                                                                          |
+| `StorageFullAccess`       | Manages volumes, snapshots and file systems.                                                                                                                   |
+| `BackupFullAccess`        | Manages recovery points and instance snapshots.                                                                                                                |
+| `ObjectStorageFullAccess` | Manages buckets.                                                                                                                                               |
+| `NetworkFullAccess`       | Manages networking.                                                                                                                                            |
+| `NetworkAdministrator`    | Manages networking and changes DNS.                                                                                                                            |
+| `DNSReadOnlyAccess`       | Reviews DNS zones and records.                                                                                                                                 |
+| `DomainOperator`          | Reads domains and changes nameservers.                                                                                                                         |
+| `CertificateOperator`     | Reads, requests, imports and updates certificates. Never grants access to a private key.                                                                       |
+| `DatabaseFullAccess`      | All delegable actions on managed databases.                                                                                                                    |
+| `DatabaseAdministrator`   | Adds backup and restore to `DatabaseFullAccess`.                                                                                                               |
+| `DatabaseBackupOperator`  | Lists databases and takes on-demand backups.                                                                                                                   |
 
-| Service                  | Permissions   | Grants                                                               |
-| ------------------------ | ------------- | -------------------------------------------------------------------- |
-| Virtual Machine          | Read / Manage | View instances / create, update, delete, and operate instances       |
-| Virtual Machine Snapshot | Read / Manage | View VM snapshots / create, update, delete, and restore VM snapshots |
-| Virtual Machine Backups  | Read / Manage | View VM backups / create, update, delete, and restore VM backups     |
-| VM Autoscale             | Read / Manage | View autoscaling / configure and manage VM autoscaling               |
-| Affinity Groups          | Read / Manage | View affinity groups / create, update, and delete affinity groups    |
-| Templates                | Read / Manage | View templates / create, update, and delete templates                |
-| ISO                      | Read / Manage | View ISOs / import and manage ISOs                                   |
-| Marketplace App          | Read only     | View marketplace apps                                                |
-| Monitoring               | Read only     | View monitoring data                                                 |
+For one service, search for its name followed by `ReadOnlyAccess` for reads, or `FullAccess` for all
+the actions you can delegate on that service. For example, search for `Database`, `ZKE`,
+`ContainerApps`, `Jobs`, `Registry`, `DNS`, `Domain`, `CertificateManager`, `KMS`, `SecretsManager`
+or `ParameterStore`.
 
-### Containers
+Managed policies never include owner controls, such as issuing credentials, retrieving a kubeconfig
+or changing public bucket access. They cannot grant billing rights.
 
-| Service    | Permissions   | Grants                                                      |
-| ---------- | ------------- | ----------------------------------------------------------- |
-| Kubernetes | Read / Manage | View clusters / create, update, delete, and manage clusters |
+For the exact permissions each service needs, select **Documentation** in the console navigation and
+open **Team and access**.
 
-### Storage
+## Limit a role to individual resources
 
-| Service                | Permissions   | Grants                                                              |
-| ---------------------- | ------------- | ------------------------------------------------------------------- |
-| Block Storage          | Read / Manage | View volumes / create, update, delete, and attach volumes           |
-| Block Storage Snapshot | Read / Manage | View volume snapshots / create, update, and delete volume snapshots |
-| Block Storage Backup   | Read / Manage | View volume backups / create, update, and delete volume backups     |
-| Object Storage         | Read / Manage | View object storage / create and manage buckets and access keys     |
+On an approved paid account, you can limit read access to single resources.
 
-### Networking
+1. In the custom role, choose **Choose specific resources**.
+2. Select a resource type, such as **Instances** or **Volumes**.
+3. Select the row of the resource the person can read.
+4. Review the resource ID, then save.
 
-| Service        | Permissions   | Grants                                                             |
-| -------------- | ------------- | ------------------------------------------------------------------ |
-| VPC            | Read / Manage | View VPCs / create, update, delete, and operate VPCs               |
-| Network        | Read / Manage | View networks / create, update, and delete networks                |
-| Virtual Router | Read / Manage | View virtual routers / create, update, delete, and operate routers |
-| Load Balancer  | Read / Manage | View load balancers / create, update, and delete load balancers    |
-| VPN            | Read / Manage | View VPNs / create, update, delete, and operate VPN connections    |
-| IP Address     | Read / Manage | View IP addresses / acquire, assign, and release IP addresses      |
-| Security Group | Read / Manage | View security groups / create, update, delete, and apply rules     |
-| DNS            | Read / Manage | View DNS / manage DNS domains and records                          |
+An account-wide permission such as `compute.read` covers every instance. A scoped permission covers
+one resource, for example `compute.read:instances:8db466f3-779d-4fdb-b49c-9a56d3d62a18`. Use the ID
+from your account, and add one entry for each resource. The person then sees that inventory on
+**Overview**.
 
-### Organization & access
+Inventory grants are read-only. If you also grant creation rights, the person can create resources
+that the account pays for.
 
-| Service  | Permissions   | Grants                                              |
-| -------- | ------------- | --------------------------------------------------- |
-| Project  | Read / Manage | View projects / create, update, and delete projects |
-| Sub User | Read / Manage | View users / create, update, and delete users       |
-| Role     | Read / Manage | View roles / create, update, and delete roles       |
-| Profile  | Read / Manage | View profile / update profile settings              |
+## Customer managed policies
 
-### Billing
+An owner can copy a ZCP managed policy into a customer managed policy for the organization.
 
-| Service | Permissions   | Grants                                  |
-| ------- | ------------- | --------------------------------------- |
-| Billing | Read / Manage | View billing / manage billing settings  |
-| Quota   | Read / Manage | View quotas / manage resource quotas    |
-| Store   | Read / Manage | View the store / manage store purchases |
+1. Open **Team & access**, then the **Policies** tab, and choose a policy such as **Billing**.
+2. Select **Copy policy** and enter a **Policy name**, for example `Finance`. Start with a letter.
+   Use up to 64 letters (A to Z, a to z), digits, hyphens or underscores.
+3. Check the permissions in **Visual editor**.
+4. Select **Review changes**, enter a reason and save.
 
-### Support
+ZCP keeps the original managed policy unchanged.
 
-| Service              | Permissions   | Grants                                            |
-| -------------------- | ------------- | ------------------------------------------------- |
-| Support Ticket       | Read / Manage | View tickets / create, update, and manage tickets |
-| Support Ticket Reply | Read / Manage | View ticket replies / send replies to tickets     |
+To assign the policy:
+
+1. Open the member on the **Users** tab.
+2. Under **Choose a policy to replace the role**, select the policy.
+3. Check the permissions the person gains and loses.
+4. Enter a reason and save.
+
+To change the policy, open it and select **Edit policy**. To go back to an earlier selection, choose
+**Restore** in **Version history**, then review and save. Each save creates a new revision.
+
+:::caution
+
+An assignment copies the permissions once. Editing or restoring a policy does not change members who
+already have it. Review each affected member separately.
+
+:::
+
+The **Visual editor** shows the selection. The **JSON** and **YAML** tabs show the same selection as
+text:
+
+```yaml
+version: 1
+scope: organization
+permissions:
+  - 'databases.read'
+  - 'databases.manage'
+```
+
+Make changes in the **Visual editor**.
+
+## Keys, secrets and parameters
+
+The role summaries on the **Users** tab do not include grants on individual keys, secrets and
+parameters. Review those grants on each resource, in the key's **Policy** tab or the secret's
+**Access** tab.
+
+To let someone reveal a secret or parameter value, add `secrets.getValue` or `parameters.getValue`
+to the role, and grant **Read** on the resource. Creating a resource gives no ongoing access to its
+values.
 
 ## Related
 
-- [Users](/public-cloud/iam/users): assign a role when inviting someone.
-- [IAM Overview](/public-cloud/iam/overview): how roles, users, and Project scope fit together.
+- [Users](/public-cloud/iam/users): invite a member with a role.
+- [IAM Overview](/public-cloud/iam/overview): accounts, roles and policies.

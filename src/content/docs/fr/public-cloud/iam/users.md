@@ -1,99 +1,141 @@
 ---
 title: Utilisateurs
 description:
-  Inviter, gérer, réinviter et désactiver des utilisateurs dans votre organisation ZSoftly Public
-  Cloud.
+  Créer une organisation, inviter des membres, puis les suspendre, les réactiver ou les retirer dans
+  la console ZSoftly Cloud.
 ---
 
-La section **Users** permet d'ajouter des personnes à votre organisation et de contrôler leurs
-accès. Chaque utilisateur se connecte avec ses propres identifiants et reçoit un
-[rôle](/fr/public-cloud/iam/roles) qui détermine ce qu'il peut faire.
+Une équipe partage un compte d'organisation. Chaque membre a un seul
+[rôle](/fr/public-cloud/iam/roles). Un compte personnel appartient à une seule personne et n'a pas
+d'équipe.
 
-## Consulter les utilisateurs
+Seul un propriétaire peut inviter, suspendre, réactiver et retirer des membres.
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Users** pour afficher la liste complète des utilisateurs actifs et inactifs de
-  votre organisation.
+## Créer une organisation
 
-Depuis la liste, utilisez les boutons d'action pour modifier les renseignements ou le rôle d'un
-utilisateur, ou pour réinviter un utilisateur dont l'invitation est encore en attente.
+1. Sur la page **Organisations**, sélectionnez **Créer une organisation**.
+2. Entrez le **Nom de l'organisation** et confirmez.
+
+Vous êtes le propriétaire de la nouvelle organisation. ZSoftly examine chaque nouveau compte avant
+qu'il puisse utiliser les services payants.
+
+## Inviter un membre
+
+1. Ouvrez **Équipe et accès** pour l'organisation et sélectionnez **Inviter un membre**.
+2. Entrez l'**Adresse courriel** de la personne.
+3. Choisissez **Membre**, **Administrateur de la facturation** ou **Personnalisé**. Pour
+   **Personnalisé**, consultez
+   [Créer un rôle personnalisé](/fr/public-cloud/iam/roles#créer-un-rôle-personnalisé).
+4. Indiquez le motif, vérifiez l'adresse courriel et le rôle, puis sélectionnez **Créer
+   l'invitation**. Si la console le demande, reconnectez-vous avec votre second facteur.
+5. Sélectionnez **Copier le jeton**, puis envoyez vous-même le jeton d'invitation à la personne. ZCP
+   ne l'envoie pas par courriel.
+
+L'invitation est valide pendant 7 jours. Elle fonctionne seulement pour une personne dont l'adresse
+courriel vérifiée correspond à celle que vous avez entrée.
 
 :::caution
 
-Le portail n'a pas encore de bouton **Supprimer l'utilisateur**. La suppression depuis le portail
-est prévue pour une version future.
-
-Pour retirer l'accès d'une personne depuis le portail, **bloquez** (désactivez) l'utilisateur à
-l'aide des boutons d'action de la liste Users. Le compte reste dans votre organisation mais perd
-l'accès à la plateforme.
-
-Pour supprimer un compte, utilisez la [CLI ZCP](/fr/public-cloud/cli/installation)
-(`zcp sub-user delete`) ou l'API.
+Ne collez jamais un jeton d'invitation dans un clavardage, un billet ou un outil que vous ne
+contrôlez pas.
 
 :::
 
-![Liste des utilisateurs dans la section Profil affichant les colonnes nom, courriel, rôles et dernière connexion](../../../../../assets/iam/users-view-users.webp)
+## Accepter une invitation
 
-## Ajouter un nouvel utilisateur
+1. Connectez-vous à la console.
+2. Ouvrez la page **Organisations**.
+3. Sous **Accepter l'invitation**, collez le jeton dans **Jeton d'invitation** et confirmez.
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Users**, puis cliquez sur **Add User**.
-- Entrez les renseignements de l'utilisateur et sélectionnez son **Role**. Consultez
-  [Rôles et permissions](/fr/public-cloud/iam/roles) pour créer un rôle d'abord si celui dont vous
-  avez besoin n'existe pas encore.
-- Cliquez sur **Soumettre** pour créer l'utilisateur.
+L'organisation apparaît ensuite sur votre page **Comptes**.
 
-L'utilisateur reçoit une invitation et, une fois celle-ci acceptée, peut se connecter avec les
-permissions accordées par son rôle.
+## Invitations en attente
 
-![Boîte de dialogue Ajouter un utilisateur avec les champs de renseignements et la sélection du rôle](../../../../../assets/iam/users-add-a-new-user.webp)
+**Invitations en attente** affiche les invitations que personne n'a encore acceptées. Pour en
+annuler une, sélectionnez **Révoquer l'invitation**.
 
-## Restreindre un utilisateur à des projets précis
+## Consulter les utilisateurs et leurs accès
 
-Vous pouvez limiter un utilisateur à certains [Projets](/fr/public-cloud/projects), afin qu'il voie
-et gère seulement les ressources des projets auxquels il est autorisé. Cette restriction complète le
-rôle : le rôle contrôle _les actions_ permises, tandis que la portée du projet contrôle _les
-ressources_ auxquelles ces actions s'appliquent.
+1. Ouvrez **Équipe et accès** pour l'organisation, puis l'onglet **Utilisateurs**.
+2. Recherchez une adresse courriel et sélectionnez un nom.
+3. Vérifiez le rôle, les autorisations effectives et l'activité récente.
 
-:::tip
+La colonne **AMF** indique ce que la console a enregistré au sujet d'un second facteur :
 
-Associez un rôle à moindre privilège à une portée de projet stricte pour les sous-utilisateurs. Par
-exemple, un rôle _Développeur_ limité au seul projet `dev`.
+- **Déjà vérifiée** : la personne a déjà utilisé un second facteur.
+- **Inconnue** : la console n'en a aucune trace.
+
+Aucune de ces valeurs ne prouve que la personne est inscrite aujourd'hui. Pour vérifier
+l'inscription actuelle, ouvrez la fiche d'un membre actif en tant que propriétaire du compte. Le
+champ **Application d'authentification ZCP** indique **Inscrite**, **Non inscrite** ou **Inconnue**.
+**Inconnue** signifie que ZCP n'a pas pu confirmer l'état. Cette vérification porte seulement sur
+l'application d'authentification ZCP. Elle ne couvre pas les paramètres de sécurité d'un autre
+fournisseur que le membre utilise pour se connecter.
+
+## Suspendre ou réactiver un membre
+
+1. Dans l'onglet **Utilisateurs**, ouvrez le menu d'actions sur la ligne de la personne.
+2. Sélectionnez **Suspendre** ou **Réactiver**, puis confirmez.
+
+La suspension conserve le rôle de la personne pour que vous puissiez la réactiver. La réactivation
+rétablit ses droits précédents. Elle rétablit aussi ses jetons d'API personnels, sauf les jetons
+expirés ou révoqués.
+
+## Retirer un membre
+
+1. Dans l'onglet **Utilisateurs**, ouvrez le menu d'actions sur la ligne de la personne.
+2. Sélectionnez **Retirer le membre**, indiquez le motif et confirmez.
+
+Le retrait met fin à l'adhésion. La personne perd aussitôt l'accès à l'organisation. Les sessions
+infonuagiques existantes prennent fin lorsque le service vérifie de nouveau les accès. Pour retirer
+un membre, vous devez avoir validé un second facteur au cours des 15 dernières minutes. Vous ne
+pouvez pas retirer le dernier propriétaire d'une organisation.
+
+:::note
+
+La suspension et le retrait ne changent pas les identifiants que vous avez partagés en dehors de la
+console. Remplacez-les séparément.
 
 :::
 
-## Gérer les sous-utilisateurs avec la CLI
+## Inviter à nouveau une personne
 
-Les mêmes actions sont disponibles dans la [CLI ZCP](/fr/public-cloud/cli/installation). Les
-commandes de sous-utilisateur sont de niveau compte (aucun `--region`/`--project`), et un
-sous-utilisateur peut être désigné par son **ID** ou son **courriel**.
+1. Dans l'onglet **Utilisateurs**, ouvrez le menu d'actions sur la ligne de la personne inactive.
+2. Sélectionnez **Inviter à nouveau**. La console remplit le formulaire **Inviter un membre** avec
+   l'adresse courriel et le rôle précédent de la personne.
+3. Vérifiez le rôle, indiquez le motif et sélectionnez **Créer l'invitation**.
+4. Sélectionnez **Copier le jeton** et envoyez le nouveau jeton à la personne.
 
-```bash
-# Lister les sous-utilisateurs (filtrer par rôle ou état bloqué au besoin)
-zcp sub-user list
-zcp sub-user list --role service-administrator
-zcp sub-user list --blocked
+## Membres de plusieurs comptes
 
-# Créer un sous-utilisateur. --email doit être une adresse d'entreprise. --password
-# exige 8+ caractères avec majuscules/minuscules, un chiffre et un symbole. --role est
-# un slug de rôle (voir `zcp role list`). --project est répétable. Les nouveaux
-# sous-utilisateurs sont bloqués jusqu'à ce que vous les débloquiez.
-zcp sub-user create --name "Jane Doe" --email jane@yourco.com \
-  --password 'S3cret!pass' --role service-viewer --project default-9
+Une personne peut avoir un rôle différent dans chaque compte. Les accès ne passent pas d'un compte à
+l'autre. Pour donner à quelqu'un l'accès à un autre compte, passez à ce compte et invitez-y la
+personne.
 
-# Changer le rôle ou les projets d'un sous-utilisateur (désigné par courriel ou ID)
-zcp sub-user update jane@yourco.com --role service-administrator
+## Lire l'équipe avec l'API
 
-# Révoquer ou rétablir l'accès sans supprimer le compte
-zcp sub-user block jane@yourco.com
-zcp sub-user unblock jane@yourco.com
+Un jeton d'API personnel peut lire l'équipe d'une organisation dont vous êtes propriétaire. Il ne
+peut pas la modifier :
 
-# Supprimer complètement un sous-utilisateur
-zcp sub-user delete jane@yourco.com
-```
+- `GET /v1/accounts/{id}/members` affiche les membres et leur rôle, et indique si chacun est actif.
+- `GET /v1/accounts/{id}/invitations` liste les invitations ouvertes. Le jeton d'invitation ne
+  figure jamais dans cette réponse.
+
+Avec un jeton, vous ne pouvez pas encore créer une organisation ni retirer un membre. Vous ne pouvez
+pas non plus inviter, ni accepter ou révoquer une invitation. Ces routes répondent `403` avec le
+code `token_not_permitted`.
+
+Les propriétaires peuvent aussi suspendre, réactiver et changer les rôles au moyen de l'API, à
+partir d'une session ouverte dans la console. Pour les requêtes, les réponses et les codes d'erreur,
+sélectionnez **Documentation** dans le menu de navigation de la console et ouvrez **Équipe et
+accès**.
+
+## Prix
+
+Les membres, les invitations et les rôles sont gratuits.
 
 ## Voir aussi
 
-- [Rôles et permissions](/fr/public-cloud/iam/roles) : définissez ce qu'un utilisateur est autorisé
-  à faire.
-- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comprenez le modèle RBAC.
+- [Rôles et permissions](/fr/public-cloud/iam/roles) : ce que permet chaque rôle.
+- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.
+- [Sécurité du compte](/fr/public-cloud/iam/security) : méthodes de connexion et jetons d'API.
