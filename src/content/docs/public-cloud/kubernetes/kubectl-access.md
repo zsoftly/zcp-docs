@@ -8,13 +8,18 @@ in your cluster.
 
 ### Download your kubeconfig
 
-- In the portal, go to your cluster's **Overview** page.
-- Click **Download Config** to download the `kubeconfig` file.
+1. Go to **Containers → Kubernetes → Clusters** and select the cluster name.
+2. Under **Kubeconfig**, click **Download kubeconfig**.
+3. If the console asks for a recent sign-in with your second factor, click **Sign in again** and
+   sign in. Then click **Download kubeconfig** again.
+
+The browser saves the file as `<cluster-name>-kubeconfig.yaml`. The console keeps no copy. The file
+is the cluster's admin credential. Anyone who holds it controls the whole cluster. Keep it private
+and do not share it. Only the account owner can download it.
 
 ### Download kubectl
 
-The console lists the available Kubernetes versions when you create a cluster. Your cluster's
-version is in the **Cluster Information** panel on the **Cluster Overview** page.
+The cluster's page shows its version as **Kubernetes version**.
 
 Install the latest stable `kubectl` release, and keep the client within one minor version of your
 cluster. See the [version skew policy](https://kubernetes.io/releases/version-skew-policy/) for
@@ -29,7 +34,8 @@ sudo mv kubectl /usr/local/bin/kubectl
 kubectl version --client
 ```
 
-For macOS replace `linux` with `darwin` in the URL above.
+For macOS, replace `linux` with `darwin` in the URL above. On Apple Silicon, also replace `amd64`
+with `arm64`.
 
 **Windows (PowerShell):**
 
@@ -57,8 +63,8 @@ snap install kubectl --classic
 winget install Kubernetes.kubectl
 ```
 
-Package-manager latest versions may not match your cluster's minor version. Check the
-[version lifecycle](/public-cloud/kubernetes/create-cluster#version-lifecycle) and Kubernetes
+The latest version from a package manager does not always match your cluster's minor version. Check
+the [version lifecycle](/public-cloud/kubernetes/create-cluster#version-lifecycle) and Kubernetes
 [version-skew guidance](https://kubernetes.io/releases/version-skew-policy/) before installing one.
 
 See the [official kubectl install guide](https://kubernetes.io/docs/tasks/tools/) for all options.
@@ -83,5 +89,10 @@ export KUBECONFIG=/path/to/kube.conf
 kubectl get nodes
 ```
 
+### Kubernetes Dashboard
+
+To use the Kubernetes Dashboard, install it in your cluster by following the
+[Kubernetes Dashboard documentation](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/).
+
 See also: [Create Cluster](/public-cloud/kubernetes/create-cluster),
-[Dashboard Access](/public-cloud/kubernetes/dashboard-access)
+[Cluster Overview](/public-cloud/kubernetes/cluster-overview)
