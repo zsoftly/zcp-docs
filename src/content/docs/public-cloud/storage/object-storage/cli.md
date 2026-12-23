@@ -59,9 +59,9 @@ Anything marked **CLI / S3 API only** is also available through any S3-compatibl
 ## Command reference
 
 `<storage>` is the object-storage instance slug, `<key>` an object key. `<bucket>` is the bucket
-**name** for every command that goes through the S3 endpoint, and the bucket slug only for
-`bucket delete` and `bucket encryption`. Print both with `zcp object-storage bucket list <storage>`.
-The platform appends a numeric suffix at creation, so neither is the name you originally typed. See
+**name** for every command that reaches the S3 gateway, and the bucket slug only for `bucket delete`
+and `bucket encryption`. Print both with `zcp object-storage bucket list <storage>`. The platform
+appends a numeric suffix at creation, so neither is the name you originally typed. See
 [S3 API Usage](/public-cloud/storage/object-storage/s3-usage/#find-your-bucket-name). Add `-o json`
 (or `-o yaml`) to any command for machine-readable output, and `-y` to skip confirmation prompts.
 
@@ -204,21 +204,15 @@ even on a private bucket.
 
 ## Optional server-side encryption
 
-:::caution
-
-Server-side encryption with SSE-S3 or SSE-KMS is not available yet in the new console. Do not set a
-bucket encryption default.
-
-:::
-
-On the legacy CMP, optional SSE-S3 and service-managed SSE-KMS were offered for new and existing
+Optional SSE-S3 and service-managed SSE-KMS are available in YUL and YOW for new and existing
 buckets. Prefer bucket defaults for subsequent uploads. Changing or removing a default leaves
 existing objects and versions unchanged.
 
 With CLI v1.3.0, set a bucket default, upload without an encryption override, then verify metadata
-and matching downloads. Both SSE-S3 and service-managed SSE-KMS support this workflow. Set
-`ZCP_S3_ACCESS_KEY` and `ZCP_S3_SECRET_KEY` to an active key pair for the selected store. The
-account bearer token authorizes control-plane requests.
+and matching downloads. Both SSE-S3 and service-managed SSE-KMS support this workflow. Follow
+[Encrypt Object Storage with the CLI](/tutorials/encrypt-object-storage/) for credentials, commands,
+and cleanup. Set `ZCP_S3_ACCESS_KEY` and `ZCP_S3_SECRET_KEY` to an active key pair for the selected
+store. The account bearer token authorizes control-plane requests.
 
 Released ZCP CLI commands still resolve the store and bucket through the control plane. The CLI does
 not expose a direct endpoint mode. For direct S3 access, use the AWS CLI or an S3 SDK with your
