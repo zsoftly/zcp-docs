@@ -36,11 +36,12 @@ the author. Follow these steps for every pull request:
 2. Wait until CodeRabbit posts a completed review. A rate-limit or "processing" notice is not a
    review. If the review cannot run or finish, stop and tell the maintainer.
 3. Evaluate every finding. Reply to each comment. Fix the legitimate findings. Resolve the threads.
-4. Wait until the fixes are pushed and the pull request shows the new head commit. Then request an
-   incremental review (**Trigger review** or `@coderabbitai review`). Repeat steps 2 to 4 until a
-   review reports no new legitimate findings.
-5. After every required check passes, ask the maintainer, for each pull request, whether to use an
-   administrative merge or the standard code owner approval.
+4. If the completed review reports no new legitimate findings, go to step 5. Otherwise, wait until
+   the fixes are pushed and the pull request shows the new head commit. Then request an incremental
+   review (**Trigger review** or `@coderabbitai review`) and repeat steps 2 to 4.
+5. Confirm that the last clean review covers the current head commit. If the head changed after that
+   review, review the new head first. After every required check passes, ask the maintainer, for
+   each pull request, whether to use an administrative merge or the standard code owner approval.
 6. An administrative merge needs the maintainer's explicit approval for that pull request. Approval
    for one pull request never applies to another.
 7. Never disable branch protection or change repository permissions to merge.
