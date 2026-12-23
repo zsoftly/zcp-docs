@@ -74,8 +74,15 @@ Pour consulter vos limites :
 2. Une ressource proche de sa limite est signalée **Près de la limite**. Une limite non définie
    affiche **Illimité**.
 
-Les limites de calcul (vCPU, mémoire, instances et adresses IPv4 publiques) couvrent tout le compte,
-dans toutes les régions. Certains autres services fixent leurs limites par région.
+Certaines limites couvrent tout le compte, dans toutes les régions, et d'autres s'appliquent
+séparément dans chaque région :
+
+- **Tout le compte, toutes les régions :** vCPU, mémoire, instances, adresses IPv4 publiques,
+  volumes, stockage principal, instantanés, réseaux, modèles et grappes Kubernetes.
+- **Chaque région séparément :** applications et tâches de conteneurs (processeur, mémoire,
+  instances ou pods, et stockage du registre).
+
+Le stockage objet a un quota par compartiment, et non une limite de compte.
 
 Après votre premier paiement réussi, vous pouvez demander une hausse :
 

@@ -26,7 +26,8 @@ volumes dans la région choisie.
 
 Deux éléments appartiennent à tout le compte et ne changent pas avec la région :
 
-- Vos limites de calcul : vCPU, mémoire, instances et adresses IPv4 publiques. Consultez
+- Vos limites de calcul et de Kubernetes. Les applications et tâches de conteneurs ont des limites
+  distinctes dans chaque région. Consultez
   [Configuration du profil](/fr/public-cloud/getting-started/profile-setup).
 - Vos paires de clés SSH.
 

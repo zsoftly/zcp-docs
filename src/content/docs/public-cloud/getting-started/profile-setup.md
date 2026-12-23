@@ -65,8 +65,14 @@ To see your limits:
 2. A resource close to its limit is marked **Near the limit**. A limit that is not set reads
    **Unlimited**.
 
-Compute limits (vCPUs, memory, instances and public IPv4 addresses) cover the whole account in every
-region. Some other services set their limits per region.
+Some limits cover the whole account in every region, and others apply in each region separately:
+
+- **Whole account, every region:** vCPUs, memory, instances, public IPv4 addresses, volumes, primary
+  storage, snapshots, networks, templates and Kubernetes clusters.
+- **Each region separately:** container apps and jobs (CPU, memory, instances or pods, and registry
+  storage).
+
+Object storage has a quota on each bucket, not an account limit.
 
 After your first successful payment, you can ask for more:
 
