@@ -1,9 +1,13 @@
 ---
-title: Référence API
+title: Référence de l’API de l’ancien portail
 sidebar_position: 3
 ---
 
-La référence API interactive complète est hébergée dans Swagger UI :
+Cette page décrit l’API de l’ancien portail. Elle utilise un jeton Bearer. Pour utiliser une paire
+de clés avec l’API native, consultez
+[Signer une requête à l’API native](/fr/public-cloud/api/native-api/).
+
+## Référence interactive de l’ancien portail
 
 - **API Cloud Platform** : [Ouvrir Swagger UI](https://api.zcp.zsoftly.ca/api/docs/nimbo)
 - **API Stockage objet** : [Ouvrir Swagger UI](https://api.zcp.zsoftly.ca/api/docs/ceph)
