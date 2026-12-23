@@ -40,12 +40,12 @@ La page du VPC affiche **État**, **CIDR IPv4**, **Région**, **Type de VPC**, *
 
 ![La page du VPC affiche ses renseignements et les boutons Renommer, Redémarrer et Supprimer le VPC.](../../../../../../assets/networking/new-console/fr/13-vpc-overview.webp)
 
-- **Renommer** : modifiez le nom et la description, puis cliquez sur **Enregistrer le nom**.
-- **Redémarrer** : applique de nouveau la configuration. Le trafic qui passe par la passerelle
+- **Renommer** : modifiez le nom et la description, puis cliquez sur **Enregistrer le nom**.
+- **Redémarrer** : applique de nouveau la configuration. Le trafic qui passe par la passerelle
   s'arrête brièvement. Cliquez sur **Redémarrer ce VPC**.
-- **Supprimer le VPC** : supprimez d'abord tous les niveaux. La suppression d'un VPC libère ses IP
+- **Supprimer le VPC** : supprimez d'abord tous les niveaux. La suppression d'un VPC libère ses IP
   publiques et retire ses listes ACL. Cette action est irréversible.
 
-Voir aussi : [Ajouter un niveau](/fr/public-cloud/networking/vpc/add-subnet),
+Voir aussi : [Ajouter un niveau](/fr/public-cloud/networking/vpc/add-subnet),
 [ACL réseau](/fr/public-cloud/networking/vpc/network-acls),
 [VPN de site à site](/fr/public-cloud/networking/vpc/site-vpn)

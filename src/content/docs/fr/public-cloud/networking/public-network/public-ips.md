@@ -34,7 +34,7 @@ Les règles de pare-feu autorisent le trafic entrant vers une IP publique d'un r
 adresses d'un VPC utilisent plutôt les [ACL réseau](/fr/public-cloud/networking/vpc/network-acls).
 
 1. Ouvrez l'adresse et sélectionnez **Pare-feu**.
-2. Choisissez le **Protocole** : tcp, udp ou icmp.
+2. Choisissez le **Protocole** : tcp, udp ou icmp.
 3. Pour tcp ou udp, saisissez le **Port de début** et, pour une plage, le **Port de fin**.
 4. Saisissez le **CIDR source**. La valeur par défaut, `0.0.0.0/0`, autorise toute source.
 5. Cliquez sur **Ajouter la règle de pare-feu**.
@@ -95,5 +95,5 @@ Les règles de pare-feu, de redirection de ports et de répartition de charge so
 l'adresse. Les instances jointes par elle perdent cette adresse publique. Une IP publique par défaut
 ne peut pas être libérée. Elle disparaît avec le réseau lorsque vous le supprimez.
 
-Voir aussi : [Vue d'ensemble du réseau](/fr/public-cloud/networking/public-network/overview),
+Voir aussi : [Vue d'ensemble du réseau](/fr/public-cloud/networking/public-network/overview),
 [Équilibreur de charge](/fr/public-cloud/load-balancer)

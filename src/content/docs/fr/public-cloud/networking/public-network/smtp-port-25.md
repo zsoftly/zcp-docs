@@ -61,5 +61,5 @@ d'envoi. Pour le modifier par la suite, consultez la section
 
 :::
 
-Voir aussi : [IP publiques](/fr/public-cloud/networking/public-network/public-ips),
+Voir aussi : [IP publiques](/fr/public-cloud/networking/public-network/public-ips),
 [Règles de sortie](/fr/public-cloud/networking/public-network/egress-rules)

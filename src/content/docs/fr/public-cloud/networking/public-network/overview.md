@@ -8,12 +8,12 @@ l'ouvrir.
 
 ## Onglets du réseau
 
-- **Aperçu** : les renseignements du réseau, l'adressage et les actions **Gérer le réseau**.
-- **Instances** : les instances du réseau, avec leurs adresses IP privées et leurs noms internes.
-- **Règles de sortie** : les règles du trafic sortant. Voir
+- **Aperçu** : les renseignements du réseau, l'adressage et les actions **Gérer le réseau**.
+- **Instances** : les instances du réseau, avec leurs adresses IP privées et leurs noms internes.
+- **Règles de sortie** : les règles du trafic sortant. Voir
   [Règles de sortie](/fr/public-cloud/networking/public-network/egress-rules).
-- **Pare-feu IPv6** : pas encore offert.
-- **IP publiques** : les adresses publiques associées au réseau. Le réseau reçoit son IP publique
+- **Pare-feu IPv6** : pas encore offert.
+- **IP publiques** : les adresses publiques associées au réseau. Le réseau reçoit son IP publique
   par défaut au démarrage de sa première instance.
 
 ## Détails du réseau
@@ -27,13 +27,13 @@ internes et les renseignements IPv6.
 
 ## Gérer le réseau
 
-- **Renommer** : modifiez le nom et la description, puis cliquez sur **Enregistrer le nom**.
-- **Redémarrer le réseau** : applique de nouveau la configuration du réseau. Le trafic qui passe par
-  la passerelle peut s'arrêter brièvement. Cochez **Nettoyer : remplacer la passerelle réseau par
+- **Renommer** : modifiez le nom et la description, puis cliquez sur **Enregistrer le nom**.
+- **Redémarrer le réseau** : applique de nouveau la configuration du réseau. Le trafic qui passe par
+  la passerelle peut s'arrêter brièvement. Cochez **Nettoyer : remplacer la passerelle réseau par
   une nouvelle** seulement si la passerelle fonctionne mal. Cliquez sur **Redémarrer ce réseau**.
-- **Supprimer le réseau** : retirez d'abord toutes les instances du réseau. Cliquez sur **Supprimer
+- **Supprimer le réseau** : retirez d'abord toutes les instances du réseau. Cliquez sur **Supprimer
   le réseau**, puis sur **Confirmer la suppression du réseau**. Le réseau et ses règles sont
   supprimés.
 
-Voir aussi : [Créer un réseau isolé](/fr/public-cloud/networking/public-network/create),
+Voir aussi : [Créer un réseau isolé](/fr/public-cloud/networking/public-network/create),
 [IP publiques](/fr/public-cloud/networking/public-network/public-ips)

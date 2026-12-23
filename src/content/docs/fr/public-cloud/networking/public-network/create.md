@@ -7,7 +7,7 @@ Un réseau isolé est un sous-réseau privé derrière une passerelle réseau. I
 sortant, le DHCP, le DNS et un pare-feu. Ses instances peuvent avoir des adresses IP publiques.
 
 Dans la console, les réseaux isolés figurent dans l'onglet **Réseaux isolés**. Le formulaire de
-création appelle ce type **Réseau public**. L'onglet **Réseaux publics** est différent : il présente
+création appelle ce type **Réseau public**. L'onglet **Réseaux publics** est différent : il présente
 les réseaux partagés que ZSoftly Cloud fournit. Vous pouvez y déployer des instances, mais vous ne
 pouvez pas en créer ni en modifier.
 
@@ -39,6 +39,6 @@ Le formulaire en indique la raison. La région peut n'avoir aucun type de résea
 ou aucune région ne peut être sélectionnée. Communiquez avec le
 [soutien](/fr/troubleshooting#joindre-le-soutien) en précisant la région et le message affiché.
 
-Voir aussi : [Vue d'ensemble du réseau](/fr/public-cloud/networking/public-network/overview),
+Voir aussi : [Vue d'ensemble du réseau](/fr/public-cloud/networking/public-network/overview),
 [IP publiques](/fr/public-cloud/networking/public-network/public-ips),
 [Règles de sortie](/fr/public-cloud/networking/public-network/egress-rules)

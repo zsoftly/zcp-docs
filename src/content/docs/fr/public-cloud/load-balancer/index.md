@@ -25,8 +25,8 @@ internes ni la modification de l'algorithme d'un équilibreur existant.
 2. Sélectionnez l'onglet **Répartition de charge**. Une adresse avec la NAT statique ne peut pas
    recevoir de règles de répartition de charge.
 3. Sous **Ajouter une règle de répartition de charge**, saisissez un **Nom**.
-4. Choisissez l'**Algorithme** : **Tourniquet**, **Moins de connexions** ou **Adresse source**.
-5. Choisissez le **Protocole** : tcp ou udp. Les règles HTTPS/TLS ne sont pas encore offertes.
+4. Choisissez l'**Algorithme** : **Tourniquet**, **Moins de connexions** ou **Adresse source**.
+5. Choisissez le **Protocole** : tcp ou udp. Les règles HTTPS/TLS ne sont pas encore offertes.
 6. Saisissez le **Port public** et le **Port privé**.
 7. Sur un réseau isolé, laissez la case **Ouvrir aussi le pare-feu pour ce port** cochée pour
    autoriser le trafic d'Internet. Dans un VPC, c'est la liste ACL du niveau qui contrôle ce trafic.
@@ -48,8 +48,8 @@ L'instance elle-même n'est pas modifiée.
 Sous la liste des instances, choisissez une **Méthode** et un **Nom**, puis cliquez sur **Activer la
 persistance**.
 
-- **Par témoin (cookie)** : pour le trafic Web en HTTP.
-- **Par source (adresse IP du client)** : pour tout protocole.
+- **Par témoin (cookie)** : pour le trafic Web en HTTP.
+- **Par source (adresse IP du client)** : pour tout protocole.
 
 Pour la retirer, cliquez sur **Désactiver la persistance**, puis sur **Confirmer la désactivation**.
 Certains comptes n'offrent pas la persistance.
@@ -71,5 +71,5 @@ Ce guide ne couvre pas encore les équilibreurs de charge dans un VPC. Communiqu
 
 :::
 
-Voir aussi : [Créer un réseau isolé](/fr/public-cloud/networking/public-network/create),
+Voir aussi : [Créer un réseau isolé](/fr/public-cloud/networking/public-network/create),
 [IP publiques](/fr/public-cloud/networking/public-network/public-ips)

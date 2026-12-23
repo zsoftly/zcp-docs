@@ -11,9 +11,9 @@ Ouvrez le VPC et sélectionnez l'onglet **ACL réseau**. Vous pouvez aussi ouvri
 
 ## Listes de la plateforme
 
-- **Autoriser le trafic sortant** : autorise tout le trafic. Les instances peuvent joindre Internet,
+- **Autoriser le trafic sortant** : autorise tout le trafic. Les instances peuvent joindre Internet,
   et le trafic d'Internet atteint toute règle de NAT statique ou de redirection de ports.
-- **Restreindre le trafic sortant** : bloque le trafic entrant et sortant du niveau.
+- **Restreindre le trafic sortant** : bloque le trafic entrant et sortant du niveau.
 
 Vous ne pouvez ni modifier ni supprimer ces deux listes.
 
@@ -49,5 +49,5 @@ règle**.
 Vous ne pouvez pas supprimer une liste utilisée par un niveau ou une passerelle privée. Déplacez-les
 d'abord vers une autre liste, puis cliquez sur **Supprimer la liste**.
 
-Voir aussi : [Ajouter un niveau](/fr/public-cloud/networking/vpc/add-subnet),
+Voir aussi : [Ajouter un niveau](/fr/public-cloud/networking/vpc/add-subnet),
 [Créer un VPC](/fr/public-cloud/networking/vpc/create-vpc)

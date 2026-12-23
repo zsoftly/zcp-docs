@@ -24,10 +24,10 @@ Cliquez sur **Afficher la clé** pour la lire.
 
 ## Ajouter un utilisateur VPN
 
-1. Ouvrez **Réseau**, puis **RPV**, puis **Utilisateurs RPV**.
-2. Saisissez un **Nom d’utilisateur** : de 3 à 64 caractères, commençant par une lettre ou un
+1. Ouvrez **Réseau**, puis **VPN**, puis **Utilisateurs VPN**.
+2. Saisissez un **Nom d’utilisateur** : de 3 à 64 caractères, commençant par une lettre ou un
    chiffre. Les caractères `@ . _ -` sont aussi permis.
-3. Saisissez un **Mot de passe** : de 8 à 32 caractères, commençant par une lettre ou un chiffre.
+3. Saisissez un **Mot de passe** : de 8 à 32 caractères, commençant par une lettre ou un chiffre.
    Les caractères `@ + = . _ -` sont aussi permis.
 4. Cliquez sur **Ajouter l’utilisateur VPN**.
 
@@ -49,5 +49,5 @@ retrait**. Pour désactiver le VPN, ouvrez l'onglet **VPN** de l'IP publique par
 **Désactiver le VPN**, puis sur **Confirmer la désactivation**. Toutes les personnes connectées sont
 déconnectées.
 
-Voir aussi : [VPN de site à site](/fr/public-cloud/networking/vpc/site-vpn),
+Voir aussi : [VPN de site à site](/fr/public-cloud/networking/vpc/site-vpn),
 [Créer un VPC](/fr/public-cloud/networking/vpc/create-vpc)

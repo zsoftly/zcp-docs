@@ -10,9 +10,9 @@ plutôt les [ACL réseau](/fr/public-cloud/networking/vpc/network-acls).
 
 Ouvrez l'onglet **Aperçu** du réseau et consultez **Trafic sortant par défaut**.
 
-- **Bloqué tant qu’il n’y a pas de règle de sortie** : les instances joignent seulement les
+- **Bloqué tant qu’il n’y a pas de règle de sortie** : les instances joignent seulement les
   destinations que vos règles autorisent.
-- **Autorisé** : le trafic sortant est ouvert. La console ne propose pas d'ajouter de règles à ce
+- **Autorisé** : le trafic sortant est ouvert. La console ne propose pas d'ajouter de règles à ce
   réseau.
 
 ![L’onglet Règles de sortie d’un réseau où le trafic sortant est ouvert par défaut affiche une liste de règles vide.](../../../../../../assets/networking/new-console/fr/02-egress-rules.webp)
@@ -27,7 +27,7 @@ n'ajoutez pas de règles.
 1. Ouvrez **Réseau**, puis **Sécurité réseau**, puis **Règles de sortie**. Choisissez un **Réseau**.
    Vous pouvez aussi ouvrir le réseau et sélectionner son onglet **Règles de sortie**.
 2. Sous **Ajouter une règle de sortie**, cliquez sur un préréglage (**HTTPS (tcp 443)**, **HTTP
-   (tcp 80)** ou **DNS (udp 53)**), ou choisissez le **Protocole** : tcp, udp ou icmp.
+   (tcp 80)** ou **DNS (udp 53)**), ou choisissez le **Protocole** : tcp, udp ou icmp.
 3. Pour tcp ou udp, saisissez le **Port de début** et, pour une plage, le **Port de fin**.
 4. Saisissez le **CIDR de destination**. La valeur par défaut, `0.0.0.0/0`, désigne toute
    destination.

@@ -11,14 +11,14 @@ lorsqu'une charge de travail a besoin de plusieurs sous-réseaux, de listes d'ac
 site à site.
 
 Dans la console, ouvrez la section **Réseau** du menu. Elle contient **Réseaux**, **Accès public**,
-**Sécurité réseau**, **Équilibreurs de charge** et **RPV**. Le sélecteur de région de l'en-tête
+**Sécurité réseau**, **Équilibreurs de charge** et **VPN**. Le sélecteur de région de l'en-tête
 définit la région des nouveaux réseaux et VPC.
 
 ## Choisir un modèle réseau
 
-- **Réseau isolé** : un sous-réseau privé derrière une passerelle réseau, avec accès Internet
+- **Réseau isolé** : un sous-réseau privé derrière une passerelle réseau, avec accès Internet
   sortant, DHCP, DNS et pare-feu. Les instances peuvent avoir des adresses IP publiques.
-- **VPC** : plusieurs sous-réseaux (niveaux) derrière une passerelle, avec des ACL réseau, des
+- **VPC** : plusieurs sous-réseaux (niveaux) derrière une passerelle, avec des ACL réseau, des
   adresses IP publiques et un accès VPN.
 
 Commencez par [Créer un réseau isolé](/fr/public-cloud/networking/public-network/create) ou

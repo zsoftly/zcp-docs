@@ -7,14 +7,14 @@ Un VPN de site à site relie un VPC à un autre réseau, comme votre bureau, par
 chiffré. Vous ajoutez une passerelle client pour l'autre extrémité, créez une passerelle VPN pour le
 VPC, puis reliez les deux.
 
-Ouvrez **Réseau**, puis **RPV**. Les pages **RPV de site à site** et **Passerelles client**
-s'affichent lorsque votre rôle dans le compte le permet.
+Ouvrez **Réseau**, puis **VPN**. Les pages **VPN site à site** et **Passerelles client** s'affichent
+lorsque votre rôle dans le compte le permet.
 
 ## 1. Ajouter une passerelle client
 
 1. Ouvrez **Passerelles client** et cliquez sur **Ajouter une passerelle client**.
 2. Saisissez un **Nom** unique.
-3. Saisissez l'**Adresse de la passerelle** : l'adresse IPv4 publique ou le nom d'hôte de l'autre
+3. Saisissez l'**Adresse de la passerelle** : l'adresse IPv4 publique ou le nom d'hôte de l'autre
    extrémité.
 4. Saisissez les **Réseaux distants (CIDR)**, séparés par des virgules. Ils ne doivent pas
    chevaucher le VPC.
@@ -31,7 +31,7 @@ s'affichent lorsque votre rôle dans le compte le permet.
 
 ## 2. Créer la passerelle VPN
 
-Ouvrez **RPV de site à site**, ou l'onglet **VPN site à site** de votre VPC. Dans le tableau des
+Ouvrez **VPN site à site**, ou l'onglet **VPN site à site** de votre VPC. Dans le tableau des
 passerelles VPN, cliquez sur **Créer une passerelle VPN** pour le VPC. Communiquez l'**IP publique**
 de la passerelle à l'autre extrémité.
 
@@ -42,7 +42,7 @@ de la passerelle à l'autre extrémité.
    extrémité ouvre la connexion.
 3. Cliquez sur **Créer la connexion**.
 
-![L’onglet RPV de site à site affiche le tableau Passerelles VPN, le tableau Connexions VPN et le formulaire Ajouter une connexion VPN.](../../../../../../assets/networking/new-console/fr/11-site-to-site-vpn.webp)
+![L’onglet VPN site à site affiche le tableau Passerelles VPN, le tableau Connexions VPN et le formulaire Ajouter une connexion VPN.](../../../../../../assets/networking/new-console/fr/11-site-to-site-vpn.webp)
 
 Configurez l'autre extrémité avec les mêmes paramètres. Le tableau des connexions affiche
 l'**État**.
@@ -54,5 +54,5 @@ l'**État**.
 - Cliquez sur **Supprimer** et confirmez pour retirer une connexion.
 - Supprimez les connexions avant de supprimer la passerelle VPN ou la passerelle client.
 
-Voir aussi : [Créer un VPC](/fr/public-cloud/networking/vpc/create-vpc),
+Voir aussi : [Créer un VPC](/fr/public-cloud/networking/vpc/create-vpc),
 [Utilisateurs VPN](/fr/public-cloud/networking/vpc/vpn-users)

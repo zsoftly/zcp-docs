@@ -31,5 +31,5 @@ de sous-réseau.
 Retirez d'abord ses instances. Dans le tableau des niveaux, cliquez sur **Supprimer**, puis
 confirmez.
 
-Voir aussi : [ACL réseau](/fr/public-cloud/networking/vpc/network-acls),
+Voir aussi : [ACL réseau](/fr/public-cloud/networking/vpc/network-acls),
 [Créer un VPC](/fr/public-cloud/networking/vpc/create-vpc)
