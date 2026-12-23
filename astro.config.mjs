@@ -83,6 +83,7 @@ const frSidebarLabels = {
   Kubernetes: 'Kubernetes',
   'Create Cluster': 'Créer un cluster',
   'Cluster Overview': "Vue d'ensemble du cluster",
+  'Load Balancers and Volumes': 'Équilibreurs de charge et volumes',
   'kubectl Access': 'Accès kubectl',
   'Dashboard Access': 'Accès au tableau de bord',
   DNS: 'DNS',
@@ -494,6 +495,10 @@ export default defineConfig({
                 { label: 'Cluster Overview', slug: 'public-cloud/kubernetes/cluster-overview' },
                 { label: 'kubectl Access', slug: 'public-cloud/kubernetes/kubectl-access' },
                 { label: 'Dashboard Access', slug: 'public-cloud/kubernetes/dashboard-access' },
+                {
+                  label: 'Load Balancers and Volumes',
+                  slug: 'public-cloud/kubernetes/load-balancers-volumes',
+                },
               ],
             },
             {
