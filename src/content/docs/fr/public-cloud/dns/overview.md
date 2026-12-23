@@ -182,7 +182,7 @@ Le DNS inverse donne un nom à une adresse IPv4 publique de votre compte, comme 
    rétablissement**.
 
 Le nom doit déjà pointer vers l’adresse : ajoutez d’abord un enregistrement `A` pour ce nom. Le DNS
-inverse n’est pas encore offert pour les adresses IPv6, ni pour certaines plages d’adresses. Pour
+inverse n’est pas offert pour les adresses IPv6, ni pour certaines plages d’adresses. Pour
 celles-ci, ouvrez un billet de soutien.
 
 ## Limites
@@ -202,7 +202,7 @@ un achat distinct. Voyez [Domaines](/fr/public-cloud/dns/domains#tarifs).
 - **Console** : toutes les étapes décrites sur ces pages.
 - **API** : un jeton d’API personnel peut lire les zones, les jeux d’enregistrements, DNSSEC et le
   DNS inverse. Pour faire une modification, une personne doit être connectée à la console. Voyez
-  [Gérer le DNS avec l’API](/fr/public-cloud/dns/api/).
+  [Lire le DNS avec l’API](/fr/public-cloud/dns/api/).
 
 ## Prochaines étapes
 

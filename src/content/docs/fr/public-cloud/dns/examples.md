@@ -92,16 +92,18 @@ dig +short NS dev.example.ca
 
 ## Déplacer un site Web vers une nouvelle adresse
 
-Déplacez `www.example.ca` de `203.0.113.10` à `203.0.113.20` en réduisant l’attente auprès des
-résolveurs.
+Déplacez le site Web configuré dans [Héberger un site Web](#héberger-un-site-web) de `203.0.113.10`
+à `203.0.113.20`. Réduisez l’attente auprès des résolveurs. `www` est un alias du nom de la zone :
+vous modifiez seulement le jeu `A` de `@`.
 
-1. La veille du déplacement, sélectionnez **Modifier** sur le jeu `A` de `www`. Réglez le **TTL
+1. La veille du déplacement, sélectionnez **Modifier** sur le jeu `A` de `@`. Réglez le **TTL
    (secondes)** à `300` et sélectionnez **Enregistrer le jeu d’enregistrements**.
 2. Le jour du déplacement, sélectionnez de nouveau **Modifier** sur le jeu. Remplacez la valeur par
    `203.0.113.20` et sélectionnez **Enregistrer le jeu d’enregistrements**.
 3. Une fois la nouvelle adresse fonctionnelle, remettez le TTL à `3600`.
 
 ```bash
+dig +short example.ca
 dig +short www.example.ca
 ```
 

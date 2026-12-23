@@ -89,15 +89,18 @@ dig +short NS dev.example.ca
 
 ## Move a Website to a New Address
 
-Move `www.example.ca` from `203.0.113.10` to `203.0.113.20` with a short wait for resolvers.
+Move the website you set up in [Host a Website](#host-a-website) from `203.0.113.10` to
+`203.0.113.20`. Keep the wait for resolvers short. `www` is an alias of the zone name, so you change
+only the `A` set at `@`.
 
-1. A day before the move, select **Edit** on the `A` set of `www`. Set the **TTL (seconds)** to
-   `300`, and select **Save record set**.
+1. A day before the move, select **Edit** on the `A` set at `@`. Set the **TTL (seconds)** to `300`,
+   and select **Save record set**.
 2. On the day of the move, select **Edit** on the set again. Replace the value with `203.0.113.20`,
    and select **Save record set**.
 3. Once the new address works, set the TTL back to `3600`.
 
 ```bash
+dig +short example.ca
 dig +short www.example.ca
 ```
 

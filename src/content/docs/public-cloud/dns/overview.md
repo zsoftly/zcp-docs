@@ -167,7 +167,7 @@ Reverse DNS gives a public IPv4 address of your account a name, such as `mail.ex
 3. To go back to the generic name, select **Reset to generic**, then **Confirm reset**.
 
 The name must already point at the address: add an `A` record for it first. You cannot set reverse
-DNS for IPv6 addresses yet, nor for some address ranges. For those, open a support ticket.
+DNS for IPv6 addresses or for some address ranges. For those, open a support ticket.
 
 ## Limits
 
@@ -185,7 +185,7 @@ DNS hosting is free. A domain registration, transfer or renewal is a separate pu
 
 - **Console**: use it for every step on these pages.
 - **API**: a personal API token can read zones, record sets, DNSSEC and reverse DNS. Changes need a
-  person signed in to the console. See [Manage DNS with the API](/public-cloud/dns/api/).
+  person signed in to the console. See [Read DNS with the API](/public-cloud/dns/api/).
 
 ## Next Steps
 
