@@ -17,7 +17,7 @@ toutes les valeurs `TXT` de `_dmarc.example.ca`. Vous ajoutez et modifiez des je
 console. Un jeton d’API personnel peut lire les zones et les jeux d’enregistrements, mais ne peut
 pas les modifier.
 
-À la fin, vous aurez :
+À la fin, vous aurez :
 
 - un inventaire de la zone DNS et des systèmes autorisés à envoyer des courriels;
 - un jeu d’enregistrements DKIM ou un CNAME publié au sélecteur fourni par le prestataire;
@@ -38,7 +38,7 @@ pas que chaque expéditeur le réussit. Testez les courriels reçus après chaqu
 
 ## Avant de commencer
 
-Il vous faut :
+Il vous faut :
 
 - une zone DNS ZCP active pour un domaine que vous contrôlez;
 - le rôle de propriétaire ou de membre du compte. Un administrateur de la facturation ne peut pas
@@ -54,7 +54,7 @@ ou une cible CNAME fournie par le prestataire.
 
 ## Inventorier la zone et les expéditeurs
 
-Commencez par noter l’état actuel :
+Commencez par noter l’état actuel :
 
 1. Dans le menu de la console, ouvrez **DNS et DNSSEC**, puis ouvrez la zone.
 2. Sous **Fichier de zone**, sélectionnez **Télécharger le fichier de zone**. Conservez le fichier
@@ -121,7 +121,7 @@ liste **Jeux d’enregistrements** de la zone et les réponses `dig` des deux se
 délai d’attente dépassé, un `SERVFAIL` ou un `REFUSED` ne vous autorise pas à créer un
 enregistrement. Si un jeu existe déjà, arrêtez-vous et trouvez son responsable.
 
-Ajoutez le jeu DKIM. Utilisez `TXT` seulement si l’expéditeur a fourni une valeur TXT :
+Ajoutez le jeu DKIM. Utilisez `TXT` seulement si l’expéditeur a fourni une valeur TXT :
 
 1. Ouvrez la zone. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu
    d’enregistrements**.
@@ -212,7 +212,7 @@ preuves de test. Faites examiner chaque nouveau système avant qu’il utilise v
 de SPF les expéditeurs mis hors service. Une fois les files de courriel vidées et les vérifications
 terminées, supprimez aussi les sélecteurs DKIM et la configuration de signature inutilisés.
 
-Le DNS ne remplace pas les autres contrôles de sécurité :
+Le DNS ne remplace pas les autres contrôles de sécurité :
 
 - Exigez l’authentification multifacteur pour l’accès administrateur et DNS.
 - Appliquez le moindre privilège et examinez les accès de récupération, le transfert, la délégation

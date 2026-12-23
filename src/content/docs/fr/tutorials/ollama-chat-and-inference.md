@@ -7,7 +7,7 @@ sidebar:
   label: 'Ollama : chat et inférence'
 ---
 
-Ce tutoriel déploie Ollama sur une instance ZCP et présente deux usages directs :
+Ce tutoriel déploie Ollama sur une instance ZCP et présente deux usages directs :
 
 - dialoguer avec un modèle depuis la CLI Ollama et le point de terminaison `/api/chat`;
 - exécuter une inférence ponctuelle avec `/api/generate`.
@@ -18,7 +18,7 @@ console, les règles réseau, les mesures et le nettoyage nécessaires pour repr
 La validation de référence a utilisé une instance Intel de 16 vCPU et 64 Gio de mémoire dans la
 région de Montréal. Il s’agissait d’un test limité. Nous avons supprimé l’instance après le test.
 
-Version anglaise : [Run Ollama Chat and Inference on ZCP](/tutorials/ollama-chat-and-inference).
+Version anglaise : [Run Ollama Chat and Inference on ZCP](/tutorials/ollama-chat-and-inference).
 
 :::caution
 
@@ -29,7 +29,7 @@ possible. Utilisez un tunnel SSH pour accéder à l’API depuis votre poste pen
 
 ## Avant de commencer
 
-Il vous faut :
+Il vous faut :
 
 - un accès à la console ZCP à `https://cloud.zsoftly.ca`, avec la permission de créer des instances;
 - une paire de clés SSH Ed25519 sur votre poste;
@@ -85,7 +85,7 @@ défaut du réseau, avec une règle de pare-feu et une redirection de ports.
 Si une autre instance du même réseau utilise déjà le port public 22, choisissez un autre port
 public, comme `2222`, et ajoutez `-p 2222` aux commandes `ssh` ci-dessous.
 
-Connectez-vous et vérifiez le service. Remplacez `<public-ip>` par l’IP publique par défaut :
+Connectez-vous et vérifiez le service. Remplacez `<public-ip>` par l’IP publique par défaut :
 
 ```bash
 ssh -i ~/.ssh/id_ed25519 ubuntu@<public-ip>
@@ -111,7 +111,7 @@ sudo ss -ltnp | grep 11434
 
 ## 3. Télécharger un modèle
 
-Commencez par le modèle 8B pour un test interactif sur CPU :
+Commencez par le modèle 8B pour un test interactif sur CPU :
 
 ```bash
 pull_start=$(date +%s)
@@ -129,7 +129,7 @@ au test si le disque ou le temps de téléchargement est limité.
 
 ## 4. Dialoguer avec Ollama
 
-Pour un court dialogue interactif :
+Pour un court dialogue interactif :
 
 ```bash
 ollama run llama3.1:8b
@@ -137,7 +137,7 @@ ollama run llama3.1:8b
 
 Saisissez une question puis appuyez sur Ctrl-D pour quitter.
 
-Pour une application, utilisez l’API de chat :
+Pour une application, utilisez l’API de chat :
 
 ```bash
 curl -sS http://127.0.0.1:11434/api/chat \
@@ -157,7 +157,7 @@ curl -sS http://127.0.0.1:11434/api/chat \
 ```
 
 Gardez l’API sur 127.0.0.1 pendant le test. Un tunnel SSH permet à votre poste d’utiliser l’API sans
-règle entrante pour Ollama :
+règle entrante pour Ollama :
 
 ```bash
 ssh -i ~/.ssh/id_ed25519 \
@@ -169,7 +169,7 @@ Dans un second terminal de votre poste, envoyez les requêtes vers `http://127.0
 
 ## 5. Exécuter une inférence
 
-Le point de terminaison `/api/generate` convient à une question et une réponse :
+Le point de terminaison `/api/generate` convient à une question et une réponse :
 
 ```bash
 request_start=$(date +%s)
@@ -190,7 +190,7 @@ request_end=$(date +%s)
 printf 'request_elapsed_seconds=%s\n' "$((request_end - request_start))"
 ```
 
-Vérifiez ensuite le modèle chargé :
+Vérifiez ensuite le modèle chargé :
 
 ```bash
 ollama ps
@@ -214,7 +214,7 @@ qualité lorsque le temps de réponse long est accepté.
 
 ## 7. Exécuter des tests limités
 
-Installez les outils uniquement pendant la fenêtre de test :
+Installez les outils uniquement pendant la fenêtre de test :
 
 ```bash
 sudo apt-get update
@@ -222,7 +222,7 @@ sudo apt-get install -y stress-ng fio
 ```
 
 Exécutez un test CPU fixe de 120 secondes. Le journal utilise un chemin généré sous `/tmp`, et la
-commande échoue si `stress-ng` retourne un statut différent de zéro :
+commande échoue si `stress-ng` retourne un statut différent de zéro :
 
 ```bash
 stress_log=$(mktemp /tmp/zcp-stress-ng.XXXXXX)
@@ -239,7 +239,7 @@ rm -f "$stress_log"
 
 Exécutez un test du système de fichiers fixe de 120 secondes avec un fichier de 1 Gio nouvellement
 créé sous `/tmp`. La vérification CRC et le contrôle du statut de sortie rendent les erreurs d’I/O
-visibles. Les commandes suppriment le répertoire temporaire après le test :
+visibles. Les commandes suppriment le répertoire temporaire après le test :
 
 ```bash
 fio_dir=$(mktemp -d /tmp/zcp-fio.XXXXXX)
@@ -271,7 +271,7 @@ rm -rf "$fio_dir"
 
 ## Nettoyage
 
-Supprimez les règles, puis détruisez l’instance :
+Supprimez les règles, puis détruisez l’instance :
 
 1. Ouvrez **Accès public**. Sur l’IP publique par défaut, sélectionnez **Gérer les règles**.
 2. Sélectionnez **Supprimer la règle** pour la redirection de ports SSH et pour sa règle de

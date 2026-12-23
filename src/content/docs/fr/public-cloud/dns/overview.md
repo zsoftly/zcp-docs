@@ -17,7 +17,7 @@ vous ajoutez un domaine, ZCP crée la zone et ses enregistrements `SOA` et `NS`.
 ensuite le domaine à ZSoftly chez votre registraire. ZCP répond alors aux requêtes DNS pour ce
 domaine.
 
-Suivez ce flux de travail :
+Suivez ce flux de travail :
 
 1. **Ajoutez votre domaine** à ZCP. Voir [Domaines](/fr/public-cloud/dns/domains).
 2. **Ajoutez vos enregistrements** pendant que le domaine passe encore par son fournisseur actuel.
@@ -29,7 +29,7 @@ Cet ordre évite une période avec une zone vide pendant la transition.
 
 ## Serveurs de noms
 
-ZCP sert chaque zone depuis deux serveurs de noms faisant autorité :
+ZCP sert chaque zone depuis deux serveurs de noms faisant autorité :
 
 | Serveur de noms | Valeur           |
 | --------------- | ---------------- |
@@ -59,11 +59,11 @@ les crée pas encore.
 
 ## Méthodes de gestion du DNS
 
-- **Console** : la section DNS du portail. Consultez [Enregistrements](/fr/public-cloud/dns/records)
+- **Console** : la section DNS du portail. Consultez [Enregistrements](/fr/public-cloud/dns/records)
   pour la référence de chaque type.
-- **CLI** : [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
-- **API** : [Gérer le DNS avec l'API](/fr/public-cloud/dns/api/).
-- **Infrastructure en tant que code** : la ressource `zcp_dns_record` du
+- **CLI** : [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
+- **API** : [Gérer le DNS avec l'API](/fr/public-cloud/dns/api/).
+- **Infrastructure en tant que code** : la ressource `zcp_dns_record` du
   [fournisseur Terraform / OpenTofu](/public-cloud/api/terraform-opentofu/) (en anglais).
 
 Les commandes DNS s'exécutent au niveau du compte. Contrairement à la plupart des autres ressources,
@@ -73,10 +73,10 @@ elles n'exigent ni région ni projet. Seule la création d'un domaine exige un p
 
 - [Ajouter et déléguer un domaine](/fr/public-cloud/dns/domains)
 - [Référence des types d'enregistrements](/fr/public-cloud/dns/records)
-- [Exemples pratiques](/fr/public-cloud/dns/examples) : hébergez un site Web, acheminez les
+- [Exemples pratiques](/fr/public-cloud/dns/examples) : hébergez un site Web, acheminez les
   courriels, vérifiez la propriété d'un domaine, limitez l'émission de certificats et déléguez un
   sous-domaine.
 
-Voir aussi : [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli),
+Voir aussi : [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli),
 [Gérer le DNS avec l'API](/fr/public-cloud/dns/api/),
 [Dépannage](/fr/public-cloud/dns/troubleshooting)

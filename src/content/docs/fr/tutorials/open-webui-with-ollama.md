@@ -25,7 +25,7 @@ flowchart LR
 Commencez par
 [Exécuter Ollama pour le chat et l’inférence sur ZCP](/fr/tutorials/ollama-chat-and-inference).
 
-Version anglaise : [Run Open WebUI With Ollama on ZCP](/tutorials/open-webui-with-ollama).
+Version anglaise : [Run Open WebUI With Ollama on ZCP](/tutorials/open-webui-with-ollama).
 
 :::caution
 
@@ -36,7 +36,7 @@ le port 11434 à Internet. Exposez uniquement le port Open WebUI et limitez son 
 
 ## 1. Installer Docker
 
-Exécutez ces commandes sur l’instance Ollama :
+Exécutez ces commandes sur l’instance Ollama :
 
 ```bash
 sudo apt-get update
@@ -71,7 +71,7 @@ sudo docker run -d \
   ghcr.io/open-webui/open-webui:v0.11.0
 ```
 
-Vérifiez le conteneur et l’interface locale :
+Vérifiez le conteneur et l’interface locale :
 
 ```bash
 sudo docker ps --filter name=open-webui
@@ -98,7 +98,7 @@ vers `127.0.0.1:8080`. Publiez uniquement la règle et la redirection HTTPS. Ne 
 ## 4. Ouvrir Open WebUI avec un tunnel SSH chiffré
 
 Exécutez cette commande sur votre poste. Remplacez `<public-ip>` par l’IP publique par défaut du
-réseau de l’instance :
+réseau de l’instance :
 
 ```bash
 ssh -i ~/.ssh/id_ed25519 \
@@ -107,7 +107,7 @@ ssh -i ~/.ssh/id_ed25519 \
   ubuntu@<public-ip>
 ```
 
-Laissez la session SSH active et ouvrez cette adresse locale dans le navigateur :
+Laissez la session SSH active et ouvrez cette adresse locale dans le navigateur :
 
 ```text
 http://127.0.0.1:3000/
@@ -129,21 +129,21 @@ de redirection publique non authentifiée.
 
 ## 6. Nettoyer le déploiement
 
-Supprimez Open WebUI avant de détruire l’instance :
+Supprimez Open WebUI avant de détruire l’instance :
 
 ```bash
 sudo docker rm -f open-webui
 sudo docker volume rm open-webui
 ```
 
-Supprimez chaque règle que ce test a ajoutée sur l’IP publique par défaut :
+Supprimez chaque règle que ce test a ajoutée sur l’IP publique par défaut :
 
 1. Ouvrez **Accès public**. Sur l’IP publique par défaut, sélectionnez **Gérer les règles**.
 2. Sous **Règles de pare-feu** et **Redirections de ports**, sélectionnez **Supprimer la règle** sur
    chaque règle ajoutée, puis confirmez. Cela comprend les règles SSH du tutoriel Ollama et, si vous
    avez installé un reverse proxy TLS, les règles HTTPS.
 
-Détruisez l’instance :
+Détruisez l’instance :
 
 1. Ouvrez l’instance depuis **Calcul** et sélectionnez **Détruire l’instance**.
 2. Sélectionnez une raison et **Immédiatement**, puis saisissez le nom de l’instance pour confirmer.
