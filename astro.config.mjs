@@ -77,7 +77,6 @@ const frSidebarLabels = {
   'Create Bucket': 'Créer un compartiment',
   'Access Keys': "Clés d'accès",
   'S3 API Usage': "Utilisation de l'API S3",
-  'CLI & Advanced Features': 'CLI et fonctionnalités avancées',
   Kubernetes: 'Kubernetes',
   'Create Cluster': 'Créer un cluster',
   'Cluster Overview': "Vue d'ensemble du cluster",
@@ -181,6 +180,9 @@ export default defineConfig({
     '/fr/public-cloud/dns/cli': '/fr/v1/public-cloud/dns/cli/',
     '/public-cloud/api/terraform-opentofu': '/v1/public-cloud/api/terraform-opentofu/',
     '/fr/public-cloud/api/terraform-opentofu': '/fr/v1/public-cloud/api/terraform-opentofu/',
+    '/public-cloud/storage/object-storage/cli': '/v1/public-cloud/storage/object-storage/cli/',
+    '/fr/public-cloud/storage/object-storage/cli':
+      '/fr/v1/public-cloud/storage/object-storage/cli/',
   },
   // Screenshots in src/assets are already optimized .webp exported at display
   // size, so skip Sharp's build-time re-encoding — it produced near-identical
@@ -476,10 +478,6 @@ export default defineConfig({
                       slug: 'public-cloud/storage/object-storage/access-keys',
                     },
                     { label: 'S3 API Usage', slug: 'public-cloud/storage/object-storage/s3-usage' },
-                    {
-                      label: 'CLI & Advanced Features',
-                      slug: 'public-cloud/storage/object-storage/cli',
-                    },
                   ],
                 },
               ],
