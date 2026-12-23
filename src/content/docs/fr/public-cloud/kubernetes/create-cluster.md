@@ -11,10 +11,9 @@ partout.
 
 ## Versions prises en charge
 
-ZCP prend en charge Kubernetes **1.34**, **1.35**, **1.36** et **1.37**. Les nouveaux clusters
-peuvent choisir **1.37.0**, **1.36.4** (la version par défaut), **1.35.8** ou **1.34.11**. Un
-cluster créé avec une version corrective plus ancienne, comme 1.36.1, 1.35.1 ou 1.34.3, conserve
-cette version jusqu'à ce que vous le mettiez à niveau.
+La console affiche les versions de Kubernetes offertes lorsque vous créez un cluster. Un cluster en
+cours d'exécution conserve sa version jusqu'à ce que vous le mettiez à niveau. ZCP annonce toute
+mise à niveau obligatoire dans un avis de cycle de vie.
 
 Mettez à niveau un cluster en cours d'exécution une version mineure à la fois, ou appliquez un
 correctif au sein de la même version mineure. Faites-le en place depuis la
@@ -24,7 +23,7 @@ client `kubectl` à la version mineure du cluster. Voir
 
 | Élément        | Prise en charge                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------- |
-| Kubernetes     | 1.34, 1.35, 1.36, 1.37 (version par défaut pour les nouveaux clusters : 1.36.4)             |
+| Kubernetes     | Versions affichées dans la console lorsque vous créez un cluster                            |
 | Distribution   | Kubernetes standard en amont, sans fork                                                     |
 | Mises à niveau | En place, une version mineure à la fois, ou un correctif au sein de la même version mineure |
 

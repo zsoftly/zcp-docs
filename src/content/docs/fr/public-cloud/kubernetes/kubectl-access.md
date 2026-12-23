@@ -13,8 +13,8 @@ dépanner les ressources de votre cluster.
 
 ### Télécharger kubectl
 
-ZSoftly Cloud Platform prend en charge Kubernetes **1.34**, **1.35**, **1.36** et **1.37**. Les
-nouveaux clusters utilisent par défaut la version **1.36.4**.
+La console affiche les versions de Kubernetes offertes lorsque vous créez un cluster. La version de
+votre cluster figure dans le panneau **Cluster Information** de la page **Cluster Overview**.
 
 Installez la dernière version stable de `kubectl` et gardez le client à moins d'une version mineure
 de votre cluster. Consultez la
