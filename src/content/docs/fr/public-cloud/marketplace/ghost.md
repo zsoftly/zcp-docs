@@ -35,13 +35,14 @@ virtuelle.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez `GHOST_DB_PASSWORD` vide pour générer automatiquement une valeur
-aléatoire sécurisée.
+définir cette valeur.
 
-| Variable            | Description                                                  |
-| ------------------- | ------------------------------------------------------------ |
-| `GHOST_URL`         | URL complète du site, par exemple `https://blog.example.com` |
-| `GHOST_DB_PASSWORD` | Mot de passe de l'utilisateur MySQL `ghost`                  |
+| Variable    | Description                                                  |
+| ----------- | ------------------------------------------------------------ |
+| `GHOST_URL` | URL complète du site, par exemple `https://blog.example.com` |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe de la
+base de données au premier démarrage. Lisez-le avec `sudo cat /etc/ghost/credentials.txt`.
 
 Si `GHOST_URL` n'est pas définie, la machine virtuelle sert une page temporaire et laisse Ghost non
 configuré jusqu'à ce que vous fournissiez un domaine.

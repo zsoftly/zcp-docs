@@ -31,15 +31,17 @@ standard depuis Windows, macOS ou Linux. L'accès SSH est également disponible.
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, entrez-y ces
-valeurs. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
-démarrage (facultatif)**. Ce script doit écrire les valeurs dans `/etc/zmi/deploy.env`. Vous pouvez
-aussi les configurer après le premier démarrage. Les deux variables sont facultatives.
+Si le parcours de création affiche une section **Configuration de l’application**, entrez-y cette
+valeur. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
+démarrage (facultatif)**. Ce script doit écrire la valeur dans `/etc/zmi/deploy.env`. Vous pouvez
+aussi la configurer après le premier démarrage. Cette valeur est facultative.
 
 | Variable                      | Description                                       |
 | ----------------------------- | ------------------------------------------------- |
 | `AGENT_ORCHESTRATOR_USERNAME` | Nom d'utilisateur du bureau. Par défaut `ubuntu`. |
-| `AGENT_ORCHESTRATOR_PASSWORD` | Mot de passe du bureau. Généré si vide.           |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe du
+bureau au premier démarrage. Lisez-le avec `sudo cat /etc/agent-orchestrator/credentials.env`.
 
 La connexion à GitHub, Claude Code et Codex est une étape manuelle que vous effectuez dans la
 session de bureau; rien n'est préauthentifié ni intégré dans cette image. Chaque outil conserve son
@@ -83,7 +85,7 @@ Ouvrez votre client RDP et connectez-vous à:
 <your-vm-ip>:3389
 ```
 
-Utilisez le nom d'utilisateur et le mot de passe du bureau configurés.
+Utilisez le nom d'utilisateur configuré et le mot de passe généré du bureau.
 
 ### 5. Ouvrir Agent Orchestrator
 

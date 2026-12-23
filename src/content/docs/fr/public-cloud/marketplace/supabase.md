@@ -31,14 +31,15 @@ postgres-meta, le tout sur PostgreSQL 17.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ de mot de passe vide pour générer automatiquement une valeur
-aléatoire sécurisée.
+définir cette valeur.
 
-| Variable             | Description                                                      |
-| -------------------- | ---------------------------------------------------------------- |
-| `SITE_URL`           | URL publique de l'instance Supabase et du tableau de bord Studio |
-| `POSTGRES_PASSWORD`  | Mot de passe de la base PostgreSQL                               |
-| `DASHBOARD_PASSWORD` | Mot de passe de connexion au tableau de bord Studio              |
+| Variable   | Description                                                      |
+| ---------- | ---------------------------------------------------------------- |
+| `SITE_URL` | URL publique de l'instance Supabase et du tableau de bord Studio |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère les mots de passe de
+la base de données et de Studio au premier démarrage. Lisez les identifiants de Studio avec
+`sudo cat /root/.credentials/supabase.txt`.
 
 Ce sont les seules variables à définir au déploiement. `SUPABASE_PUBLIC_URL` et `API_EXTERNAL_URL`,
 mentionnées dans [Sécurité](#sécurité), se modifient dans `/data/supabase/.env` sur la VM en marche.

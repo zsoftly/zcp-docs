@@ -15,13 +15,10 @@ l'analyse de données en temps réel.
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable           | Description                              |
-| ------------------ | ---------------------------------------- |
-| `ELASTIC_PASSWORD` | Mot de passe du superutilisateur elastic |
+L'image génère le mot de passe du superutilisateur `elastic` au premier démarrage. Lisez-le avec
+`sudo cat /etc/elasticsearch/elastic-password.txt`.
 
 ## Bien démarrer
 

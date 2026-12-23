@@ -36,20 +36,20 @@ configuration, and collaboration state can grow over time.
 
 If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
 **Advanced details** and add a script to **First-boot user data (optional)**. The script must write
-`/etc/zmi/deploy.env`. You can also configure the values after first boot. Leave password fields
-blank to have secure random values generated where supported.
+`/etc/zmi/deploy.env`. You can also configure the values after first boot.
 
 | Variable                       | Description                                                     |
 | ------------------------------ | --------------------------------------------------------------- |
 | `ICEWARP_PUBLIC_HOSTNAME`      | Public hostname for WebClient/Admin, such as `mail.example.com` |
 | `ICEWARP_DOMAIN`               | Primary mail domain, such as `example.com`                      |
 | `ICEWARP_ADMIN_USER`           | Initial IceWarp admin username. Defaults to `admin`             |
-| `ICEWARP_ADMIN_PASS`           | Initial IceWarp admin password                                  |
-| `ICEWARP_ADMIN_PASSWORD`       | Compatibility alias for `ICEWARP_ADMIN_PASS`                    |
 | `ICEWARP_LICENSE`              | IceWarp license key, or blank if using the trial flow           |
 | `ICEWARP_GENERATE_LETSENCRYPT` | `0` or `1`; enable only after DNS points to the VM              |
 | `ICEWARP_USE_HTTPS`            | `0` or `1`; enables HTTPS after DNS and TLS are configured      |
-| `MARIADB_ROOT_PASSWORD`        | Internal MariaDB root password                                  |
+
+Do not put passwords in deploy-time values. The image generates the administrator and internal
+MariaDB passwords on first boot. Read the administrator credentials with
+`sudo cat /etc/icewarp/credentials.txt`.
 
 ## Getting started
 

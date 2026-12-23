@@ -19,14 +19,16 @@ ou 18 au moment du déploiement.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir ces valeurs.
 
-| Variable            | Description                                         |
-| ------------------- | --------------------------------------------------- |
-| `POSTGRES_PASSWORD` | Mot de passe du superutilisateur `postgres`         |
-| `POSTGRES_DB`       | Nom de la base de données applicative à créer       |
-| `POSTGRES_USER`     | Nom d'utilisateur de la base de données applicative |
+| Variable        | Description                                         |
+| --------------- | --------------------------------------------------- |
+| `POSTGRES_DB`   | Nom de la base de données applicative à créer       |
+| `POSTGRES_USER` | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe du
+superutilisateur `postgres` au premier démarrage. Lisez-le avec
+`sudo cat /etc/postgresql/postgres-password.txt`.
 
 ## Bien démarrer
 

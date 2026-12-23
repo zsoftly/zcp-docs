@@ -30,14 +30,15 @@ you create the instance. You pay for it per GB, separate from the plan.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave a
-password field blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable                  | Description                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------ |
-| `KEYCLOAK_ADMIN`          | Username for the initial admin account. Defaults to `admin`                    |
-| `KEYCLOAK_ADMIN_PASSWORD` | Password for the initial admin account                                         |
-| `KC_HOSTNAME`             | Public hostname or IP Keycloak is served from. Defaults to the VM's private IP |
+| Variable         | Description                                                                    |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `KEYCLOAK_ADMIN` | Username for the initial admin account. Defaults to `admin`                    |
+| `KC_HOSTNAME`    | Public hostname or IP Keycloak is served from. Defaults to the VM's private IP |
+
+Do not put passwords in deploy-time values. The image generates the admin password on first boot.
+Read it with `sudo cat /etc/keycloak/credentials.txt`.
 
 ## Getting started
 

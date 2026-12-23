@@ -17,13 +17,14 @@ HTTP pour surveiller les files d'attente, les échanges et les connexions.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Si vous laissez `RABBITMQ_ADMIN_USER` vide, sa valeur par défaut est `admin`.
-Laissez `RABBITMQ_ADMIN_PASSWORD` vide pour générer un mot de passe sécurisé.
+définir cette valeur. Si vous laissez `RABBITMQ_ADMIN_USER` vide, sa valeur par défaut est `admin`.
 
-| Variable                  | Description                                                                                                                                                                                                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RABBITMQ_ADMIN_USER`     | Nom d'utilisateur administrateur. La valeur par défaut est `admin` lorsqu'il est omis. Ne peut pas être `guest` ; au premier démarrage, l'image supprime l'utilisateur `guest` par défaut et crée cet administrateur afin qu'un administrateur configuré et utilisable reste disponible |
-| `RABBITMQ_ADMIN_PASSWORD` | Mot de passe de l'administrateur RabbitMQ. Généré de manière sécurisée lorsqu'il est omis                                                                                                                                                                                               |
+| Variable              | Description                                                                                                                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RABBITMQ_ADMIN_USER` | Nom d'utilisateur administrateur. La valeur par défaut est `admin` lorsqu'il est omis. Ne peut pas être `guest` ; au premier démarrage, l'image supprime l'utilisateur `guest` par défaut et crée cet administrateur afin qu'un administrateur configuré et utilisable reste disponible |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/rabbitmq/credentials.txt`.
 
 ## Démarrage
 
@@ -60,11 +61,11 @@ l'utilisateur racine :
 sudo cat /etc/rabbitmq/credentials.txt
 ```
 
-| Champ             | Valeur                                                                                  |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| Nom d'utilisateur | Valeur de `RABBITMQ_ADMIN_USER`, ou `admin` lorsqu'il est omis                          |
-| Mot de passe      | Valeur de `RABBITMQ_ADMIN_PASSWORD`, ou générée de manière sécurisée lorsqu'il est omis |
-| Hôte virtuel      | `/`                                                                                     |
+| Champ             | Valeur                                                            |
+| ----------------- | ----------------------------------------------------------------- |
+| Nom d'utilisateur | Valeur de `RABBITMQ_ADMIN_USER`, ou `admin` lorsqu'il est omis    |
+| Mot de passe      | Généré au premier démarrage, dans `/etc/rabbitmq/credentials.txt` |
+| Hôte virtuel      | `/`                                                               |
 
 ### 4. Accéder à RabbitMQ
 

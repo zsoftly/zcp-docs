@@ -16,14 +16,11 @@ Tailscale préinstallé, prête à joindre votre Tailnet.
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-fournir une clé d'authentification Tailscale. Si elle est définie, la VM rejoint automatiquement
-votre Tailnet au premier démarrage. Sinon, connectez-vous manuellement avec `tailscale up` après le
-déploiement.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable     | Description                                                                 |
-| ------------ | --------------------------------------------------------------------------- |
-| `TS_AUTHKEY` | Clé d'authentification Tailscale pour rejoindre votre Tailnet au démarrage. |
+N'indiquez pas la clé d'authentification Tailscale dans les valeurs de déploiement ni dans les
+données utilisateur. Rejoignez votre Tailnet après le déploiement avec `tailscale up`, comme indiqué
+ci-dessous.
 
 ## Bien démarrer
 
@@ -34,25 +31,6 @@ ssh ubuntu@<your-vm-ip>
 ```
 
 ### 2. Joignez votre Tailnet
-
-**Option A : automatique avec cloud-init (au déploiement)**
-
-Si le parcours de création n’a pas de section **Configuration de l’application**, il affiche
-**Données utilisateur au premier démarrage (facultatif)** sous **Détails avancés**. Ajoutez-y votre
-clé d'authentification Tailscale au déploiement:
-
-```yaml
-#cloud-config
-write_files:
-  - path: /run/tailscale-authkey
-    content: 'tskey-auth-xxxxxxxxxxxxxxxx'
-    permissions: '0600'
-    owner: root:root
-```
-
-La VM se connectera automatiquement à votre Tailnet au premier démarrage.
-
-**Option B : manuelle (après SSH)**
 
 Générez une clé d'authentification à
 [tailscale.com/admin/settings/keys](https://login.tailscale.com/admin/settings/keys), puis exécutez:

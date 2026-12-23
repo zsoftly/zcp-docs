@@ -31,14 +31,15 @@ et au worker.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ de mot de passe vide pour générer automatiquement une valeur
-aléatoire sécurisée.
+définir ces valeurs.
 
-| Variable                       | Description                                               |
-| ------------------------------ | --------------------------------------------------------- |
-| `AUTHENTIK_HOSTNAME`           | Nom d'hôte public ou IP depuis lequel Authentik est servi |
-| `AUTHENTIK_BOOTSTRAP_EMAIL`    | Adresse courriel du compte initial `akadmin`              |
-| `AUTHENTIK_BOOTSTRAP_PASSWORD` | Mot de passe du compte initial `akadmin`                  |
+| Variable                    | Description                                               |
+| --------------------------- | --------------------------------------------------------- |
+| `AUTHENTIK_HOSTNAME`        | Nom d'hôte public ou IP depuis lequel Authentik est servi |
+| `AUTHENTIK_BOOTSTRAP_EMAIL` | Adresse courriel du compte initial `akadmin`              |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+`akadmin` au premier démarrage. Lisez-le avec `sudo cat /etc/authentik/credentials.txt`.
 
 ## Démarrage
 

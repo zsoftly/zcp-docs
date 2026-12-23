@@ -17,13 +17,14 @@ to run it is with the official `frappe_docker` images via Docker Compose.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave a
-field blank to have a secure value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable         | Description            |
-| ---------------- | ---------------------- |
-| `SITE_NAME`      | ERPNext site name      |
-| `ADMIN_PASSWORD` | ERPNext admin password |
+| Variable    | Description       |
+| ----------- | ----------------- |
+| `SITE_NAME` | ERPNext site name |
+
+Do not put passwords in deploy-time values. The image generates the administrator password on first
+boot. Read it with `sudo cat /etc/erpnext/credentials.txt`.
 
 ## Getting started
 

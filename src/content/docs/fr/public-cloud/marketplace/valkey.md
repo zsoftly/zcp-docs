@@ -15,13 +15,10 @@ réel, la messagerie pub/sub et les files de tâches.
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable          | Description                                    |
-| ----------------- | ---------------------------------------------- |
-| `VALKEY_PASSWORD` | Mot de passe requis pour se connecter à Valkey |
+L'image génère le mot de passe Valkey au premier démarrage. Lisez-le avec
+`sudo cat /etc/valkey/credentials.txt`.
 
 ## Bien démarrer
 

@@ -17,15 +17,16 @@ Both 8.4 and 9.7 are current LTS lines, and 9.7 is the forward path off 8.4.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave any
-field blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable              | Description                                |
-| --------------------- | ------------------------------------------ |
-| `MYSQL_ROOT_PASSWORD` | Database root password                     |
-| `MYSQL_DATABASE`      | Name of the application database to create |
-| `MYSQL_USER`          | Application database username              |
-| `MYSQL_PASSWORD`      | Application database user password         |
+| Variable         | Description                                |
+| ---------------- | ------------------------------------------ |
+| `MYSQL_DATABASE` | Name of the application database to create |
+| `MYSQL_USER`     | Application database username              |
+
+Do not put passwords in deploy-time values. The image generates the root password on first boot.
+Read it with `sudo cat /etc/mysql/mysql-root-password.txt`. If you set `MYSQL_USER`, sign in as
+`root` and set a password for that user.
 
 ## Getting started
 

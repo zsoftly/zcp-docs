@@ -26,15 +26,16 @@ or Linux.
 
 If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
 **Advanced details** and add a script to **First-boot user data (optional)**. The script must write
-`/etc/zmi/deploy.env`. You can also configure the values after first boot to create or update the
+`/etc/zmi/deploy.env`. You can also change these values after first boot to create or update the
 desktop login.
 
 | Variable             | Description                            |
 | -------------------- | -------------------------------------- |
 | `UBUNTUKDE_USERNAME` | Desktop username. Defaults to `ubuntu` |
-| `UBUNTUKDE_PASSWORD` | Desktop password. Generated if blank   |
 | `DESKTOP_USERNAME`   | Generic alias for `UBUNTUKDE_USERNAME` |
-| `DESKTOP_PASSWORD`   | Generic alias for `UBUNTUKDE_PASSWORD` |
+
+Do not put passwords in deploy-time values. The image generates the desktop password on first boot.
+Read it with `sudo cat /etc/ubuntukde/credentials.env`.
 
 ## Getting started
 
@@ -71,7 +72,7 @@ Open your RDP client and connect to:
 <your-vm-ip>:3389
 ```
 
-Use the configured desktop username and password.
+Use the configured desktop username and the generated desktop password.
 
 ## Managing Ubuntu KDE
 

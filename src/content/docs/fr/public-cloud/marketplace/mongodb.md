@@ -16,13 +16,14 @@ de requêtes riches, d'une mise à l'échelle horizontale ou de schémas qui év
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur aléatoire sécurisée soit générée
-automatiquement.
+définir cette valeur.
 
-| Variable                     | Description                                  |
-| ---------------------------- | -------------------------------------------- |
-| `MONGO_INITDB_ROOT_USERNAME` | Nom d'utilisateur racine MongoDB             |
-| `MONGO_INITDB_ROOT_PASSWORD` | Mot de passe de l'utilisateur racine MongoDB |
+| Variable                     | Description                      |
+| ---------------------------- | -------------------------------- |
+| `MONGO_INITDB_ROOT_USERNAME` | Nom d'utilisateur racine MongoDB |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe root
+au premier démarrage. Lisez-le avec `sudo cat /etc/mongodb/credentials.txt`.
 
 ## Démarrage
 
@@ -36,8 +37,8 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script de configuration s'exécute automatiquement. Il crée le
 superutilisateur défini par `MONGO_INITDB_ROOT_USERNAME`, dont la valeur par défaut est `admin`,
-avec le mot de passe configuré ou généré, puis active l'authentification. Cette opération prend
-moins de 60 secondes.
+avec le mot de passe généré, puis active l'authentification. Cette opération prend moins de 60
+secondes.
 
 Suivez la progression :
 

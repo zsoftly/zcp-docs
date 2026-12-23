@@ -15,13 +15,14 @@ hosts, redirects, and SSL without editing config files by hand.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave a
-field blank to have a secure value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable             | Description                             |
-| -------------------- | --------------------------------------- |
-| `NPM_ADMIN_EMAIL`    | Nginx Proxy Manager admin email address |
-| `NPM_ADMIN_PASSWORD` | Nginx Proxy Manager admin password      |
+| Variable          | Description                             |
+| ----------------- | --------------------------------------- |
+| `NPM_ADMIN_EMAIL` | Nginx Proxy Manager admin email address |
+
+Do not put passwords in deploy-time values. Sign in with the default credentials shown below, then
+change them immediately.
 
 ## Getting started
 

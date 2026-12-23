@@ -16,13 +16,14 @@ conteneurs et plus encore. L'ensemble s'exécute sur votre propre infrastructure
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir cette valeur.
 
-| Variable               | Description                                       |
-| ---------------------- | ------------------------------------------------- |
-| `GITLAB_ROOT_PASSWORD` | Mot de passe initial du compte `root` de GitLab   |
-| `GITLAB_EXTERNAL_URL`  | URL externe à partir de laquelle GitLab est servi |
+| Variable              | Description                                       |
+| --------------------- | ------------------------------------------------- |
+| `GITLAB_EXTERNAL_URL` | URL externe à partir de laquelle GitLab est servi |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+initial de `root` au premier démarrage. Lisez-le avec `sudo cat /etc/gitlab/initial_root_password`.
 
 ## Bien démarrer
 

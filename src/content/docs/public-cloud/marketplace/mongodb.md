@@ -15,13 +15,14 @@ or schemas that evolve over time.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave any
-field blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set this value there.
 
 | Variable                     | Description           |
 | ---------------------------- | --------------------- |
 | `MONGO_INITDB_ROOT_USERNAME` | MongoDB root username |
-| `MONGO_INITDB_ROOT_PASSWORD` | MongoDB root password |
+
+Do not put passwords in deploy-time values. The image generates the root password on first boot.
+Read it with `sudo cat /etc/mongodb/credentials.txt`.
 
 ## Getting started
 
@@ -34,8 +35,8 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Wait for first-boot configuration
 
 On the first boot, a setup script runs automatically. It creates the superuser defined by
-`MONGO_INITDB_ROOT_USERNAME`, which defaults to `admin`, using the configured or generated password,
-and enables authentication. This takes under 60 seconds.
+`MONGO_INITDB_ROOT_USERNAME`, which defaults to `admin`, using the generated password, and enables
+authentication. This takes under 60 seconds.
 
 Track progress:
 

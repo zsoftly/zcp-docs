@@ -25,18 +25,19 @@ from a ZCP instance.
 
 If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
 **Advanced details** and add a script to **First-boot user data (optional)**. The script must write
-`/etc/zmi/deploy.env`. You can also configure the values after first boot. Leave the admin password
-blank to generate a secure random password.
+`/etc/zmi/deploy.env`. You can also configure the values after first boot.
 
 | Variable                                 | Description                                                      |
 | ---------------------------------------- | ---------------------------------------------------------------- |
-| `DNS_SERVER_ADMIN_PASSWORD`              | Admin password for the `admin` web console user                  |
 | `DNS_SERVER_DOMAIN`                      | Primary domain name used by the DNS server                       |
 | `DNS_SERVER_WEB_SERVICE_LOCAL_ADDRESSES` | Admin UI listen addresses. Defaults to `0.0.0.0,[::]`            |
 | `DNS_SERVER_RECURSION`                   | Recursion policy. Defaults to `AllowOnlyForPrivateNetworks`      |
 | `DNS_SERVER_RECURSION_NETWORK_ACL`       | ACL used when recursion is `UseSpecifiedNetworkACL`              |
 | `DNS_SERVER_FORWARDERS`                  | Comma-separated upstream resolvers, such as `1.1.1.1,9.9.9.9`    |
 | `DNS_SERVER_FORWARDER_PROTOCOL`          | Forwarder protocol: `Udp`, `Tcp`, `Tls`, `Https`, or `HttpsJson` |
+
+Do not put passwords in deploy-time values. The image generates the `admin` password on first boot.
+Read it with `sudo cat /etc/dns/credentials.txt`.
 
 ## Getting started
 

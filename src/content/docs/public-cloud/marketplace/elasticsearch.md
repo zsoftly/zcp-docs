@@ -14,12 +14,10 @@ used for full-text search, log aggregation, application monitoring, and real-tim
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave any
-field blank to have a secure random value generated automatically.
+This image takes no deploy-time variables.
 
-| Variable           | Description                        |
-| ------------------ | ---------------------------------- |
-| `ELASTIC_PASSWORD` | Password for the elastic superuser |
+The image generates the `elastic` superuser password on first boot. Read it with
+`sudo cat /etc/elasticsearch/elastic-password.txt`.
 
 ## Getting started
 

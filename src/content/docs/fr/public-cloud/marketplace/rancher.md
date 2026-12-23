@@ -19,12 +19,14 @@ serveur Rancher officiel à nœud unique dans Docker.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir cette valeur.
 
-| Variable             | Description                        |
-| -------------------- | ---------------------------------- |
-| `RANCHER_HOSTNAME`   | Nom d'hôte public de Rancher       |
-| `BOOTSTRAP_PASSWORD` | Mot de passe d'amorçage de Rancher |
+| Variable           | Description                  |
+| ------------------ | ---------------------------- |
+| `RANCHER_HOSTNAME` | Nom d'hôte public de Rancher |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+d'amorçage au premier démarrage. Lisez-le avec `sudo cat /etc/rancher/credentials.txt`.
 
 ## Démarrage
 
@@ -60,10 +62,10 @@ réservé à l'utilisateur racine :
 sudo cat /etc/rancher/credentials.txt
 ```
 
-| Champ             | Valeur                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| Nom d'utilisateur | `admin`                                                                              |
-| Mot de passe      | Valeur de `BOOTSTRAP_PASSWORD`, ou générée de manière sécurisée au premier démarrage |
+| Champ             | Valeur                                                           |
+| ----------------- | ---------------------------------------------------------------- |
+| Nom d'utilisateur | `admin`                                                          |
+| Mot de passe      | Généré au premier démarrage, dans `/etc/rancher/credentials.txt` |
 
 ### 4. Accéder à l'interface Rancher
 

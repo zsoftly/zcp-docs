@@ -18,12 +18,14 @@ port 51821/tcp et le VPN lui-même sur le port 51820/udp.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir cette valeur.
 
-| Variable             | Description                           |
-| -------------------- | ------------------------------------- |
-| `WIREGUARD_HOST`     | Hôte public WireGuard                 |
-| `WIREGUARD_PASSWORD` | Mot de passe administrateur WireGuard |
+| Variable         | Description           |
+| ---------------- | --------------------- |
+| `WIREGUARD_HOST` | Hôte public WireGuard |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Créez le compte administrateur et son
+mot de passe lors de votre première visite de l'interface web.
 
 ## Démarrage
 

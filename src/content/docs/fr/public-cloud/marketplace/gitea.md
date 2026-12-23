@@ -18,13 +18,15 @@ L'interface web fonctionne sur le port 3000 et Git via SSH sur le port 22.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir ces valeurs.
 
-| Variable               | Description                            |
-| ---------------------- | -------------------------------------- |
-| `GITEA_DOMAIN`         | Domaine public de Gitea                |
-| `GITEA_ADMIN_USER`     | Nom d'utilisateur administrateur Gitea |
-| `GITEA_ADMIN_PASSWORD` | Mot de passe administrateur Gitea      |
+| Variable           | Description                            |
+| ------------------ | -------------------------------------- |
+| `GITEA_DOMAIN`     | Domaine public de Gitea                |
+| `GITEA_ADMIN_USER` | Nom d'utilisateur administrateur Gitea |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/gitea/credentials.txt`.
 
 ## Démarrage
 

@@ -27,15 +27,16 @@ is blocked by default. Use an SMTP plugin or authenticated relay on port 587, or
 ## Environment variables
 
 If the create flow shows an **Application setup** section, set these values there. `SITE_URL` and
-`ADMIN_EMAIL` must contain your deployment's real values. You can leave `ADMIN_USER` and
-`ADMIN_PASSWORD` blank to have secure random values generated automatically.
+`ADMIN_EMAIL` must contain your deployment's real values. You can leave `ADMIN_USER` blank.
 
-| Variable         | Description                 |
-| ---------------- | --------------------------- |
-| `SITE_URL`       | Public URL of the site      |
-| `ADMIN_USER`     | Administrator username      |
-| `ADMIN_PASSWORD` | Administrator password      |
-| `ADMIN_EMAIL`    | Administrator email address |
+| Variable      | Description                 |
+| ------------- | --------------------------- |
+| `SITE_URL`    | Public URL of the site      |
+| `ADMIN_USER`  | Administrator username      |
+| `ADMIN_EMAIL` | Administrator email address |
+
+Do not put passwords in deploy-time values. Set the administrator password in the WordPress setup
+wizard.
 
 ## Getting started
 

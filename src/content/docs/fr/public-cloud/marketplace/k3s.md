@@ -34,11 +34,13 @@ aussi les configurer après le premier démarrage.
 
 | Variable           | Description                                                          |
 | ------------------ | -------------------------------------------------------------------- |
-| `K3S_TOKEN`        | Secret partagé utilisé pour ajouter des nœuds au cluster             |
 | `K3S_TLS_SANS`     | Noms d'hôte ou IP supplémentaires, séparés par des virgules          |
 | `K3S_CLUSTER_CIDR` | CIDR du réseau de pods. Utilise la valeur K3s par défaut si vide     |
 | `K3S_SERVICE_CIDR` | CIDR du réseau de services. Utilise la valeur K3s par défaut si vide |
 | `K3S_NODE_NAME`    | Nom de nœud optionnel                                                |
+
+N'indiquez pas le jeton de jonction du cluster dans les valeurs de déploiement. K3s génère son
+propre jeton. Lisez-le sur la VM avec `sudo cat /var/lib/rancher/k3s/server/node-token`.
 
 ## Démarrage
 

@@ -32,14 +32,15 @@ you create the instance. You pay for it per GB, separate from the plan.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave a
-password field blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable                       | Description                                    |
-| ------------------------------ | ---------------------------------------------- |
-| `AUTHENTIK_HOSTNAME`           | Public hostname or IP Authentik is served from |
-| `AUTHENTIK_BOOTSTRAP_EMAIL`    | Email for the initial `akadmin` account        |
-| `AUTHENTIK_BOOTSTRAP_PASSWORD` | Password for the initial `akadmin` account     |
+| Variable                    | Description                                    |
+| --------------------------- | ---------------------------------------------- |
+| `AUTHENTIK_HOSTNAME`        | Public hostname or IP Authentik is served from |
+| `AUTHENTIK_BOOTSTRAP_EMAIL` | Email for the initial `akadmin` account        |
+
+Do not put passwords in deploy-time values. The image generates the `akadmin` password on first
+boot. Read it with `sudo cat /etc/authentik/credentials.txt`.
 
 ## Getting started
 

@@ -19,12 +19,14 @@ recommandée pour l'auto-hébergement.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir cette valeur.
 
-| Variable         | Description                                   |
-| ---------------- | --------------------------------------------- |
-| `ADMIN_EMAIL`    | Adresse courriel de l'administrateur Directus |
-| `ADMIN_PASSWORD` | Mot de passe de l'administrateur Directus     |
+| Variable      | Description                                   |
+| ------------- | --------------------------------------------- |
+| `ADMIN_EMAIL` | Adresse courriel de l'administrateur Directus |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/directus/credentials.txt`.
 
 ## Démarrage
 

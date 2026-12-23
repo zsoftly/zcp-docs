@@ -29,15 +29,16 @@ authentifié sur le port 587, ou consultez
 
 Si le parcours de création affiche une section **Configuration de l’application**, définissez-y ces
 valeurs. `SITE_URL` et `ADMIN_EMAIL` doivent contenir les valeurs réelles de votre déploiement. Vous
-pouvez laisser `ADMIN_USER` et `ADMIN_PASSWORD` vides pour générer automatiquement des valeurs
-aléatoires sécurisées.
+pouvez laisser `ADMIN_USER` vide.
 
-| Variable         | Description                           |
-| ---------------- | ------------------------------------- |
-| `SITE_URL`       | URL publique du site                  |
-| `ADMIN_USER`     | Nom d'utilisateur de l'administrateur |
-| `ADMIN_PASSWORD` | Mot de passe de l'administrateur      |
-| `ADMIN_EMAIL`    | Adresse courriel de l'administrateur  |
+| Variable      | Description                           |
+| ------------- | ------------------------------------- |
+| `SITE_URL`    | URL publique du site                  |
+| `ADMIN_USER`  | Nom d'utilisateur de l'administrateur |
+| `ADMIN_EMAIL` | Adresse courriel de l'administrateur  |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Définissez le mot de passe
+administrateur dans l'assistant de configuration de WordPress.
 
 ## Bien démarrer
 

@@ -30,15 +30,16 @@ authentifié sur le port 587, ou consultez
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir ces valeurs.
 
-| Variable                | Description                                         |
-| ----------------------- | --------------------------------------------------- |
-| `MARIADB_ROOT_PASSWORD` | Mot de passe root de la base de données             |
-| `MARIADB_DATABASE`      | Nom de la base de données applicative à créer       |
-| `MARIADB_USER`          | Nom d'utilisateur de la base de données applicative |
-| `MARIADB_PASSWORD`      | Mot de passe de l'utilisateur applicatif            |
+| Variable           | Description                                         |
+| ------------------ | --------------------------------------------------- |
+| `MARIADB_DATABASE` | Nom de la base de données applicative à créer       |
+| `MARIADB_USER`     | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Au premier démarrage, l'image génère
+les mots de passe du compte `root` de MariaDB et de l'utilisateur de l'application. Lisez-les avec
+`sudo cat /etc/lemp/credentials.txt`.
 
 ## Bien démarrer
 

@@ -26,18 +26,19 @@ plateforme de gestion DNS depuis une instance ZCP.
 Si le parcours de création affiche une section **Configuration de l’application**, entrez-y ces
 valeurs. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
 démarrage (facultatif)**. Ce script doit écrire les valeurs dans `/etc/zmi/deploy.env`. Vous pouvez
-aussi les configurer après le premier démarrage. Laissez le mot de passe admin vide pour générer un
-mot de passe aléatoire sécurisé.
+aussi les configurer après le premier démarrage.
 
 | Variable                                 | Description                                                              |
 | ---------------------------------------- | ------------------------------------------------------------------------ |
-| `DNS_SERVER_ADMIN_PASSWORD`              | Mot de passe admin pour l'utilisateur web `admin`                        |
 | `DNS_SERVER_DOMAIN`                      | Domaine principal utilisé par le serveur DNS                             |
 | `DNS_SERVER_WEB_SERVICE_LOCAL_ADDRESSES` | Adresses d'écoute de l'interface admin. Par défaut: `0.0.0.0,[::]`       |
 | `DNS_SERVER_RECURSION`                   | Politique de récursion. Par défaut: `AllowOnlyForPrivateNetworks`        |
 | `DNS_SERVER_RECURSION_NETWORK_ACL`       | ACL utilisée si la récursion vaut `UseSpecifiedNetworkACL`               |
 | `DNS_SERVER_FORWARDERS`                  | Résolveurs amont séparés par des virgules, par exemple `1.1.1.1,9.9.9.9` |
 | `DNS_SERVER_FORWARDER_PROTOCOL`          | Protocole de transfert: `Udp`, `Tcp`, `Tls`, `Https` ou `HttpsJson`      |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+`admin` au premier démarrage. Lisez-le avec `sudo cat /etc/dns/credentials.txt`.
 
 ## Démarrage
 

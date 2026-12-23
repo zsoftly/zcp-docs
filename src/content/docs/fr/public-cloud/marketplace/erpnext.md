@@ -19,12 +19,14 @@ images officielles `frappe_docker` avec Docker Compose.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir cette valeur.
 
-| Variable         | Description                         |
-| ---------------- | ----------------------------------- |
-| `SITE_NAME`      | Nom du site ERPNext                 |
-| `ADMIN_PASSWORD` | Mot de passe administrateur ERPNext |
+| Variable    | Description         |
+| ----------- | ------------------- |
+| `SITE_NAME` | Nom du site ERPNext |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/erpnext/credentials.txt`.
 
 ## Démarrage
 

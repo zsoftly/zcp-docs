@@ -16,15 +16,16 @@ le stockage de données généraliste.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir ces valeurs.
 
-| Variable              | Description                                                     |
-| --------------------- | --------------------------------------------------------------- |
-| `MYSQL_ROOT_PASSWORD` | Mot de passe `root` de la base de données                       |
-| `MYSQL_DATABASE`      | Nom de la base de données applicative à créer                   |
-| `MYSQL_USER`          | Nom d'utilisateur de la base de données applicative             |
-| `MYSQL_PASSWORD`      | Mot de passe de l'utilisateur de la base de données applicative |
+| Variable         | Description                                         |
+| ---------------- | --------------------------------------------------- |
+| `MYSQL_DATABASE` | Nom de la base de données applicative à créer       |
+| `MYSQL_USER`     | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Au premier démarrage, l'image génère
+les mots de passe du compte `root` et de l'utilisateur de l'application. Lisez-les avec
+`sudo cat /etc/mariadb/credentials.txt`.
 
 ## Bien démarrer
 

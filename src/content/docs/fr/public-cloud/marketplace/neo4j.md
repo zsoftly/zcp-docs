@@ -17,12 +17,10 @@ Le navigateur HTTP fonctionne sur le port 7474 et le protocole Bolt sur le port 
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable         | Description        |
-| ---------------- | ------------------ |
-| `NEO4J_PASSWORD` | Mot de passe Neo4j |
+L'image génère le mot de passe initial au premier démarrage. Lisez-le avec
+`sudo cat /root/.credentials/neo4j.txt`. Neo4j vous demande de le changer à la première connexion.
 
 ## Démarrage
 

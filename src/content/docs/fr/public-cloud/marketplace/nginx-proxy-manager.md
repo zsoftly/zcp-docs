@@ -17,12 +17,14 @@ manuellement les fichiers de configuration.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir cette valeur.
 
-| Variable             | Description                                              |
-| -------------------- | -------------------------------------------------------- |
-| `NPM_ADMIN_EMAIL`    | Adresse courriel de l'administrateur Nginx Proxy Manager |
-| `NPM_ADMIN_PASSWORD` | Mot de passe de l'administrateur Nginx Proxy Manager     |
+| Variable          | Description                                              |
+| ----------------- | -------------------------------------------------------- |
+| `NPM_ADMIN_EMAIL` | Adresse courriel de l'administrateur Nginx Proxy Manager |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Connectez-vous avec les identifiants
+par défaut, puis changez-les après la première connexion.
 
 ## Démarrage
 

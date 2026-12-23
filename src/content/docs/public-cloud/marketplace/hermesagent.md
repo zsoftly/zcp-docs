@@ -33,26 +33,16 @@ VM, size the instance separately for those model workloads.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
+If the create flow shows an **Application setup** section, enter this value there. Otherwise, open
 **Advanced details** and add a script to **First-boot user data (optional)**. The script must write
-`/etc/zmi/deploy.env`. You can also configure the values after first boot. Secrets are read from
-`/etc/zmi/deploy.env` and copied into a root-only runtime environment file.
+`/etc/zmi/deploy.env`. You can also configure the value after first boot.
 
 | Variable                  | Description                                     |
 | ------------------------- | ----------------------------------------------- |
-| `OPENROUTER_API_KEY`      | OpenRouter provider API key                     |
-| `FIREWORKS_API_KEY`       | Fireworks provider API key                      |
-| `GOOGLE_API_KEY`          | Google/Gemini provider API key                  |
-| `GEMINI_API_KEY`          | Gemini provider API key alias                   |
-| `VULTR_API_KEY`           | Vultr inference/API key                         |
-| `EXA_API_KEY`             | Exa search tool key                             |
-| `FIRECRAWL_API_KEY`       | Firecrawl tool key                              |
-| `FAL_KEY`                 | fal.ai tool key                                 |
-| `SLACK_BOT_TOKEN`         | Slack bot integration token                     |
-| `SLACK_APP_TOKEN`         | Slack Socket Mode token                         |
-| `TELEGRAM_BOT_TOKEN`      | Telegram bot token                              |
-| `API_SERVER_KEY`          | Gateway API key when gateway access is enabled  |
 | `GATEWAY_ALLOW_ALL_USERS` | Allows gateway access for QA or trusted testing |
+
+Do not put API keys or tokens in deploy-time values. After first boot, add provider and integration
+keys and tokens to `/opt/hermesagent/.env`. Only root can read this file. Then restart HermesAgent.
 
 ## Getting started
 

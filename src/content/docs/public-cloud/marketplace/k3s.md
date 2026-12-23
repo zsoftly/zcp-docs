@@ -35,11 +35,13 @@ If the create flow shows an **Application setup** section, enter these values th
 
 | Variable           | Description                                                 |
 | ------------------ | ----------------------------------------------------------- |
-| `K3S_TOKEN`        | Shared secret used when adding nodes to the cluster         |
 | `K3S_TLS_SANS`     | Comma-separated extra hostnames or IPs for the API cert     |
 | `K3S_CLUSTER_CIDR` | Pod network CIDR. Defaults to the K3s standard if unset     |
 | `K3S_SERVICE_CIDR` | Service network CIDR. Defaults to the K3s standard if unset |
 | `K3S_NODE_NAME`    | Optional node name override                                 |
+
+Do not put the cluster join token in deploy-time values. K3s generates its own token. Read it on the
+VM with `sudo cat /var/lib/rancher/k3s/server/node-token`.
 
 ## Getting started
 

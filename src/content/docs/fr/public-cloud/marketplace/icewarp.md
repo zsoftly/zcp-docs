@@ -38,20 +38,20 @@ grandir avec le temps.
 Si le parcours de création affiche une section **Configuration de l’application**, entrez-y ces
 valeurs. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
 démarrage (facultatif)**. Ce script doit écrire les valeurs dans `/etc/zmi/deploy.env`. Vous pouvez
-aussi les configurer après le premier démarrage. Laissez les champs de mot de passe vides pour
-générer des valeurs aléatoires sécurisées lorsque c'est pris en charge.
+aussi les configurer après le premier démarrage.
 
 | Variable                       | Description                                                            |
 | ------------------------------ | ---------------------------------------------------------------------- |
 | `ICEWARP_PUBLIC_HOSTNAME`      | Nom d'hôte public pour WebClient/Admin, par exemple `mail.example.com` |
 | `ICEWARP_DOMAIN`               | Domaine mail principal, par exemple `example.com`                      |
 | `ICEWARP_ADMIN_USER`           | Nom d'utilisateur admin initial. Par défaut: `admin`                   |
-| `ICEWARP_ADMIN_PASS`           | Mot de passe admin initial                                             |
-| `ICEWARP_ADMIN_PASSWORD`       | Alias compatible pour `ICEWARP_ADMIN_PASS`                             |
 | `ICEWARP_LICENSE`              | Clé de licence IceWarp, ou vide pour utiliser le flux d'essai          |
 | `ICEWARP_GENERATE_LETSENCRYPT` | `0` ou `1`; activez seulement après pointage DNS vers la VM            |
 | `ICEWARP_USE_HTTPS`            | `0` ou `1`; active HTTPS après configuration du DNS et de TLS          |
-| `MARIADB_ROOT_PASSWORD`        | Mot de passe root MariaDB interne                                      |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère les mots de passe de
+l'administrateur et de MariaDB au premier démarrage. Lisez les identifiants de l'administrateur avec
+`sudo cat /etc/icewarp/credentials.txt`.
 
 ## Démarrage
 

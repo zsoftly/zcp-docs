@@ -16,13 +16,10 @@ ready to join your Tailnet.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can provide a Tailscale auth key
-there. If you set a key, the VM joins your Tailnet at first boot. If you leave it blank, run
-`tailscale up` after you deploy.
+This image takes no deploy-time variables.
 
-| Variable     | Description                                           |
-| ------------ | ----------------------------------------------------- |
-| `TS_AUTHKEY` | Tailscale auth key used to join your Tailnet on boot. |
+Do not put the Tailscale auth key in deploy-time values or user data. Join your Tailnet after
+deployment with `tailscale up`, as shown below.
 
 ## Getting started
 
@@ -33,24 +30,6 @@ ssh ubuntu@<your-vm-ip>
 ```
 
 ### 2. Join your Tailnet
-
-**Option A: Automatic via cloud-init (at deploy time)**
-
-If the create flow has no **Application setup** section, add your Tailscale auth key to **First-boot
-user data (optional)** under **Advanced details** when you deploy:
-
-```yaml
-#cloud-config
-write_files:
-  - path: /run/tailscale-authkey
-    content: 'tskey-auth-xxxxxxxxxxxxxxxx'
-    permissions: '0600'
-    owner: root:root
-```
-
-The VM will connect to your Tailnet automatically on first boot.
-
-**Option B: Manual (after SSH)**
 
 Generate an auth key at
 [tailscale.com/admin/settings/keys](https://login.tailscale.com/admin/settings/keys), then run:

@@ -17,12 +17,14 @@ avec une seule commande Docker.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir cette valeur.
 
-| Variable            | Description                                 |
-| ------------------- | ------------------------------------------- |
-| `NC_ADMIN_EMAIL`    | Adresse courriel de l'administrateur NocoDB |
-| `NC_ADMIN_PASSWORD` | Mot de passe de l'administrateur NocoDB     |
+| Variable         | Description                                 |
+| ---------------- | ------------------------------------------- |
+| `NC_ADMIN_EMAIL` | Adresse courriel de l'administrateur NocoDB |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Créez le premier compte
+super-administrateur et son mot de passe dans le navigateur après le premier démarrage.
 
 ## Démarrage
 

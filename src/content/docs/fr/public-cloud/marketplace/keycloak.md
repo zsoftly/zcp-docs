@@ -29,14 +29,15 @@ Compose.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ de mot de passe vide pour générer automatiquement une valeur
-aléatoire sécurisée.
+définir ces valeurs.
 
-| Variable                  | Description                                                                                               |
-| ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `KEYCLOAK_ADMIN`          | Nom d'utilisateur du compte administrateur initial. Par défaut: `admin`                                   |
-| `KEYCLOAK_ADMIN_PASSWORD` | Mot de passe du compte administrateur initial                                                             |
-| `KC_HOSTNAME`             | Nom d'hôte public ou IP depuis lequel Keycloak est servi. Par défaut: l'IP privée de la machine virtuelle |
+| Variable         | Description                                                                                               |
+| ---------------- | --------------------------------------------------------------------------------------------------------- |
+| `KEYCLOAK_ADMIN` | Nom d'utilisateur du compte administrateur initial. Par défaut: `admin`                                   |
+| `KC_HOSTNAME`    | Nom d'hôte public ou IP depuis lequel Keycloak est servi. Par défaut: l'IP privée de la machine virtuelle |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/keycloak/credentials.txt`.
 
 ## Démarrage
 

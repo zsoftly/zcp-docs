@@ -18,13 +18,15 @@ conservant vos données sur votre propre infrastructure. Le serveur écoute sur 
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir ces valeurs.
 
 | Variable                     | Description                     |
 | ---------------------------- | ------------------------------- |
 | `DOMAIN`                     | Domaine public de Mattermost    |
-| `POSTGRES_PASSWORD`          | Mot de passe PostgreSQL         |
 | `MM_SERVICESETTINGS_SITEURL` | URL publique du site Mattermost |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+PostgreSQL au premier démarrage. Lisez-le avec `sudo cat /opt/mattermost/.env`.
 
 ## Démarrage
 

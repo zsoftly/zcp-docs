@@ -17,12 +17,10 @@ L'interface web fonctionne sur le port 8082.
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable                     | Description                             |
-| ---------------------------- | --------------------------------------- |
-| `ARTIFACTORY_ADMIN_PASSWORD` | Mot de passe administrateur Artifactory |
+Connectez-vous avec les identifiants par défaut de l'éditeur, puis changez le mot de passe dans
+l'assistant de configuration.
 
 ## Démarrage
 

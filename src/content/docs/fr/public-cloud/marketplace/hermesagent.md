@@ -30,27 +30,18 @@ modèles locaux sur la même VM, dimensionnez l'instance séparément pour ces c
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, entrez-y ces
-valeurs. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
-démarrage (facultatif)**. Ce script doit écrire les valeurs dans `/etc/zmi/deploy.env`. Vous pouvez
-aussi les configurer après le premier démarrage. Les secrets sont lus depuis `/etc/zmi/deploy.env`
-et copiés dans un fichier d'environnement d'exécution lisible uniquement par root.
+Si le parcours de création affiche une section **Configuration de l’application**, entrez-y cette
+valeur. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
+démarrage (facultatif)**. Ce script doit écrire la valeur dans `/etc/zmi/deploy.env`. Vous pouvez
+aussi la configurer après le premier démarrage.
 
 | Variable                  | Description                                      |
 | ------------------------- | ------------------------------------------------ |
-| `OPENROUTER_API_KEY`      | Clé API du fournisseur OpenRouter                |
-| `FIREWORKS_API_KEY`       | Clé API du fournisseur Fireworks                 |
-| `GOOGLE_API_KEY`          | Clé API Google/Gemini                            |
-| `GEMINI_API_KEY`          | Alias de clé API Gemini                          |
-| `VULTR_API_KEY`           | Clé API/inférence Vultr                          |
-| `EXA_API_KEY`             | Clé de l'outil de recherche Exa                  |
-| `FIRECRAWL_API_KEY`       | Clé de l'outil Firecrawl                         |
-| `FAL_KEY`                 | Clé fal.ai                                       |
-| `SLACK_BOT_TOKEN`         | Jeton d'intégration Slack bot                    |
-| `SLACK_APP_TOKEN`         | Jeton Slack Socket Mode                          |
-| `TELEGRAM_BOT_TOKEN`      | Jeton Telegram bot                               |
-| `API_SERVER_KEY`          | Clé API de la passerelle si elle est activée     |
 | `GATEWAY_ALLOW_ALL_USERS` | Autorise l'accès passerelle en QA ou test fiable |
+
+N'indiquez aucune clé d'API ni aucun jeton dans les valeurs de déploiement. Après le premier
+démarrage, ajoutez les clés et les jetons des fournisseurs et des intégrations au fichier
+d'environnement `/opt/hermesagent/.env`, lisible uniquement par root, puis redémarrez la pile.
 
 ## Démarrage
 

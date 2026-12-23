@@ -16,12 +16,10 @@ de version. L'interface web fonctionne sur le port 8081.
 
 ## Variables d'environnement
 
-Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable               | Description                       |
-| ---------------------- | --------------------------------- |
-| `NEXUS_ADMIN_PASSWORD` | Mot de passe administrateur Nexus |
+L'image génère le mot de passe administrateur au premier démarrage. Lisez-le avec
+`sudo cat /etc/nexus/credentials.txt`.
 
 ## Démarrage
 

@@ -30,14 +30,15 @@ le port 3000 et Git via SSH sur le port 2222, ce qui laisse le démon SSH de la 
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ de mot de passe vide pour qu'une valeur aléatoire sûre soit
-générée automatiquement.
+définir `FORGEJO_DOMAIN`. Cette valeur est facultative.
 
-| Variable                 | Description                                                        |
-| ------------------------ | ------------------------------------------------------------------ |
-| `FORGEJO_ADMIN_PASSWORD` | Mot de passe du compte initial `zadmin`                            |
-| `FORGEJO_DB_PASSWORD`    | Mot de passe de l'utilisateur PostgreSQL `forgejo`                 |
-| `FORGEJO_DOMAIN`         | Nom d'hôte public utilisé dans les URL de clonage, par défaut l'IP |
+| Variable         | Description                                                        |
+| ---------------- | ------------------------------------------------------------------ |
+| `FORGEJO_DOMAIN` | Nom d'hôte public utilisé dans les URL de clonage, par défaut l'IP |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère les mots de passe de
+l'administrateur et de la base de données au premier démarrage. Lisez les identifiants de
+l'administrateur avec `sudo cat /etc/forgejo/credentials.txt`.
 
 ## Démarrage
 

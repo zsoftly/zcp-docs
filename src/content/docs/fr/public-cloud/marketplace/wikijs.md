@@ -20,13 +20,15 @@ web fonctionne sur le port 3000.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir ces valeurs.
 
 | Variable  | Description                          |
 | --------- | ------------------------------------ |
 | `DB_USER` | Nom d'utilisateur PostgreSQL         |
-| `DB_PASS` | Mot de passe PostgreSQL              |
 | `DB_NAME` | Nom de la base de données PostgreSQL |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+PostgreSQL au premier démarrage. Lisez-le avec `sudo cat /etc/wikijs/credentials.txt`.
 
 ## Démarrage
 

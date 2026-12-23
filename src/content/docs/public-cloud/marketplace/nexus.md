@@ -15,12 +15,10 @@ single, reliable source for dependencies and release artifacts. The web UI runs 
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave a
-field blank to have a secure value generated.
+This image takes no deploy-time variables.
 
-| Variable               | Description          |
-| ---------------------- | -------------------- |
-| `NEXUS_ADMIN_PASSWORD` | Nexus admin password |
+The image generates the administrator password on first boot. Read it with
+`sudo cat /etc/nexus/credentials.txt`.
 
 ## Getting started
 

@@ -19,12 +19,14 @@ protocole natif sur le port 9000.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
+définir cette valeur.
 
-| Variable              | Description                  |
-| --------------------- | ---------------------------- |
-| `CLICKHOUSE_USER`     | Nom d'utilisateur ClickHouse |
-| `CLICKHOUSE_PASSWORD` | Mot de passe ClickHouse      |
+| Variable          | Description                  |
+| ----------------- | ---------------------------- |
+| `CLICKHOUSE_USER` | Nom d'utilisateur ClickHouse |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+ClickHouse au premier démarrage. Lisez-le avec `sudo cat /etc/clickhouse/credentials.txt`.
 
 ## Démarrage
 

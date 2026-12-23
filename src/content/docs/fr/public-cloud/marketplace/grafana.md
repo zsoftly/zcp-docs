@@ -18,13 +18,14 @@ l'intelligence d'affaires.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir cette valeur.
 
-| Variable                     | Description                                 |
-| ---------------------------- | ------------------------------------------- |
-| `GF_SECURITY_ADMIN_USER`     | Nom d'utilisateur administrateur de Grafana |
-| `GF_SECURITY_ADMIN_PASSWORD` | Mot de passe administrateur de Grafana      |
+| Variable                 | Description                                 |
+| ------------------------ | ------------------------------------------- |
+| `GF_SECURITY_ADMIN_USER` | Nom d'utilisateur administrateur de Grafana |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Connectez-vous avec les identifiants
+`admin` par défaut. Grafana vous demande un nouveau mot de passe à la première connexion.
 
 ## Bien démarrer
 

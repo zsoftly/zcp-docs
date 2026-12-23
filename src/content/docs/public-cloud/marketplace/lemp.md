@@ -28,15 +28,15 @@ is blocked by default. Use an SMTP plugin or authenticated relay on port 587, or
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave any
-field blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable                | Description                                |
-| ----------------------- | ------------------------------------------ |
-| `MARIADB_ROOT_PASSWORD` | Database root password                     |
-| `MARIADB_DATABASE`      | Name of the application database to create |
-| `MARIADB_USER`          | Application database username              |
-| `MARIADB_PASSWORD`      | Application database user password         |
+| Variable           | Description                                |
+| ------------------ | ------------------------------------------ |
+| `MARIADB_DATABASE` | Name of the application database to create |
+| `MARIADB_USER`     | Application database username              |
+
+Do not put passwords in deploy-time values. The image generates the MariaDB root and application
+user passwords on first boot. Read them with `sudo cat /etc/lemp/credentials.txt`.
 
 ## Getting started
 

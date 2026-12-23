@@ -30,14 +30,14 @@ postgres-meta, all on PostgreSQL 17.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave a
-password field blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable             | Description                                               |
-| -------------------- | --------------------------------------------------------- |
-| `SITE_URL`           | Public URL for the Supabase instance and Studio dashboard |
-| `POSTGRES_PASSWORD`  | Password for the PostgreSQL database                      |
-| `DASHBOARD_PASSWORD` | Password for the Studio dashboard login                   |
+| Variable   | Description                                               |
+| ---------- | --------------------------------------------------------- |
+| `SITE_URL` | Public URL for the Supabase instance and Studio dashboard |
+
+Do not put passwords in deploy-time values. The image generates the database and Studio passwords on
+first boot. Read the Studio credentials with `sudo cat /root/.credentials/supabase.txt`.
 
 These are the only variables you set at deploy time. `SUPABASE_PUBLIC_URL` and `API_EXTERNAL_URL`,
 referenced under [Security](#security), are edited in `/data/supabase/.env` on the running VM.

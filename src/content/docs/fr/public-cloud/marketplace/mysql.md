@@ -19,15 +19,17 @@ logique de 8.4.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir ces valeurs.
 
-| Variable              | Description                                                     |
-| --------------------- | --------------------------------------------------------------- |
-| `MYSQL_ROOT_PASSWORD` | Mot de passe `root` de la base de données                       |
-| `MYSQL_DATABASE`      | Nom de la base de données applicative à créer                   |
-| `MYSQL_USER`          | Nom d'utilisateur de la base de données applicative             |
-| `MYSQL_PASSWORD`      | Mot de passe de l'utilisateur de la base de données applicative |
+| Variable         | Description                                         |
+| ---------------- | --------------------------------------------------- |
+| `MYSQL_DATABASE` | Nom de la base de données applicative à créer       |
+| `MYSQL_USER`     | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe root
+au premier démarrage. Lisez-le avec `sudo cat /etc/mysql/mysql-root-password.txt`. Si vous
+définissez `MYSQL_USER`, connectez-vous en tant que `root` et attribuez un mot de passe à cet
+utilisateur.
 
 ## Bien démarrer
 

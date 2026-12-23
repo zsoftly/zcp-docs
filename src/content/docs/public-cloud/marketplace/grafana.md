@@ -16,13 +16,14 @@ performance tracking, and business intelligence.
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave any
-field blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable                     | Description            |
-| ---------------------------- | ---------------------- |
-| `GF_SECURITY_ADMIN_USER`     | Grafana admin username |
-| `GF_SECURITY_ADMIN_PASSWORD` | Grafana admin password |
+| Variable                 | Description            |
+| ------------------------ | ---------------------- |
+| `GF_SECURITY_ADMIN_USER` | Grafana admin username |
+
+Do not put passwords in deploy-time values. Sign in with the default `admin` credentials. Grafana
+asks you to set a new password on first sign-in.
 
 ## Getting started
 

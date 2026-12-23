@@ -16,12 +16,9 @@ and acts as the single source of truth for your build artifacts. The web UI runs
 
 ## Environment variables
 
-If the create flow shows an **Application setup** section, you can set these values there. Leave a
-field blank to have a secure value generated.
+This image takes no deploy-time variables.
 
-| Variable                     | Description                |
-| ---------------------------- | -------------------------- |
-| `ARTIFACTORY_ADMIN_PASSWORD` | Artifactory admin password |
+Sign in with the default credentials shown below. Then change the password in the setup wizard.
 
 ## Getting started
 

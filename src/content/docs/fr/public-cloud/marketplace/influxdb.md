@@ -16,15 +16,16 @@ la surveillance d'infrastructure et les pipelines de données IoT.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir ces valeurs.
 
 | Variable                        | Description                              |
 | ------------------------------- | ---------------------------------------- |
 | `DOCKER_INFLUXDB_INIT_USERNAME` | Nom d'utilisateur administrateur initial |
-| `DOCKER_INFLUXDB_INIT_PASSWORD` | Mot de passe administrateur initial      |
 | `DOCKER_INFLUXDB_INIT_ORG`      | Nom de l'organisation initiale           |
 | `DOCKER_INFLUXDB_INIT_BUCKET`   | Nom du bucket initial                    |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/influxdb/credentials.txt`.
 
 ## Bien démarrer
 

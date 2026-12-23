@@ -32,13 +32,14 @@ Vaultwarden consomme peu de ressources.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir ces valeurs. Laissez `ADMIN_TOKEN` vide pour générer automatiquement une valeur aléatoire
-sécurisée.
+définir cette valeur.
 
 | Variable             | Description                                                                             |
 | -------------------- | --------------------------------------------------------------------------------------- |
 | `VAULTWARDEN_DOMAIN` | URL publique complète utilisée par les clients, par exemple `https://vault.example.com` |
-| `ADMIN_TOKEN`        | Jeton du panneau `/admin`                                                               |
+
+N'indiquez pas le jeton d'administration dans les valeurs de déploiement. L'image le génère au
+premier démarrage. Lisez-le avec `sudo cat /root/.credentials/vaultwarden.txt`.
 
 ## Démarrage
 
