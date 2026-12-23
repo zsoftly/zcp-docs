@@ -34,7 +34,7 @@ La plateforme télécharge le fichier. Attendez que la liste indique **Prêt** a
 
 ## Joindre une ISO à une instance
 
-1. Ouvrez l'instance, cliquez sur **Actions**, puis sur **Joindre une ISO**.
+1. Ouvrez l'instance, cliquez sur **Actions**, puis sur **Attacher l’ISO**.
 2. Dans le panneau **ISO**, choisissez un ISO et cliquez sur **Attacher l’ISO**. L'instance peut
    être en marche ou arrêtée.
 3. Pour le retirer, cliquez sur **Éjecter l’ISO**.
@@ -56,6 +56,10 @@ Cliquez sur le nom d'une image pour ouvrir sa page.
 
 Dans la liste, cliquez sur **Supprimer l’image**, puis sur **Confirmer la suppression**. Les
 instances qui utilisent déjà l'image continuent de fonctionner.
+
+Vous ne pouvez pas supprimer une image ISO attachée à une instance, que celle-ci soit en marche ou
+arrêtée. La plateforme refuse la demande. Cliquez d'abord sur **Éjecter l’ISO** pour chaque
+instance.
 
 ## Voir aussi
 

@@ -118,6 +118,9 @@ allows the traffic. This is not opened automatically.
 
 **Isolated network**
 
+- Use the network's **Default public IP**, listed under **Networking → Public access → Public IPs**.
+  To add another address, use **Acquire a public IP**: choose the network, click **Review acquire**,
+  then **Confirm acquire**. An address may be billed, and your address limits apply.
 - Add a [firewall](/public-cloud/compute/settings/firewall) rule for TCP **22** on the network's
   public IP.
 - Add a [port forwarding](/public-cloud/compute/settings/port-forwarding) rule that maps public port
@@ -127,7 +130,8 @@ allows the traffic. This is not opened automatically.
 
 - Add a [port forwarding](/public-cloud/compute/settings/port-forwarding) rule for port 22 on a
   [VPC public IP](/public-cloud/networking/vpc/public-ips).
-- Allow TCP 22 inbound in the [network ACL](/public-cloud/networking/vpc/network-acls).
+- Allow TCP 22 inbound in the tier's network ACL. See the VPC tier steps in
+  [Firewall](/public-cloud/compute/settings/firewall).
 
 Then connect:
 

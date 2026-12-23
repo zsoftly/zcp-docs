@@ -25,8 +25,8 @@ Every OS image, Linux or Windows, behaves the same way on first boot:
   instance automatically, so no two instances ship with the same password.
 - **Access**: Linux images accept an **SSH key** (recommended) or a generated password. Windows
   images use **RDP** with a generated administrator password. The console shows a generated password
-  once. To get a new one, stop the instance and use **Reset password**. It applies at the next
-  start.
+  once. To get a new one, stop the instance and use **Reset password**. Copy the new password. It
+  takes effect when you next start the instance.
 - **Right-sized**: pick any [plan](/public-cloud/compute/instance-types/) that meets the image's
   needs. Linux runs comfortably on the smallest plans, Windows needs at least 4 GB RAM and 2 vCPUs.
 

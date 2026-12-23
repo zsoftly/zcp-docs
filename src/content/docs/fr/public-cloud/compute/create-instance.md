@@ -127,6 +127,10 @@ qui autorise le trafic. Rien n'est ouvert automatiquement.
 
 **Réseau isolé**
 
+- Utilisez l'**IP publique par défaut** du réseau, listée sous **Réseau → Accès public → Adresses IP
+  publiques**. Pour ajouter une autre adresse, utilisez **Obtenir une IP publique** : choisissez le
+  réseau, cliquez sur **Vérifier l'obtention**, puis sur **Confirmer l'obtention**. Une adresse peut
+  être facturée, et vos limites d'adresses s'appliquent.
 - Ajoutez une règle de [pare-feu](/fr/public-cloud/compute/settings/firewall) pour le port TCP
   **22** sur l'IP publique du réseau.
 - Ajoutez une règle de [redirection de ports](/fr/public-cloud/compute/settings/port-forwarding) qui
@@ -136,8 +140,8 @@ qui autorise le trafic. Rien n'est ouvert automatiquement.
 
 - Ajoutez une règle de [redirection de ports](/fr/public-cloud/compute/settings/port-forwarding)
   pour le port 22 sur une [IP publique du VPC](/fr/public-cloud/networking/vpc/public-ips).
-- Autorisez le trafic entrant sur le port TCP 22 dans la
-  [liste de contrôle d'accès réseau](/fr/public-cloud/networking/vpc/network-acls).
+- Autorisez le trafic entrant sur le port TCP 22 dans la liste ACL du niveau. Consultez les étapes
+  du niveau de VPC dans [Pare-feu](/fr/public-cloud/compute/settings/firewall).
 
 Connectez-vous ensuite :
 

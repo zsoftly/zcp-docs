@@ -27,7 +27,8 @@ Saisissez le nom d'utilisateur et le mot de passe à l'invite de connexion.
   `ubuntu` sur Ubuntu ou `Administrator` sur Windows.
 - **Mot de passe** : le mot de passe que la console a affiché une seule fois, à la création ou à la
   dernière réinitialisation. Si vous ne l'avez pas, arrêtez l'instance, cliquez sur **Actions →
-  Réinitialiser le mot de passe**, puis démarrez l'instance.
+  Réinitialiser le mot de passe**, puis sur **Réinitialiser le mot de passe**. Copiez le nouveau mot
+  de passe, puis démarrez l'instance.
 
 ![La console dans le navigateur affiche l’invite de connexion d’une instance Debian parmi les messages de démarrage.](../../../../../assets/compute/new-console/fr/18-instance-console.webp)
 

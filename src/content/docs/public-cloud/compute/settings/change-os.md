@@ -29,7 +29,7 @@ Steps:
 5. Type the instance name, then click **Reinstall this instance**.
 
 A reinstall does not show a new password. If the image uses one, stop the instance, use **Reset
-password**, then start it.
+password**, copy the new password, then start the instance.
 
 Some images need an order first. Order them from the Store or the Marketplace and deploy a new
 instance.

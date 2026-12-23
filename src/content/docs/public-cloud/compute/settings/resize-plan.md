@@ -24,5 +24,15 @@ A stopped instance can move to another plan. The root disk never shrinks.
 
 :::
 
-To grow the root disk, see [Block Storage](/public-cloud/compute/settings/block-storage). A root
-disk cannot be shrunk.
+## Grow the Root Disk
+
+Before you start, check that the volume is Ready.
+
+1. Go to **Storage → Block storage → Volumes** and open the root disk of the instance.
+2. Click **Actions**, then **Resize**.
+3. In **New size (GiB)**, enter a whole number larger than the current size.
+4. Click **Review resize** and check the current and new sizes.
+5. Click **Resize this volume**.
+6. Extend the file system from inside the instance. The console grows the disk only.
+
+You cannot shrink a root disk.

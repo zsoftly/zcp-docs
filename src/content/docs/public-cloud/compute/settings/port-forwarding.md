@@ -13,7 +13,8 @@ forward public port 8080 to port 80 for a web server.
 4. Click **Add port forwarding**.
 
 On an isolated network, also add a [firewall rule](/public-cloud/compute/settings/firewall) for the
-public port. In a VPC, allow the traffic in the
-[network ACL](/public-cloud/networking/vpc/network-acls).
+public port. In a VPC, choose the **VPC tier** before the instance, then allow the private port in
+the tier's network ACL. For example, if public port 8080 forwards to port 80, allow TCP 80. See the
+VPC tier steps in [Firewall](/public-cloud/compute/settings/firewall).
 
 **Networking → Public access → Port forwarding** lists the rules of all public IPs.

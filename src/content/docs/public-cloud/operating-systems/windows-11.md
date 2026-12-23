@@ -102,9 +102,10 @@ the plan for your workload, not the minimum.
 
 :::tip
 
-If you lose the password, stop the instance, click **Actions → Reset password**, then start it. Keep
-RDP locked down with a [firewall rule](/public-cloud/compute/settings/firewall/) that allows port
-3389 only from your own IPs.
+If you lose the password, stop the instance, click **Actions → Reset password**, then **Reset the
+password**. Copy the new password, then start the instance. Keep RDP locked down with a
+[firewall rule](/public-cloud/compute/settings/firewall/) that allows port 3389 only from your own
+IPs.
 
 :::
 

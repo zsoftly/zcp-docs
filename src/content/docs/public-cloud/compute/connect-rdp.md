@@ -10,7 +10,7 @@ Remote Desktop Protocol (RDP) enables you to securely connect to and manage Wind
 1. Go to **Compute → Virtual machines → Instances** and open the Windows instance.
 2. Under **Connection information**, note the **Public IPv4** address and the login user. The user
    for ZSoftly Windows images is `Administrator`.
-3. Use the password that the console showed once, when the instance was created.
+3. Use the password that the console showed once, at creation or at the last password reset.
 
 If you did not keep the password, stop the instance, click **Actions → Reset password**, then
 **Reset the password**. Copy the new password and click **Start instance**.
@@ -33,13 +33,18 @@ If you did not keep the password, stop the instance, click **Actions → Reset p
 
 ## If RDP Does Not Connect
 
-RDP listens on TCP port **3389** inside the instance. Traffic from the internet needs a
-[firewall rule](/public-cloud/compute/settings/firewall/) on the public IP. With
-[port forwarding](/public-cloud/compute/settings/port-forwarding/), map a public TCP port to port
-3389 on the instance and allow that public port. In a VPC, also allow the traffic in the
-[network ACL](/public-cloud/networking/vpc/network-acls).
+RDP listens on TCP port **3389** inside the instance. Traffic from the internet needs a public IP
+and a rule that allows it:
 
-If the firewall rule is correct but the connection still fails, use
+- **Isolated network**: with [port forwarding](/public-cloud/compute/settings/port-forwarding/), map
+  a public TCP port to port 3389 on the instance. Add a
+  [firewall rule](/public-cloud/compute/settings/firewall/) on the public IP that allows that public
+  port.
+- **VPC tier**: a VPC public IP has no firewall rules. Add the port forwarding rule, then allow TCP
+  3389 in the tier's network ACL. See the VPC tier steps in
+  [Firewall](/public-cloud/compute/settings/firewall/).
+
+If the rules are correct but the connection still fails, use
 [Console Access](/public-cloud/compute/console-access/) to check the Windows guest. Open an
 Administrator PowerShell window and run:
 

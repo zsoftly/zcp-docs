@@ -26,7 +26,7 @@ The header shows the name, status, plan, image, and region.
 - **Connect**: opens the browser console. The instance must be running.
 - **Start** or **Stop**.
 - **Actions**: **Reboot**, **Resize**, **Rename**, **Reset password** (only for images that support
-  passwords), **Reinstall**, **Attach ISO** or **Detach ISO**, **Create snapshot**, **Create
+  passwords), **Reinstall**, **Attach ISO** or **Eject ISO**, **Create snapshot**, **Create
   backup**, and **Delete**.
 
 An action that cannot run now is disabled and says why.

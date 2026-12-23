@@ -14,7 +14,8 @@ Par exemple, redirigez le port public 8080 vers le port 80 pour un serveur Web.
 
 Sur un réseau isolé, ajoutez aussi une
 [règle de pare-feu](/fr/public-cloud/compute/settings/firewall) pour le port public. Dans un VPC,
-autorisez le trafic dans la
-[liste de contrôle d'accès réseau](/fr/public-cloud/networking/vpc/network-acls).
+choisissez le **Niveau du VPC** avant l'instance, puis autorisez le port privé dans la liste ACL du
+niveau. Si le port public 8080 est redirigé vers le port 80, autorisez TCP 80. Consultez les étapes
+du niveau de VPC dans [Pare-feu](/fr/public-cloud/compute/settings/firewall).
 
 **Réseau → Accès public → Redirection de ports** liste les règles de toutes les IP publiques.

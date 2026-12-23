@@ -27,8 +27,8 @@ L'en-tête présente le nom, l'état, le forfait, l'image et la région.
 - **Accéder** : ouvre la console dans le navigateur. L'instance doit être en marche.
 - **Démarrer** ou **Arrêter**.
 - **Actions** : **Redémarrer**, **Redimensionner**, **Renommer**, **Réinitialiser le mot de passe**
-  (seulement pour les images qui acceptent les mots de passe), **Réinstaller**, **Joindre une ISO**
-  ou **Détacher l'ISO**, **Créer un instantané**, **Créer une sauvegarde** et **Supprimer**.
+  (seulement pour les images qui acceptent les mots de passe), **Réinstaller**, **Attacher l’ISO**
+  ou **Éjecter l’ISO**, **Créer un instantané**, **Créer une sauvegarde** et **Supprimer**.
 
 Une action impossible pour le moment est désactivée et en indique la raison.
 

@@ -110,7 +110,8 @@ travail, et non pour le minimum.
 :::tip
 
 Si vous perdez le mot de passe, arrêtez l'instance, cliquez sur **Actions → Réinitialiser le mot de
-passe**, puis démarrez-la. Gardez RDP verrouillé avec une
+passe**, puis sur **Réinitialiser le mot de passe**. Copiez le nouveau mot de passe, puis démarrez
+l'instance. Gardez RDP verrouillé avec une
 [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) qui n'autorise le port 3389 que
 depuis vos propres IP.
 

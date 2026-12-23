@@ -20,8 +20,25 @@ Vous pouvez aussi partir de l'instance : à l'onglet **Réseau**, ouvrez le rés
 
 **Niveau de VPC**
 
-Utilisez une [liste de contrôle d'accès réseau](/fr/public-cloud/networking/vpc/network-acls), sous
-**Réseau → Sécurité réseau → Listes de contrôle d'accès réseau**.
+Une adresse IP publique de VPC n'a pas de règles de pare-feu. La liste ACL du niveau décide du
+trafic qui entre. Pour autoriser un port :
+
+1. Allez à **Réseau → VPC**, ouvrez le VPC et sélectionnez l'onglet **ACL réseau**.
+2. Sous **Listes ACL**, cliquez sur **Afficher les règles** pour une liste de ce VPC. Les listes de
+   la plateforme ne peuvent pas être modifiées. Si le VPC n'a pas sa propre liste, utilisez d'abord
+   **Créer une liste ACL**. Une nouvelle liste bloque tout le trafic entrant jusqu'à ce que vous y
+   ajoutiez des règles.
+3. Sous **Ajouter une règle**, réglez **Trafic** sur **Entrant**, **Action** sur **Autoriser** et
+   **Protocole** sur **TCP**. Entrez le port de l'instance dans **Port de début** et **Port de
+   fin**. Avec la redirection de ports, entrez le port privé. Par exemple, si le port public 8080
+   est redirigé vers le port 80, autorisez le port 80. Entrez les sources autorisées dans **Liste de
+   CIDR**.
+4. Cliquez sur **Ajouter la règle**.
+5. Si le niveau utilise une autre liste, choisissez le niveau et cette liste sous **Appliquer une
+   liste à un niveau**, puis cliquez sur **Appliquer la liste**.
+
+**Réseau → Sécurité réseau → Listes de contrôle d'accès réseau** affiche les listes ACL de tous vos
+VPC.
 
 Par exemple, autorisez seulement les ports TCP 22, 80 et 443. N'utilisez `0.0.0.0/0` comme source
 que pour les ports qui doivent être joignables de partout. Pour SSH, entrez votre propre plage

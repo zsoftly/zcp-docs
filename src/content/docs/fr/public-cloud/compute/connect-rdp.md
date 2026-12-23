@@ -11,7 +11,8 @@ de les gérer à distance.
 1. Allez à **Calcul → Machines virtuelles → Instances** et ouvrez l'instance Windows.
 2. Sous **Informations de connexion**, notez l'**IPv4 publique** et l'utilisateur de connexion.
    L'utilisateur des images Windows de ZSoftly est `Administrator`.
-3. Utilisez le mot de passe que la console a affiché une seule fois, à la création de l'instance.
+3. Utilisez le mot de passe que la console a affiché une seule fois, à la création ou à la dernière
+   réinitialisation du mot de passe.
 
 Si vous n'avez pas conservé le mot de passe, arrêtez l'instance, cliquez sur **Actions →
 Réinitialiser le mot de passe**, puis sur **Réinitialiser le mot de passe**. Copiez le nouveau mot
@@ -36,13 +37,19 @@ de passe et cliquez sur **Démarrer l’instance**.
 
 ## Si la connexion RDP échoue
 
-RDP écoute sur le port TCP **3389** dans l'instance. Le trafic provenant d'Internet exige une
-[règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) sur l'IP publique. Avec la
-[redirection de ports](/fr/public-cloud/compute/settings/port-forwarding/), associez un port TCP
-public au port 3389 de l'instance et autorisez ce port public. Dans un VPC, autorisez aussi le
-trafic dans la [liste de contrôle d'accès réseau](/fr/public-cloud/networking/vpc/network-acls).
+RDP écoute sur le port TCP **3389** dans l'instance. Le trafic provenant d'Internet exige une IP
+publique et une règle qui l'autorise :
 
-Si la règle de pare-feu est correcte, mais que la connexion échoue toujours, utilisez
+- **Réseau isolé** : avec la
+  [redirection de ports](/fr/public-cloud/compute/settings/port-forwarding/), associez un port TCP
+  public au port 3389 de l'instance. Ajoutez une
+  [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) sur l'IP publique qui autorise ce
+  port public.
+- **Niveau de VPC** : une IP publique de VPC n'a pas de règles de pare-feu. Ajoutez la règle de
+  redirection de ports, puis autorisez TCP 3389 dans la liste ACL du niveau. Consultez les étapes du
+  niveau de VPC dans [Pare-feu](/fr/public-cloud/compute/settings/firewall/).
+
+Si les règles sont correctes, mais que la connexion échoue toujours, utilisez
 l'[accès à la console](/fr/public-cloud/compute/console-access/) pour vérifier le système Windows.
 Ouvrez PowerShell en tant qu'administrateur et exécutez les commandes suivantes :
 

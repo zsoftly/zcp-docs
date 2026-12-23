@@ -54,6 +54,9 @@ Click an image name to open its page.
 In the list, click **Delete image**, then **Confirm delete**. Instances that already use the image
 keep running.
 
+You cannot delete an ISO attached to an instance, even if the instance is stopped. The platform
+refuses the request. Click **Eject ISO** on each instance first.
+
 ## See Also
 
 - [Create Instance](/public-cloud/compute/create-instance)

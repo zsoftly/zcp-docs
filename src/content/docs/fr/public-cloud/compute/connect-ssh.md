@@ -14,8 +14,10 @@ Avant de vous connecter, assurez-vous d'avoir :
   ci-dessous.
 - **Authentification** : une clé SSH (recommandée) ou le mot de passe de l'instance (voir
   ci-dessous).
-- **Accès réseau** : une IP publique et des règles qui autorisent le port TCP 22. Consultez
-  [Créer une instance](/fr/public-cloud/compute/create-instance).
+- **Accès réseau** : depuis Internet, une IP publique et des règles qui autorisent le port TCP 22.
+  Consultez [Créer une instance](/fr/public-cloud/compute/create-instance). Depuis un ordinateur
+  connecté au réseau par un VPN d'accès à distance, utilisez plutôt l'IP privée de l'instance.
+  Aucune IP publique n'est nécessaire.
 
 La ligne **SSH** sous **Informations de connexion** donne une commande que vous pouvez copier. Elle
 utilise l'IP publique si l'instance en a une, sinon l'IP privée.

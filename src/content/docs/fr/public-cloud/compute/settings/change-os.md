@@ -31,7 +31,8 @@ Avant de commencer :
 5. Tapez le nom de l'instance, puis cliquez sur **Réinstaller cette instance**.
 
 Une réinstallation n'affiche pas de nouveau mot de passe. Si l'image en utilise un, arrêtez
-l'instance, utilisez **Réinitialiser le mot de passe**, puis démarrez-la.
+l'instance, utilisez **Réinitialiser le mot de passe**, copiez le nouveau mot de passe, puis
+démarrez l'instance.
 
 Certaines images exigent d'abord une commande. Commandez-les depuis la Boutique ou le Marché, puis
 déployez une nouvelle instance.

@@ -12,8 +12,9 @@ Before connecting, ensure you have:
 - **IP address**: shown under **Connection information** on the instance page.
 - **Login user**: shown in the same section. It depends on the image. See the table below.
 - **Authentication**: an SSH key (recommended) or the instance password (see below).
-- **Network access**: a public IP and rules that allow TCP 22. See
-  [Create Instance](/public-cloud/compute/create-instance).
+- **Network access**: from the internet, a public IP and rules that allow TCP 22. See
+  [Create Instance](/public-cloud/compute/create-instance). From a computer connected to the network
+  through a remote access VPN, use the instance's private IP instead. You do not need a public IP.
 
 The **SSH** row under **Connection information** gives a command that you can copy. It uses the
 public IP when the instance has one, and the private IP otherwise.

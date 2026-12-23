@@ -30,7 +30,8 @@ Chaque image de SE, Linux ou Windows, se comporte de la même façon au premier 
 - **Accès** : les images Linux acceptent une **clé SSH** (recommandée) ou un mot de passe généré.
   Les images Windows utilisent **RDP** avec un mot de passe administrateur généré. La console
   affiche un mot de passe généré une seule fois. Pour en obtenir un nouveau, arrêtez l'instance et
-  utilisez **Réinitialiser le mot de passe**. Il s'applique au prochain démarrage.
+  utilisez **Réinitialiser le mot de passe**. Copiez le nouveau mot de passe. Il prend effet au
+  prochain démarrage de l'instance.
 - **Dimensionnement adapté** : choisissez tout [forfait](/fr/public-cloud/compute/instance-types/)
   qui répond aux besoins de l'image. Linux fonctionne aisément sur les plus petits forfaits, Windows
   exige au moins 4 Go de RAM et 2 vCPU.
