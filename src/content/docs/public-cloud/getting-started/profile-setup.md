@@ -65,7 +65,8 @@ To see your limits:
 2. A resource close to its limit is marked **Near the limit**. A limit that is not set reads
    **Unlimited**.
 
-Limits cover the whole account in every region. The region in the header does not change them.
+Compute limits (vCPUs, memory, instances and public IPv4 addresses) cover the whole account in every
+region. Some other services set their limits per region.
 
 After your first successful payment, you can ask for more:
 

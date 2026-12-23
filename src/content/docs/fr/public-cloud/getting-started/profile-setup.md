@@ -74,8 +74,8 @@ Pour consulter vos limites :
 2. Une ressource proche de sa limite est signalée **Près de la limite**. Une limite non définie
    affiche **Illimité**.
 
-Les limites couvrent tout le compte, dans toutes les régions. La région choisie dans l'en-tête ne
-les change pas.
+Les limites de calcul (vCPU, mémoire, instances et adresses IPv4 publiques) couvrent tout le compte,
+dans toutes les régions. Certains autres services fixent leurs limites par région.
 
 Après votre premier paiement réussi, vous pouvez demander une hausse :
 

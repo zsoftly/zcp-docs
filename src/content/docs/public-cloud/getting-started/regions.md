@@ -25,7 +25,8 @@ selected region. The console creates new instances and volumes in the selected r
 
 Two items belong to the whole account and do not change with the region:
 
-- Your account limits. See [Profile Setup](/public-cloud/getting-started/profile-setup).
+- Your compute limits: vCPUs, memory, instances and public IPv4 addresses. See
+  [Profile Setup](/public-cloud/getting-started/profile-setup).
 - Your SSH key pairs.
 
 An instance uses networks and volumes in its own region. A volume attaches only to an instance in
