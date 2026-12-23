@@ -3,9 +3,9 @@ title: Instantanés de volume
 sidebar_position: 3
 ---
 
-Un instantané de volume est une copie d'un volume de stockage bloc à un moment précis. Il est
-conservé sur le même stockage que le volume. Utilisez-le pour récupérer des données supprimées par
-erreur ou corrompues. Pour une copie conservée à part de l'instance, utilisez les
+Un instantané de volume est une copie d'un volume de stockage en mode bloc à un moment précis. Il
+est conservé sur le même stockage que le volume. Utilisez-le pour récupérer des données supprimées
+par erreur ou corrompues. Pour une copie conservée à part de l'instance, utilisez les
 [sauvegardes](/fr/public-cloud/backups-snapshots/backups).
 
 Chaque instantané est conservé et facturé à l'heure au tarif des instantanés jusqu'à sa suppression.
@@ -27,7 +27,7 @@ Pour prendre un instantané de plusieurs volumes, sélectionnez-les dans la list
 ## Planifier des instantanés
 
 1. Ouvrez la page du volume et sélectionnez l'onglet **Planification**.
-2. Sous **Ajouter une planification d’instantanés**, choisissez l'**Intervalle** : **Toutes les
+2. Sous **Ajouter une planification d’instantanés**, choisissez l'**Intervalle** : **Toutes les
    heures**, **Quotidien**, **Hebdomadaire** ou **Mensuel**.
 3. Saisissez **Minute (0 à 59)**. Pour les planifications quotidiennes, hebdomadaires et mensuelles,
    saisissez aussi **Heure (0 à 23)**.
@@ -88,5 +88,5 @@ Dans l'onglet **Instantanés de volumes**, ouvrez le menu de la ligne, cliquez s
 l’instantané** et confirmez. L'instantané doit être **Sauvegardé** ou à l'état **Erreur**. Cette
 action est irréversible.
 
-Voir aussi : [Créer et gérer des volumes](/fr/public-cloud/storage/block-storage/create-volume),
+Voir aussi : [Créer et gérer des volumes](/fr/public-cloud/storage/block-storage/create-volume),
 [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots)

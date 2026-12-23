@@ -46,5 +46,5 @@ calcul qu'elle avait au moment de l'instantané.
 Cliquez sur **Supprimer** sur la ligne de l'instantané, puis sur **Supprimer cet instantané de VM**.
 Cette action est irréversible. L'instance elle-même ne change pas.
 
-Voir aussi : [Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots),
+Voir aussi : [Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots),
 [Sauvegardes](/fr/public-cloud/backups-snapshots/backups)

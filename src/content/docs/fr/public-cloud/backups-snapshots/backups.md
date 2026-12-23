@@ -3,10 +3,10 @@ title: Sauvegardes
 sidebar_position: 3
 ---
 
-Une sauvegarde est une copie d'une instance conservée à part de celle-ci et effectuée selon une
-offre de sauvegarde. Utilisez les sauvegardes pour récupérer après une suppression accidentelle, une
-défaillance logicielle ou un incident de sécurité. Vous pouvez lancer une sauvegarde à tout moment
-ou en planifier selon un calendrier.
+Une sauvegarde est une copie d'une instance conservée à part de celle-ci et effectuée selon un
+forfait de sauvegarde. Utilisez les sauvegardes pour récupérer après une suppression accidentelle,
+une défaillance logicielle ou un incident de sécurité. Vous pouvez lancer une sauvegarde à tout
+moment ou en planifier selon un calendrier.
 
 ## Facturation
 
@@ -17,13 +17,13 @@ existantes continuent d'entraîner des frais de stockage jusqu'à leur suppressi
 
 ## Avant de commencer
 
-Dans le menu latéral, ouvrez **Sauvegarde et reprise → Sauvegardes**. La page comprend ces onglets :
+Dans le menu latéral, ouvrez **Sauvegarde et reprise → Sauvegardes**. La page comprend ces onglets :
 
-- **Instances protégées** : chaque instance, son offre de sauvegarde et un lien pour gérer ses
+- **Instances protégées** : chaque instance, son forfait de sauvegarde et un lien pour gérer ses
   sauvegardes.
-- **Toutes les sauvegardes** : toutes les sauvegardes du compte, y compris celles d'instances
+- **Toutes les sauvegardes** : toutes les sauvegardes du compte, y compris celles d'instances
   supprimées.
-- **Forfaits de sauvegarde** : les forfaits offerts dans la région et s'ils permettent les
+- **Forfaits de sauvegarde** : les forfaits offerts dans la région et s'ils permettent les
   sauvegardes manuelles.
 
 ![L’onglet Instances protégées liste une instance Non protégée, avec un lien pour gérer ses sauvegardes.](../../../../../assets/backups-snapshots/new-console/fr/06-backups-protected-instances.webp)
@@ -33,16 +33,16 @@ Si une région n'offre aucun forfait, vous ne pouvez pas y protéger d'instances
 
 ## Protéger une instance
 
-Une instance peut être sauvegardée seulement si elle a une offre de sauvegarde.
+Une instance peut être sauvegardée seulement si elle a un forfait de sauvegarde.
 
 1. Dans l'onglet **Instances protégées**, cliquez sur **Gérer les sauvegardes** de l'instance. Vous
    pouvez aussi ouvrir l'instance et sélectionner son onglet **Sauvegardes**.
-2. Choisissez une **Offre de sauvegarde**.
+2. Choisissez une **Forfait de sauvegarde**.
 3. Cliquez sur **Vérifier la protection**, puis sur **Protéger cette instance**.
 
-Pour arrêter la protection, cliquez sur **Retirer de l’offre de sauvegarde**, puis sur **Retirer la
-protection**. L'instance n'est plus sauvegardée et ses calendriers sont supprimés. L'offre détermine
-le sort des sauvegardes existantes.
+Pour arrêter la protection, cliquez sur **Retirer du forfait de sauvegarde**, puis sur **Retirer la
+protection**. L'instance n'est plus sauvegardée et ses calendriers sont supprimés. Le forfait
+détermine le sort des sauvegardes existantes.
 
 ## Sauvegarder maintenant
 
@@ -50,12 +50,12 @@ le sort des sauvegardes existantes.
    un **Nom de la sauvegarde** d'au plus 100 caractères.
 2. Cliquez sur **Vérifier la sauvegarde**, puis sur **Créer cette sauvegarde**.
 
-La sauvegarde s'exécute comme une tâche et apparaît dans la liste une fois terminée. Certaines
-offres ne vous permettent pas de créer des sauvegardes ni des calendriers.
+La sauvegarde s'exécute comme une tâche et apparaît dans la liste une fois terminée. Certains
+forfaits ne vous permettent pas de créer des sauvegardes ni des calendriers.
 
 ## Planifier des sauvegardes
 
-1. Sous **Calendriers**, choisissez **Répétition** : **Toutes les heures**, **Tous les jours**,
+1. Sous **Calendriers**, choisissez **Répétition** : **Toutes les heures**, **Tous les jours**,
    **Toutes les semaines** ou **Tous les mois**.
 2. Saisissez **Minute (0 à 59)**. Pour les calendriers quotidiens, hebdomadaires et mensuels,
    saisissez aussi **Heure (0 à 23)**.
@@ -83,12 +83,12 @@ Restaurez à partir d'une sauvegarde dont le statut est `BackedUp`, dans l'ongle
 sauvegardes** ou dans l'onglet **Sauvegardes** de l'instance. Chaque restauration commence par une
 vérification.
 
-- **Restaurer l’instance** : remplace les disques d'une instance arrêtée ou supprimée. Arrêtez
+- **Restaurer l’instance** : remplace les disques d'une instance arrêtée ou supprimée. Arrêtez
   d'abord l'instance. Les données écrites après la sauvegarde sont perdues.
-- **Restaurer un volume** : crée un volume à partir d'un disque sauvegardé et l'attache à l'instance
-  de votre choix. Cette instance doit être arrêtée et sans offre de sauvegarde. Les volumes
+- **Restaurer un volume** : crée un volume à partir d'un disque sauvegardé et l'attache à l'instance
+  de votre choix. Cette instance doit être arrêtée et sans forfait de sauvegarde. Les volumes
   existants ne changent pas.
-- **Restaurer en nouvelle instance** : crée et démarre une nouvelle instance facturable. Saisissez
+- **Restaurer en nouvelle instance** : crée et démarre une nouvelle instance facturable. Saisissez
   un **Nom de la nouvelle instance** et choisissez un **Réseau**. Utilisez cette option pour une
   instance supprimée puis expurgée.
 
@@ -104,5 +104,5 @@ créé une instance, vérifiez cette instance avant de réessayer.
 Cliquez sur **Supprimer la sauvegarde**, puis sur **Supprimer cette sauvegarde**. Une sauvegarde
 supprimée ne peut plus être restaurée.
 
-Voir aussi : [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots),
+Voir aussi : [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots),
 [Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots)

@@ -3,10 +3,10 @@ title: Créer et gérer des volumes
 sidebar_position: 1
 ---
 
-Les volumes de stockage bloc ajoutent des disques persistants aux machines virtuelles. Un disque
-racine est créé et supprimé avec son instance. Vous gérez vous-même un volume de données : vous
-pouvez l'attacher, le détacher, le redimensionner et le supprimer. Cette page porte sur les volumes
-de données et sur la page d'un volume dans la console.
+Les volumes de stockage en mode bloc ajoutent des disques persistants aux machines virtuelles. Un
+disque racine est créé et supprimé avec son instance. Vous gérez vous-même un volume de données :
+vous pouvez l'attacher, le détacher, le redimensionner et le supprimer. Cette page porte sur les
+volumes de données et sur la page d'un volume dans la console.
 
 Avant de commencer, choisissez un
 [type de stockage](/fr/public-cloud/storage/block-storage/storage-types). Choisissez la région avec
@@ -49,7 +49,7 @@ Cliquez sur le nom d'un volume pour ouvrir sa page. Le menu d'une ligne offre **
 détails**, **Attacher le volume**, **Détacher le volume**, **Créer un instantané**,
 **Redimensionner** et **Supprimer le volume**.
 
-![L’onglet Volumes de la page Stockage par blocs liste un volume racine et un volume de données attachés à une instance.](../../../../../../assets/storage/new-console/fr/01-volume-list.webp)
+![L’onglet Volumes de la page Stockage en mode bloc liste un volume racine et un volume de données attachés à une instance.](../../../../../../assets/storage/new-console/fr/01-volume-list.webp)
 
 La page d'un volume comprend les onglets **Aperçu**, **Instantanés**, **Planification**,
 **Activité** et **Mesures**. Modifiez un disque géré par un service, comme le disque d'un nœud
@@ -112,7 +112,7 @@ volume. Il doit être **Prêt**, **Non attaché** ou **Téléversé**.
 2. Saisissez le nom du volume pour confirmer.
 3. Cliquez sur **Confirmer l’opération de stockage**.
 
-Voir aussi :
+Voir aussi :
 [Types de stockage et résilience](/fr/public-cloud/storage/block-storage/storage-types),
 [Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots),
 [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots)

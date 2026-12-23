@@ -3,8 +3,8 @@ title: Types de stockage et résilience
 sidebar_position: 2
 ---
 
-Le stockage bloc du nuage public ZCP est offert en niveaux de stockage locaux à l'hôte et en niveaux
-partagés répliqués. Choisissez le niveau selon les besoins de performance, de reprise et la
+Le stockage en mode bloc du nuage public ZCP est offert en niveaux de stockage locaux à l'hôte et en
+niveaux partagés répliqués. Choisissez le niveau selon les besoins de performance, de reprise et la
 criticité de la charge de travail.
 
 ## Disponibilité
@@ -49,9 +49,9 @@ Vous choisissez la taille du disque racine pour chaque instance. La taille du mo
 Pour un volume de données, le formulaire de création affiche la plage de tailles permise.
 
 Le stockage racine n'est plus inclus dans le forfait de VM. Depuis le 11 octobre 2026, le disque
-racine est un volume de stockage bloc au niveau que vous choisissez sous **Configurer le stockage**
-au lancement. Il est facturé par Go par mois au tarif de ce niveau. La taille minimale est celle du
-modèle. Vous pouvez agrandir le disque en tout temps, mais pas le réduire. Consultez
+racine est un volume de stockage en mode bloc au niveau que vous choisissez sous **Configurer le
+stockage** au lancement. Il est facturé par Go par mois au tarif de ce niveau. La taille minimale
+est celle du modèle. Vous pouvez agrandir le disque en tout temps, mais pas le réduire. Consultez
 [Types d'instances](/fr/public-cloud/compute/instance-types). Les serveurs créés avant cette date
 conservent leur disque racine inclus et leur prix.
 
@@ -63,12 +63,12 @@ fait foi.
 
 | Niveau  | Région | Support               | Prix par Go par mois |
 | ------- | ------ | --------------------- | -------------------- |
-| `b1.g1` | YOW    | NVMe partagé répliqué | 0,14 $               |
-| `b1.g3` | YOW    | Disque dur partagé    | 0,03 $               |
-| `b2.g1` | YUL    | NVMe partagé répliqué | 0,14 $               |
-| `b2.g2` | YUL    | SSD partagé répliqué  | 0,09 $               |
-| `b2.l1` | YUL    | NVMe local            | 0,10 $               |
-| `b2.l2` | YUL    | SSD local             | 0,07 $               |
+| `b1.g1` | YOW    | NVMe partagé répliqué | 0,14 $               |
+| `b1.g3` | YOW    | Disque dur partagé    | 0,03 $               |
+| `b2.g1` | YUL    | NVMe partagé répliqué | 0,14 $               |
+| `b2.g2` | YUL    | SSD partagé répliqué  | 0,09 $               |
+| `b2.l1` | YUL    | NVMe local            | 0,10 $               |
+| `b2.l2` | YUL    | SSD local             | 0,07 $               |
 
 Les prix sont en dollars canadiens.
 
@@ -83,6 +83,6 @@ Choisissez le stockage partagé répliqué si la charge exige une résilience au
 une reprise sur un autre hôte. Choisissez le stockage local si les performances directes du disque
 ou un coût de stockage inférieur comptent davantage qu'une reprise inter-hôtes immédiate.
 
-Voir aussi : [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume),
+Voir aussi : [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume),
 [Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots),
 [Sauvegardes](/fr/public-cloud/backups-snapshots/backups)
