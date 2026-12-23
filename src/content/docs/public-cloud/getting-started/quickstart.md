@@ -100,9 +100,10 @@ ssh -i ~/.ssh/id_ed25519 ubuntu@203.0.113.10
 ```
 
 Replace `~/.ssh/id_ed25519` with the path to the private key of the key you chose, such as the file
-the console downloaded. Replace `203.0.113.10` with the public IP address from **Public access**.
-Ubuntu images use `ubuntu` as the default user. For other images, see
-[Connect With SSH](/public-cloud/compute/connect-ssh).
+the console downloaded. Put the path in quotes if it contains spaces. On macOS and Linux, run
+`chmod 600` on a downloaded key first, or SSH refuses to use it. Replace `203.0.113.10` with the
+public IP address from **Public access**. Ubuntu images use `ubuntu` as the default user. For other
+images, see [Connect With SSH](/public-cloud/compute/connect-ssh).
 
 If SSH does not connect, check that the instance is Running on **Compute**, and that the firewall
 and port forwarding rules use TCP port 22. To reach the screen of the instance without SSH, select

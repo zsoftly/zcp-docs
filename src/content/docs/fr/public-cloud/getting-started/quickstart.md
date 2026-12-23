@@ -108,9 +108,11 @@ ssh -i ~/.ssh/id_ed25519 ubuntu@203.0.113.10
 ```
 
 Remplacez `~/.ssh/id_ed25519` par le chemin de la clé privée de la clé choisie, par exemple le
-fichier téléchargé depuis la console. Remplacez `203.0.113.10` par l'adresse IP publique affichée
-dans **Accès public**. Les images Ubuntu utilisent `ubuntu` comme utilisateur par défaut. Pour les
-autres images, consultez [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh).
+fichier téléchargé depuis la console. Mettez le chemin entre guillemets s’il contient des espaces.
+Sous macOS et Linux, exécutez d’abord `chmod 600` sur une clé téléchargée, sinon SSH refuse de
+l’utiliser. Remplacez `203.0.113.10` par l'adresse IP publique affichée dans **Accès public**. Les
+images Ubuntu utilisent `ubuntu` comme utilisateur par défaut. Pour les autres images, consultez
+[Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh).
 
 Si la connexion SSH échoue, vérifiez que l'instance est en marche dans **Calcul** et que les règles
 de pare-feu et de redirection de ports utilisent le port TCP 22. Pour voir l'écran de l'instance
