@@ -29,8 +29,8 @@ Sélectionnez **Suivant** après chacune.
 
 1. **Équilibreur et limites** : choisissez la **Règle d’équilibrage de charge**, puis entrez le
    **Nom du groupe**, les **Instances minimum** et les **Instances maximum**.
-2. **Profil d’instance** : choisissez le **Forfait**, l’**Image** et, au besoin, une **Paire de
-   clés SSH**. Chaque instance que le groupe démarre utilise ce profil.
+2. **Profil d’instance** : choisissez le **Forfait**, l’**Image** et, au besoin, une **Paire de clés
+   SSH**. Chaque instance que le groupe démarre utilise ce profil.
 3. **Politiques de mise à l’échelle** : définissez une condition d’augmentation et une condition de
    réduction sur la même **Métrique**. Pour chacune, choisissez la **Condition** et le **Seuil**,
    puis la **Durée (secondes)** et le **Temps de repos (secondes)**. La durée doit être d’au moins
@@ -38,8 +38,8 @@ Sélectionnez **Suivant** après chacune.
    conditions.
 4. **Vérification** : vérifiez le résumé, puis sélectionnez **Créer le groupe de mise à l’échelle**.
 
-ZSoftly Cloud crée le groupe activé et démarre le nombre minimum d’instances environ 30 secondes plus
-tard. L’onglet **Instances** du groupe s’actualise toutes les 5 secondes.
+ZSoftly Cloud crée le groupe activé et démarre le nombre minimum d’instances environ 30 secondes
+plus tard. L’onglet **Instances** du groupe s’actualise toutes les 5 secondes.
 
 Les métriques sont l’utilisation moyenne du processeur, l’utilisation moyenne de la mémoire, le
 trafic entrant et sortant par instance, et le nombre moyen de connexions par instance.
