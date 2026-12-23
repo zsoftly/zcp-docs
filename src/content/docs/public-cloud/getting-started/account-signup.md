@@ -16,52 +16,37 @@ With the Free Plan, eligible new accounts receive **CA$150 in credit** at regist
 
 :::
 
-### Account and Project Structure
+### Accounts and Organizations
 
-**One email address, one account.** Each email address maps to exactly one ZCP account. You cannot
-register a second account with an address already in use.
+You sign in once, then choose the account to work in on the **Accounts** page. Each account has its
+own resources, access and billing.
 
-**Use Projects for environment isolation.** Most teams need one account. Create separate
-**Projects** inside it for `dev`, `stg`, and `prd`. Each Project gets its own resources, quotas, and
-team membership. Resources in different Projects do not share networks or storage. See
-[Projects](/public-cloud/projects) for details.
+- A **personal account** belongs to you alone. To create another personal account, go to the
+  **Accounts** page.
+- An **organization** account is shared with a team. Each member has a role, and the role decides
+  what they can do. To accept an invitation to an organization, open **Organizations** and paste the
+  invitation token under **Accept invitation**.
 
-**Use separate accounts for hard isolation.** Some organizations need a complete boundary between
-environments or business units: separate billing, separate IAM, and no shared resources. Create one
-account per boundary. Because each account requires a unique email address, use plus-addressing if
-your mail provider supports it:
-
-| Account   | Email                   |
-| --------- | ----------------------- |
-| Account 1 | `company+1@example.com` |
-| Account 2 | `company+2@example.com` |
-| Account 3 | `company+3@example.com` |
-
-All three addresses deliver to the same inbox. Each maps to a fully independent ZCP account with its
-own billing and IAM.
+If environments or business units need separate billing and no shared resources, use separate
+accounts.
 
 ### Register Account
 
-- Go to the registration page at
-  [cloud.zcp.zsoftly.ca/register](https://cloud.zcp.zsoftly.ca/register).
-- Enter your name, email address, phone number, and a password, then accept the **Terms and
-  Conditions**. You can also sign up with **GitHub** or **Google**.
-- Click **Create Account** to proceed to the next step.
-
-![ZCP registration page with the Create Your Account form](../../../../assets/account-signup/register-create-account.webp)
+1. Open the new console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca) and select **Sign up**.
+2. Choose how to sign up. Select one of the **Continue with** options on the page, or select
+   **Continue with email**.
+3. If you continue with email, complete the three steps:
+   - **Account**: enter your **Email**, **First name** and **Last name**, then select **Continue**.
+   - **Password**: choose a password that meets the **Password requirements** listed on the page,
+     confirm it, then select **Continue**.
+   - **Review**: check your details. To change a detail, select **Edit**. When your details are
+     correct, select **Create an account**.
 
 ### Verify Your Email
 
-- Check your email inbox for a verification email from ZSoftly Public Cloud containing a One-Time
-  Password (OTP).
-- Enter the **OTP** in the provided field on the website.
-- Click **Verify** to confirm and proceed to the billing setup.
-
-![Verification email containing the one-time password (OTP)](../../../../assets/account-signup/verify-email-otp.webp)
-
-Once verified, ZSoftly Public Cloud sends a welcome email confirming your account is ready.
-
-![Welcome email confirming the account is ready](../../../../assets/account-signup/welcome-email.webp)
+The console sends a verification link to your email address. Open it to verify your email and
+activate your account. If the message does not arrive, use the resend link on the **Verify your
+email** page.
 
 ### Set Up Billing
 
@@ -113,8 +98,7 @@ Free Plan credit you have left stays on your account. For invoices and payments 
 
 ### Final Steps
 
-- Review the **Terms & Conditions** of the platform carefully.
-- Accept the terms to complete the registration process.
+If the console asks you to accept the terms, read and accept them to finish registration.
 
 ### Starting Resource Limits
 
@@ -124,29 +108,21 @@ or adding a card does not change them. They stay in place until your first succe
 your payment succeeds, open **Account limits** in the console and select **Request increase**. Our
 staff review each request. **Account limits** also shows your current limits and usage.
 
-### Sign in to the portal
+### Sign in to the console
 
-Once your account is active, sign in at
-[cloud.zcp.zsoftly.ca/login](https://cloud.zcp.zsoftly.ca/login). Enter your **email** and
-**password** (or use **GitHub** or **Google**), pass the verification challenge, and click **Sign
-in**.
-
-![ZCP portal sign-in page with email and password fields](../../../../assets/account-signup/portal-login.webp)
+Once your account is active, open [cloud.zsoftly.ca](https://cloud.zsoftly.ca) and sign in with your
+email address and password, or with the option you used to sign up. If the sign-in asks for a second
+step, complete it. After you sign in, choose the account to work in on the **Accounts** page.
 
 #### Reset your password
 
-If you forget your password, click **Forgot Password?** on the sign-in page (or go to
-[cloud.zcp.zsoftly.ca/forgot-password](https://cloud.zcp.zsoftly.ca/forgot-password)). Enter your
-account email and click **Send Reset Link**. You'll receive reset instructions by email.
-
-![ZCP portal forgot-password page with the email field and Send Reset Link button](../../../../assets/account-signup/portal-forgot-password.webp)
+If you forget your password, use the password recovery link on the sign-in page. Enter your account
+email address, then select **Send reset link**. To choose a new password, open the link in the reset
+email.
 
 #### Sign out
 
-To end your session, use the account menu and select sign out. The portal confirms you have logged
-out, and you can sign back in anytime.
-
-![ZCP portal logout confirmation page](../../../../assets/account-signup/portal-logout.webp)
+To end your session, select **Sign out** in the console.
 
 Register and verify your email. Your account then starts on the Free Plan, and you manage your
 resources in the console.

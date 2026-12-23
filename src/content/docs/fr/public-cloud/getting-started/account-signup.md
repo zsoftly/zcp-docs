@@ -17,55 +17,39 @@ l'inscription. Consultez [Crédit du forfait gratuit](#crédit-du-forfait-gratui
 
 :::
 
-### Structure des comptes et des projets
+### Comptes et organisations
 
-**Une adresse courriel, un compte.** Chaque adresse courriel correspond à un seul compte ZCP. Vous
-ne pouvez pas créer un deuxième compte avec une adresse déjà utilisée.
+Vous vous connectez une seule fois, puis vous choisissez sur la page **Comptes** le compte à
+utiliser. Chaque compte a ses propres ressources, ses propres accès et sa propre facturation.
 
-**Utilisez les projets pour isoler les environnements.** La plupart des équipes n'ont besoin que
-d'un seul compte. Créez des **Projets** distincts pour `dev`, `stg` et `prd`. Chaque projet possède
-ses propres ressources, quotas et membres. Les ressources de projets différents ne partagent pas les
-réseaux ni le stockage. Consultez [Projets](/fr/public-cloud/projects) pour en savoir plus.
+- Un **compte personnel** n'appartient qu'à vous. Vous pouvez créer un autre compte personnel à
+  partir de la page **Comptes**.
+- Un compte d'**organisation** est partagé avec une équipe. Chaque membre a un rôle, et ce rôle
+  détermine ce qu'il peut faire. Pour rejoindre une organisation à laquelle vous êtes invité, ouvrez
+  **Organisations** et collez le jeton d'invitation sous **Accepter l’invitation**.
 
-**Utilisez des comptes distincts pour une isolation stricte.** Certaines organisations exigent une
-séparation complète entre des environnements ou des unités d'affaires : facturation distincte, IAM
-distinct et aucune ressource partagée. Créez un compte par périmètre. Comme chaque compte exige une
-adresse courriel unique, utilisez l'adressage avec signe plus si votre fournisseur le prend en
-charge :
-
-| Compte   | Courriel                |
-| -------- | ----------------------- |
-| Compte 1 | `company+1@example.com` |
-| Compte 2 | `company+2@example.com` |
-| Compte 3 | `company+3@example.com` |
-
-Les trois adresses livrent les messages dans la même boîte de réception. Chacune correspond à un
-compte ZCP entièrement indépendant, avec sa propre facturation et son propre IAM.
+Si des environnements ou des unités d'affaires exigent une facturation distincte et aucune ressource
+partagée, utilisez des comptes distincts.
 
 ### Créer le compte
 
-- Allez à la page d'inscription :
-  [cloud.zcp.zsoftly.ca/register](https://cloud.zcp.zsoftly.ca/register).
-- Entrez votre nom, votre adresse courriel, votre numéro de téléphone et un mot de passe, puis
-  acceptez les **Terms and Conditions**. Vous pouvez aussi vous inscrire avec **GitHub** ou
-  **Google**.
-- Cliquez sur **Create Account** pour passer à l'étape suivante.
-
-![Page d'inscription ZCP avec le formulaire de création de compte](../../../../../assets/account-signup/register-create-account.webp)
+1. Ouvrez la nouvelle console à [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et sélectionnez **Créer
+   un compte**.
+2. Choisissez comment créer votre compte. Sélectionnez une des options **Continuer avec** offertes
+   sur la page, ou sélectionnez **Continuer avec une adresse courriel**.
+3. Si vous continuez avec une adresse courriel, suivez les trois étapes :
+   - **Compte** : entrez votre **Adresse courriel**, votre **Prénom** et votre **Nom**, puis
+     sélectionnez **Continuer**.
+   - **Mot de passe** : choisissez un mot de passe qui respecte les **Exigences du mot de passe**
+     affichées sur la page, confirmez-le, puis sélectionnez **Continuer**.
+   - **Vérification** : vérifiez vos renseignements. Pour corriger un renseignement, sélectionnez
+     **Modifier**. Quand tout est exact, sélectionnez **Créer un compte**.
 
 ### Vérifier votre courriel
 
-- Consultez votre boîte de réception pour trouver le courriel de vérification de ZSoftly Public
-  Cloud contenant un mot de passe à usage unique (OTP).
-- Entrez l'**OTP** dans le champ prévu sur le site.
-- Cliquez sur **Verify** pour confirmer et passer à la configuration de la facturation.
-
-![Courriel de vérification contenant le mot de passe à usage unique OTP](../../../../../assets/account-signup/verify-email-otp.webp)
-
-Une fois la vérification terminée, ZSoftly Public Cloud envoie un courriel de bienvenue confirmant
-que votre compte est prêt.
-
-![Courriel de bienvenue confirmant que le compte est prêt](../../../../../assets/account-signup/welcome-email.webp)
+La console envoie un lien de vérification à votre adresse courriel. Ouvrez-le pour vérifier votre
+adresse courriel et activer votre compte. Si le message n'arrive pas, utilisez le lien qui permet de
+le renvoyer, sur la page **Vérifiez votre adresse courriel**.
 
 ### Configurer la facturation
 
@@ -122,8 +106,8 @@ compte. Pour les factures et les paiements par la suite, consultez
 
 ### Dernières étapes
 
-- Passez attentivement en revue les **Terms & Conditions** de la plateforme.
-- Acceptez les conditions pour terminer l'inscription.
+Si la console vous demande d'accepter les conditions, lisez-les et acceptez-les pour terminer votre
+inscription.
 
 ### Limites de ressources de départ
 
@@ -134,30 +118,22 @@ place jusqu'à votre premier paiement accepté. Après ce paiement, ouvrez **Lim
 la console et sélectionnez **Demander une hausse**. Notre équipe examine chaque demande. **Limites
 du compte** affiche aussi vos limites et votre utilisation actuelles.
 
-### Se connecter au portail
+### Se connecter à la console
 
-Une fois votre compte actif, connectez-vous à
-[cloud.zcp.zsoftly.ca/login](https://cloud.zcp.zsoftly.ca/login). Saisissez votre **courriel** et
-votre **mot de passe** (ou utilisez **GitHub** ou **Google**), réussissez la vérification, puis
-cliquez sur **Sign in**.
-
-![Page de connexion du portail ZCP avec les champs courriel et mot de passe](../../../../../assets/account-signup/portal-login.webp)
+Une fois votre compte actif, ouvrez [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et connectez-vous
+avec votre adresse courriel et votre mot de passe, ou avec l'option utilisée pour créer votre
+compte. Si la connexion demande une deuxième étape, effectuez-la. Une fois connecté, choisissez sur
+la page **Comptes** le compte à utiliser.
 
 #### Réinitialiser votre mot de passe
 
-Si vous oubliez votre mot de passe, cliquez sur **Forgot Password?** sur la page de connexion (ou
-allez à [cloud.zcp.zsoftly.ca/forgot-password](https://cloud.zcp.zsoftly.ca/forgot-password)).
-Saisissez le courriel de votre compte et cliquez sur **Send Reset Link**. Vous recevrez les
-instructions de réinitialisation par courriel.
-
-![Page de mot de passe oublié du portail ZCP avec le champ courriel et le bouton Send Reset Link](../../../../../assets/account-signup/portal-forgot-password.webp)
+Si vous oubliez votre mot de passe, utilisez le lien de récupération du mot de passe sur la page de
+connexion. Entrez l'adresse courriel de votre compte, puis sélectionnez **Envoyer le lien de
+réinitialisation**. Ouvrez le lien reçu par courriel pour choisir un nouveau mot de passe.
 
 #### Se déconnecter
 
-Pour mettre fin à votre session, utilisez le menu du compte et sélectionnez la déconnexion. Le
-portail confirme que vous êtes déconnecté, et vous pouvez vous reconnecter à tout moment.
-
-![Page de confirmation de déconnexion du portail ZCP](../../../../../assets/account-signup/portal-logout.webp)
+Pour mettre fin à votre session, sélectionnez **Se déconnecter** dans la console.
 
 Inscrivez-vous et vérifiez votre courriel. Votre compte commence alors avec le forfait gratuit, et
 vous gérez vos ressources dans la console.
