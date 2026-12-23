@@ -51,12 +51,17 @@ const suggestions: QuickLink[] = [
     icon: 'book',
     keywords: 'tutorials guides how to tutoriels',
   },
-  {
-    label: t('zs.search.link.cliQuickstart'),
-    href: `${prefix}${versionPrefix}/public-cloud/cli/quickstart/`,
-    icon: 'terminal',
-    keywords: 'cli command line terminal zcp quickstart ligne de commande',
-  },
+  // The zcp CLI works with the legacy CMP only, so only V1 pages document it.
+  ...(pageVersion === 'current'
+    ? []
+    : [
+        {
+          label: t('zs.search.link.cliQuickstart'),
+          href: `${prefix}${versionPrefix}/public-cloud/cli/quickstart/`,
+          icon: 'terminal',
+          keywords: 'cli command line terminal zcp quickstart ligne de commande',
+        },
+      ]),
   {
     label: t('zs.search.link.releaseNotes'),
     href: `${prefix}/changelog/`,

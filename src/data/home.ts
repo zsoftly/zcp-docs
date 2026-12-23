@@ -104,19 +104,6 @@ export const homeGetStarted: HomeLink[] = [
     ],
   },
   {
-    title: { en: 'Install the ZCP CLI', fr: 'Installer le CLI ZCP' },
-    desc: {
-      en: 'Manage resources from your terminal, with JSON or YAML output.',
-      fr: 'Gérez vos ressources depuis le terminal, avec une sortie JSON ou YAML.',
-    },
-    path: 'public-cloud/cli/installation/',
-    icon: [
-      { tag: 'path', d: 'm7 11 2-2-2-2' },
-      { tag: 'path', d: 'M11 13h4' },
-      { tag: 'rect', width: '18', height: '18', x: '3', y: '3', rx: '2' },
-    ],
-  },
-  {
     title: { en: 'Set up a private network', fr: 'Configurer un réseau privé' },
     desc: {
       en: 'Create a VPC, tiers and firewall rules for your workloads.',
@@ -312,15 +299,6 @@ export const homeProducts: HomeLink[] = [
 ];
 
 export const homeTools: HomeTool[] = [
-  {
-    glyph: '>_',
-    title: { en: 'ZCP CLI', fr: 'CLI ZCP' },
-    desc: {
-      en: 'Manage your cloud from the terminal.',
-      fr: 'Gérez votre nuage depuis le terminal.',
-    },
-    path: 'public-cloud/cli/quickstart/',
-  },
   {
     glyph: 'TF',
     title: { en: 'Terraform / OpenTofu provider', fr: 'Fournisseur Terraform / OpenTofu' },

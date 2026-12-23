@@ -55,9 +55,9 @@ export const docsNavLinks: DocsNavLink[] = [
   { labelKey: 'zs.header.products', path: '/public-cloud/getting-started/introduction/' },
   { labelKey: 'zs.header.tutorials', path: '/tutorials/', sections: ['/tutorials/'] },
   {
-    labelKey: 'zs.header.cliApi',
-    path: '/public-cloud/cli/quickstart/',
-    sections: ['/public-cloud/cli/', '/public-cloud/api/'],
+    labelKey: 'zs.header.api',
+    path: '/public-cloud/api/quickstart/',
+    sections: ['/public-cloud/api/'],
   },
   { labelKey: 'zs.header.releaseNotes', path: '/changelog/', sections: ['/changelog/'] },
   { labelKey: 'zs.header.fde', menuLabelKey: 'zs.nav.fde', href: FDE_PAGE_URL },

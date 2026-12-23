@@ -17,9 +17,7 @@ const frSidebarLabels = {
   Community: 'Communauté',
   'Join the ZCP Community': 'Rejoindre la communauté ZCP',
   Tutorials: 'Tutoriels',
-  Installation: 'Installation',
   Quickstart: 'Démarrage rapide',
-  Configuration: 'Configuration',
   Reference: 'Référence',
   Authentication: 'Authentification',
   'Getting Started': 'Premiers pas',
@@ -169,6 +167,20 @@ export default defineConfig({
   redirects: {
     '/public-cloud/compute/windows-11': '/public-cloud/operating-systems/windows-11',
     '/public-cloud/compute/windows-server': '/public-cloud/operating-systems/windows-server',
+    // The legacy zcp CLI and Terraform provider work with the legacy CMP only, so
+    // their V2 URLs go to the same pages in V1.
+    '/public-cloud/cli/configuration': '/v1/public-cloud/cli/configuration/',
+    '/fr/public-cloud/cli/configuration': '/fr/v1/public-cloud/cli/configuration/',
+    '/public-cloud/cli/installation': '/v1/public-cloud/cli/installation/',
+    '/fr/public-cloud/cli/installation': '/fr/v1/public-cloud/cli/installation/',
+    '/public-cloud/cli/quickstart': '/v1/public-cloud/cli/quickstart/',
+    '/fr/public-cloud/cli/quickstart': '/fr/v1/public-cloud/cli/quickstart/',
+    '/public-cloud/cli/reference': '/v1/public-cloud/cli/reference/',
+    '/fr/public-cloud/cli/reference': '/fr/v1/public-cloud/cli/reference/',
+    '/public-cloud/dns/cli': '/v1/public-cloud/dns/cli/',
+    '/fr/public-cloud/dns/cli': '/fr/v1/public-cloud/dns/cli/',
+    '/public-cloud/api/terraform-opentofu': '/v1/public-cloud/api/terraform-opentofu/',
+    '/fr/public-cloud/api/terraform-opentofu': '/fr/v1/public-cloud/api/terraform-opentofu/',
   },
   // Screenshots in src/assets are already optimized .webp exported at display
   // size, so skip Sharp's build-time re-encoding — it produced near-identical
@@ -292,18 +304,6 @@ export default defineConfig({
           ],
         },
 
-        // ── CLI ────────────────────────────────────────────────
-        {
-          label: 'CLI',
-          collapsed: true,
-          items: [
-            { label: 'Installation', slug: 'public-cloud/cli/installation' },
-            { label: 'Quickstart', slug: 'public-cloud/cli/quickstart' },
-            { label: 'Configuration', slug: 'public-cloud/cli/configuration' },
-            { label: 'Reference', slug: 'public-cloud/cli/reference' },
-          ],
-        },
-
         // ── API ────────────────────────────────────────────────
         {
           label: 'API',
@@ -311,7 +311,6 @@ export default defineConfig({
           items: [
             { label: 'Authentication', slug: 'public-cloud/api/authentication' },
             { label: 'Quickstart', slug: 'public-cloud/api/quickstart' },
-            { label: 'Terraform & OpenTofu', slug: 'public-cloud/api/terraform-opentofu' },
             { label: 'Reference', slug: 'public-cloud/api/reference' },
           ],
         },
@@ -515,7 +514,6 @@ export default defineConfig({
                     { label: 'NS', slug: 'public-cloud/dns/records/ns' },
                   ],
                 },
-                { label: 'CLI', slug: 'public-cloud/dns/cli' },
                 { label: 'API', slug: 'public-cloud/dns/api' },
                 { label: 'Examples', slug: 'public-cloud/dns/examples' },
                 { label: 'Troubleshooting', slug: 'public-cloud/dns/troubleshooting' },

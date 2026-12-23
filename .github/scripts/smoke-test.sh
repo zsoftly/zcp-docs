@@ -24,12 +24,12 @@ RETRY_DELAY="${3:-20}"
 PATHS=(
   "/"
   "/public-cloud/getting-started/introduction"
-  "/public-cloud/cli/installation"
+  "/v1/public-cloud/cli/installation"
   "/public-cloud/compute/create-instance"
   "/public-cloud/networking/vpc/create-vpc"
   "/private-cloud/overview"
   "/public-cloud/api/authentication"
-  "/public-cloud/cli/quickstart"
+  "/v1/public-cloud/cli/quickstart"
 )
 
 MARKDOWN_PATHS=(
