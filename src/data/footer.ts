@@ -65,7 +65,6 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { labelKey: 'zs.header.tutorials', href: '/tutorials/', kind: 'docs' },
       { labelKey: 'zs.footer.changelog', href: '/changelog/', kind: 'docs' },
-      { labelKey: 'zs.footer.cli', href: '/public-cloud/cli/installation/', kind: 'docs' },
       { labelKey: 'zs.footer.api', href: '/public-cloud/api/authentication/', kind: 'docs' },
       { labelKey: 'zs.footer.sitemap', href: '/sitemap/', kind: 'site' },
     ],

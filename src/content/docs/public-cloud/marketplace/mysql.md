@@ -63,8 +63,6 @@ mysql -u root -p"$ROOT_PASS"
 
 ## Deployment email
 
-![Example MySQL deployment email showing the virtual machine name, deployment date, and application variable placeholders](../../../../assets/marketplace/mysql-deployment-email.webp)
-
 _The `additions` entries are placeholders. Use the credentials from your own deployment._
 
 ## Managing MySQL
