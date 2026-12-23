@@ -90,10 +90,9 @@ une taille fixe. Les serveurs créés avec un plan personnalisé gardent ce plan
 
 ## Niveaux de stockage
 
-Chaque série a un niveau de stockage par défaut, qui varie selon la région (consultez
-[Régions](/fr/public-cloud/getting-started/regions)). Ce niveau est celui prévu pour la série, mais
-ce n'est pas le seul choix. Dans **Configurer le stockage**, choisissez n'importe quel niveau que la
-console liste pour votre région.
+Chaque série a un niveau de stockage par défaut. Le tableau ci-dessous l'indique avec les régions où
+il s'applique. Ce niveau est celui prévu pour la série, mais ce n'est pas le seul choix. Dans
+**Configurer le stockage**, choisissez n'importe quel niveau que la console liste pour votre région.
 
 | Niveau par défaut               | Régions | Séries                                          |
 | ------------------------------- | ------- | ----------------------------------------------- |

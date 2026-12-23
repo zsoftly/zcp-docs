@@ -82,10 +82,9 @@ already created from a custom plan keep running on it.
 
 ## Storage tiers
 
-Each series has a default storage tier, shown below, and the default varies by region (see
-[Regions](/public-cloud/getting-started/regions)). The tier is the one the series is intended for,
-not the only option. In **Configure storage** you can choose any tier the console lists for your
-region.
+Each series has a default storage tier. The table below shows it with the regions where it applies.
+The tier is the one the series is intended for, not the only option. In **Configure storage** you
+can choose any tier the console lists for your region.
 
 | Default tier                     | Regions | Series                                    |
 | -------------------------------- | ------- | ----------------------------------------- |
