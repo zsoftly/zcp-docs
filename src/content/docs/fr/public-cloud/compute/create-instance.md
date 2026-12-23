@@ -88,7 +88,7 @@ après le lancement, à la [page Volumes](/fr/public-cloud/storage/block-storage
 
 ## Détails avancés (facultatif)
 
-- **Données utilisateur au premier démarrage (facultatif)** : collez un script cloud-init de 24 Kio
+- **Données utilisateur au premier démarrage (facultatif)** : collez un script cloud-init de 24 Kio
   maximum. L'instance peut le lire. N'y mettez aucun mot de passe ni aucune clé.
 
 Vous ne pouvez pas choisir le mode d'amorçage, le type d'amorçage ni la mise à l'échelle dynamique.
@@ -128,8 +128,8 @@ qui autorise le trafic. Rien n'est ouvert automatiquement.
 **Réseau isolé**
 
 - Utilisez l'**IP publique par défaut** du réseau, listée sous **Réseau → Accès public → Adresses IP
-  publiques**. Pour ajouter une autre adresse, utilisez **Obtenir une IP publique** : choisissez le
-  réseau, cliquez sur **Vérifier l'obtention**, puis sur **Confirmer l'obtention**. Une adresse peut
+  publiques**. Pour ajouter une autre adresse, utilisez **Obtenir une IP publique** : choisissez le
+  réseau, cliquez sur **Vérifier l’obtention**, puis sur **Confirmer l'obtention**. Une adresse peut
   être facturée, et vos limites d'adresses s'appliquent.
 - Ajoutez une règle de [pare-feu](/fr/public-cloud/compute/settings/firewall) pour le port TCP
   **22** sur l'IP publique du réseau.
@@ -143,10 +143,10 @@ qui autorise le trafic. Rien n'est ouvert automatiquement.
 - Autorisez le trafic entrant sur le port TCP 22 dans la liste ACL du niveau. Consultez les étapes
   du niveau de VPC dans [Pare-feu](/fr/public-cloud/compute/settings/firewall).
 
-Connectez-vous ensuite :
+Connectez-vous ensuite :
 
-- **Clé SSH** : utilisez la clé privée de la paire choisie.
-- **Mot de passe** : utilisez le mot de passe affiché à la création (voir
+- **Clé SSH** : utilisez la clé privée de la paire choisie.
+- **Mot de passe** : utilisez le mot de passe affiché à la création (voir
   [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh#où-trouver-le-mot-de-passe)).
 
 L'[accès à la console](/fr/public-cloud/compute/console-access) n'exige aucune règle réseau. Pour

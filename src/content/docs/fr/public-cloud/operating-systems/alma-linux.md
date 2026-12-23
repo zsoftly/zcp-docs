@@ -29,21 +29,21 @@ Les dates de fin de vie sont fixées par la AlmaLinux OS Foundation. Confirmez d
 
 AlmaLinux est une reconstruction gratuite de RHEL, compatible au niveau binaire 1:1, détenue par la
 communauté et gouvernée par une fondation à but non lucratif. Elle vous donne une base d'entreprise
-stable sans abonnement :
+stable sans abonnement :
 
-- **Serveurs de production compatibles RHEL** : exécutez sans modification des logiciels certifiés
+- **Serveurs de production compatibles RHEL** : exécutez sans modification des logiciels certifiés
   RHEL, avec des paquets, des politiques SELinux et un outillage `dnf` identiques.
-- **Remplacement de CentOS** : un parcours de migration populaire et bien pris en charge pour
+- **Remplacement de CentOS** : un parcours de migration populaire et bien pris en charge pour
   quitter CentOS en fin de vie, avec l'outil ELevate pour les mises à niveau sur place.
-- **Hébergement d'applications d'entreprise** : SAP, Oracle Database et serveurs d'applications Java
+- **Hébergement d'applications d'entreprise** : SAP, Oracle Database et serveurs d'applications Java
   qui ciblent l'écosystème RHEL.
-- **Serveurs web et de bases de données** : Nginx, Apache, PostgreSQL, MariaDB et MySQL sur une base
+- **Serveurs web et de bases de données** : Nginx, Apache, PostgreSQL, MariaDB et MySQL sur une base
   durable.
-- **Conteneurs et DevOps** : nœuds Podman, Docker et Kubernetes. Hôtes de compilation et d'exécution
+- **Conteneurs et DevOps** : nœuds Podman, Docker et Kubernetes. Hôtes de compilation et d'exécution
   CI/CD.
-- **Parcs cloud et d'hébergement** : une base prévisible et maintenue côté sécurité pour les parcs
+- **Parcs cloud et d'hébergement** : une base prévisible et maintenue côté sécurité pour les parcs
   qui ont besoin d'un cycle de vie de 10 ans.
-- **Charges de travail réglementées** : conseils de durcissement CIS Benchmark et STIG pour les
+- **Charges de travail réglementées** : conseils de durcissement CIS Benchmark et STIG pour les
   environnements sensibles à la conformité.
 
 ## Utilisateur de connexion par défaut
@@ -68,7 +68,7 @@ ssh almalinux@<your-instance-ip>
 
 ## Premières étapes recommandées
 
-- Mettez à jour les paquets : `sudo dnf upgrade -y`.
+- Mettez à jour les paquets : `sudo dnf upgrade -y`.
 - Confirmez l'accès par clé SSH, puis restreignez l'accès avec une
   [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/).
 
@@ -81,5 +81,5 @@ ssh almalinux@<your-instance-ip>
 - Les **instantanés et sauvegardes** fonctionnent lorsque l'agent invité est installé. Voir
   [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots/) et
   [Sauvegardes](/fr/public-cloud/backups-snapshots/backups/).
-- Autres options compatibles RHEL : [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/)
+- Autres options compatibles RHEL : [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/)
   et [Oracle Linux](/fr/public-cloud/operating-systems/oracle-linux/).

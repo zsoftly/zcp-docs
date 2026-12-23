@@ -15,13 +15,13 @@ d'abord vos données.
 
 :::
 
-Avant de commencer :
+Avant de commencer :
 
 - L'instance doit être en marche ou arrêtée.
 - Supprimez ses instantanés de VM. La plateforme refuse la réinstallation tant qu'ils existent.
 - Seul un propriétaire ou un membre du compte peut réinstaller.
 
-Étapes :
+Étapes :
 
 1. Ouvrez l'instance, cliquez sur **Actions**, puis sur **Réinstaller**. L'onglet **Paramètres**
    s'ouvre.
@@ -37,4 +37,4 @@ démarrez l'instance.
 Certaines images exigent d'abord une commande. Commandez-les depuis la Boutique ou le Marché, puis
 déployez une nouvelle instance.
 
-Voir aussi : [Créer une instance](/fr/public-cloud/compute/create-instance)
+Voir aussi : [Créer une instance](/fr/public-cloud/compute/create-instance)

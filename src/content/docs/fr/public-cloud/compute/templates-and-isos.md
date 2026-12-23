@@ -16,7 +16,7 @@ propres images dans la région courante.
 2. Entrez un **Nom**.
 3. Entrez l'**URL**. Utilisez une URL de téléchargement direct que la plateforme peut joindre. Les
    liens qui redirigent échouent.
-4. Choisissez le **Format** : QCOW2, RAW, VHD, VHDX, OVA ou VMDK.
+4. Choisissez le **Format** : QCOW2, RAW, VHD, VHDX, OVA ou VMDK.
 5. Choisissez le **Type de SE**.
 6. Cliquez sur **Vérifier le modèle**, puis sur **Enregistrer ce modèle**.
 
@@ -45,11 +45,11 @@ La liste propose les ISO prêts dans la région de l'instance.
 
 Cliquez sur le nom d'une image pour ouvrir sa page.
 
-- **Modifier** : changez le nom, la description, le type de SE et les options d'instance, puis
+- **Modifier** : changez le nom, la description, le type de SE et les options d'instance, puis
   cliquez sur **Enregistrer les modifications**.
-- **Copier vers une autre région** : choisissez les régions cibles, cliquez sur **Vérifier la
+- **Copier vers une autre région** : choisissez les régions cibles, cliquez sur **Vérifier la
   copie**, puis sur **Copier cette image**. La copie utilise du stockage dans chaque région cible.
-- **Téléchargement** : obtenez un lien de téléchargement de l'image dans une région. Le lien est
+- **Téléchargement** : obtenez un lien de téléchargement de l'image dans une région. Le lien est
   affiché une seule fois et expire.
 
 ## Supprimer une image

@@ -17,7 +17,7 @@ Pour savoir comment toutes les images ZCP se comportent au premier démarrage, c
 
 ## Versions disponibles
 
-Oracle Linux suit la Lifetime Support Policy d'Oracle : environ 10 ans de support Premier par
+Oracle Linux suit la Lifetime Support Policy d'Oracle : environ 10 ans de support Premier par
 version majeure, suivis du support étendu (Extended Support), puis du support de maintien indéfini
 (Sustaining Support).
 
@@ -32,22 +32,22 @@ Les dates de support sont fixées par Oracle. Confirmez dans la
 
 Oracle Linux est une distribution gratuite et compatible RHEL d'Oracle, avec un **Unbreakable
 Enterprise Kernel (UEK)** optionnel et haute performance ainsi qu'une correction sans temps d'arrêt
-**Ksplice** intégrée :
+**Ksplice** intégrée :
 
-- **Oracle Database et intergiciels** : le SE natif et entièrement pris en charge pour Oracle
+- **Oracle Database et intergiciels** : le SE natif et entièrement pris en charge pour Oracle
   Database, WebLogic et la suite Oracle E-Business Suite.
-- **Serveurs d'entreprise compatibles RHEL** : exécutez sans modification des logiciels de la
+- **Serveurs d'entreprise compatibles RHEL** : exécutez sans modification des logiciels de la
   famille RHEL, en choisissant le Red Hat Compatible Kernel ou l'UEK pour les fonctionnalités et les
   performances d'un noyau plus récent.
-- **Correction sans temps d'arrêt** : Ksplice applique les mises à jour du noyau et de l'espace
+- **Correction sans temps d'arrêt** : Ksplice applique les mises à jour du noyau et de l'espace
   utilisateur critique sans redémarrage, idéal pour les services à haute disponibilité.
-- **Hébergement web et de bases de données** : Nginx, Apache, MySQL (celui d'Oracle), PostgreSQL et
+- **Hébergement web et de bases de données** : Nginx, Apache, MySQL (celui d'Oracle), PostgreSQL et
   MariaDB sur une base durable.
-- **Conteneurs et cloud natif** : Podman, Docker et Kubernetes (y compris les services de conteneurs
+- **Conteneurs et cloud natif** : Podman, Docker et Kubernetes (y compris les services de conteneurs
   d'Oracle) sur un SE hôte pris en charge.
-- **Migrations** : une cible simple pour quitter CentOS ou d'autres distributions de la famille
+- **Migrations** : une cible simple pour quitter CentOS ou d'autres distributions de la famille
   RHEL, avec le script de conversion gratuit `centos2ol` d'Oracle.
-- **Charges de travail d'entreprise et réglementées** : cycle de vie prévisible ainsi que
+- **Charges de travail d'entreprise et réglementées** : cycle de vie prévisible ainsi que
   durcissement CIS/STIG pour les environnements sensibles à la conformité.
 
 ## Utilisateur de connexion par défaut
@@ -73,7 +73,7 @@ ssh cloud-user@<your-instance-ip>
 
 ## Premières étapes recommandées
 
-- Mettez à jour les paquets : `sudo dnf upgrade -y`.
+- Mettez à jour les paquets : `sudo dnf upgrade -y`.
 - Confirmez l'accès par clé SSH, puis restreignez l'accès avec une
   [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/).
 
@@ -86,5 +86,5 @@ ssh cloud-user@<your-instance-ip>
 - Les **instantanés et sauvegardes** fonctionnent lorsque l'agent invité est installé. Voir
   [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots/) et
   [Sauvegardes](/fr/public-cloud/backups-snapshots/backups/).
-- Autres options compatibles RHEL : [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/)
+- Autres options compatibles RHEL : [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/)
   et [AlmaLinux](/fr/public-cloud/operating-systems/alma-linux/).

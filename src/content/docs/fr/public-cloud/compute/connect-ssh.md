@@ -7,14 +7,14 @@ Gérez votre instance à partir d'un terminal avec SSH pour un accès distant s�
 
 ## Prérequis
 
-Avant de vous connecter, assurez-vous d'avoir :
+Avant de vous connecter, assurez-vous d'avoir :
 
-- **Adresse IP** : affichée sous **Informations de connexion** à la page de l'instance.
-- **Utilisateur de connexion** : affiché dans la même section. Il dépend de l'image. Voir le tableau
+- **Adresse IP** : affichée sous **Informations de connexion** à la page de l'instance.
+- **Utilisateur de connexion** : affiché dans la même section. Il dépend de l'image. Voir le tableau
   ci-dessous.
-- **Authentification** : une clé SSH (recommandée) ou le mot de passe de l'instance (voir
+- **Authentification** : une clé SSH (recommandée) ou le mot de passe de l'instance (voir
   ci-dessous).
-- **Accès réseau** : depuis Internet, une IP publique et des règles qui autorisent le port TCP 22.
+- **Accès réseau** : depuis Internet, une IP publique et des règles qui autorisent le port TCP 22.
   Consultez [Créer une instance](/fr/public-cloud/compute/create-instance). Depuis un ordinateur
   connecté au réseau par un VPN d'accès à distance, utilisez plutôt l'IP privée de l'instance.
   Aucune IP publique n'est nécessaire.
@@ -44,11 +44,11 @@ propres modèles, utilisez l'utilisateur défini par le modèle. Les instances W
 
 ### Où trouver le mot de passe
 
-La console affiche un mot de passe généré une seule fois : à la page de l'instance tout de suite
+La console affiche un mot de passe généré une seule fois : à la page de l'instance tout de suite
 après la création, et après une réinitialisation. Il n'est pas conservé et ne peut pas être affiché
 de nouveau.
 
-Si vous ne l'avez plus :
+Si vous ne l'avez plus :
 
 1. Arrêtez l'instance.
 2. Cliquez sur **Actions → Réinitialiser le mot de passe**, puis sur **Réinitialiser le mot de
@@ -65,7 +65,7 @@ jusqu'à ce que vous le réinitialisiez.
 Une paire de clés SSH comprend une clé privée que vous gardez secrète et une clé publique que vous
 fournissez lors de la création d'une instance. Créez-en une dans votre terminal.
 
-Sur macOS et Linux :
+Sur macOS et Linux :
 
 ```bash
 ssh-keygen -t ed25519 -C "you@example.com"
@@ -73,7 +73,7 @@ ssh-keygen -t ed25519 -C "you@example.com"
 
 Appuyez sur Entrée pour accepter le chemin par défaut (`~/.ssh/id_ed25519`), puis définissez une
 phrase secrète lorsque vous y êtes invité. Sur les anciens systèmes qui ne prennent pas en charge
-Ed25519, utilisez RSA :
+Ed25519, utilisez RSA :
 
 ```bash
 ssh-keygen -t rsa -b 4096 -C "you@example.com"
@@ -82,7 +82,7 @@ ssh-keygen -t rsa -b 4096 -C "you@example.com"
 Sous Windows 10 et les versions ultérieures, la même commande `ssh-keygen` fonctionne dans
 PowerShell. Les clés sont enregistrées dans `%USERPROFILE%\.ssh\`.
 
-Affichez la clé publique pour la copier :
+Affichez la clé publique pour la copier :
 
 ```bash
 cat ~/.ssh/id_ed25519.pub
@@ -98,19 +98,19 @@ Consultez [Clés SSH](/fr/public-cloud/compute/settings/ssh-keys). Gardez la cl�
 Ouvrez un terminal, par exemple Command Prompt/PowerShell sur Windows ou le terminal intégré sur
 macOS/Linux.
 
-**Avec une clé SSH :**
+**Avec une clé SSH :**
 
 ```bash
 ssh -i /path/to/your/private/key username@ip_address
 ```
 
-**Avec un mot de passe :**
+**Avec un mot de passe :**
 
 ```bash
 ssh username@ip_address
 ```
 
-Exemple :
+Exemple :
 
 ```bash
 ssh ubuntu@203.0.113.10

@@ -5,7 +5,7 @@ description:
   pratiques opérationnelles adaptés à la région.
 ---
 
-ZCP prend en charge deux images publiques Debian :
+ZCP prend en charge deux images publiques Debian :
 
 | Image       | Version       | Régions          | Utilisateur par défaut |
 | ----------- | ------------- | ---------------- | ---------------------- |
@@ -25,7 +25,7 @@ constitue la vérification finale si la configuration du catalogue et l'état du
 ## Exigences et dimensionnement
 
 Les plus petits plans généralistes configurés fournissent un point de départ pour une VM Debian de
-base :
+base :
 
 | Région  | Plan      | CPU    | Mémoire | Niveau de stockage |
 | ------- | --------- | ------ | ------- | ------------------ |
@@ -63,9 +63,9 @@ actuels.
 
 ## Alternatives prises en charge
 
-Utilisez une image du [catalogue actuel des images de SE](/fr/public-cloud/operating-systems/) :
+Utilisez une image du [catalogue actuel des images de SE](/fr/public-cloud/operating-systems/) :
 
-- [Ubuntu](/fr/public-cloud/operating-systems/ubuntu/) : 26.04, 24.04, 22.04 ou 20.04 LTS
-- [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/) : 9
-- [AlmaLinux](/fr/public-cloud/operating-systems/alma-linux/) : 9
-- [Oracle Linux](/fr/public-cloud/operating-systems/oracle-linux/) : 9
+- [Ubuntu](/fr/public-cloud/operating-systems/ubuntu/) : 26.04, 24.04, 22.04 ou 20.04 LTS
+- [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/) : 9
+- [AlmaLinux](/fr/public-cloud/operating-systems/alma-linux/) : 9
+- [Oracle Linux](/fr/public-cloud/operating-systems/oracle-linux/) : 9

@@ -54,4 +54,4 @@ Le panneau indique aussi la clé actuellement sur l'instance.
 
 ![Les panneaux Réinitialiser le mot de passe et Réinitialiser la clé SSH affichent la clé de l’instance et la liste Paire de clés SSH.](../../../../../../assets/compute/new-console/fr/11-instance-reset-password-ssh-key.webp)
 
-Voir aussi : [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh)
+Voir aussi : [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh)

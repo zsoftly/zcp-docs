@@ -2,7 +2,7 @@
 title: Groupes d'affinité
 ---
 
-Les groupes d'affinité indiquent à la plateforme où placer les instances : sur des hôtes distincts,
+Les groupes d'affinité indiquent à la plateforme où placer les instances : sur des hôtes distincts,
 pour qu'une panne d'hôte ne les arrête pas toutes, ou sur le même hôte, pour les garder proches.
 
 Allez à **Calcul → Machines virtuelles → Groupes d’affinité**. Les groupes d'affinité ne sont pas
@@ -11,7 +11,7 @@ page l'indique.
 
 ## Créer un groupe d'affinité
 
-1. Sous **Créer un groupe d’affinité**, entrez le **Nom du groupe** : jusqu'à 63 lettres, chiffres,
+1. Sous **Créer un groupe d’affinité**, entrez le **Nom du groupe** : jusqu'à 63 lettres, chiffres,
    points, traits d'union ou traits de soulignement, en commençant par une lettre ou un chiffre.
 2. Choisissez la **Règle de placement**.
 3. Au besoin, entrez une **Description (facultative)**.
@@ -19,7 +19,7 @@ page l'indique.
 
 ![Le formulaire Créer un groupe d’affinité affiche les champs Nom du groupe, Règle de placement et Description (facultative).](../../../../../assets/compute/new-console/fr/21-affinity-group-create.webp)
 
-La liste présente les règles offertes à votre compte :
+La liste présente les règles offertes à votre compte :
 
 | Règle de placement               | Comportement                                                                                  |
 | -------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -36,10 +36,10 @@ Une instance rejoint un groupe après son lancement. Créez le groupe, lancez l'
 ajoutez-la au groupe, puis redémarrez-la. L'instance doit être arrêtée chaque fois que vous modifiez
 ses groupes.
 
-- À la page du groupe : sous **Ajouter une instance**, choisissez une **Instance arrêtée** et
+- À la page du groupe : sous **Ajouter une instance**, choisissez une **Instance arrêtée** et
   cliquez sur **Ajouter au groupe**. Pour retirer un membre, cliquez sur **Retirer** sous
   **Membres**.
-- À la page de l'instance : ouvrez l'onglet **Affinité**, cochez les groupes et cliquez sur
+- À la page de l'instance : ouvrez l'onglet **Affinité**, cochez les groupes et cliquez sur
   **Enregistrer les groupes d’affinité**.
 
 ![L’onglet Affinité d’une instance arrêtée affiche les cases à cocher des groupes et le bouton Enregistrer les groupes d’affinité.](../../../../../assets/compute/new-console/fr/20-instance-affinity.webp)

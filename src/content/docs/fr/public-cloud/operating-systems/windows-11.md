@@ -12,7 +12,7 @@ un mot de passe administrateur unique au premier démarrage pour une connexion i
 
 Windows 11 est sous licence **apportez votre propre licence (BYOL)**. L'image n'est pas activée, et
 vous fournissez votre propre licence Windows 11 valide. Consultez
-[Licences](#licences--apportez-votre-propre-licence-byol) ci-dessous.
+[Licences](#licences-apportez-votre-propre-licence-byol) ci-dessous.
 
 :::tip
 
@@ -35,7 +35,7 @@ vous fournissez votre propre licence Windows 11 valide. Consultez
 Comme le TPM et Secure Boot sont présents, des fonctionnalités telles que le chiffrement de lecteur
 BitLocker et Windows Hello sont disponibles une fois Windows activé.
 
-## Licences : apportez votre propre licence (BYOL)
+## Licences : apportez votre propre licence (BYOL)
 
 L'image Windows 11 Pro est fournie **sans licence**. ZCP n'inclut ni ne vend de licence client
 Windows avec l'instance. Vous devez fournir et activer la vôtre. Tant que vous n'avez pas activé,
@@ -55,19 +55,19 @@ sur une instance Windows pour la production.
 ### Activer après la première connexion
 
 Connectez-vous (consultez [Première connexion](#première-connexion)), puis activez avec la méthode
-qui correspond à votre licence :
+qui correspond à votre licence :
 
-- **Clé de produit Retail / OEM** : Paramètres → Système → Activation → Modifier la clé de produit,
-  ou depuis une session PowerShell avec élévation :
+- **Clé de produit Retail / OEM** : Paramètres → Système → Activation → Modifier la clé de produit,
+  ou depuis une session PowerShell avec élévation :
 
   ```powershell
   slmgr /ipk XXXXX-XXXXX-XXXXX-XXXXX-XXXXX
   slmgr /ato
   ```
 
-- **Licences en volume (MAK)** : entrez votre clé MAK de la même façon (`slmgr /ipk` puis
+- **Licences en volume (MAK)** : entrez votre clé MAK de la même façon (`slmgr /ipk` puis
   `slmgr /ato`).
-- **Licences en volume (KMS)** : pointez l'instance vers votre hôte KMS :
+- **Licences en volume (KMS)** : pointez l'instance vers votre hôte KMS :
 
   ```powershell
   slmgr /skms your-kms-host:1688
@@ -120,7 +120,7 @@ depuis vos propres IP.
 ## Premières étapes recommandées
 
 - **Activez Windows** avec votre licence (consultez
-  [Licences](#licences--apportez-votre-propre-licence-byol)).
+  [Licences](#licences-apportez-votre-propre-licence-byol)).
 - Changez le mot de passe `Administrator` pour un mot de passe connu de vous seul.
 - Définissez le fuseau horaire et exécutez **Windows Update**.
 - Si vous stockez des données sensibles, activez **BitLocker** (le TPM 2.0 le sécurise
@@ -129,7 +129,7 @@ depuis vos propres IP.
 ## Documentation Microsoft
 
 Pour les fonctionnalités, l'administration et les détails de licence de Windows 11, consultez la
-documentation officielle de Microsoft :
+documentation officielle de Microsoft :
 
 - [Documentation Windows 11](https://learn.microsoft.com/en-us/windows/)
 - [Activer Windows](https://support.microsoft.com/en-us/windows/activate-windows-c39005d4-95ee-b91e-b399-2820fda32227)

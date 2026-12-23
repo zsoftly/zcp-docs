@@ -22,15 +22,15 @@ l'interface dans le système d'exploitation.
 
 ### Autres changements
 
-- **Définir par défaut** : désigne une autre carte par défaut. L'instance doit être en marche ou
+- **Définir par défaut** : désigne une autre carte par défaut. L'instance doit être en marche ou
   arrêtée.
-- **Ajouter une IP secondaire** : offert sur les réseaux publics et partagés. Laissez l'adresse vide
+- **Ajouter une IP secondaire** : offert sur les réseaux publics et partagés. Laissez l'adresse vide
   pour obtenir la prochaine adresse libre, puis configurez-la dans le système d'exploitation.
-- **Retirer la carte** : déconnecte l'instance de ce réseau. La carte par défaut ne peut pas être
+- **Retirer la carte** : déconnecte l'instance de ce réseau. La carte par défaut ne peut pas être
   retirée. Retirez d'abord les règles de NAT statique et de redirection de ports qui visent la
   carte.
 
 Les cartes réseau ne peuvent pas être modifiées tant que l'instance a des instantanés de VM.
 
-Voir aussi : [Créer des réseaux VPC](/fr/public-cloud/networking/vpc/create-vpc),
+Voir aussi : [Créer des réseaux VPC](/fr/public-cloud/networking/vpc/create-vpc),
 [Créer des réseaux publics](/fr/public-cloud/networking/public-network/create)

@@ -1,10 +1,10 @@
 ---
-title: Stockage par blocs
+title: Stockage en mode bloc
 sidebar_position: 1
 ---
 
-Les volumes de stockage par blocs sont des disques que vous attachez à une instance pour conserver
-des données d'application ou des fichiers.
+Les volumes de stockage en mode bloc sont des disques que vous attachez à une instance pour
+conserver des données d'application ou des fichiers.
 
 ## Voir les disques d'une instance
 
@@ -20,5 +20,5 @@ Utilisez **Stockage → Stockage en mode bloc → Volumes** pour créer des volu
 instances. Les instantanés de volumes se trouvent aussi sous **Sauvegarde et reprise → Instantanés →
 Instantanés de volumes**.
 
-Voir aussi : [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume),
+Voir aussi : [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume),
 [Instantanés de volumes](/fr/public-cloud/storage/block-storage/snapshots)

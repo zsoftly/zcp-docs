@@ -10,11 +10,11 @@ navigateur.
 
 ## Où trouver le calcul
 
-Le menu de la console comporte une section **Calcul** :
+Le menu de la console comporte une section **Calcul** :
 
-- **Machines virtuelles** : **Instances**, **Métriques** et **Groupes d’affinité**. Les groupes
+- **Machines virtuelles** : **Instances**, **Métriques** et **Groupes d’affinité**. Les groupes
   d'affinité ne sont accessibles qu'aux comptes auxquels ils sont offerts.
-- **Modèles et ISO** : vos propres images.
+- **Modèles et ISO** : vos propres images.
 
 Les paires de clés SSH se trouvent sous **Sécurité → Clés d'accès → Paires de clés SSH**.
 
@@ -23,7 +23,7 @@ créer ou de chercher une ressource.
 
 ## Choisir votre instance
 
-Au lancement d'une instance, vous choisissez :
+Au lancement d'une instance, vous choisissez :
 
 - Un nom
 - Une image de système d'exploitation ou votre propre image

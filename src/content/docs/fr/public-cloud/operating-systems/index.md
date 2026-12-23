@@ -10,29 +10,28 @@ Les **images de système d'exploitation** ZCP sont les images de base à partir 
 une instance. Chaque image est construite et maintenue par ZSoftly, reconstruite et revalidée à
 chaque version, et optimisée pour démarrer rapidement et fonctionner proprement sur la plateforme.
 
-Cela diffère de la [Place de marché](/fr/public-cloud/marketplace/), où chaque image est une
-**application** (WordPress, GitLab, une base de données, …) préinstallée et configurée
-automatiquement par-dessus Ubuntu. Utilisez une image de SE lorsque vous voulez un système
-d'exploitation vierge sur lequel bâtir. Utilisez une image de la Place de marché lorsque vous voulez
-une application prête à l'emploi.
+Cela diffère du [Marché](/fr/public-cloud/marketplace/), où chaque image est une **application**
+(WordPress, GitLab, une base de données, …) préinstallée et configurée automatiquement par-dessus
+Ubuntu. Utilisez une image de SE lorsque vous voulez un système d'exploitation vierge sur lequel
+bâtir. Utilisez une image du Marché lorsque vous voulez une application prête à l'emploi.
 
 ## Fonctionnement des images ZCP
 
-Chaque image de SE, Linux ou Windows, se comporte de la même façon au premier démarrage :
+Chaque image de SE, Linux ou Windows, se comporte de la même façon au premier démarrage :
 
-- **Base maintenue** : ZSoftly construit chaque image à partir de la version officielle du
+- **Base maintenue** : ZSoftly construit chaque image à partir de la version officielle du
   fournisseur, puis ajoute les pilotes paravirtuels et un agent invité pour des E/S rapides, un
   arrêt et un redémarrage en douceur, et des instantanés de VM cohérents avec les applications.
   ZSoftly valide ensuite l'image avant de la publier.
-- **Configuration au premier démarrage** : l'image définit automatiquement un nom d'hôte unique et
+- **Configuration au premier démarrage** : l'image définit automatiquement un nom d'hôte unique et
   un identifiant d'administrateur unique par instance, de sorte qu'aucune instance ne soit livrée
   avec le même mot de passe.
-- **Accès** : les images Linux acceptent une **clé SSH** (recommandée) ou un mot de passe généré.
+- **Accès** : les images Linux acceptent une **clé SSH** (recommandée) ou un mot de passe généré.
   Les images Windows utilisent **RDP** avec un mot de passe administrateur généré. La console
   affiche un mot de passe généré une seule fois. Pour en obtenir un nouveau, arrêtez l'instance et
   utilisez **Réinitialiser le mot de passe**. Copiez le nouveau mot de passe. Il prend effet au
   prochain démarrage de l'instance.
-- **Dimensionnement adapté** : choisissez tout [forfait](/fr/public-cloud/compute/instance-types/)
+- **Dimensionnement adapté** : choisissez tout [forfait](/fr/public-cloud/compute/instance-types/)
   qui répond aux besoins de l'image. Linux fonctionne aisément sur les plus petits forfaits, Windows
   exige au moins 4 Go de RAM et 2 vCPU.
 

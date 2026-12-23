@@ -23,9 +23,9 @@ environ une minute. S'il a expiré, cliquez de nouveau sur **Accéder**.
 
 Saisissez le nom d'utilisateur et le mot de passe à l'invite de connexion.
 
-- **Nom d'utilisateur** : l'utilisateur de connexion sous **Informations de connexion**, par exemple
+- **Nom d’utilisateur** : l'utilisateur de connexion sous **Informations de connexion**, par exemple
   `ubuntu` sur Ubuntu ou `Administrator` sur Windows.
-- **Mot de passe** : le mot de passe que la console a affiché une seule fois, à la création ou à la
+- **Mot de passe** : le mot de passe que la console a affiché une seule fois, à la création ou à la
   dernière réinitialisation. Si vous ne l'avez pas, arrêtez l'instance, cliquez sur **Actions →
   Réinitialiser le mot de passe**, puis sur **Réinitialiser le mot de passe**. Copiez le nouveau mot
   de passe, puis démarrez l'instance.
@@ -34,26 +34,26 @@ Saisissez le nom d'utilisateur et le mot de passe à l'invite de connexion.
 
 ## Barre d'outils de la console
 
-Une petite barre d'outils se trouve sur le bord gauche de la console :
+Une petite barre d'outils se trouve sur le bord gauche de la console :
 
-- **Touches supplémentaires** : envoie les touches interceptées par le navigateur (voir
+- **Touches supplémentaires** : envoie les touches interceptées par le navigateur (voir
   [Raccourcis clavier](#raccourcis-clavier)).
-- **Presse-papiers** : copie du texte entre votre machine et l'instance.
-- **Plein écran** : agrandit la console à tout l'écran.
+- **Presse-papiers** : copie du texte entre votre machine et l'instance.
+- **Plein écran** : agrandit la console à tout l'écran.
 
 ### Raccourcis clavier
 
-Le bouton **Touches supplémentaires** ouvre ces entrées :
+Le bouton **Touches supplémentaires** ouvre ces entrées :
 
-- **Toggle Control (Ctrl)** : simule l'appui sur la touche Contrôle.
-- **Toggle Alt** : simule l'appui sur la touche Alt.
-- **Toggle Shift** : simule l'appui sur la touche Maj.
-- **Toggle Windows Key** : simule la touche Windows.
-- **Send Tab** : envoie une touche Tab.
-- **Send Escape (Esc)** : envoie une touche Échap.
-- **Send Ctrl+Alt+Delete** : envoie la combinaison Ctrl+Alt+Suppr.
-- **Clipboard** : copie du texte entre la machine locale et la VM.
-- **Full-Screen Mode** : agrandit la console de la VM en plein écran.
+- **Toggle Control (Ctrl)** : simule l'appui sur la touche Contrôle.
+- **Toggle Alt** : simule l'appui sur la touche Alt.
+- **Toggle Shift** : simule l'appui sur la touche Maj.
+- **Toggle Windows Key** : simule la touche Windows.
+- **Send Tab** : envoie une touche Tab.
+- **Send Escape (Esc)** : envoie une touche Échap.
+- **Send Ctrl+Alt+Delete** : envoie la combinaison Ctrl+Alt+Suppr.
+- **Clipboard** : copie du texte entre la machine locale et la VM.
+- **Full-Screen Mode** : agrandit la console de la VM en plein écran.
 
 ## Quand utiliser la console
 

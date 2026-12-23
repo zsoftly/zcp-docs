@@ -9,7 +9,7 @@ d'une machine virtuelle, avec ses actions.
 ## La liste des instances
 
 Allez à **Calcul → Machines virtuelles → Instances**. Le haut de la page compte les instances de la
-région courante : **Total des instances**, **En marche**, **Arrêtées** et **En échec**. Le tableau
+région courante : **Total des instances**, **En marche**, **Arrêtées** et **En échec**. Le tableau
 liste les instances. Vous pouvez chercher, filtrer par état, réseau et image, et trier.
 
 Chaque ligne offre **Accéder** et un menu des autres actions. Pour agir sur plusieurs instances,
@@ -24,9 +24,9 @@ Cliquez sur le nom d'une instance pour ouvrir sa page.
 
 L'en-tête présente le nom, l'état, le forfait, l'image et la région.
 
-- **Accéder** : ouvre la console dans le navigateur. L'instance doit être en marche.
+- **Accéder** : ouvre la console dans le navigateur. L'instance doit être en marche.
 - **Démarrer** ou **Arrêter**.
-- **Actions** : **Redémarrer**, **Redimensionner**, **Renommer**, **Réinitialiser le mot de passe**
+- **Actions** : **Redémarrer**, **Redimensionner**, **Renommer**, **Réinitialiser le mot de passe**
   (seulement pour les images qui acceptent les mots de passe), **Réinstaller**, **Attacher l’ISO**
   ou **Éjecter l’ISO**, **Créer un instantané**, **Créer une sauvegarde** et **Supprimer**.
 
@@ -66,7 +66,7 @@ n'est acceptée que si le type d'instance offre la haute disponibilité.
    l’instance** s'ouvre.
 2. Choisissez une **Raison de la destruction**. L'option **Autre** exige aussi de remplir
    **Précisez**.
-3. Choisissez le **Moment de la destruction** : **Immédiatement** ou **À la fin de la période de
+3. Choisissez le **Moment de la destruction** : **Immédiatement** ou **À la fin de la période de
    facturation**.
 4. Vérifiez les volumes de données. Ils sont conservés, sauf si vous les cochez. Cochez chaque
    volume de données à supprimer avec l'instance.

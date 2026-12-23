@@ -20,10 +20,10 @@ de passe et cliquez sur **Démarrer l’instance**.
 
 ## Lancer le client RDP
 
-- **Windows** : appuyez sur Win+R, tapez `mstsc`, puis appuyez sur Entrée. Vous pouvez aussi
+- **Windows** : appuyez sur Win+R, tapez `mstsc`, puis appuyez sur Entrée. Vous pouvez aussi
   rechercher "Remote Desktop Connection" dans le menu Démarrer.
-- **macOS** : téléchargez **Microsoft Remote Desktop** depuis le Mac App Store.
-- **Linux** : installez **Remmina** (`sudo apt install remmina` sur Ubuntu/Debian), ouvrez Remmina
+- **macOS** : téléchargez **Microsoft Remote Desktop** depuis le Mac App Store.
+- **Linux** : installez **Remmina** (`sudo apt install remmina` sur Ubuntu/Debian), ouvrez Remmina
   et sélectionnez RDP.
 
 ## Connexion
@@ -38,20 +38,20 @@ de passe et cliquez sur **Démarrer l’instance**.
 ## Si la connexion RDP échoue
 
 RDP écoute sur le port TCP **3389** dans l'instance. Le trafic provenant d'Internet exige une IP
-publique et une règle qui l'autorise :
+publique et une règle qui l'autorise :
 
-- **Réseau isolé** : avec la
+- **Réseau isolé** : avec la
   [redirection de ports](/fr/public-cloud/compute/settings/port-forwarding/), associez un port TCP
   public au port 3389 de l'instance. Ajoutez une
   [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) sur l'IP publique qui autorise ce
   port public.
-- **Niveau de VPC** : une IP publique de VPC n'a pas de règles de pare-feu. Ajoutez la règle de
+- **Niveau de VPC** : une IP publique de VPC n'a pas de règles de pare-feu. Ajoutez la règle de
   redirection de ports, puis autorisez TCP 3389 dans la liste ACL du niveau. Consultez les étapes du
   niveau de VPC dans [Pare-feu](/fr/public-cloud/compute/settings/firewall/).
 
 Si les règles sont correctes, mais que la connexion échoue toujours, utilisez
 l'[accès à la console](/fr/public-cloud/compute/console-access/) pour vérifier le système Windows.
-Ouvrez PowerShell en tant qu'administrateur et exécutez les commandes suivantes :
+Ouvrez PowerShell en tant qu'administrateur et exécutez les commandes suivantes :
 
 ```powershell
 Set-ItemProperty `

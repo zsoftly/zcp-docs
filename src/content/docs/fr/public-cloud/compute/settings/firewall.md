@@ -15,13 +15,13 @@ Les règles de pare-feu se définissent sur le réseau ou le VPC, et non sur l'i
    **Port de fin** et le **CIDR source**.
 4. Cliquez sur **Ajouter la règle de pare-feu**.
 
-Vous pouvez aussi partir de l'instance : à l'onglet **Réseau**, ouvrez le réseau dans la colonne
+Vous pouvez aussi partir de l'instance : à l'onglet **Réseau**, ouvrez le réseau dans la colonne
 **Réseau**.
 
 **Niveau de VPC**
 
 Une adresse IP publique de VPC n'a pas de règles de pare-feu. La liste ACL du niveau décide du
-trafic qui entre. Pour autoriser un port :
+trafic qui entre. Pour autoriser un port :
 
 1. Allez à **Réseau → VPC**, ouvrez le VPC et sélectionnez l'onglet **ACL réseau**.
 2. Sous **Listes ACL**, cliquez sur **Afficher les règles** pour une liste de ce VPC. Les listes de
@@ -44,5 +44,5 @@ Par exemple, autorisez seulement les ports TCP 22, 80 et 443. N'utilisez `0.0.0.
 que pour les ports qui doivent être joignables de partout. Pour SSH, entrez votre propre plage
 d'adresses.
 
-Voir aussi : [Réseaux](/fr/public-cloud/compute/settings/networks),
+Voir aussi : [Réseaux](/fr/public-cloud/compute/settings/networks),
 [Redirection de ports](/fr/public-cloud/compute/settings/port-forwarding)

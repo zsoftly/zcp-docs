@@ -22,13 +22,13 @@ que la grappe. Voir [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access)
 
 ## Ce que vous obtenez
 
-- **Plan de contrôle géré** : ZSoftly Cloud exploite le plan de contrôle. Choisissez 1 nœud du plan
+- **Plan de contrôle géré** : ZSoftly Cloud exploite le plan de contrôle. Choisissez 1 nœud du plan
   de contrôle, ou 3 pour la haute disponibilité.
-- **Des nœuds de travail ajustables** : choisissez le nombre de nœuds de travail à la création de la
-  grappe, puis changez-le avec **Mettre à l'échelle** sur la page de la grappe.
-- **Des forfaits avec leurs prix** : chaque forfait de nœud affiche son prix, et le formulaire
+- **Des nœuds de travail ajustables** : choisissez le nombre de nœuds de travail à la création de la
+  grappe, puis changez-le avec **Mettre à l’échelle** sur la page de la grappe.
+- **Des forfaits avec leurs prix** : chaque forfait de nœud affiche son prix, et le formulaire
   additionne les nœuds et leurs disques racines avant la création de la grappe.
-- **Outils standard** : votre grappe fonctionne avec `kubectl` et Helm. Téléchargez le `kubeconfig`
+- **Outils standard** : votre grappe fonctionne avec `kubectl` et Helm. Téléchargez le `kubeconfig`
   de la grappe depuis sa page dans la console.
 - **Accès SSH facultatif** aux nœuds avec une paire de clés SSH.
 
@@ -51,7 +51,7 @@ Seul le propriétaire du compte peut créer une grappe. Tous les membres du comp
    prix.
 8. Dans **Nœuds de travail**, entrez le nombre de nœuds, de 1 au maximum indiqué par le formulaire.
 9. Choisissez le **Forfait de travail** des nœuds de travail.
-10. Facultatif : dans **Paire de clés SSH (facultative)**, choisissez une paire de clés pour vous
+10. Facultatif : dans **Paire de clés SSH (facultative)**, choisissez une paire de clés pour vous
     connecter aux nœuds, ou laissez **Aucune paire de clés SSH**.
 11. Vérifiez le résumé des prix. Il présente les nœuds du plan de contrôle, les nœuds de travail et
     leurs disques racines, avec le niveau de stockage et la taille.
@@ -62,7 +62,7 @@ met à jour pendant que ZSoftly Cloud construit la grappe. La grappe affiche **E
 est prête.
 
 Le formulaire n'offre aucun choix de cycle de facturation. ZCP facture l'utilisation de la grappe
-chaque mois, à terme échu : chaque facture couvre l'utilisation du mois précédent.
+chaque mois, à terme échu : chaque facture couvre l'utilisation du mois précédent.
 
 Si **Créer la grappe** reste désactivé, le formulaire indique pourquoi. Il indique, par exemple, que
 le compte a atteint sa limite de grappes. Pour en créer une autre, supprimez une grappe dont vous
@@ -71,7 +71,7 @@ est irréversible.
 
 ## Après la création
 
-- [Connexion avec kubectl](/fr/public-cloud/kubernetes/kubectl-access) : téléchargez votre
+- [Connexion avec kubectl](/fr/public-cloud/kubernetes/kubectl-access) : téléchargez votre
   `kubeconfig` et exécutez vos premières commandes.
-- [Vue d'ensemble du cluster](/fr/public-cloud/kubernetes/cluster-overview) : mettez la grappe à
+- [Vue d'ensemble de la grappe](/fr/public-cloud/kubernetes/cluster-overview) : mettez la grappe à
   l'échelle et gérez-la.

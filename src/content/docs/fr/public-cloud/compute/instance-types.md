@@ -15,8 +15,8 @@ stockage. Pour comprendre comment un ID de plan encode ces informations, consult
 ## Calcul et stockage sont vendus séparément
 
 Depuis le 11 octobre 2026, chaque plan couvre seulement le CPU et la mémoire. Le disque racine est
-un volume de stockage par blocs distinct, dont vous choisissez la taille et que vous payez au Go. Le
-**Résumé** de la page de lancement présente les prix du calcul et du disque racine sur des lignes
+un volume de stockage en mode bloc distinct, dont vous choisissez la taille et que vous payez au Go.
+Le **Résumé** de la page de lancement présente les prix du calcul et du disque racine sur des lignes
 distinctes.
 
 Nous avons vérifié les prix de cette page le 11 octobre 2026. La
@@ -24,8 +24,8 @@ Nous avons vérifié les prix de cette page le 11 octobre 2026. La
 les prix à jour au lancement d'une instance.
 
 Les noms de plans portent un `c` avant la taille. `ca2c.m` offre 2 vCPU et 4 Go de mémoire à YUL
-pour 24,80 $ par mois, sans disque racine. Son disque racine utilise par défaut `b2.g1` (NVMe
-répliqué partagé) et est facturé à part. L'ancien plan groupé `ca2.m` coûtait 36 $ par mois, disque
+pour 24,80 $ par mois, sans disque racine. Son disque racine utilise par défaut `b2.g1` (NVMe
+répliqué partagé) et est facturé à part. L'ancien plan groupé `ca2.m` coûtait 36 $ par mois, disque
 de 80 Go inclus. Consultez [Noms des plans](/fr/public-cloud/compute/plan-names).
 
 Les serveurs existants conservent leur plan et leur prix. Le redimensionnement du plan d'un serveur
@@ -44,21 +44,21 @@ l'instance.
 
 | Niveau  | Région | Média                 | Prix par Go par mois |
 | ------- | ------ | --------------------- | -------------------- |
-| `b1.g1` | YOW    | NVMe répliqué partagé | 0,14 $               |
-| `b1.g3` | YOW    | HDD partagé           | 0,03 $               |
-| `b2.g1` | YUL    | NVMe répliqué partagé | 0,14 $               |
-| `b2.g2` | YUL    | SSD répliqué partagé  | 0,09 $               |
-| `b2.l1` | YUL    | NVMe local            | 0,10 $               |
-| `b2.l2` | YUL    | SSD local             | 0,07 $               |
+| `b1.g1` | YOW    | NVMe répliqué partagé | 0,14 $               |
+| `b1.g3` | YOW    | HDD partagé           | 0,03 $               |
+| `b2.g1` | YUL    | NVMe répliqué partagé | 0,14 $               |
+| `b2.g2` | YUL    | SSD répliqué partagé  | 0,09 $               |
+| `b2.l1` | YUL    | NVMe local            | 0,10 $               |
+| `b2.l2` | YUL    | SSD local             | 0,07 $               |
 
 Les prix sont en dollars canadiens. La console liste les niveaux disponibles pour chaque région.
 
-Exemple détaillé : un serveur de 2 vCPU et 4 Go à YUL, avec un disque racine de 80 Go sur `b2.g1` à
-0,14 $ le Go :
+Exemple détaillé : un serveur de 2 vCPU et 4 Go à YUL, avec un disque racine de 80 Go sur `b2.g1` à
+0,14 $ le Go :
 
-- Calcul, `ca2c.m` : 24,80 $ par mois
-- Disque racine, 80 Go à 0,14 $ : 11,20 $ par mois
-- Total : 36,00 $ par mois
+- Calcul, `ca2c.m` : 24,80 $ par mois
+- Disque racine, 80 Go à 0,14 $ : 11,20 $ par mois
+- Total : 36,00 $ par mois
 
 Ce total correspond au prix de l'ancien plan groupé `ca2.m`. Avec un disque de 80 Go sur le niveau
 par défaut, vous payez donc le même montant qu'avant. Un disque plus grand ou plus petit ne change

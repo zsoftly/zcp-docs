@@ -13,7 +13,7 @@ Pour exécuter un script au premier démarrage, collez-le dans **Données utilis
 démarrage (facultatif)**, sous **Détails avancés**, au
 [lancement de l'instance](/fr/public-cloud/compute/create-instance). La limite est de 24 Kio.
 
-Pour modifier les données utilisateur d'une instance existante :
+Pour modifier les données utilisateur d'une instance existante :
 
 1. Ouvrez l'instance et sélectionnez l'onglet **Paramètres**.
 2. Sous **Données utilisateur**, entrez le nouveau contenu.

@@ -12,11 +12,11 @@ administrateur unique au premier démarrage pour une connexion immédiate.
 
 Windows Server est sous licence **apportez votre propre licence (BYOL)**. Les images ne sont pas
 activées, et vous fournissez votre propre licence Windows Server valide. Consultez
-[Licences](#licences--apportez-votre-propre-licence-byol) ci-dessous.
+[Licences](#licences-apportez-votre-propre-licence-byol) ci-dessous.
 
 :::tip
 
-**Windows Server est disponible sous BYOL :** 2025 en éditions Standard et Datacenter, ainsi que
+**Windows Server est disponible sous BYOL :** 2025 en éditions Standard et Datacenter, ainsi que
 2022 Standard. Windows Server 2022 Datacenter est encore en préparation.
 
 :::
@@ -33,7 +33,7 @@ ZCP offre la gamme Windows Server pour les versions **2022** et **2025** dans le
 | Windows Server 2022 | Standard   | ✅ Disponible |
 | Windows Server 2022 | Datacenter | 🚧 À venir    |
 
-## Éditions : Standard et Datacenter
+## Éditions : Standard et Datacenter
 
 Les deux éditions partagent le même système d'exploitation Windows Server de base, les mêmes rôles
 et le même outillage de gestion. La différence porte sur les droits de virtualisation et les
@@ -55,7 +55,7 @@ auprès de Microsoft ou de votre revendeur.
 
 ### Windows Server 2022 Standard
 
-Le choix par défaut pour la plupart des charges de travail Windows :
+Le choix par défaut pour la plupart des charges de travail Windows :
 
 - Contrôleurs de domaine **Active Directory**, DNS et DHCP pour un environnement Windows.
 - Serveurs de **fichiers et d'impression**, y compris DFS et Storage Replica pour les données de
@@ -68,7 +68,7 @@ Le choix par défaut pour la plupart des charges de travail Windows :
 ### Windows Server 2022 Datacenter (À venir)
 
 L'ensemble complet des fonctionnalités de Standard, plus les capacités de centre de données défini
-par logiciel :
+par logiciel :
 
 - **Virtualisation à haute densité** où de nombreux invités Windows Server s'exécutent sur le même
   hôte sous licence.
@@ -82,7 +82,7 @@ par logiciel :
 ### Windows Server 2025 Standard
 
 La même couverture de rôles que 2022 Standard, sur la version Long-Term Servicing Channel la plus
-récente :
+récente :
 
 - Nouvelles charges de travail qui devraient démarrer sur le **LTSC le plus récent** pour la plus
   longue durée de support.
@@ -93,7 +93,7 @@ récente :
 
 ### Windows Server 2025 Datacenter
 
-L'ensemble des fonctionnalités de 2025, plus toutes les capacités de Datacenter :
+L'ensemble des fonctionnalités de 2025, plus toutes les capacités de Datacenter :
 
 - Constructions **hyperconvergées et de centre de données défini par logiciel** sur la version la
   plus récente.
@@ -101,7 +101,7 @@ L'ensemble des fonctionnalités de 2025, plus toutes les capacités de Datacente
   dense.
 - La plus longue durée de support pour les parcs de **stockage et de réseau définis par logiciel**.
 
-## Licences : apportez votre propre licence (BYOL)
+## Licences : apportez votre propre licence (BYOL)
 
 Les images Windows Server sont fournies **sans licence**. ZCP n'inclut ni ne vend de licence Windows
 Server avec l'instance. Vous devez fournir et activer la vôtre. Tant que vous n'avez pas activé,
@@ -121,7 +121,7 @@ revendeur avant de vous appuyer sur une instance Windows pour la production.
 ### Activer après la première connexion
 
 Connectez-vous (consultez [Première connexion](#première-connexion)), puis activez avec la méthode
-qui correspond à votre licence, depuis une session PowerShell avec élévation :
+qui correspond à votre licence, depuis une session PowerShell avec élévation :
 
 - **Clé Retail / MAK**
 
@@ -130,7 +130,7 @@ qui correspond à votre licence, depuis une session PowerShell avec élévation 
   slmgr /ato
   ```
 
-- **Licences en volume (KMS)** : pointez l'instance vers votre hôte KMS :
+- **Licences en volume (KMS)** : pointez l'instance vers votre hôte KMS :
 
   ```powershell
   slmgr /skms your-kms-host:1688
@@ -145,7 +145,7 @@ Confirmez l'activation avec `slmgr /xpr`.
 2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
    (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
 3. Sous **Images d’applications et de systèmes**, choisissez une image **Windows Server**. Éditions
-   disponibles : Windows Server 2025 (Standard et Datacenter) et Windows Server 2022 Standard.
+   disponibles : Windows Server 2025 (Standard et Datacenter) et Windows Server 2022 Standard.
    Windows Server 2022 Datacenter est en préparation.
 4. Choisissez un type d'instance. Windows Server exige au moins **4 Go de RAM et 2 vCPU**.
    Dimensionnez le forfait pour votre charge de travail, et non pour le minimum.
@@ -174,7 +174,7 @@ depuis vos propres IP.
 ## Premières étapes recommandées
 
 - **Activez Windows Server** avec votre licence (consultez
-  [Licences](#licences--apportez-votre-propre-licence-byol)).
+  [Licences](#licences-apportez-votre-propre-licence-byol)).
 - Changez le mot de passe `Administrator` pour un mot de passe connu de vous seul.
 - Définissez le fuseau horaire et exécutez **Windows Update**.
 - N'ajoutez que les rôles et fonctionnalités de serveur dont vous avez besoin.
@@ -182,7 +182,7 @@ depuis vos propres IP.
 ## Documentation Microsoft
 
 Pour l'administration de Windows Server, les rôles et fonctionnalités, les éditions, les licences et
-les conseils de sécurité, consultez la documentation officielle de Microsoft :
+les conseils de sécurité, consultez la documentation officielle de Microsoft :
 
 - [Documentation Windows Server](https://learn.microsoft.com/en-us/windows-server/)
 - [Documentation Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-windows-server-2025)
