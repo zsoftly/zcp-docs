@@ -13,20 +13,20 @@ Une nouvelle grappe comprend CoreDNS, kube-proxy et le plugiciel réseau Calico.
 choisir un autre plugiciel réseau.
 
 Une nouvelle grappe ne comprend pas les composants ci-dessous. Pour utiliser les fonctions qui
-dépendent de l'un d'eux, installez d'abord un composant qui le fournit :
+dépendent de l'un d'eux, installez d'abord un composant qui le fournit :
 
-- **Pilote de stockage** : les PersistentVolumeClaims ne provisionnent pas de volumes.
-- **Contrôleur infonuagique** : les services de type `LoadBalancer` n'obtiennent pas d'adresse.
-- **metrics-server** : `kubectl top` et la mise à l'échelle automatique horizontale des pods (HPA)
+- **Pilote de stockage** : les PersistentVolumeClaims ne provisionnent pas de volumes.
+- **Contrôleur infonuagique** : les services de type `LoadBalancer` n'obtiennent pas d'adresse.
+- **metrics-server** : `kubectl top` et la mise à l'échelle automatique horizontale des pods (HPA)
   selon le processeur ou la mémoire ne fonctionnent pas. Vous pouvez installer
   [metrics-server](https://github.com/kubernetes-sigs/metrics-server) vous-même.
-- **Tableau de bord Kubernetes** : consultez
+- **Tableau de bord Kubernetes** : consultez
   [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access#tableau-de-bord-kubernetes) pour
   l'installer.
 
 ## Planifier votre grappe
 
-Avant de créer une grappe, choisissez :
+Avant de créer une grappe, choisissez :
 
 - la région, dans l'en-tête de la page
 - la version de Kubernetes, parmi les versions offertes dans cette région
