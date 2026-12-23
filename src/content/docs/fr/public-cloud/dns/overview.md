@@ -10,8 +10,9 @@ d’un sous-domaine, comme `example.ca` ou `boutique.example.ca`. ZCP répond po
 domaine pointe vers les serveurs de noms de ZCP. Vous n’avez besoin ni d’un environnement
 infonuagique ni d’un serveur pour utiliser le DNS.
 
-L’hébergement DNS est gratuit. L’enregistrement, le transfert et le renouvellement d’un domaine sont
-des achats distincts. Voyez [Domaines](/fr/public-cloud/dns/domains).
+L’hébergement DNS est gratuit. Votre facture indique l’utilisation du DNS sans frais.
+L’enregistrement, le transfert et le renouvellement d’un domaine sont des achats distincts. Voyez
+[Domaines](/fr/public-cloud/dns/domains).
 
 ## Fonctionnement
 

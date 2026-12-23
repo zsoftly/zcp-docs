@@ -9,8 +9,8 @@ ZCP hosts the DNS of your domains. A **zone** holds the record sets of one domai
 as `example.ca` or `shop.example.ca`. ZCP answers for the zone once the domain points at ZCP's name
 servers. You do not need a cloud environment or a server to use DNS.
 
-DNS hosting is free. Registering, transferring and renewing a domain are separate purchases. See
-[Domains](/public-cloud/dns/domains).
+DNS hosting is free. Your invoice lists DNS usage at no charge. Registering, transferring and
+renewing a domain are separate purchases. See [Domains](/public-cloud/dns/domains).
 
 ## How It Works
 
