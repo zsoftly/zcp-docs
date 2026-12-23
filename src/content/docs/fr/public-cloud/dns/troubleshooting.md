@@ -10,7 +10,7 @@ solution.
 
 ## Vérifier ce que voient les résolveurs
 
-Interrogez un résolveur public pour le nom et le type :
+Interrogez un résolveur public pour le nom et le type :
 
 ```bash
 dig +short A www.example.ca
@@ -93,7 +93,7 @@ ZCP pour le domaine.
 - **Votre registraire publie un autre enregistrement DS.** Remplacez les enregistrements DS chez
   votre registraire par ceux que la zone affiche.
 
-Vérifiez que la zone parente publie les enregistrements DS :
+Vérifiez que la zone parente publie les enregistrements DS :
 
 ```bash
 dig +dnssec +short DS example.ca
@@ -113,5 +113,5 @@ dig +dnssec +short DS example.ca
 - **Le DNS n’est pas disponible pour l’instant.** Réessayez dans quelques minutes. Si le problème
   persiste, communiquez avec le soutien.
 
-Voir aussi : [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview),
+Voir aussi : [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview),
 [Enregistrements DNS](/fr/public-cloud/dns/records)

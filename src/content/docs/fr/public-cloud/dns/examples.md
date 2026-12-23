@@ -6,7 +6,7 @@ description:
   déléguer un sous-domaine, et modifier ou retirer un jeu d’enregistrements.
 ---
 
-Chaque exemple utilise la zone `example.ca`. Ouvrez d’abord la zone : dans le menu de la console,
+Chaque exemple utilise la zone `example.ca`. Ouvrez d’abord la zone : dans le menu de la console,
 sous **Domaines, DNS et courriel**, ouvrez **DNS**, puis **Zones DNS**, et sélectionnez la zone. La
 plupart des exemples se terminent par une commande `dig` pour vérifier la réponse.
 
@@ -15,7 +15,7 @@ plupart des exemples se terminent par une commande `dig` pour vérifier la répo
 Faites pointer le nom de la zone et `www` vers un serveur à l’adresse `203.0.113.10`.
 
 1. Sous **Modèles d’enregistrements**, choisissez le **Modèle** **Website**.
-2. Entrez l’**IPv4 address** `203.0.113.10`. Facultatif : entrez l’**IPv6 address**.
+2. Entrez l’**IPv4 address** `203.0.113.10`. Facultatif : entrez l’**IPv6 address**.
 3. Sélectionnez **Aperçu**. La console énumère un jeu `A` au nom `@` et un `CNAME` au nom `www`.
 4. Sélectionnez **Appliquer le modèle**.
 
@@ -34,7 +34,7 @@ Envoyez le courriel de `example.ca` à deux serveurs de courriel.
 
 1. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
 2. Entrez le **Nom** `@` et choisissez le **Type** `MX`.
-3. Entrez les **Valeurs** sur deux lignes : `10 mail.example.ca` et `20 mail2.example.ca`.
+3. Entrez les **Valeurs** sur deux lignes : `10 mail.example.ca` et `20 mail2.example.ca`.
 4. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 5. Donnez à chaque serveur de courriel un jeu `A`, comme `mail` avec la valeur `203.0.113.25`.
 6. Sous **Modèles d’enregistrements**, appliquez **SPF** avec les **Mechanisms** `mx`, puis
@@ -68,7 +68,7 @@ Autorisez une seule autorité de certification, `ca.example.com`, à émettre de
 
 1. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
 2. Entrez le **Nom** `@` et choisissez le **Type** `CAA`.
-3. Entrez les **Valeurs** sur deux lignes : `0 issue "ca.example.com"` et
+3. Entrez les **Valeurs** sur deux lignes : `0 issue "ca.example.com"` et
    `0 issuewild "ca.example.com"`.
 4. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
@@ -113,5 +113,5 @@ dig +short www.example.ca
 Pour retirer une valeur et garder les autres, sélectionnez **Modifier** sur le jeu, supprimez cette
 ligne et sélectionnez **Enregistrer le jeu d’enregistrements**.
 
-Voir aussi : [Enregistrements DNS](/fr/public-cloud/dns/records),
+Voir aussi : [Enregistrements DNS](/fr/public-cloud/dns/records),
 [Dépannage](/fr/public-cloud/dns/troubleshooting)

@@ -25,7 +25,7 @@ valeurs SPF, DKIM et DMARC dans des enregistrements `TXT`. Beaucoup de services 
 3. Entrez le **Nom**, par exemple `@` ou `_dmarc`.
 4. Choisissez le **Type** `TXT`.
 5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
-6. Entrez les **Valeurs**, une par ligne : le texte lui-même, sans guillemets.
+6. Entrez les **Valeurs**, une par ligne : le texte lui-même, sans guillemets.
 7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 Pour SPF, DKIM et DMARC, les modèles d’enregistrements **SPF**, **DKIM key** et **DMARC** composent
@@ -59,6 +59,6 @@ DNS, pas de la valeur.
 - Gardez une seule valeur SPF par nom. Avec deux valeurs SPF, la vérification SPF échoue sur le
   serveur destinataire.
 
-Voir aussi : [MX](/fr/public-cloud/dns/records/mx),
+Voir aussi : [MX](/fr/public-cloud/dns/records/mx),
 [Exemples pratiques](/fr/public-cloud/dns/examples),
 [Enregistrements DNS](/fr/public-cloud/dns/records)

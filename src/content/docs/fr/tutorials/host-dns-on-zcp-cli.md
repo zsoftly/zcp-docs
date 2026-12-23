@@ -12,7 +12,7 @@ par ZSoftly. Vous créez la zone, consultez les serveurs de noms, ajoutez des en
 déléguez le domaine chez votre registraire, puis confirmez sa résolution sur Internet. Chaque étape
 s'exécute depuis votre terminal avec le CLI `zcp`.
 
-À la fin, vous disposez de ce qui suit :
+À la fin, vous disposez de ce qui suit :
 
 - Une zone DNS hébergée sur ZCP
 - Des enregistrements A, CNAME, TXT et MX se résolvant sur Internet
@@ -49,9 +49,9 @@ ne renvoie aucune réponse DNS.
 
 :::
 
-## Étape 1 : S'authentifier
+## Étape 1 : S'authentifier
 
-Créez un jeton dans le portail sous **Profil → Jetons d'API**, puis ajoutez un profil CLI et collez
+Créez un jeton dans le portail sous **Profil → Jetons d’API**, puis ajoutez un profil CLI et collez
 le jeton.
 
 ```bash
@@ -62,7 +62,7 @@ zcp auth validate
 Les commandes DNS s'exécutent au niveau du compte. Vous ne leur fournissez donc ni région ni projet.
 Seule `zcp dns create` reçoit l'option `--project`.
 
-## Étape 2 : Créer la zone
+## Étape 2 : Créer la zone
 
 Ajoutez votre domaine. Cette commande crée la zone DNS servie par ZSoftly.
 
@@ -79,13 +79,13 @@ Created  2026-07-18T21:08:26.000000Z
 ```
 
 Copiez le **Slug**. Toutes les commandes d'enregistrement l'emploient. Vous pouvez le retrouver en
-tout temps :
+tout temps :
 
 ```bash
 zcp dns list
 ```
 
-## Étape 3 : Consulter vos serveurs de noms
+## Étape 3 : Consulter vos serveurs de noms
 
 ZCP ajoute les enregistrements `SOA` et `NS` de la zone. L'ensemble d'enregistrements `NS` désigne
 les deux serveurs auxquels vous effectuerez la délégation.
@@ -103,7 +103,7 @@ example.com.  NS    ns1.zsoftly.ca., ns2.zsoftly.ca.                            
 
 Notez les deux serveurs de noms. Vous en aurez besoin à l'étape 5.
 
-## Étape 4 : Ajouter vos enregistrements
+## Étape 4 : Ajouter vos enregistrements
 
 Créez les enregistrements qui achemineront votre trafic. Utilisez `@` pour la racine de la zone et
 un nom relatif pour les sous-domaines.
@@ -133,13 +133,13 @@ La valeur de `--name` est **relative** à la zone. Utilisez `www`, et non `www.e
 
 :::
 
-Confirmez que la zone contient les enregistrements attendus :
+Confirmez que la zone contient les enregistrements attendus :
 
 ```bash
 zcp dns show examplecom
 ```
 
-## Étape 5 : Effectuer la délégation chez votre registraire
+## Étape 5 : Effectuer la délégation chez votre registraire
 
 Faites maintenant de ZSoftly le fournisseur DNS faisant autorité. Chez le registraire où vous avez
 acheté le domaine, remplacez les serveurs de noms par les deux valeurs ZSoftly obtenues à l'étape 3.
@@ -156,7 +156,7 @@ DNS de Cloudflare, ajoutez deux enregistrements `NS` pour le sous-domaine, par e
 
 :::
 
-## Étape 6 : Vérifier
+## Étape 6 : Vérifier
 
 Avant la délégation, interrogez directement un serveur de noms ZSoftly. Il répond même lorsque les
 anciens serveurs de noms demeurent actifs chez votre registraire.
@@ -182,8 +182,8 @@ Pour suivre la propagation mondiale, utilisez un outil en ligne comme
 
 ## Prochaines étapes
 
-- [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli) : consultez la référence complète des
+- [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli) : consultez la référence complète des
   commandes d'enregistrement.
-- [Gérer le DNS avec l'API](/fr/public-cloud/dns/api/) : effectuez les mêmes opérations par REST.
-- [Domaines](/fr/public-cloud/dns/domains) : consultez les étapes propres à chaque registraire et
+- [Gérer le DNS avec l'API](/fr/public-cloud/dns/api/) : effectuez les mêmes opérations par REST.
+- [Domaines](/fr/public-cloud/dns/domains) : consultez les étapes propres à chaque registraire et
   l'exception Cloudflare.

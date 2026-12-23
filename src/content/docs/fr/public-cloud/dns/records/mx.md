@@ -23,10 +23,10 @@ essaient d’abord la priorité la plus basse.
 
 1. Ouvrez la zone depuis la page **Zones DNS**.
 2. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
-3. Entrez le **Nom** : `@` pour recevoir le courriel du nom de la zone.
+3. Entrez le **Nom** : `@` pour recevoir le courriel du nom de la zone.
 4. Choisissez le **Type** `MX`.
 5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
-6. Entrez les **Valeurs**, une par ligne : la priorité, une espace et le nom d’hôte du serveur de
+6. Entrez les **Valeurs**, une par ligne : la priorité, une espace et le nom d’hôte du serveur de
    courriel, par exemple `10 mail.example.ca`.
 7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
@@ -58,6 +58,6 @@ dig +short MX example.ca
 - Ajoutez SPF, DKIM et DMARC sous forme de jeux `TXT`. Voyez
   [TXT](/fr/public-cloud/dns/records/txt).
 
-Voir aussi : [TXT](/fr/public-cloud/dns/records/txt),
+Voir aussi : [TXT](/fr/public-cloud/dns/records/txt),
 [Exemples pratiques](/fr/public-cloud/dns/examples),
 [Enregistrements DNS](/fr/public-cloud/dns/records)

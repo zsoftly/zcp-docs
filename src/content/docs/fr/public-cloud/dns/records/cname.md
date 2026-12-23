@@ -47,13 +47,13 @@ La première commande renvoie la cible. La deuxième renvoie les adresses de la 
 
 - Un jeu `CNAME` contient une seule valeur.
 - Un nom qui a un `CNAME` ne contient aucun autre enregistrement. La console refuse un `CNAME` à
-  côté d’autres enregistrements : **Cet enregistrement entre en conflit avec un autre, comme un
+  côté d’autres enregistrements : **Cet enregistrement entre en conflit avec un autre, comme un
   CNAME à côté d’autres enregistrements.**
 - Un `CNAME` ne peut pas être défini sur le nom de la zone lui-même. Faites plutôt pointer le nom de
   la zone vers une adresse avec un jeu `A` ou `AAAA`. Voyez
   [A et AAAA](/fr/public-cloud/dns/records/a-aaaa).
 - La valeur est un nom d’hôte, pas une adresse IP.
 
-Voir aussi : [A et AAAA](/fr/public-cloud/dns/records/a-aaaa),
+Voir aussi : [A et AAAA](/fr/public-cloud/dns/records/a-aaaa),
 [Enregistrements DNS](/fr/public-cloud/dns/records),
 [Dépannage](/fr/public-cloud/dns/troubleshooting)

@@ -37,19 +37,19 @@ qu’elle publie.
 
 ## Types de zone
 
-- **Votre domaine** : un domaine ou un sous-domaine qui vous appartient. ZCP le sert une fois que
+- **Votre domaine** : un domaine ou un sous-domaine qui vous appartient. ZCP le sert une fois que
   vous avez prouvé qu’il vous appartient. Un domaine enregistré ou transféré chez ZCP est vérifié
   tout de suite.
-- **Sous-domaine ZSoftly** : un nom sous un domaine de ZSoftly, prêt tout de suite, sans preuve. La
+- **Sous-domaine ZSoftly** : un nom sous un domaine de ZSoftly, prêt tout de suite, sans preuve. La
   console offre ce type seulement si ZSoftly a configuré un tel domaine.
 
-Une zone affiche l’un de ces états :
+Une zone affiche l’un de ces états :
 
-- **En attente de vérification** : ZCP attend l’enregistrement TXT qui prouve que le domaine vous
+- **En attente de vérification** : ZCP attend l’enregistrement TXT qui prouve que le domaine vous
   appartient.
-- **Création en cours** : ZCP crée la zone. Elle est habituellement prête en une minute.
-- **Active** : ZCP sert la zone.
-- **Suppression en cours** : ZCP retire la zone.
+- **Création en cours** : ZCP crée la zone. Elle est habituellement prête en une minute.
+- **Active** : ZCP sert la zone.
+- **Suppression en cours** : ZCP retire la zone.
 
 ## Qui peut faire quoi
 
@@ -68,13 +68,13 @@ la console le demande.
 ## Créer une zone
 
 1. Sur la page **Zones DNS**, sélectionnez **Créer une zone**.
-2. Choisissez le **Type de zone** : **Votre domaine** ou **Sous-domaine ZSoftly**.
+2. Choisissez le **Type de zone** : **Votre domaine** ou **Sous-domaine ZSoftly**.
 3. Pour votre domaine, entrez le **Nom de domaine**, par exemple `example.ca`. Pour un sous-domaine
    ZSoftly, entrez le **Nom**. Le formulaire affiche le nom complet de la zone.
-4. Facultatif : entrez une **Description (facultative)**.
+4. Facultatif : entrez une **Description (facultative)**.
 5. Sélectionnez **Créer la zone**.
 
-La console refuse un nom dans ces cas :
+La console refuse un nom dans ces cas :
 
 - **Ce nom ne peut pas être utilisé pour une zone.** Le nom est réservé.
 - **Un autre compte détient déjà ce nom.**
@@ -101,13 +101,13 @@ la zone.**
 
 Vérifiez dans les 7 jours. La console affiche la date limite. Passé ce délai, supprimez la zone et
 créez-la de nouveau pour obtenir un nouvel enregistrement. Tant qu’une zone n’est pas vérifiée, son
-nom n’est pas réservé : si un autre compte vérifie ce nom avant vous, il l’obtient.
+nom n’est pas réservé : si un autre compte vérifie ce nom avant vous, il l’obtient.
 
 ## Faire pointer le domaine vers la zone
 
 ZSoftly gère les serveurs de noms d’un **sous-domaine ZSoftly**. Sautez cette section pour ce type.
 
-Pour votre propre domaine :
+Pour votre propre domaine :
 
 1. Ouvrez la zone. La section **Délégation** énumère les serveurs de noms à utiliser. La même liste
    figure sous **Serveurs de noms**, en haut de la zone.
@@ -138,7 +138,7 @@ propriétaire peut l’activer ou le désactiver.
 2. Pour votre propre domaine, copiez les enregistrements DS et publiez-les chez votre registraire.
    Pour un sous-domaine ZSoftly, ZSoftly gère la zone parente et vous sautez cette étape.
 3. Ouvrez la zone de nouveau plus tard. La section **DNSSEC** indique si votre registraire publie
-   les enregistrements DS : **Votre registraire publie ces enregistrements DS.** signifie que les
+   les enregistrements DS : **Votre registraire publie ces enregistrements DS.** signifie que les
    résolveurs peuvent valider la zone.
 
 Rien ne change pour les résolveurs tant que les enregistrements DS ne sont pas publiés.
@@ -162,11 +162,11 @@ La console n’importe pas de fichier de zone.
 
 ## Protéger ou supprimer une zone
 
-Sous **Paramètres de la zone** :
+Sous **Paramètres de la zone** :
 
-- **Protection contre la suppression** : tant qu’elle est activée, la zone ne peut pas être
+- **Protection contre la suppression** : tant qu’elle est activée, la zone ne peut pas être
   supprimée. Sélectionnez-la pour l’activer ou la désactiver.
-- **Supprimer la zone** : sélectionnez cette option, lisez le message et confirmez avec **Supprimer
+- **Supprimer la zone** : sélectionnez cette option, lisez le message et confirmez avec **Supprimer
   la zone**. ZCP cesse de servir la zone et retire ses jeux d’enregistrements. Les domaines qui
   pointent vers la zone ne se résolvent plus. Cette action est irréversible.
 
@@ -181,7 +181,7 @@ Le DNS inverse donne un nom à une adresse IPv4 publique de votre compte, comme 
 3. Pour revenir au nom générique, sélectionnez **Rétablir le nom générique**, puis **Confirmer le
    rétablissement**.
 
-Le nom doit déjà pointer vers l’adresse : ajoutez d’abord un enregistrement `A` pour ce nom. Le DNS
+Le nom doit déjà pointer vers l’adresse : ajoutez d’abord un enregistrement `A` pour ce nom. Le DNS
 inverse n’est pas encore offert pour les adresses IPv6, ni pour certaines plages d’adresses. Pour
 celles-ci, ouvrez un billet de soutien.
 
@@ -199,17 +199,17 @@ un achat distinct. Voyez [Domaines](/fr/public-cloud/dns/domains#tarifs).
 
 ## Façons de gérer le DNS
 
-- **Console** : toutes les étapes décrites sur ces pages.
-- **API** : un jeton d’API personnel peut lire les zones, les jeux d’enregistrements, DNSSEC et le
+- **Console** : toutes les étapes décrites sur ces pages.
+- **API** : un jeton d’API personnel peut lire les zones, les jeux d’enregistrements, DNSSEC et le
   DNS inverse. Pour faire une modification, une personne doit être connectée à la console. Voyez
   [Gérer le DNS avec l’API](/fr/public-cloud/dns/api/).
-- **CLI** : voyez [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
+- **CLI** : voyez [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
 
 ## Prochaines étapes
 
-- [Domaines](/fr/public-cloud/dns/domains) : enregistrer, transférer, renouveler ou connecter un
+- [Domaines](/fr/public-cloud/dns/domains) : enregistrer, transférer, renouveler ou connecter un
   domaine.
-- [Enregistrements DNS](/fr/public-cloud/dns/records) : les jeux d’enregistrements et leurs types.
-- [Exemples pratiques](/fr/public-cloud/dns/examples) : des configurations courantes, étape par
+- [Enregistrements DNS](/fr/public-cloud/dns/records) : les jeux d’enregistrements et leurs types.
+- [Exemples pratiques](/fr/public-cloud/dns/examples) : des configurations courantes, étape par
   étape.
-- [Dépannage](/fr/public-cloud/dns/troubleshooting) : les messages de la console et leurs solutions.
+- [Dépannage](/fr/public-cloud/dns/troubleshooting) : les messages de la console et leurs solutions.

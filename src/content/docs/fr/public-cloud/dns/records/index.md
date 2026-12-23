@@ -94,7 +94,7 @@ qui ont déjà un jeu, sélectionnez **Modifier** sur ce jeu et ajoutez la valeu
 ligne. C’est le cas, par exemple, d’une deuxième adresse `A`, d’un deuxième serveur `MX` ou d’une
 troisième valeur `TXT`.
 
-La console refuse un nouveau jeu dont le nom et le type existent déjà : **Un jeu d’enregistrements
+La console refuse un nouveau jeu dont le nom et le type existent déjà : **Un jeu d’enregistrements
 porte déjà ce nom et ce type. Ouvrez le jeu existant pour le modifier.**
 
 Pour retirer une valeur, modifiez le jeu et supprimez cette ligne. Pour retirer toutes les valeurs,
@@ -146,6 +146,6 @@ d’enregistrements et appliquer des modèles. Un administrateur de la facturati
 jeton d’API personnel peut les lire avec l’[API](/fr/public-cloud/dns/api/), mais il ne peut pas les
 modifier.
 
-Voir aussi : [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview),
+Voir aussi : [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview),
 [Exemples pratiques](/fr/public-cloud/dns/examples),
 [Dépannage](/fr/public-cloud/dns/troubleshooting)

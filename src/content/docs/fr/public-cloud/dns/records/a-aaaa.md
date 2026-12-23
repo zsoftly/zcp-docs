@@ -22,9 +22,9 @@ d’enregistrements `AAAA` fait pointer un nom vers une ou plusieurs adresses **
 1. Ouvrez la zone depuis la page **Zones DNS**.
 2. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
 3. Entrez le **Nom**, par exemple `www`.
-4. Choisissez le **Type** : `A` pour IPv4 ou `AAAA` pour IPv6.
+4. Choisissez le **Type** : `A` pour IPv4 ou `AAAA` pour IPv6.
 5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
-6. Entrez les **Valeurs** : une adresse par ligne, par exemple `203.0.113.10`.
+6. Entrez les **Valeurs** : une adresse par ligne, par exemple `203.0.113.10`.
 7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 Pour faire pointer le nom de la zone et `www` vers un même serveur en une étape, utilisez le modèle
@@ -57,6 +57,6 @@ dig +short AAAA ipv6.example.ca
 - Faites pointer le nom de la zone lui-même vers une adresse avec `A` ou `AAAA`. Un `CNAME` n’y est
   pas permis.
 
-Voir aussi : [CNAME](/fr/public-cloud/dns/records/cname),
+Voir aussi : [CNAME](/fr/public-cloud/dns/records/cname),
 [Exemples pratiques](/fr/public-cloud/dns/examples),
 [Enregistrements DNS](/fr/public-cloud/dns/records)

@@ -26,14 +26,14 @@ un domaine**, **Transferts** et **Renouvellements**.
   nouveaux services payants ne sont pas disponibles.
 - Ajoutez d’abord une carte de paiement sur la page de facturation. Les commandes de domaines se
   paient par carte. Voyez [Facturation](/fr/public-cloud/billing).
-- Certaines actions exigent votre deuxième facteur depuis moins de 15 minutes : modifier les
+- Certaines actions exigent votre deuxième facteur depuis moins de 15 minutes : modifier les
   contacts, les serveurs de noms, le verrouillage de transfert, la confidentialité WHOIS ou DNSSEC,
   et demander un code d’autorisation. Au besoin, reconnectez-vous.
 
 ## Tarifs
 
 L’hébergement DNS est gratuit. L’enregistrement, le transfert ou le renouvellement d’un domaine est
-un achat auprès d’un tiers :
+un achat auprès d’un tiers :
 
 - Vous le payez par carte, au plein prix affiché dans la console.
 - Il a sa propre facture.
@@ -51,7 +51,7 @@ La confidentialité WHOIS peut être payante. La console indique quand elle est 
    moyen par an.
 5. Choisissez le **Renouvellement automatique** et le **Verrouillage du transfert**. Choisissez la
    **Confidentialité WHOIS** si l’extension du domaine le permet.
-6. Entrez le contact du titulaire : **Nom légal**, **Organisation**, **Adresse courriel**, **Numéro
+6. Entrez le contact du titulaire : **Nom légal**, **Organisation**, **Adresse courriel**, **Numéro
    de téléphone** et **Adresse**.
 7. Sous **Serveurs de noms**, choisissez **Utiliser le DNS ZSoftly** pour servir le domaine depuis
    une zone de ZCP, ou **Utiliser des serveurs de noms personnalisés** et entrez-les.
@@ -113,9 +113,9 @@ renouvellement automatique**.
 
 ## Régler les serveurs de noms
 
-1. Ouvrez le domaine. Sous **Serveurs de noms**, choisissez une option :
-   - **Utiliser le DNS ZSoftly** : choisissez la **Zone DNS** du domaine.
-   - **Utiliser des serveurs de noms personnalisés** : entrez les serveurs de noms, un par ligne.
+1. Ouvrez le domaine. Sous **Serveurs de noms**, choisissez une option :
+   - **Utiliser le DNS ZSoftly** : choisissez la **Zone DNS** du domaine.
+   - **Utiliser des serveurs de noms personnalisés** : entrez les serveurs de noms, un par ligne.
 2. Sélectionnez **Enregistrer les modifications**.
 
 Les serveurs de noms changent dès que vous enregistrez. Le site Web et le courriel du domaine
@@ -138,14 +138,14 @@ Sélectionnez **Activer le verrouillage de transfert** pour remettre le verrouil
 
 ## Autres réglages du domaine
 
-Ouvrez le domaine pour :
+Ouvrez le domaine pour :
 
-- Modifier les **Contacts du domaine** : titulaire, administratif, technique et facturation.
+- Modifier les **Contacts du domaine** : titulaire, administratif, technique et facturation.
   Sélectionnez **Enregistrer les modifications**.
 - Sélectionner **Activer la confidentialité WHOIS** ou **Désactiver la confidentialité WHOIS**, si
   l’extension du domaine le permet. Pour `.ca`, le registre applique la confidentialité selon
   l’admissibilité du titulaire.
-- Activer ou désactiver **DNSSEC**. DNSSEC exige le DNS ZSoftly : choisissez d’abord **Utiliser le
+- Activer ou désactiver **DNSSEC**. DNSSEC exige le DNS ZSoftly : choisissez d’abord **Utiliser le
   DNS ZSoftly** sous **Serveurs de noms**.
 - Lire l’**Activité** du domaine.
 
@@ -154,7 +154,7 @@ ou si le soutien doit l’examiner.
 
 ## États d’un domaine
 
-La liste **Vos domaines** affiche l’un de ces états : **Paiement en attente**, **Enregistrement en
+La liste **Vos domaines** affiche l’un de ces états : **Paiement en attente**, **Enregistrement en
 cours**, **Prélèvement du paiement en attente**, **Actif**, **Échec**, **Transfert en attente du
 titulaire**, **Transfert en attente du registre**, **Vérification requise**, **Renouvellement à
 effectuer**, **Expiré**, **Période de rédemption**, **Suspendu**, **Transféré ailleurs**,
@@ -169,7 +169,7 @@ la page **Documentation** des domaines dans la console.
 
 ## Prochaines étapes
 
-- [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview) : créez la zone qui sert votre domaine.
-- [Enregistrements DNS](/fr/public-cloud/dns/records) : ajoutez les jeux d’enregistrements de votre
+- [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview) : créez la zone qui sert votre domaine.
+- [Enregistrements DNS](/fr/public-cloud/dns/records) : ajoutez les jeux d’enregistrements de votre
   site Web et de votre courriel.
-- [Facturation](/fr/public-cloud/billing) : cartes de paiement et factures.
+- [Facturation](/fr/public-cloud/billing) : cartes de paiement et factures.

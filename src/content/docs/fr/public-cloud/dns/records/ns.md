@@ -29,7 +29,7 @@ registraire. Voyez
 3. Entrez le **Nom** du sous-domaine, par exemple `dev` pour `dev.example.ca`.
 4. Choisissez le **Type** `NS`.
 5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
-6. Entrez les **Valeurs** : le nom d’hôte de chaque serveur de noms sur sa propre ligne, par exemple
+6. Entrez les **Valeurs** : le nom d’hôte de chaque serveur de noms sur sa propre ligne, par exemple
    `ns1.example.com` et `ns2.example.com`.
 7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
@@ -54,5 +54,5 @@ dig +short NS dev.example.ca
   Les enregistrements que vous ajoutez dans cette zone pour des noms sous ce sous-domaine ne sont
   pas utilisés.
 
-Voir aussi : [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview),
+Voir aussi : [Vue d’ensemble du DNS](/fr/public-cloud/dns/overview),
 [Enregistrements DNS](/fr/public-cloud/dns/records)

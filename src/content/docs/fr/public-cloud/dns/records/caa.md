@@ -25,7 +25,7 @@ Sans enregistrement `CAA`, toute autorité peut émettre un certificat.
 3. Entrez le **Nom**, par exemple `@`.
 4. Choisissez le **Type** `CAA`.
 5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
-6. Entrez les **Valeurs**, une par ligne : les indicateurs, l’étiquette et la valeur entre
+6. Entrez les **Valeurs**, une par ligne : les indicateurs, l’étiquette et la valeur entre
    guillemets droits, par exemple `0 issue "ca.example.com"`.
 7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
@@ -35,9 +35,9 @@ Le modèle d’enregistrements **Let's Encrypt certificates only** ajoute les va
 
 ## Étiquettes
 
-- `issue` : l’autorité peut émettre des certificats pour le nom.
-- `issuewild` : l’autorité peut émettre des certificats génériques pour le nom.
-- `iodef` : l’adresse où les autorités signalent une demande refusée, comme
+- `issue` : l’autorité peut émettre des certificats pour le nom.
+- `issuewild` : l’autorité peut émettre des certificats génériques pour le nom.
+- `iodef` : l’adresse où les autorités signalent une demande refusée, comme
   `mailto:security@example.ca`.
 
 ## Exemple
@@ -61,5 +61,5 @@ dig +short CAA example.ca
 - Avant d’ajouter des enregistrements `CAA`, énumérez chaque autorité qui émet des certificats pour
   le domaine. Sinon, le prochain renouvellement de leurs certificats échouera.
 
-Voir aussi : [TXT](/fr/public-cloud/dns/records/txt),
+Voir aussi : [TXT](/fr/public-cloud/dns/records/txt),
 [Enregistrements DNS](/fr/public-cloud/dns/records)
