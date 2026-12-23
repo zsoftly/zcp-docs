@@ -29,7 +29,7 @@ Supprimer une base sans sauvegarde finale supprime aussi toutes ses sauvegardes.
 
 1. Ouvrez la base et sélectionnez l’onglet **Vue d’ensemble**.
 2. Sous **Actions**, sélectionnez **Supprimer la base**.
-3. Décidez si vous gardez une sauvegarde finale :
+3. Décidez si vous gardez une sauvegarde finale :
    - Quand les sauvegardes planifiées sont activées, **Garder une sauvegarde finale** est coché par
      défaut. Lisez la durée de conservation et le prix du stockage de sauvegarde affichés par la
      console.
@@ -67,7 +67,7 @@ Seul un propriétaire du compte peut restaurer une base supprimée.
 
 ## Si la sauvegarde finale échoue
 
-Si la sauvegarde finale ne se termine pas, ZCP ne supprime pas la base. Elle est en pause : elle ne
+Si la sauvegarde finale ne se termine pas, ZCP ne supprime pas la base. Elle est en pause : elle ne
 fonctionne pas, n’accepte aucune connexion et n’est pas facturée. Sélectionnez **Supprimer de
 nouveau** pour tenter une autre sauvegarde finale, ou supprimez-la sans sauvegarde finale.
 
@@ -80,5 +80,5 @@ nouveau** pour tenter une autre sauvegarde finale, ou supprimez-la sans sauvegar
   terminée.
 - **Une sauvegarde finale exige une base en marche.** Démarrez-la d’abord, ou supprimez-la sans
   sauvegarde finale.
-- La console indique qu’une sauvegarde finale ne peut pas être conservée dans cette région :
+- La console indique qu’une sauvegarde finale ne peut pas être conservée dans cette région :
   supprimez sans sauvegarde finale, ou contactez d’abord le soutien.

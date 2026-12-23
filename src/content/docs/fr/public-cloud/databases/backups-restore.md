@@ -12,19 +12,19 @@ source reste telle quelle.
 
 ## Types de sauvegardes
 
-La liste des sauvegardes indique le type de chacune :
+La liste des sauvegardes indique le type de chacune :
 
-- **Planifiée** : la sauvegarde quotidienne. ZCP la garde le nombre de jours que vous avez choisi.
-- **Sur demande** : une sauvegarde que vous prenez avec **Sauvegarder maintenant**. ZCP la garde
+- **Planifiée** : la sauvegarde quotidienne. ZCP la garde le nombre de jours que vous avez choisi.
+- **Sur demande** : une sauvegarde que vous prenez avec **Sauvegarder maintenant**. ZCP la garde
   jusqu’à ce que vous la supprimiez ou que vous supprimiez la base.
-- **Finale** : la dernière sauvegarde que ZCP prend quand vous supprimez une base avec une
+- **Finale** : la dernière sauvegarde que ZCP prend quand vous supprimez une base avec une
   sauvegarde finale.
 
 Supprimer une base sans sauvegarde finale supprime aussi toutes ses sauvegardes.
 
 ## Activer les sauvegardes quotidiennes
 
-Vous pouvez activer les sauvegardes quotidiennes à la création de la base, ou plus tard :
+Vous pouvez activer les sauvegardes quotidiennes à la création de la base, ou plus tard :
 
 1. Ouvrez la base et sélectionnez l’onglet **Configuration**.
 2. Cochez **Prendre une sauvegarde quotidienne**.
@@ -99,7 +99,7 @@ arrière-plan. Cette action est irréversible.
 
 ## Dépannage
 
-- La console indique que les sauvegardes ne sont pas en place dans cette région : la région n’offre
+- La console indique que les sauvegardes ne sont pas en place dans cette région : la région n’offre
   pas de sauvegardes. Choisissez une région qui en offre.
 - **La base est occupée par une autre opération.** Une autre opération ou sauvegarde est en cours.
   Attendez qu’elle se termine.
@@ -111,4 +111,4 @@ arrière-plan. Cette action est irréversible.
 - **Cela dépasserait le quota de bases de données du compte dans cette région.** Supprimez une base
   ou demandez plus de quota.
 
-Voir aussi : [Supprimer une base de données](/fr/public-cloud/databases/delete-database)
+Voir aussi : [Supprimer une base de données](/fr/public-cloud/databases/delete-database)

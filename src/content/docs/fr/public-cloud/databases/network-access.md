@@ -1,7 +1,7 @@
 ---
 title: Contrôler l’accès réseau
 description:
-  Choisissez les plages d’adresses, réseaux, VPC, clusters Kubernetes et applications conteneurisées
+  Choisissez les plages d’adresses, réseaux, VPC, grappes Kubernetes et applications conteneurisées
   qui peuvent se connecter à une base de données gérée.
 sidebar_position: 3
 ---
@@ -11,10 +11,10 @@ une plage d’adresses, une source ou les applications conteneurisées du compte
 
 ## Façons d’autoriser l’accès
 
-- **Plages d’adresses autorisées** : des plages IPv4 en notation CIDR, comme `203.0.113.0/24`.
-- **Sources autorisées** : vos propres réseaux, VPC et clusters Kubernetes dans la région de la
-  base. Vous n’avez pas besoin d’en connaître les adresses.
-- **Applications conteneurisées** : les applications conteneurisées du compte dans la région de la
+- **Plages d’adresses autorisées** : des plages IPv4 en notation CIDR, comme `203.0.113.0/24`.
+- **Sources autorisées** : vos propres réseaux, VPC et grappes Kubernetes dans la région de la base.
+  Vous n’avez pas besoin d’en connaître les adresses.
+- **Applications conteneurisées** : les applications conteneurisées du compte dans la région de la
   base.
 
 Le catalogue régional indique si la région permet de modifier les plages d’adresses. **Versions et
@@ -40,7 +40,7 @@ base doit être **Disponible** ou **Arrêtée**.
 2. Dans la barre latérale, sous **Bases de données**, ouvrez **PostgreSQL** ou **MySQL**, puis
    **Accès**.
 3. Sous **Base de données**, choisissez la base.
-4. Modifiez l’accès :
+4. Modifiez l’accès :
    - Pour autoriser des plages d’adresses, modifiez **Plages d’adresses autorisées**.
    - Pour autoriser une source, choisissez un **Type de source** (**Réseau**, **VPC** ou **Cluster
      Kubernetes**), choisissez la **Source**, puis sélectionnez **Ajouter la source**.
@@ -73,4 +73,4 @@ pour corriger la situation.
 - **Quelqu’un a modifié cette base avant vous.** Le formulaire affiche les dernières valeurs.
   Vérifiez-les et enregistrez de nouveau.
 
-Voir aussi : [Se connecter à une base de données](/fr/public-cloud/databases/connect)
+Voir aussi : [Se connecter à une base de données](/fr/public-cloud/databases/connect)

@@ -18,30 +18,30 @@ détails de connexion.
 
 Vous pouvez aussi ouvrir **Accès** sous le moteur et choisir la base sous **Base de données**.
 
-La section **Détails de connexion** affiche :
+La section **Détails de connexion** affiche :
 
 - **Hôte** et **Port**. Chaque base a son propre port. Utilisez-le plutôt que 5432 ou 3306.
-- **Base de données** : le nom de la base par défaut.
-- **Utilisateur** : l’administrateur de la base.
-- **Mode SSL** : le paramètre qu’il faut à votre client.
-- **Chaîne de connexion** : sélectionnez le bouton de copie à côté pour la copier.
+- **Base de données** : le nom de la base par défaut.
+- **Utilisateur** : l’administrateur de la base.
+- **Mode SSL** : le paramètre qu’il faut à votre client.
+- **Chaîne de connexion** : sélectionnez le bouton de copie à côté pour la copier.
 
 Le mot de passe ne fait jamais partie de la chaîne de connexion. Affichez-le séparément au besoin.
 
 ## Chiffrement et certificat de l’autorité
 
-ZCP chiffre les connexions. La ligne **Mode SSL** indique comment votre client vérifie le serveur :
+ZCP chiffre les connexions. La ligne **Mode SSL** indique comment votre client vérifie le serveur :
 
-- **verify-full** (PostgreSQL) ou **VERIFY_IDENTITY** (MySQL) : votre client vérifie le certificat
+- **verify-full** (PostgreSQL) ou **VERIFY_IDENTITY** (MySQL) : votre client vérifie le certificat
   de la base et le nom du serveur. Utilisez-le avec le certificat de l’autorité.
-- **verify-ca** (PostgreSQL) ou **VERIFY_CA** (MySQL) : votre client vérifie le certificat avec le
+- **verify-ca** (PostgreSQL) ou **VERIFY_CA** (MySQL) : votre client vérifie le certificat avec le
   certificat de l’autorité. Votre client ne vérifie pas encore le nom du serveur.
-- **require** (PostgreSQL) ou **REQUIRED** (MySQL) : la connexion est chiffrée, mais votre client ne
+- **require** (PostgreSQL) ou **REQUIRED** (MySQL) : la connexion est chiffrée, mais votre client ne
   vérifie pas le serveur. La vérification commence quand le certificat de l’autorité de la base est
   prêt.
 
 Quand le certificat de l’autorité est prêt, l’onglet affiche **Télécharger le certificat de
-l’autorité** :
+l’autorité** :
 
 1. Sélectionnez **Télécharger le certificat de l’autorité**.
 2. Enregistrez le fichier sous le nom affiché par la console, à un endroit lisible par votre client.
@@ -104,5 +104,5 @@ passe, qui peut cesser de fonctionner.
   reconnecter**, puis réessayez.
 - **Seul un propriétaire de ce compte peut faire cela.** Demandez à un propriétaire du compte
   d’afficher ou de renouveler le mot de passe.
-- Votre client ne peut pas se connecter : vérifiez que son adresse, son réseau ou son cluster est
+- Votre client ne peut pas se connecter : vérifiez que son adresse, son réseau ou sa grappe est
   autorisé. Consultez [Contrôler l’accès réseau](/fr/public-cloud/databases/network-access).

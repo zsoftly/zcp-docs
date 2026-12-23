@@ -25,7 +25,7 @@ L’assistant affiche ses étapes en haut et l’**Estimation** sur le côté. S
 pour passer à l’étape suivante et **Retour** pour revenir. À la première étape, sélectionnez
 **Annuler** pour quitter sans rien créer.
 
-## Étape 1 : Moteur
+## Étape 1 : Moteur
 
 1. Sous **Moteur**, choisissez **PostgreSQL** ou **MySQL**. Chaque moteur indique combien de
    versions la région offre.
@@ -35,7 +35,7 @@ Si vous choisissez une version marquée **dépréciée**, la console vous averti
 fonctionne encore, mais la région cessera de l’offrir. Choisissez une version plus récente pour une
 nouvelle base.
 
-## Étape 2 : Forfait et stockage
+## Étape 2 : Forfait et stockage
 
 1. Sous **Forfait**, choisissez un forfait. Chaque forfait indique ses vCPU et sa mémoire, ainsi que
    son prix par mois et à l’heure.
@@ -53,15 +53,15 @@ Choisissez dès maintenant la taille qu’il vous faut.
 
 :::
 
-## Étape 3 : Accès réseau
+## Étape 3 : Accès réseau
 
-Choisissez qui peut se connecter. Il faut au moins l’un de ces choix :
+Choisissez qui peut se connecter. Il faut au moins l’un de ces choix :
 
-- **Plages d’adresses autorisées** : des plages IPv4 en notation CIDR, comme `203.0.113.0/24`.
+- **Plages d’adresses autorisées** : des plages IPv4 en notation CIDR, comme `203.0.113.0/24`.
   Entrez-en une par ligne ou séparez-les par des virgules.
-- **Sources autorisées** : vos propres réseaux, VPC et clusters Kubernetes de cette région.
+- **Sources autorisées** : vos propres réseaux, VPC et grappes Kubernetes de cette région.
   Choisissez un **Type de source**, puis une **Source**, et sélectionnez **Ajouter la source**.
-- **Applications conteneurisées** : sélectionnez **Vos applications conteneurisées de cette région
+- **Applications conteneurisées** : sélectionnez **Vos applications conteneurisées de cette région
   peuvent se connecter**.
 
 Chaque plage d’adresses doit être un /24 ou plus étroite. Vous pouvez inscrire jusqu’à 20 plages. La
@@ -69,7 +69,7 @@ console refuse les plages privées de la plateforme et toute plage qui ouvrirait
 Internet. Pour les détails, consultez
 [Contrôler l’accès réseau](/fr/public-cloud/databases/network-access).
 
-## Étape 4 : Sauvegardes
+## Étape 4 : Sauvegardes
 
 Cette étape apparaît seulement là où le catalogue régional offre les sauvegardes.
 
@@ -85,7 +85,7 @@ Sans sauvegardes, vous ne pourrez pas restaurer des données supprimées ou endo
 
 :::
 
-## Étape 5 : Nom
+## Étape 5 : Nom
 
 1. Sous **Nom de la base**, entrez un nom. Utilisez de 1 à 40 lettres minuscules, chiffres et traits
    d’union. Commencez par une lettre et ne finissez pas par un trait d’union.
@@ -95,7 +95,7 @@ Sans sauvegardes, vous ne pourrez pas restaurer des données supprimées ou endo
 
 Le nom fait partie de l’adresse de la base. Vous ne pourrez pas le changer.
 
-## Étape 6 : Vérification
+## Étape 6 : Vérification
 
 1. Vérifiez le moteur, le forfait, le stockage, les nœuds, la région, l’accès, les sauvegardes, la
    protection contre la suppression et le nom.
@@ -108,7 +108,7 @@ prend quelques minutes. La page se met à jour quand l’état passe à **Dispon
 
 ## Si la console refuse la création
 
-La console ouvre l’étape qui contient le problème et l’explique. Les raisons fréquentes :
+La console ouvre l’étape qui contient le problème et l’explique. Les raisons fréquentes :
 
 - **Une base de ce compte porte déjà ce nom.** Choisissez un autre nom.
 - **Cela dépasserait le quota de bases de données du compte dans cette région.** Choisissez moins de

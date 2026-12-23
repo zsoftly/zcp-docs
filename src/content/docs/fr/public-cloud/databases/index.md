@@ -15,12 +15,12 @@ stockage et qui peut se connecter. Vous gérez tout à partir de la console, à
 1. Sélectionnez le compte et la région dans l’en-tête de la console.
 2. Dans la barre latérale, ouvrez **Bases de données**.
 
-La section **Bases de données** contient trois entrées :
+La section **Bases de données** contient trois entrées :
 
-- **Vue d’ensemble** : compare les moteurs et compte vos bases par état. L’onglet **Produits**
+- **Vue d’ensemble** : compare les moteurs et compte vos bases par état. L’onglet **Produits**
   présente chaque moteur avec ses versions et son prix de départ. L’onglet **Comparer** compare les
   moteurs offerts dans cette région.
-- **PostgreSQL** et **MySQL** : chaque moteur a les mêmes pages.
+- **PostgreSQL** et **MySQL** : chaque moteur a les mêmes pages.
 
 | Page                            | Ce qu’elle affiche                                                                  |
 | ------------------------------- | ----------------------------------------------------------------------------------- |
@@ -63,12 +63,12 @@ le compte approche de son quota, sélectionnez **Demander plus de quota**.
 ## Facturation
 
 La console affiche le prix avant que vous confirmiez une création ou une modification. Les prix
-excluent les taxes. Chaque base est facturée ainsi :
+excluent les taxes. Chaque base est facturée ainsi :
 
-- **Instance de base de données** : les heures-nœuds pendant que la base fonctionne. Une base
+- **Instance de base de données** : les heures-nœuds pendant que la base fonctionne. Une base
   arrêtée ne coûte aucune heure d’instance.
-- **Stockage de base de données** : le stockage attribué, y compris pendant que la base est arrêtée.
-- **Stockage des sauvegardes** : si vous supprimez une base avec une sauvegarde finale, ZCP facture
+- **Stockage de base de données** : le stockage attribué, y compris pendant que la base est arrêtée.
+- **Stockage des sauvegardes** : si vous supprimez une base avec une sauvegarde finale, ZCP facture
   son stockage comme du stockage de sauvegarde jusqu’à la date affichée par la console.
 
 ZCP facture l’utilisation chaque mois, à terme échu. Le crédit de votre compte paie d’abord les

@@ -30,7 +30,7 @@ Une augmentation du stockage est définitive.
 2. Dans la barre latérale, sous **Bases de données**, ouvrez **PostgreSQL** ou **MySQL**, puis
    **Mise à l’échelle**.
 3. Sous **Base de données**, choisissez la base.
-4. Sous **Forfait et stockage**, faites la modification :
+4. Sous **Forfait et stockage**, faites la modification :
    - Pour changer de forfait, choisissez un autre forfait sous **Forfait**. Chaque forfait indique
      ses vCPU, sa mémoire et son prix mensuel.
    - Pour agrandir le stockage, entrez un nombre entier de Go plus grand sous **Stockage (Go)**.

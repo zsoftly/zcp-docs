@@ -6,7 +6,7 @@ description:
 sidebar_position: 6
 ---
 
-Chaque base a sa propre page. Pour l’ouvrir :
+Chaque base a sa propre page. Pour l’ouvrir :
 
 1. Sélectionnez le compte et la région dans l’en-tête de la console.
 2. Dans la barre latérale, sous **Bases de données**, ouvrez **PostgreSQL** ou **MySQL**, puis
@@ -93,7 +93,7 @@ sauvegarde terminée et l’état de la dernière sauvegarde.
 1. Ouvrez l’onglet **Utilisation et prix**.
 2. Sous **Mois**, choisissez le mois en cours ou l’un des deux précédents.
 
-L’onglet affiche le coût du mois et une ligne par type d’utilisation : **Instance de base de
+L’onglet affiche le coût du mois et une ligne par type d’utilisation : **Instance de base de
 données** en heures, **Stockage de base de données** et **Stockage des sauvegardes** en Go-heures.
 Les montants excluent les taxes. Sélectionnez **Voir ce coût dans l’Explorateur de coûts** pour le
 comparer à vos autres services.
