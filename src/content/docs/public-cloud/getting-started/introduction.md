@@ -37,12 +37,10 @@ Throughout these docs:
 
 ## Access Methods
 
-| Method    | What is available                                                                                                                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Console   | The web console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca).                                                                                                                                                   |
-| API       | A personal API token reads your accounts, billing, usage, team, domains, DNS and certificates. A token cannot create or change resources yet. Ask [support](/troubleshooting#contact-support) for the API address. |
-| CLI       | Not available yet in the new console. The `zcp` tool works only with the previous portal.                                                                                                                          |
-| Terraform | Not available yet in the new console. The ZSoftly Terraform provider works only with the previous portal.                                                                                                          |
+| Method  | What is available                                                                                                                                                                                              |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Console | The web console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca).                                                                                                                                               |
+| API     | A personal API token reads your accounts, billing, usage, team, domains, DNS and certificates. A token cannot create or change resources. Ask [support](/troubleshooting#contact-support) for the API address. |
 
 ## Get Started
 
