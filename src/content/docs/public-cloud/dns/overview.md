@@ -186,7 +186,6 @@ DNS hosting is free. A domain registration, transfer or renewal is a separate pu
 - **Console**: use it for every step on these pages.
 - **API**: a personal API token can read zones, record sets, DNSSEC and reverse DNS. Changes need a
   person signed in to the console. See [Manage DNS with the API](/public-cloud/dns/api/).
-- **CLI**: see [Manage DNS with the CLI](/public-cloud/dns/cli).
 
 ## Next Steps
 

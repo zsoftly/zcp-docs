@@ -203,7 +203,6 @@ un achat distinct. Voyez [Domaines](/fr/public-cloud/dns/domains#tarifs).
 - **API** : un jeton d’API personnel peut lire les zones, les jeux d’enregistrements, DNSSEC et le
   DNS inverse. Pour faire une modification, une personne doit être connectée à la console. Voyez
   [Gérer le DNS avec l’API](/fr/public-cloud/dns/api/).
-- **CLI** : voyez [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
 
 ## Prochaines étapes
 
