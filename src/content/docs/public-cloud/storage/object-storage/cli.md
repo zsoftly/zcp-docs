@@ -209,10 +209,9 @@ buckets. Prefer bucket defaults for subsequent uploads. Changing or removing a d
 existing objects and versions unchanged.
 
 With CLI v1.3.0, set a bucket default, upload without an encryption override, then verify metadata
-and matching downloads. Both SSE-S3 and service-managed SSE-KMS support this workflow. Follow
-[Encrypt Object Storage with the CLI](/tutorials/encrypt-object-storage/) for credentials, commands,
-and cleanup. Set `ZCP_S3_ACCESS_KEY` and `ZCP_S3_SECRET_KEY` to an active key pair for the selected
-store. The account bearer token authorizes control-plane requests.
+and matching downloads. Both SSE-S3 and service-managed SSE-KMS support this workflow. Set
+`ZCP_S3_ACCESS_KEY` and `ZCP_S3_SECRET_KEY` to an active key pair for the selected store. The
+account bearer token authorizes control-plane requests.
 
 Released ZCP CLI commands still resolve the store and bucket through the control plane. The CLI does
 not expose a direct endpoint mode. For direct S3 access, use the AWS CLI or an S3 SDK with your

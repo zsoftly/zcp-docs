@@ -1,21 +1,22 @@
 ---
 title: 'Run Ollama Chat and Inference on ZCP'
 description:
-  Deploy the Ollama Marketplace image on ZCP and use a local model from the CLI and REST API.
+  Deploy the Ollama Marketplace image from the ZCP console and use a local model from the Ollama CLI
+  and REST API.
 sidebar:
   label: 'Ollama Chat and Inference'
 ---
 
-This tutorial deploys Ollama on a ZCP virtual machine and shows two direct usage patterns:
+This tutorial deploys Ollama on a ZCP instance and shows two direct usage patterns:
 
 - Chat with a model from the Ollama CLI and the `/api/chat` endpoint.
 - Run one-shot inference with the `/api/generate` endpoint.
 
-This is the developer and DIY operator guide. It includes the commands, network rules, measurements,
-and cleanup steps needed to reproduce the deployment.
+This is the developer and DIY operator guide. It covers the console steps, network rules,
+measurements, and cleanup needed to reproduce the deployment.
 
-The reference run used a 16 vCPU, 64 GB Intel VM in YUL-1. It was a bounded validation test. We
-deleted the VM when it ended.
+The reference run used an Intel instance with 16 vCPUs and 64 GiB of memory in the Montreal region.
+It was a bounded validation test. We deleted the instance when it ended.
 
 Version française :
 [Exécuter Ollama pour le chat et l'inférence sur ZCP](/fr/tutorials/ollama-chat-and-inference)
@@ -31,146 +32,57 @@ workstation access during initial testing.
 
 You need:
 
-- A ZCP account, project, and access to YUL-1.
-- The zcp CLI installed and authenticated.
-- An Ed25519 SSH key pair.
-- A workstation with ssh, curl, and date.
-- Enough RAM and disk for every model you plan to keep.
+- Access to the ZCP console at `https://cloud.zsoftly.ca`, with permission to create instances.
+- An Ed25519 SSH key pair on your workstation.
+- A workstation with `ssh`, `curl`, and `date`.
+- Enough memory and disk for every model you plan to keep.
+- Your workstation's public IP address, to limit SSH access to it.
 
-The reference catalogue values were:
+A 70B Q4 model uses about 42 GB of disk and needs most of 64 GiB of memory while it runs. Plan for
+an instance type with 16 vCPUs and 64 GiB of memory, and a root disk of at least 320 GiB. If you run
+only the 8B model, a smaller instance type is enough. See the
+[Ollama Marketplace reference](/public-cloud/marketplace/ollama) for sizing.
 
-```text
-region: yul-1
-project: default-9
-VM plan display name: ci2c.4xl
-VM plan CLI slug: ci2c4xl
-root disk tier: b2.g1 (CLI slug b2g1), 320 GB
-network plan: pnet-yul
-storage category: pro-nvme
-Ollama template: zmi-ollama-0.31.2-ubuntu2404-1.0.0
-```
+The console shows the price of the instance type and root disk in the **Summary** before you launch.
+ZSoftly invoices usage monthly, in arrears. Delete the instance and its rules when the test ends.
 
-Read the catalogue before creating a VM:
+## 1. Create the Instance
 
-```bash
-zcp region list
-zcp project list
-zcp plan vm --region yul-1
-zcp plan network --region yul-1
-zcp plan storage --region yul-1
-zcp template list --region yul-1 | grep -i ollama
-```
+1. If the account has no key pair yet, open **SSH keys**. Under **Import key pair**, enter a **Key
+   pair name**, paste the contents of `~/.ssh/id_ed25519.pub` into **Public key**, then select
+   **Import key pair**.
+2. Open **Compute** and select **Create instance**. The **Launch an instance** page opens.
+3. Under **Name and tags**, enter a name such as `ollama-test`.
+4. Under **Application and OS images**, search for `Ollama` and choose the Ollama image under
+   **Marketplace apps**. You can also open the Ollama listing in **Marketplace** and select **Deploy
+   Ollama**.
+5. Under **Instance type**, choose a type with 16 vCPUs and 64 GiB of memory.
+6. Under **Key pair (login)**, choose your key in **SSH key**.
+7. Under **Network settings**, choose the **Network**. The **Default network** works for this test.
+8. Under **Configure storage**, choose a **Root disk tier**. If the tier lets you set the size,
+   enter at least `320` in **Root disk size (GiB)**.
+9. Check the **Summary**, then select **Launch instance**.
 
-The reference run used the earlier bundled `ci2.4xl` plan, which provided 16 vCPU, 64 GB RAM, and a
-320 GB root disk. Plans are now compute-only. Use `ci2c.4xl` (CLI slug `ci2c4xl`) for the same CPU
-and memory, and choose a root disk of at least 320 GB on `b2.g1` at the OS Disk Offering step. A 70B
-Q4 model uses about 42 GB, which leaves little headroom once the service, context, and operating
-system are running.
-
-## Reference Cost in YUL-1
-
-The catalogue, checked on 2026-10-11, lists the reference resources in CAD. The root disk is 320 GB
-on `b2.g1` (shared replicated NVMe) at CA$0.14 per GB per month, which is CA$44.80 per month or
-about CA$0.0622 per hour.
-
-| Resource                    |    Hourly |      Monthly |
-| --------------------------- | --------: | -----------: |
-| `ci2c.4xl` VM (compute)     |  CA$0.738 |    CA$531.20 |
-| 320 GB root disk, `b2.g1`   | CA$0.0622 |     CA$44.80 |
-| VM and root disk            |   CA$0.80 |       CA$576 |
-| `pnet-yul` isolated network | CA$0.0041 |         CA$3 |
-| One YUL IPv4 address        | CA$0.0041 |         CA$3 |
-| Reference subtotal          | CA$0.8082 | About CA$582 |
-
-This is a YUL-1 estimate for one VM, one isolated network, and one public IPv4 address. It excludes
-taxes, optional block volumes, snapshots, backups, and discounts. With a compute-only plan, the root
-disk is a separate per-GB line, see
-[Instance Types](/public-cloud/compute/instance-types#root-disk). The total matches the earlier
-bundled price.
-
-Query the catalogue before a paid run because prices and availability change:
-
-```bash
-zcp plan vm --region yul-1 --project default-9
-zcp plan network --region yul-1 --project default-9
-zcp plan ip --region yul-1 --project default-9
-```
-
-A 24-hour test at the reference rate is about CA$19.40 before tax. Delete the VM and attached
-resources when the test ends.
-
-## 1. Create the VM
-
-Import an SSH key if the project does not already have one:
-
-```bash
-zcp ssh-key import \
-  --name my-yul-key \
-  --key-file ~/.ssh/id_ed25519.pub \
-  --project default-9 \
-  --region yul-1
-```
-
-Create the VM. Replace `<ollama-template>` with the template slug returned by the catalogue command:
-
-```bash
-zcp instance create \
-  --name yul-ollama-test \
-  --hostname yul-ollama-test \
-  --project default-9 \
-  --region yul-1 \
-  --template <ollama-template> \
-  --plan ci2c4xl \
-  --blockstorage-plan b2g1 \
-  --root-disk-size 320 \
-  --billing-cycle hourly \
-  --network-plan pnet-yul \
-  --storage-category pro-nvme \
-  --ssh-key my-yul-key \
-  --is-public \
-  --wait \
-  --auto-approve
-```
-
-Record the deployment time and find the public IP:
-
-```bash
-date -Is
-zcp instance get yul-ollama-test --project default-9 --region yul-1
-zcp ip list --project default-9 --region yul-1
-date -Is
-```
+Keep the page open while the job runs. When the job completes, the console opens the instance page.
+If the job fails, check **Compute** before you try again.
 
 ## 2. Open SSH
 
-Replace `<ip-slug>` and `<trusted-cidr>` with values from your account. Use your workstation public
-IP with a /32 suffix when possible.
+The instance gets a private address on its network. Reach it through the network's default public
+IP, with a firewall rule and a port forwarding rule.
 
-```bash
-zcp firewall create \
-  --ip <ip-slug> \
-  --protocol tcp \
-  --cidr <trusted-cidr> \
-  --start-port 22 \
-  --end-port 22 \
-  --project default-9 \
-  --region yul-1 \
-  --auto-approve
+1. Open **Public access**. Find the **Default public IP** of the instance's network and select
+   **Manage rules**.
+2. Under **Port forwarding rules**, select **Add port forwarding**.
+3. Choose the **Instance**. Enter `22` as the **Public port** and the **Private port**.
+4. Select **Also open the firewall for this port**. Choose `TCP` as the **Protocol**, and enter your
+   workstation's public IP with a `/32` suffix as the **Source CIDR**.
+5. Confirm the rule.
 
-zcp portforward create \
-  --instance yul-ollama-test \
-  --ip <ip-slug> \
-  --protocol tcp \
-  --public-port 22 \
-  --private-port 22 \
-  --public-end-port 22 \
-  --private-end-port 22 \
-  --project default-9 \
-  --region yul-1 \
-  --auto-approve
-```
+If another instance on the same network already uses public port 22, choose another public port,
+such as `2222`, and add `-p 2222` to the `ssh` commands below.
 
-Connect to the guest and confirm the service:
+Connect to the instance and confirm the service. Replace `<public-ip>` with the default public IP:
 
 ```bash
 ssh -i ~/.ssh/id_ed25519 ubuntu@<public-ip>
@@ -182,8 +94,8 @@ df -h /
 ```
 
 Before pulling a model, bind Ollama to the loopback interface and remove any broad guest firewall
-rule for its API. This keeps the unauthenticated API private. Open WebUI on the same VM can still
-reach it at `127.0.0.1:11434`.
+rule for its API. This keeps the unauthenticated API private. Open WebUI on the same instance can
+still reach it at `127.0.0.1:11434`.
 
 ```bash
 sudo install -d -m 0750 /etc/systemd/system/ollama.service.d
@@ -283,8 +195,9 @@ ollama ps
 
 ## 6. Understand CPU-Only Performance
 
-The reference VM had no NVIDIA GPU. Both models ran on CPU. Smaller models respond sooner because
-they require fewer computations. A supported GPU reduces latency, especially for larger models.
+The reference instance had no NVIDIA GPU. Both models ran on CPU. Smaller models respond sooner
+because they require fewer computations. A supported GPU reduces latency, especially for larger
+models.
 
 | Test                             | Result                                          |
 | -------------------------------- | ----------------------------------------------- |
@@ -355,23 +268,20 @@ rm -rf "$fio_dir"
 
 ## Cleanup
 
-Delete the VM after removing its firewall rules and port forwards:
+If you added Open WebUI, follow the cleanup in
+[Run Open WebUI With Ollama on ZCP](/tutorials/open-webui-with-ollama) first. Then remove the rules
+and destroy the instance:
 
-```bash
-zcp firewall list --ip <ip-slug> --region yul-1 --project default-9
-zcp portforward list --ip <ip-slug> --region yul-1 --project default-9
-zcp firewall delete <rule-id> --ip <ip-slug> --yes --region yul-1 --project default-9
-zcp portforward delete <forward-id> --ip <ip-slug> --yes --region yul-1 --project default-9
+1. Open **Public access**. On the default public IP, select **Manage rules**.
+2. Select **Delete rule** on the SSH port forwarding rule and on its firewall rule. Confirm each
+   deletion.
+3. Open the instance from **Compute** and select **Destroy instance**.
+4. Choose a reason, choose **Immediately**, and type the instance name to confirm.
+5. If you created a network only for this test, and the instance is the only one on it, select
+   **Also delete the network**. Leave it cleared for the **Default network**.
+6. Select **Destroy this instance**.
 
-zcp instance delete yul-ollama-test \
-  --yes \
-  --delete-public-ip \
-  --region yul-1 \
-  --project default-9
-```
-
-If a source-NAT IP remains after the VM detaches, follow the full cleanup procedure in
-[Run Open WebUI With Ollama on ZCP](/tutorials/open-webui-with-ollama).
+Destroying the instance also deletes its root disk.
 
 ## Next Steps
 

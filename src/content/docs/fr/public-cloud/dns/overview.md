@@ -64,7 +64,7 @@ les crée pas encore.
 - **CLI** : [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
 - **API** : [Gérer le DNS avec l'API](/fr/public-cloud/dns/api/).
 - **Infrastructure en tant que code** : la ressource `zcp_dns_record` du
-  [fournisseur Terraform / OpenTofu](/tutorials/manage-infrastructure-terraform/) (en anglais).
+  [fournisseur Terraform / OpenTofu](/public-cloud/api/terraform-opentofu/) (en anglais).
 
 Les commandes DNS s'exécutent au niveau du compte. Contrairement à la plupart des autres ressources,
 elles n'exigent ni région ni projet. Seule la création d'un domaine exige un projet.

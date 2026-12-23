@@ -236,9 +236,6 @@ zcp object-storage bucket encryption disable <storage> <bucket>
 Le SSE-C est disponible avec l'API S3. Voir
 [Chiffrement avec clé fournie par le client](/fr/public-cloud/storage/object-storage/s3-usage/#chiffrement-avec-clé-fournie-par-le-client-sse-c).
 Vous pouvez aussi chiffrer côté client avant le téléversement.
-[Sauvegarder Vaultwarden vers le stockage objet avec restic](/fr/tutorials/backup-vaultwarden-restic-object-storage/)
-détaille cette approche avec [restic](https://github.com/restic/restic), qui chiffre et authentifie
-chaque objet avant qu'il ne quitte la machine.
 
 ## Pas encore dans le CLI
 

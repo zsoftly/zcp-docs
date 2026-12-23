@@ -1,17 +1,17 @@
 ---
 title: 'Exécuter Open WebUI avec Ollama sur ZCP'
 description:
-  Ajouter Open WebUI à une VM Ollama, relier le client navigateur au service local et garder l’accès
-  privé par un tunnel SSH chiffré ou en HTTPS authentifié.
+  Ajouter Open WebUI à une instance Ollama, relier le client navigateur au service local et garder
+  l’accès privé par un tunnel SSH chiffré ou en HTTPS authentifié.
 sidebar:
   label: 'Open WebUI avec Ollama'
 ---
 
-Ce tutoriel ajoute Open WebUI à une VM où Ollama est déjà installé. Open WebUI et Ollama s’exécutent
-sur la même VM. Le conteneur fournit l’interface navigateur, tandis qu’Ollama charge et exécute le
-modèle.
+Ce tutoriel ajoute Open WebUI à une instance où Ollama est déjà installé. Open WebUI et Ollama
+s’exécutent sur la même instance. Le conteneur fournit l’interface navigateur, tandis qu’Ollama
+charge et exécute le modèle.
 
-Ce guide s’adresse aux développeurs et aux opérateurs DIY. Il explique l’ajout de l’interface
+Ce guide s’adresse aux développeurs et aux opérateurs autonomes. Il explique l’ajout de l’interface
 navigateur, son exposition contrôlée et le nettoyage du déploiement.
 
 ```mermaid
@@ -36,7 +36,7 @@ le port 11434 à Internet. Exposez uniquement le port Open WebUI et limitez son 
 
 ## 1. Installer Docker
 
-Exécutez ces commandes dans la VM Ollama :
+Exécutez ces commandes sur l’instance Ollama :
 
 ```bash
 sudo apt-get update
@@ -82,19 +82,13 @@ curl -sS -I http://127.0.0.1:8080/
 La première visite dans le navigateur crée le compte administrateur Open WebUI. Le volume Docker
 nommé conserve le compte et les données de l’application lors des redémarrages du conteneur.
 
-Open WebUI s’exécute sur la même VM qu’Ollama. Il n’ajoute donc pas une deuxième facturation de VM
-ZCP. Le déploiement YUL-1 de référence coûte environ 0,8082 $ CA par heure, ou 582 $ CA par mois,
-avant taxes. Cela couvre la VM `ci2c.4xl` avec son disque racine de 320 Go, un réseau isolé et une
-adresse IPv4 publique. Les volumes optionnels, sauvegardes, instantanés et remises sont séparés.
-Consultez
-[Exécuter Ollama pour le chat et l’inférence sur ZCP](/fr/tutorials/ollama-chat-and-inference) pour
-le détail des coûts et les commandes du catalogue.
+Open WebUI s’exécute sur la même instance qu’Ollama. Il n’ajoute donc aucuns frais d’instance.
 
 ## 3. Préparer un accès sécurisé
 
 Le tunnel SSH de l’étape suivante n’a pas besoin d’une règle de pare-feu invité pour le port 8080 ni
-d’une deuxième redirection ZCP. Gardez Open WebUI privé sur la VM et réutilisez l’accès SSH
-restreint du tutoriel Ollama.
+d’une deuxième redirection de ports. Gardez Open WebUI privé sur l’instance et réutilisez l’accès
+SSH restreint du tutoriel Ollama.
 
 Ne partagez pas une URL de connexion publique en HTTP non chiffré. Pour un accès public partagé,
 terminez TLS avec un reverse proxy HTTPS sur le port 443, exigez une authentification et proxyfiez
@@ -103,7 +97,8 @@ vers `127.0.0.1:8080`. Publiez uniquement la règle et la redirection HTTPS. Ne 
 
 ## 4. Ouvrir Open WebUI avec un tunnel SSH chiffré
 
-Exécutez cette commande sur votre poste. Remplacez `<public-ip>` par l’adresse de la VM :
+Exécutez cette commande sur votre poste. Remplacez `<public-ip>` par l’IP publique par défaut du
+réseau de l’instance :
 
 ```bash
 ssh -i ~/.ssh/id_ed25519 \
@@ -118,83 +113,51 @@ Laissez la session SSH active et ouvrez cette adresse locale dans le navigateur 
 http://127.0.0.1:3000/
 ```
 
-La connexion du navigateur est locale et SSH chiffre le trafic entre votre poste et la VM. Après la
-connexion, choisissez `llama3.1:8b` pour un chat interactif. Choisissez `llama3.3:70b` uniquement
-pour des tests de qualité plus lents sur CPU. Open WebUI ne change pas le chemin de calcul du
-modèle.
+La connexion du navigateur est locale et SSH chiffre le trafic entre votre poste et l’instance.
+Après la connexion, choisissez `llama3.1:8b` pour un chat interactif. Choisissez `llama3.3:70b`
+uniquement pour des tests de qualité plus lents sur CPU. Open WebUI ne change pas le chemin de
+calcul du modèle.
 
 ## 5. Garder Ollama privé
 
 Open WebUI n’a pas besoin d’un accès public aux ports 11434 ou 8080. Le tunnel SSH garde les deux
 services privés.
 
-Si une autre application a besoin de l’API, exécutez-la sur la même VM à `http://127.0.0.1:11434` ou
-placez un reverse proxy authentifié sur un réseau privé. N’ajoutez pas de redirection publique non
-authentifiée.
+Si une autre application a besoin de l’API, exécutez-la sur la même instance à
+`http://127.0.0.1:11434` ou placez un reverse proxy authentifié sur un réseau privé. N’ajoutez pas
+de redirection publique non authentifiée.
 
 ## 6. Nettoyer le déploiement
 
-Supprimez Open WebUI avant la VM :
+Supprimez Open WebUI avant de détruire l’instance :
 
 ```bash
 sudo docker rm -f open-webui
 sudo docker volume rm open-webui
 ```
 
-Listez toutes les règles liées à l’IP de test. Exécutez une commande de suppression par identifiant
-retourné, y compris la règle et la redirection SSH créées par le tutoriel Ollama. Omettez les
-identifiants HTTPS si vous n’avez pas créé de reverse proxy TLS. Ajoutez une commande pour chaque
-identifiant supplémentaire retourné :
+Supprimez chaque règle que ce test a ajoutée sur l’IP publique par défaut :
 
-```bash
-zcp firewall list --ip <ip-slug> --region yul-1 --project default-9
-zcp portforward list --ip <ip-slug> --region yul-1 --project default-9
-zcp firewall delete <ssh-firewall-rule-id> --ip <ip-slug> --yes --region yul-1 --project default-9
-zcp firewall delete <https-firewall-rule-id> --ip <ip-slug> --yes --region yul-1 --project default-9
-zcp portforward delete <ssh-portforward-id> --ip <ip-slug> --yes --region yul-1 --project default-9
-zcp portforward delete <https-portforward-id> --ip <ip-slug> --yes --region yul-1 --project default-9
-```
+1. Ouvrez **Accès public**. Sur l’IP publique par défaut, sélectionnez **Gérer les règles**.
+2. Sous **Règles de pare-feu** et **Redirections de ports**, sélectionnez **Supprimer la règle** sur
+   chaque règle ajoutée, puis confirmez. Cela comprend les règles SSH du tutoriel Ollama et, si vous
+   avez installé un reverse proxy TLS, les règles HTTPS.
 
-Supprimez la VM :
+Détruisez l’instance :
 
-```bash
-zcp instance delete yul-ollama-test \
-  --yes \
-  --delete-public-ip \
-  --region yul-1 \
-  --project default-9
+1. Ouvrez l’instance depuis **Calcul** et sélectionnez **Détruire l’instance**.
+2. Sélectionnez une raison et **Immédiatement**, puis saisissez le nom de l’instance pour confirmer.
+3. Si vous avez créé un réseau seulement pour ce test et que l’instance est la seule sur ce réseau,
+   cochez **Supprimer aussi le réseau**. La suppression du réseau libère son IP publique et supprime
+   ses règles. Laissez cette case vide pour le **Réseau par défaut**, et ne supprimez jamais un
+   réseau utilisé par d’autres instances.
+4. Sélectionnez **Détruire cette instance**.
 
-zcp instance get yul-ollama-test --region yul-1 --project default-9
-```
-
-Vérifiez la liste des IP :
-
-```bash
-zcp ip list --region yul-1 --project default-9
-```
-
-ZCP peut laisser une IP source NAT après le détachement de la VM. Si l’IP n’a plus de VM mais
-appartient encore au réseau isolé créé pour le test, supprimez ce réseau après la suppression de la
-VM :
-
-```bash
-zcp network delete <auto-created-network> \
-  --yes \
-  --region yul-1 \
-  --project default-9
-```
-
-La suppression du réseau créé automatiquement libère son IP source NAT. N’exécutez pas de commande
-`zcp ip release` séparée pour cette IP. Ne supprimez pas un réseau partagé. Supprimez la clé SSH de
-déploiement si vous l’avez créée uniquement pour ce test :
-
-```bash
-zcp ssh-key delete my-yul-key --yes
-```
+Si vous avez importé une clé SSH seulement pour ce test, ouvrez **Clés SSH** et sélectionnez
+**Supprimer la paire de clés** sur la ligne de cette clé.
 
 ## Références
 
-- [Référence Marketplace Ollama](/fr/public-cloud/marketplace/ollama)
+- [Référence Ollama du Marché](/fr/public-cloud/marketplace/ollama)
 - [Documentation Open WebUI](https://docs.openwebui.com/)
-- [Pare-feu ZCP](/fr/public-cloud/compute/settings/firewall)
-- [Redirection de ports ZCP](/fr/public-cloud/compute/settings/port-forwarding)
+- [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console)

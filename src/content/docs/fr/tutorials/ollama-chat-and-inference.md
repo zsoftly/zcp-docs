@@ -1,22 +1,22 @@
 ---
 title: 'Exécuter Ollama pour le chat et l’inférence sur ZCP'
 description:
-  Déployer l’image Marketplace Ollama sur une machine virtuelle ZCP et utiliser un modèle local avec
-  le CLI et l’API REST.
+  Déployer l’image Ollama du Marché depuis la console ZCP et utiliser un modèle local avec la CLI
+  Ollama et l’API REST.
 sidebar:
   label: 'Ollama : chat et inférence'
 ---
 
-Ce tutoriel déploie Ollama sur une machine virtuelle ZCP et présente deux usages directs :
+Ce tutoriel déploie Ollama sur une instance ZCP et présente deux usages directs :
 
-- dialoguer avec un modèle depuis le CLI Ollama et le point de terminaison `/api/chat`;
+- dialoguer avec un modèle depuis la CLI Ollama et le point de terminaison `/api/chat`;
 - exécuter une inférence ponctuelle avec `/api/generate`.
 
-Ce guide s’adresse aux développeurs et aux opérateurs DIY. Il contient les commandes, les règles
-réseau, les mesures et les étapes de nettoyage nécessaires pour reproduire le déploiement.
+Ce guide s’adresse aux développeurs et aux opérateurs autonomes. Il contient les étapes dans la
+console, les règles réseau, les mesures et le nettoyage nécessaires pour reproduire le déploiement.
 
-La validation de référence a utilisé une VM Intel de 16 vCPU et 64 Go dans YUL-1. Il s’agissait d’un
-test limité. Nous avons supprimé les ressources après le test.
+La validation de référence a utilisé une instance Intel de 16 vCPU et 64 Gio de mémoire dans la
+région de Montréal. Il s’agissait d’un test limité. Nous avons supprimé l’instance après le test.
 
 Version anglaise : [Run Ollama Chat and Inference on ZCP](/tutorials/ollama-chat-and-inference).
 
@@ -31,146 +31,61 @@ possible. Utilisez un tunnel SSH pour accéder à l’API depuis votre poste pen
 
 Il vous faut :
 
-- un compte ZCP, un projet et un accès à YUL-1;
-- le CLI `zcp` installé et authentifié;
-- une paire de clés SSH Ed25519;
+- un accès à la console ZCP à `https://cloud.zsoftly.ca`, avec la permission de créer des instances;
+- une paire de clés SSH Ed25519 sur votre poste;
 - un poste avec `ssh`, `curl` et `date`;
-- assez de RAM et de disque pour les modèles à conserver.
+- assez de mémoire et de disque pour les modèles à conserver;
+- l’adresse IP publique de votre poste, pour limiter l’accès SSH à celle-ci.
 
-Les valeurs du catalogue de référence étaient :
+Un modèle 70B en Q4 occupe environ 42 Go de disque et utilise presque toute la mémoire de 64 Gio
+pendant son exécution. Prévoyez un type d’instance de 16 vCPU et 64 Gio de mémoire, et un disque
+racine d’au moins 320 Gio. Pour le modèle 8B seulement, un type d’instance plus petit suffit.
+Consultez la [référence Ollama du Marché](/fr/public-cloud/marketplace/ollama) pour le
+dimensionnement.
 
-```text
-region: yul-1
-project: default-9
-VM plan display name: ci2c.4xl
-VM plan CLI slug: ci2c4xl
-root disk tier: b2.g1 (CLI slug b2g1), 320 GB
-network plan: pnet-yul
-storage category: pro-nvme
-Ollama template: zmi-ollama-0.31.2-ubuntu2404-1.0.0
-```
+La console affiche le prix du type d’instance et du disque racine dans le **Résumé** avant le
+lancement. ZSoftly facture l’utilisation chaque mois, à terme échu. Supprimez l’instance et ses
+règles à la fin du test.
 
-Lisez toujours le catalogue avant de créer la VM :
+## 1. Créer l’instance
 
-```bash
-zcp region list
-zcp project list
-zcp plan vm --region yul-1
-zcp plan network --region yul-1
-zcp plan storage --region yul-1
-zcp template list --region yul-1 | grep -i ollama
-```
+1. Si le compte n’a pas encore de paire de clés, ouvrez **Clés SSH**. Sous **Importer une paire de
+   clés**, entrez un **Nom de la paire de clés**, collez le contenu de `~/.ssh/id_ed25519.pub` dans
+   **Clé publique**, puis sélectionnez **Importer la paire de clés**.
+2. Ouvrez **Calcul** et sélectionnez **Créer une instance**. La page **Lancer une instance**
+   s’ouvre.
+3. Sous **Nom et étiquettes**, entrez un nom comme `ollama-test`.
+4. Sous **Images d’applications et de systèmes**, cherchez `Ollama` et choisissez l’image Ollama
+   sous **Applications du Marché**. Vous pouvez aussi ouvrir la fiche Ollama dans **Marché** et
+   sélectionner **Déployer Ollama**.
+5. Sous **Type d’instance**, choisissez un type de 16 vCPU et 64 Gio de mémoire.
+6. Sous **Paire de clés (connexion)**, choisissez votre clé dans **Clé SSH**.
+7. Sous **Paramètres réseau**, choisissez le **Réseau**. Le **Réseau par défaut** convient pour ce
+   test.
+8. Sous **Configurer le stockage**, choisissez un **Niveau du disque racine**. Si le niveau permet
+   de choisir la taille, entrez au moins `320` dans **Taille du disque racine (Gio)**.
+9. Vérifiez le **Résumé**, puis sélectionnez **Lancer l’instance**.
 
-Le plan de référence initial, `ci2.4xl`, regroupait 16 vCPU, 64 Go de RAM et un disque racine de 320
-Go. Les plans couvrent désormais seulement le calcul. Utilisez `ci2c.4xl` (slug CLI `ci2c4xl`) pour
-le même CPU et la même mémoire. Choisissez un disque racine d’au moins 320 Go sur `b2.g1` à l’étape
-**OS Disk Offering**. Un modèle 70B en Q4 utilise environ 42 Go. La mémoire restante est limitée
-après le démarrage du service, du contexte et du système.
-
-## Coût de référence dans YUL-1
-
-Le catalogue, vérifié le 11 octobre 2026, affiche les prix de référence suivants en dollars
-canadiens. Le disque racine de 320 Go sur `b2.g1` (NVMe répliqué partagé) coûte 0,14 $ CA le Go par
-mois, soit 44,80 $ CA par mois.
-
-| Ressource                     |   À l’heure |          Au mois |
-| ----------------------------- | ----------: | ---------------: |
-| VM `ci2c.4xl` (calcul)        |  0,738 $ CA |      531,20 $ CA |
-| Disque racine 320 Go, `b2.g1` | 0,0622 $ CA |       44,80 $ CA |
-| VM et disque racine           |   0,80 $ CA |         576 $ CA |
-| Réseau isolé `pnet-yul`       | 0,0041 $ CA |           3 $ CA |
-| Une adresse IPv4 YUL          | 0,0041 $ CA |           3 $ CA |
-| Sous-total de référence       | 0,8082 $ CA | Environ 582 $ CA |
-
-Cette estimation concerne une VM, un réseau isolé et une adresse IPv4 publique dans YUL-1. Elle
-exclut les taxes, les volumes de stockage par blocs optionnels, les instantanés, les sauvegardes et
-les remises. Avec un plan de calcul seulement, le disque racine est une ligne distincte, au Go.
-Consultez [Types d’instances](/fr/public-cloud/compute/instance-types#disque-racine). Le total
-correspond à l’ancien prix groupé.
-
-Consultez le catalogue avant tout test payant, car les prix et la disponibilité changent :
-
-```bash
-zcp plan vm --region yul-1 --project default-9
-zcp plan network --region yul-1 --project default-9
-zcp plan ip --region yul-1 --project default-9
-```
-
-Un test de 24 heures coûte environ 19,40 $ CA avant taxes au tarif de référence. Supprimez la VM et
-les ressources associées à la fin du test.
-
-## 1. Créer la VM
-
-Importez une clé SSH si le projet n’en possède pas déjà une :
-
-```bash
-zcp ssh-key import \
-  --name my-yul-key \
-  --key-file ~/.ssh/id_ed25519.pub \
-  --project default-9 \
-  --region yul-1
-```
-
-Créez la VM. Remplacez `<ollama-template>` par le slug retourné par le catalogue :
-
-```bash
-zcp instance create \
-  --name yul-ollama-test \
-  --hostname yul-ollama-test \
-  --project default-9 \
-  --region yul-1 \
-  --template <ollama-template> \
-  --plan ci2c4xl \
-  --blockstorage-plan b2g1 \
-  --root-disk-size 320 \
-  --billing-cycle hourly \
-  --network-plan pnet-yul \
-  --storage-category pro-nvme \
-  --ssh-key my-yul-key \
-  --is-public \
-  --wait \
-  --auto-approve
-```
-
-Notez l’heure de début et l’adresse IP publique :
-
-```bash
-date -Is
-zcp instance get yul-ollama-test --project default-9 --region yul-1
-zcp ip list --project default-9 --region yul-1
-date -Is
-```
+Gardez la page ouverte pendant la tâche. Une fois celle-ci terminée, la console ouvre la page de
+l’instance. Si la tâche échoue, vérifiez **Calcul** avant de réessayer.
 
 ## 2. Ouvrir SSH
 
-Remplacez `<ip-slug>` et `<trusted-cidr>` par les valeurs de votre compte. Utilisez l’adresse
-publique de votre poste avec le suffixe `/32` lorsque c’est possible.
+L’instance reçoit une adresse privée sur son réseau. Pour y accéder, utilisez l’IP publique par
+défaut du réseau, avec une règle de pare-feu et une redirection de ports.
 
-```bash
-zcp firewall create \
-  --ip <ip-slug> \
-  --protocol tcp \
-  --cidr <trusted-cidr> \
-  --start-port 22 \
-  --end-port 22 \
-  --project default-9 \
-  --region yul-1 \
-  --auto-approve
+1. Ouvrez **Accès public**. Trouvez l’**IP publique par défaut** du réseau de l’instance et
+   sélectionnez **Gérer les règles**.
+2. Sous **Redirections de ports**, sélectionnez **Ajouter une redirection de ports**.
+3. Choisissez l’**Instance**. Entrez `22` comme **Port public** et comme **Port privé**.
+4. Sélectionnez **Ouvrir aussi le pare-feu pour ce port**. Choisissez `TCP` comme **Protocole** et
+   entrez l’adresse IP publique de votre poste avec le suffixe `/32` comme **CIDR source**.
+5. Confirmez la règle.
 
-zcp portforward create \
-  --instance yul-ollama-test \
-  --ip <ip-slug> \
-  --protocol tcp \
-  --public-port 22 \
-  --private-port 22 \
-  --public-end-port 22 \
-  --private-end-port 22 \
-  --project default-9 \
-  --region yul-1 \
-  --auto-approve
-```
+Si une autre instance du même réseau utilise déjà le port public 22, choisissez un autre port
+public, comme `2222`, et ajoutez `-p 2222` aux commandes `ssh` ci-dessous.
 
-Connectez-vous et vérifiez le service :
+Connectez-vous et vérifiez le service. Remplacez `<public-ip>` par l’IP publique par défaut :
 
 ```bash
 ssh -i ~/.ssh/id_ed25519 ubuntu@<public-ip>
@@ -183,7 +98,7 @@ df -h /
 
 Avant de télécharger un modèle, liez Ollama à l’interface loopback et supprimez toute règle de
 pare-feu invité trop large pour son API. L’API sans authentification reste ainsi privée. Open WebUI
-sur la même VM peut toujours la joindre à `127.0.0.1:11434`.
+sur la même instance peut toujours la joindre à `127.0.0.1:11434`.
 
 ```bash
 sudo install -d -m 0750 /etc/systemd/system/ollama.service.d
@@ -283,9 +198,9 @@ ollama ps
 
 ## 6. Comprendre la performance sans GPU
 
-La VM de référence n’avait pas de GPU NVIDIA. Les deux modèles ont utilisé le CPU. Un modèle plus
-petit répond plus vite parce qu’il demande moins de calcul. Un GPU pris en charge peut réduire la
-latence, en particulier pour les modèles plus grands.
+L’instance de référence n’avait pas de GPU NVIDIA. Les deux modèles ont utilisé le CPU. Un modèle
+plus petit répond plus vite parce qu’il demande moins de calcul. Un GPU pris en charge peut réduire
+la latence, en particulier pour les modèles plus grands.
 
 | Test                                        | Résultat                                        |
 | ------------------------------------------- | ----------------------------------------------- |
@@ -356,26 +271,22 @@ rm -rf "$fio_dir"
 
 ## Nettoyage
 
-Supprimez les règles avant la VM :
+Supprimez les règles, puis détruisez l’instance :
 
-```bash
-zcp firewall list --ip <ip-slug> --region yul-1 --project default-9
-zcp portforward list --ip <ip-slug> --region yul-1 --project default-9
-zcp firewall delete <rule-id> --ip <ip-slug> --yes --region yul-1 --project default-9
-zcp portforward delete <forward-id> --ip <ip-slug> --yes --region yul-1 --project default-9
+1. Ouvrez **Accès public**. Sur l’IP publique par défaut, sélectionnez **Gérer les règles**.
+2. Sélectionnez **Supprimer la règle** pour la redirection de ports SSH et pour sa règle de
+   pare-feu, puis confirmez chaque suppression.
+3. Ouvrez l’instance depuis **Calcul** et sélectionnez **Détruire l’instance**.
+4. Sélectionnez une raison et **Immédiatement**, puis saisissez le nom de l’instance pour confirmer.
+5. Si vous avez créé un réseau seulement pour ce test et que l’instance est la seule sur ce réseau,
+   cochez **Supprimer aussi le réseau**. Laissez cette case vide pour le **Réseau par défaut**.
+6. Sélectionnez **Détruire cette instance**.
 
-zcp instance delete yul-ollama-test \
-  --yes \
-  --delete-public-ip \
-  --region yul-1 \
-  --project default-9
-```
-
-Si une IP source NAT reste après le détachement, suivez la procédure complète du tutoriel
-[Exécuter Open WebUI avec Ollama sur ZCP](/fr/tutorials/open-webui-with-ollama).
+Le disque racine est supprimé avec l’instance. Si vous avez ajouté Open WebUI, suivez d’abord le
+nettoyage de [Exécuter Open WebUI avec Ollama sur ZCP](/fr/tutorials/open-webui-with-ollama).
 
 ## Étapes suivantes
 
 - [Exécuter Open WebUI avec Ollama sur ZCP](/fr/tutorials/open-webui-with-ollama)
-- [Référence Marketplace Ollama](/fr/public-cloud/marketplace/ollama)
-- [Référence de l'API Ollama](https://docs.ollama.com/api)
+- [Référence Ollama du Marché](/fr/public-cloud/marketplace/ollama)
+- [Référence de l’API Ollama](https://docs.ollama.com/api)
