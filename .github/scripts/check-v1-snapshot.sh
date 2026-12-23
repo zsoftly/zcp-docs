@@ -26,7 +26,7 @@ list_snapshot() {
   ) | LC_ALL=C sort
 }
 
-if [ "$MODE" = check ] && [ ! -f "$REPO_ROOT/src/content/versions/v1.json" ]; then
+if [ "$MODE" = check ] && [ -z "$(list_snapshot "$REPO_ROOT")" ]; then
   echo '[INFO] No V1 snapshot is committed; nothing to check.'
   exit 0
 fi

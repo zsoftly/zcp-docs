@@ -17,6 +17,12 @@ import { FDE_PAGE_URL, localePathPrefix, websiteUrl } from '../data/site';
 const t = Astro.locals.t;
 const prefix = localePathPrefix(Astro.locals.starlightRoute.locale);
 
+// Search shows only the pages of the documentation version being read.
+const { id: pageId, entry } = Astro.locals.starlightRoute;
+const [pageVersion, ...sharedVersions] = pagefindVersions(versionsConfig, pageId, entry.filePath);
+// Quick links to versioned pages stay in that version: /v1/... or /fr/v1/... on a V1 page.
+const versionPrefix = pageVersion === 'current' ? '' : `/${pageVersion}`;
+
 interface QuickLink {
   label: string;
   href: string;
@@ -29,25 +35,25 @@ interface QuickLink {
 const suggestions: QuickLink[] = [
   {
     label: t('zs.search.link.quickstart'),
-    href: `${prefix}/public-cloud/getting-started/quickstart/`,
+    href: `${prefix}${versionPrefix}/public-cloud/getting-started/quickstart/`,
     icon: 'rocket',
     keywords: 'quickstart get started start begin first steps démarrer premiers pas',
   },
   {
     label: t('zs.search.link.introduction'),
-    href: `${prefix}/public-cloud/getting-started/introduction/`,
+    href: `${prefix}${versionPrefix}/public-cloud/getting-started/introduction/`,
     icon: 'grid',
     keywords: 'introduction products services overview produits présentation',
   },
   {
     label: t('zs.search.link.tutorials'),
-    href: `${prefix}/tutorials/`,
+    href: `${prefix}${versionPrefix}/tutorials/`,
     icon: 'book',
     keywords: 'tutorials guides how to tutoriels',
   },
   {
     label: t('zs.search.link.cliQuickstart'),
-    href: `${prefix}/public-cloud/cli/quickstart/`,
+    href: `${prefix}${versionPrefix}/public-cloud/cli/quickstart/`,
     icon: 'terminal',
     keywords: 'cli command line terminal zcp quickstart ligne de commande',
   },
@@ -101,10 +107,6 @@ const searchConfig = {
 };
 
 const triggerLabel = t('zs.search.trigger');
-
-// Search shows only the pages of the documentation version being read.
-const { id: pageId, entry } = Astro.locals.starlightRoute;
-const [pageVersion, ...sharedVersions] = pagefindVersions(versionsConfig, pageId, entry.filePath);
 ---
 
 <div
