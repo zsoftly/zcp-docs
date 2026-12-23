@@ -44,6 +44,8 @@ $version = (Invoke-WebRequest -Uri "https://dl.k8s.io/release/stable.txt" -UseBa
 curl.exe -LO "https://dl.k8s.io/release/$version/bin/windows/amd64/kubectl.exe"
 ```
 
+Move `kubectl.exe` to a folder that is in your `PATH`.
+
 If your cluster runs an older minor version, replace the fetched version with a release from the
 matching minor line. See the upstream install guides for full instructions per platform:
 [Linux](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/),
@@ -71,21 +73,35 @@ See the [official kubectl install guide](https://kubernetes.io/docs/tasks/tools/
 
 ### Use kubectl with your kubeconfig
 
+On Linux or macOS, restrict access to the file to your user. Replace the path with the location of
+the downloaded file, and keep the quotes if the path contains spaces:
+
+```bash
+chmod 600 "$HOME/Downloads/<cluster-name>-kubeconfig.yaml"
+```
+
 ```bash
 # List all pods
-kubectl --kubeconfig /path/to/kube.conf get pods --all-namespaces
+kubectl --kubeconfig "$HOME/Downloads/<cluster-name>-kubeconfig.yaml" get pods --all-namespaces
 
 # List nodes
-kubectl --kubeconfig /path/to/kube.conf get nodes
+kubectl --kubeconfig "$HOME/Downloads/<cluster-name>-kubeconfig.yaml" get nodes
 
 # List services
-kubectl --kubeconfig /path/to/kube.conf get services --all-namespaces
+kubectl --kubeconfig "$HOME/Downloads/<cluster-name>-kubeconfig.yaml" get services --all-namespaces
 ```
 
 To avoid specifying `--kubeconfig` every time:
 
 ```bash
-export KUBECONFIG=/path/to/kube.conf
+export KUBECONFIG="$HOME/Downloads/<cluster-name>-kubeconfig.yaml"
+kubectl get nodes
+```
+
+In PowerShell:
+
+```powershell
+$env:KUBECONFIG = "$HOME\Downloads\<cluster-name>-kubeconfig.yaml"
 kubectl get nodes
 ```
 

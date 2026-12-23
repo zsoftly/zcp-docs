@@ -32,7 +32,8 @@ Before you create a cluster, decide on:
 - the number of workers and their plan
 - an optional SSH key pair for access to the nodes
 
-Consider the capacity your application pods need. You can change the number of workers later.
+Consider the capacity your application pods need. You can change the number of workers later. An
+account can have up to 10 clusters.
 
 Use [Create Cluster](/public-cloud/kubernetes/create-cluster) for the console steps.
 

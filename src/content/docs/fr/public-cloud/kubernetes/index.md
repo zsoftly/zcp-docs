@@ -35,7 +35,7 @@ Avant de créer une grappe, choisissez :
 - une paire de clés SSH facultative pour accéder aux nœuds
 
 Tenez compte de la capacité requise par les pods de vos applications. Vous pourrez modifier le
-nombre de nœuds de travail plus tard.
+nombre de nœuds de travail plus tard. Un compte peut avoir jusqu'à 10 grappes.
 
 Consultez [Créer une grappe](/fr/public-cloud/kubernetes/create-cluster) pour les étapes dans la
 console.
