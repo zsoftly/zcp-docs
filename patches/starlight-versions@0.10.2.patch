@@ -1,0 +1,61 @@
+diff --git a/libs/markdown.ts b/libs/markdown.ts
+index 18cdcdadfe9cc5f6e537864bb6ecf811543ca595..70aaa0839c1ad39e8d92f8551a7cef7de79ec820 100644
+--- a/libs/markdown.ts
++++ b/libs/markdown.ts
+@@ -114,16 +114,20 @@ function handleFrontmatter(tree: Root, file: VFile) {
+       }
+     }
+ 
+-    if (typeof frontmatter.prev === 'object' && frontmatter.prev.link) {
+-      frontmatter.prev.link = transformLink(frontmatter.prev.link, file)
++    // Starlight 0.42 types prev, next and hero loosely; narrow them before rewriting links.
++    const prev = frontmatter.prev as { link?: string } | boolean | string | null | undefined
++    if (typeof prev === 'object' && prev?.link) {
++      prev.link = transformLink(prev.link, file)
+     }
+ 
+-    if (typeof frontmatter.next === 'object' && frontmatter.next.link) {
+-      frontmatter.next.link = transformLink(frontmatter.next.link, file)
++    const next = frontmatter.next as { link?: string } | boolean | string | null | undefined
++    if (typeof next === 'object' && next?.link) {
++      next.link = transformLink(next.link, file)
+     }
+ 
+-    if (frontmatter.hero?.actions) {
+-      for (const action of frontmatter.hero.actions) {
++    const hero = frontmatter.hero as { actions?: { link: string }[] } | undefined
++    if (hero?.actions) {
++      for (const action of hero.actions) {
+         action.link = transformLink(action.link, file)
+       }
+     }
+@@ -293,7 +297,8 @@ function addVersionToLink(link: string, file: VFile) {
+ 
+   const segments = link.split('/')
+ 
+-  const slugVersionIndex = file.data.locale && segments[1] === file.data.locale ? 2 : 1
++  // A link from a root locale page to another locale (/fr/...) also keeps its locale first.
++  const slugVersionIndex = segments[1] && file.data.locales.includes(segments[1]) ? 2 : 1
+ 
+   segments.splice(slugVersionIndex, 0, file.data.version.slug)
+ 
+@@ -356,6 +361,7 @@ export interface TransformContext {
+   docsDir: URL
+   excludedSlugs: string[]
+   locale: string | undefined
++  locales: string[]
+   publicDir: URL
+   slug: string
+   url: URL
+diff --git a/libs/versions.ts b/libs/versions.ts
+index ab394baa721f3f8ea94f3338a0089d48c487c0e5..4bba24126c99dc56dd2f9f1a1a9e018d5a180773 100644
+--- a/libs/versions.ts
++++ b/libs/versions.ts
+@@ -135,6 +135,7 @@ export async function ensureNewVersion(
+       docsDir,
+       excludedSlugs,
+       locale: getDocLocale(slug, starlightConfig),
++      locales: locales.filter((locale) => locale !== 'root'),
+       publicDir: astroConfig.publicDir,
+       slug,
+       url: entry.url,

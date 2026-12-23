@@ -10,6 +10,7 @@ import config from 'virtual:starlight/user-config';
 import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import VersionSelect from 'starlight-versions/components/VersionSelect.astro';
 import { Icon } from '@astrojs/starlight/components';
 import type { Props } from '@astrojs/starlight/props';
 import MobileMenuFooter from './MobileMenuFooter.astro';
@@ -71,6 +72,7 @@ const docsLinks = docsNavLinks.map((link) => ({
     <div class="lang-menu" id="lang-menu" data-label={Astro.locals.t('zs.header.languageNav')}>
       <LanguageSelect {...Astro.props} />
     </div>
+    <VersionSelect />
     <ThemeSelect {...Astro.props} />
     <a class="header-console" href={CLOUD_LOGIN_URL} target="_blank" rel="noopener noreferrer">
       {Astro.locals.t('zs.header.openConsole')}

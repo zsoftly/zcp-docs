@@ -130,5 +130,12 @@
   "zs.footbar.statusOperational": "Opérationnel",
   "zs.footbar.statusDegraded": "Dégradé",
   "zs.footbar.statusOffline": "Hors ligne",
-  "zs.footbar.statusUnavailable": "État indisponible"
+  "zs.footbar.statusUnavailable": "État indisponible",
+  "starlightVersions.outdated.label": "Cette page décrit {{label}}.",
+  "starlightVersions.outdated.slug": "Cette page décrit la version {{slug}}.",
+  "starlightVersions.link.latest": "Consultez la <a href={{link}}>version de cette page pour la nouvelle CMP</a>.",
+  "starlightVersions.search.outdated.label": "Recherche limitée à {{label}}.",
+  "starlightVersions.search.outdated.slug": "Recherche limitée à la version {{slug}}.",
+  "starlightVersions.search.link.latest": "Passez à la <a href={{link}}>documentation de la nouvelle CMP</a> pour y chercher.",
+  "starlightVersions.select.accessibleLabel": "Choisir la version"
 }
