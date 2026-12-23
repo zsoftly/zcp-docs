@@ -16,9 +16,9 @@ ready to join your network.
 
 ## Environment variables
 
-You can optionally provide a NetBird setup key when deploying from the marketplace. If set, the VM
-joins your NetBird network automatically at first boot; if left blank, connect manually with
-`netbird up` after deploy.
+If the create flow shows an **Application setup** section, you can provide a NetBird setup key
+there. If you set a key, the VM joins your NetBird network at first boot. If you leave it blank, run
+`netbird up` after you deploy.
 
 | Variable            | Description                                                    |
 | ------------------- | -------------------------------------------------------------- |

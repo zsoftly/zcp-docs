@@ -16,9 +16,10 @@ Tailscale préinstallé, prête à joindre votre Tailnet.
 
 ## Variables d'environnement
 
-Vous pouvez éventuellement fournir une clé d'authentification Tailscale lors du déploiement depuis
-la marketplace. Si elle est définie, la VM rejoint automatiquement votre Tailnet au premier
-démarrage ; sinon, connectez-vous manuellement avec `tailscale up` après le déploiement.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+fournir une clé d'authentification Tailscale. Si elle est définie, la VM rejoint automatiquement
+votre Tailnet au premier démarrage. Sinon, connectez-vous manuellement avec `tailscale up` après le
+déploiement.
 
 | Variable     | Description                                                                 |
 | ------------ | --------------------------------------------------------------------------- |
@@ -36,7 +37,9 @@ ssh ubuntu@<your-vm-ip>
 
 **Option A : automatique avec cloud-init (au déploiement)**
 
-Fournissez votre clé d'authentification Tailscale dans les userdata de la VM avant le déploiement:
+Si le parcours de création n’a pas de section **Configuration de l’application**, il affiche
+**Données utilisateur au premier démarrage (facultatif)** sous **Détails avancés**. Ajoutez-y votre
+clé d'authentification Tailscale au déploiement:
 
 ```yaml
 #cloud-config

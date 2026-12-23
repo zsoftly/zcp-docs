@@ -27,10 +27,10 @@ authentifié sur le port 587, ou consultez
 
 ## Variables d'environnement
 
-Définissez ces valeurs lors du déploiement de WordPress depuis la marketplace. `SITE_URL` et
-`ADMIN_EMAIL` doivent contenir les valeurs réelles de votre déploiement. Vous pouvez laisser
-`ADMIN_USER` et `ADMIN_PASSWORD` vides pour générer automatiquement des valeurs aléatoires
-sécurisées.
+Si le parcours de création affiche une section **Configuration de l’application**, définissez-y ces
+valeurs. `SITE_URL` et `ADMIN_EMAIL` doivent contenir les valeurs réelles de votre déploiement. Vous
+pouvez laisser `ADMIN_USER` et `ADMIN_PASSWORD` vides pour générer automatiquement des valeurs
+aléatoires sécurisées.
 
 | Variable         | Description                           |
 | ---------------- | ------------------------------------- |

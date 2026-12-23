@@ -40,8 +40,8 @@ de pile Docker Compose.
 
 ## Variables d'environnement
 
-Vous pouvez définir ces variables au moment du déploiement depuis la marketplace. Laissez-les vides
-pour utiliser l'adresse de la machine virtuelle.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez-les vides pour utiliser l'adresse de la machine virtuelle.
 
 | Variable               | Description                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------- |

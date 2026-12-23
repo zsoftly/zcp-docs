@@ -30,8 +30,8 @@ Vaultwarden is resource-light.
 
 ## Environment variables
 
-You can optionally set these when deploying Vaultwarden from the marketplace. Leave `ADMIN_TOKEN`
-blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there. Leave
+`ADMIN_TOKEN` blank to have a secure random value generated automatically.
 
 | Variable             | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |

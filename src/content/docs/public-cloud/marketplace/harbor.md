@@ -15,8 +15,8 @@ of the standard registry API. The web UI runs on ports 80 and 443.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set these values there. Leave a
+field blank to have a secure value generated.
 
 | Variable                | Description                |
 | ----------------------- | -------------------------- |

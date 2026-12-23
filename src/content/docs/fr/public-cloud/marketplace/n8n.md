@@ -18,7 +18,8 @@ flux de travail.
 
 ## Variables d'environnement
 
-Vous pouvez définir cette valeur lors du déploiement de n8n depuis la marketplace.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
 | Variable   | Description                     |
 | ---------- | ------------------------------- |
@@ -62,7 +63,9 @@ courriel et le mot de passe de votre choix. Ce compte est stocké localement sur
 Si n8n doit être accessible par un nom de domaine, fournissez l'URL au déploiement avec les userdata
 cloud-init. Les webhooks pourront ainsi utiliser votre domaine plutôt que l'adresse IP de la VM.
 
-Ajoutez ceci aux userdata de votre VM au moment du déploiement:
+Si le parcours de création n’a pas de section **Configuration de l’application**, il affiche
+**Données utilisateur au premier démarrage (facultatif)** sous **Détails avancés**. Ajoutez-y ceci
+au déploiement:
 
 ```yaml
 #cloud-config

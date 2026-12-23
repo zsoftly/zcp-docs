@@ -26,9 +26,9 @@ is blocked by default. Use an SMTP plugin or authenticated relay on port 587, or
 
 ## Environment variables
 
-Set these when deploying WordPress from the marketplace. `SITE_URL` and `ADMIN_EMAIL` must contain
-your deployment's real values. You can leave `ADMIN_USER` and `ADMIN_PASSWORD` blank to have secure
-random values generated automatically.
+If the create flow shows an **Application setup** section, set these values there. `SITE_URL` and
+`ADMIN_EMAIL` must contain your deployment's real values. You can leave `ADMIN_USER` and
+`ADMIN_PASSWORD` blank to have secure random values generated automatically.
 
 | Variable         | Description                 |
 | ---------------- | --------------------------- |

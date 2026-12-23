@@ -17,8 +17,8 @@ interface runs on port 8123 and the native protocol on port 9000.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set these values there. Leave a
+field blank to have a secure value generated.
 
 | Variable              | Description         |
 | --------------------- | ------------------- |

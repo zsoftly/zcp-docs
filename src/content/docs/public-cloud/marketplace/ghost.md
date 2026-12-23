@@ -23,8 +23,8 @@ fast editor and built-in email delivery with a clean, theme-driven front end.
 | RAM      | 2 GB    | 4 GB        |
 | Storage  | 20 GB   | 40 GB       |
 
-The storage figure is your root disk size. Choose it on the **OS Disk Offering** step when you
-create the instance. You pay for it per GB, separate from the plan.
+The storage figure is your root disk size. Choose its tier and size under **Configure storage** when
+you create the instance. You pay for it per GB, separate from the plan.
 
 :::caution
 
@@ -35,8 +35,8 @@ deploy time (see below) and point that domain's DNS at the VM.
 
 ## Environment variables
 
-You can optionally set these when deploying Ghost from the marketplace. Leave `GHOST_DB_PASSWORD`
-blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there. Leave
+`GHOST_DB_PASSWORD` blank to have a secure random value generated automatically.
 
 | Variable            | Description                                           |
 | ------------------- | ----------------------------------------------------- |

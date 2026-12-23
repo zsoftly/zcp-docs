@@ -16,8 +16,9 @@ connections.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. If you leave `RABBITMQ_ADMIN_USER` blank,
-it defaults to `admin`. Leave `RABBITMQ_ADMIN_PASSWORD` blank to generate a secure password.
+If the create flow shows an **Application setup** section, you can set these values there. If you
+leave `RABBITMQ_ADMIN_USER` blank, it defaults to `admin`. Leave `RABBITMQ_ADMIN_PASSWORD` blank to
+generate a secure password.
 
 | Variable                  | Description                                                                                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

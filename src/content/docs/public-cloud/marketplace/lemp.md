@@ -28,8 +28,8 @@ is blocked by default. Use an SMTP plugin or authenticated relay on port 587, or
 
 ## Environment variables
 
-You can optionally set these when deploying LEMP from the marketplace. Leave any field blank to have
-a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there. Leave any
+field blank to have a secure random value generated automatically.
 
 | Variable                | Description                                |
 | ----------------------- | ------------------------------------------ |

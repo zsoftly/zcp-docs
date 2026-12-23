@@ -30,7 +30,8 @@ prévues.
 
 ## Variables d'environnement
 
-Vous pouvez définir cette valeur lors du déploiement de Coolify depuis la marketplace:
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur:
 
 | Variable       | Description                                                                     |
 | -------------- | ------------------------------------------------------------------------------- |

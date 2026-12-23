@@ -3,23 +3,37 @@ title: Marketplace
 tableOfContents: false
 ---
 
-ZCP Marketplace images are pre-configured VM templates deployed from the ZCP console in minutes.
-Most Linux marketplace images ship on **Ubuntu 24.04 LTS** with a first-boot service that completes
-setup automatically. OPNsense is the FreeBSD-based exception and is configured from its console.
+ZCP Marketplace images are pre-configured VM images that you deploy from the ZCP console. Most Linux
+marketplace images ship on **Ubuntu 24.04 LTS** with a first-boot service that completes setup
+automatically. OPNsense is the exception. It runs on FreeBSD, and you configure it from its console.
+
+## Deploy an app
+
+Your account must be approved before you can deploy.
+
+1. Sign in to the console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca) and choose your account.
+2. In the sidebar, select **Marketplace**.
+3. Find the app with **Search the Marketplace** or a category, then open its listing.
+4. In the **Deploy** box, check the plan, then select **Deploy** followed by the app name.
+5. The **Launch an instance** page opens. If the current region has the app's image, the page
+   already selects it under **Application and OS images**.
+6. Enter a **Name**. Choose an **Instance type**, a **Key pair (login)**, the **Network settings**
+   and the root disk under **Configure storage**.
+7. If an **Application setup** section appears, fill in its fields. Fill in every field marked \*.
+8. Check the **Summary**, then select **Launch instance**.
+
+If you browse the Marketplace without signing in, select **Sign in to deploy** on the listing. Sign
+in and choose an account. The console then reopens the listing with your plan selected.
 
 ## After deployment
 
-After a Marketplace app deploys successfully, ZCP sends a **Your application is ready** email. It
-identifies the virtual machine and deployment date, and includes any values entered during
-deployment. An empty values table does not mean the deployment failed.
+The page shows the deployment job while the console creates the instance. The first start from an
+image can take several minutes. Keep the page open. When the job completes, the console opens the
+instance page.
 
-[See the example email in the MySQL guide](/public-cloud/marketplace/mysql/#deployment-email).
-
-Follow the guide for the app you deployed to find its login details. Some apps require a first-login
-setup or store credentials in a different file.
-
-The email also points to `/root/logindetails.txt`. Check the app guide before using that path,
-because some images use a different file or login method.
+Connect to the VM and follow the guide for the app you deployed to find its login details. Most
+images write credentials to a root-only file on the VM. Some apps ask you to create the first
+administrator in their web interface.
 
 Store credentials in a password manager and change any initial passwords after signing in.
 

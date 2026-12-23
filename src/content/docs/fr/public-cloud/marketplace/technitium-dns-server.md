@@ -23,10 +23,11 @@ plateforme de gestion DNS depuis une instance ZCP.
 
 ## Variables d'environnement
 
-Si des champs de variables de déploiement sont disponibles dans votre parcours de lancement,
-utilisez-les à cet endroit. Sinon, fournissez les mêmes valeurs via un user data qui écrit
-`/etc/zmi/deploy.env`, ou configurez-les après le premier démarrage. Laissez le mot de passe admin
-vide pour générer un mot de passe aléatoire sécurisé.
+Si le parcours de création affiche une section **Configuration de l’application**, entrez-y ces
+valeurs. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
+démarrage (facultatif)**. Ce script doit écrire les valeurs dans `/etc/zmi/deploy.env`. Vous pouvez
+aussi les configurer après le premier démarrage. Laissez le mot de passe admin vide pour générer un
+mot de passe aléatoire sécurisé.
 
 | Variable                                 | Description                                                              |
 | ---------------------------------------- | ------------------------------------------------------------------------ |

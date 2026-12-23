@@ -28,8 +28,9 @@ Compose.
 
 ## Variables d'environnement
 
-Vous pouvez les définir au déploiement de Keycloak depuis la Marketplace. Laissez un champ de mot de
-passe vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez un champ de mot de passe vide pour générer automatiquement une valeur
+aléatoire sécurisée.
 
 | Variable                  | Description                                                                                               |
 | ------------------------- | --------------------------------------------------------------------------------------------------------- |

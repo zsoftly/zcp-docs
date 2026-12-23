@@ -16,9 +16,10 @@ client NetBird préinstallé, prêt à joindre votre réseau.
 
 ## Variables d'environnement
 
-Vous pouvez éventuellement fournir une clé de configuration NetBird lors du déploiement depuis la
-marketplace. Si elle est définie, la VM rejoint automatiquement votre réseau NetBird au premier
-démarrage ; sinon, connectez-vous manuellement avec `netbird up` après le déploiement.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+fournir une clé de configuration NetBird. Si elle est définie, la VM rejoint automatiquement votre
+réseau NetBird au premier démarrage. Sinon, connectez-vous manuellement avec `netbird up` après le
+déploiement.
 
 | Variable            | Description                                                             |
 | ------------------- | ----------------------------------------------------------------------- |

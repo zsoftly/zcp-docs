@@ -27,13 +27,13 @@ PostgreSQL, so the stack is PostgreSQL, the server, and the worker.
 | RAM      | 2 GB    | 4 GB        |
 | Storage  | 20 GB   | 40 GB       |
 
-The storage figure is your root disk size. Choose it on the **OS Disk Offering** step when you
-create the instance. You pay for it per GB, separate from the plan.
+The storage figure is your root disk size. Choose its tier and size under **Configure storage** when
+you create the instance. You pay for it per GB, separate from the plan.
 
 ## Environment variables
 
-You can optionally set these when deploying Authentik from the marketplace. Leave a password field
-blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there. Leave a
+password field blank to have a secure random value generated automatically.
 
 | Variable                       | Description                                    |
 | ------------------------------ | ---------------------------------------------- |

@@ -15,8 +15,9 @@ l'analyse de données en temps réel.
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement d'Elasticsearch depuis la marketplace. Laissez
-un champ vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
+sécurisée.
 
 | Variable           | Description                              |
 | ------------------ | ---------------------------------------- |

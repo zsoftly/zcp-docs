@@ -37,8 +37,8 @@ image runs the Headscale control server and the Headplane UI together as a Docke
 
 ## Environment variables
 
-These values are optional during marketplace deployment. Leave them blank to use the VM's own
-address.
+These values are optional. If the create flow shows an **Application setup** section, you can set
+them there. Leave them blank to use the VM's own address.
 
 | Variable               | Description                                                             |
 | ---------------------- | ----------------------------------------------------------------------- |

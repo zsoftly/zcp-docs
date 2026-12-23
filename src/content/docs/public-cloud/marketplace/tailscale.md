@@ -16,9 +16,9 @@ ready to join your Tailnet.
 
 ## Environment variables
 
-You can optionally provide a Tailscale auth key when deploying from the marketplace. If set, the VM
-joins your Tailnet automatically at first boot; if left blank, connect manually with `tailscale up`
-after deploy.
+If the create flow shows an **Application setup** section, you can provide a Tailscale auth key
+there. If you set a key, the VM joins your Tailnet at first boot. If you leave it blank, run
+`tailscale up` after you deploy.
 
 | Variable     | Description                                           |
 | ------------ | ----------------------------------------------------- |
@@ -36,7 +36,8 @@ ssh ubuntu@<your-vm-ip>
 
 **Option A: Automatic via cloud-init (at deploy time)**
 
-Provide your Tailscale auth key in the VM's userdata before deploying:
+If the create flow has no **Application setup** section, add your Tailscale auth key to **First-boot
+user data (optional)** under **Advanced details** when you deploy:
 
 ```yaml
 #cloud-config

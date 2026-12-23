@@ -24,9 +24,10 @@ or Linux.
 
 ## Environment variables
 
-If deployment variable fields are available in your launch flow, use them there. Otherwise, provide
-the same values through user data that writes `/etc/zmi/deploy.env`, or configure them after first
-boot to create or update the desktop login.
+If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
+**Advanced details** and add a script to **First-boot user data (optional)**. The script must write
+`/etc/zmi/deploy.env`. You can also configure the values after first boot to create or update the
+desktop login.
 
 | Variable             | Description                            |
 | -------------------- | -------------------------------------- |

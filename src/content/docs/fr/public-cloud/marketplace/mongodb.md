@@ -15,8 +15,9 @@ de requêtes riches, d'une mise à l'échelle horizontale ou de schémas qui év
 
 ## Variables d'environnement
 
-Vous pouvez les définir facultativement lors du déploiement de MongoDB depuis la marketplace.
-Laissez un champ vide pour qu'une valeur aléatoire sécurisée soit générée automatiquement.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez un champ vide pour qu'une valeur aléatoire sécurisée soit générée
+automatiquement.
 
 | Variable                     | Description                                  |
 | ---------------------------- | -------------------------------------------- |

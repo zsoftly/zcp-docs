@@ -30,8 +30,8 @@ postgres-meta, all on PostgreSQL 17.
 
 ## Environment variables
 
-You can optionally set these when deploying Supabase from the marketplace. Leave a password field
-blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there. Leave a
+password field blank to have a secure random value generated automatically.
 
 | Variable             | Description                                               |
 | -------------------- | --------------------------------------------------------- |

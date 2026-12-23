@@ -30,9 +30,10 @@ Windows, macOS, or Linux. SSH is also available.
 
 ## Environment variables
 
-If deployment variable fields are available in your launch flow, use them there. Otherwise, provide
-the same values through user data that writes `/etc/zmi/deploy.env`, or configure them after first
-boot instead. Both are optional.
+If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
+**Advanced details** and add a script to **First-boot user data (optional)**. The script must write
+`/etc/zmi/deploy.env`. You can also configure the values after first boot. Both variables are
+optional.
 
 | Variable                      | Description                             |
 | ----------------------------- | --------------------------------------- |

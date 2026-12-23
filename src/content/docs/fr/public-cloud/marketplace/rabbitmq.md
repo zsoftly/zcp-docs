@@ -16,9 +16,9 @@ HTTP pour surveiller les files d'attente, les échanges et les connexions.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Si vous laissez
-`RABBITMQ_ADMIN_USER` vide, sa valeur par défaut est `admin`. Laissez `RABBITMQ_ADMIN_PASSWORD` vide
-pour générer un mot de passe sécurisé.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Si vous laissez `RABBITMQ_ADMIN_USER` vide, sa valeur par défaut est `admin`.
+Laissez `RABBITMQ_ADMIN_PASSWORD` vide pour générer un mot de passe sécurisé.
 
 | Variable                  | Description                                                                                                                                                                                                                                                                             |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

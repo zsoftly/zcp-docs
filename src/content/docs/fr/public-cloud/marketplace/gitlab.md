@@ -15,8 +15,9 @@ conteneurs et plus encore. L'ensemble s'exécute sur votre propre infrastructure
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de GitLab depuis la marketplace. Laissez un
-champ vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
+sécurisée.
 
 | Variable               | Description                                       |
 | ---------------------- | ------------------------------------------------- |
@@ -80,7 +81,9 @@ Changez votre mot de passe immédiatement après la première connexion.
 Si GitLab doit être servi à partir d'un nom de domaine, fournissez l'URL au déploiement avec les
 userdata cloud-init. Sans cette valeur, GitLab utilise `http://<hostname>` par défaut.
 
-Ajoutez ceci aux userdata de votre VM au moment du déploiement:
+Si le parcours de création n’a pas de section **Configuration de l’application**, il affiche
+**Données utilisateur au premier démarrage (facultatif)** sous **Détails avancés**. Ajoutez-y ceci
+au déploiement:
 
 ```yaml
 #cloud-config

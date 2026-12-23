@@ -25,18 +25,18 @@ The image uses the pinned container image `nousresearch/hermes-agent:v2026.8.3`.
 | RAM      | 2 GB    | 4 GB        |
 | Storage  | 20 GB   | 40 GB       |
 
-The storage figure is your root disk size. Choose it on the **OS Disk Offering** step when you
-create the instance. You pay for it per GB, separate from the plan.
+The storage figure is your root disk size. Choose its tier and size under **Configure storage** when
+you create the instance. You pay for it per GB, separate from the plan.
 
 HermesAgent uses external model providers by default. If you plan to run local models on the same
 VM, size the instance separately for those model workloads.
 
 ## Environment variables
 
-If deployment variable fields are available in your launch flow, use them there. Otherwise, provide
-the same values through user data that writes `/etc/zmi/deploy.env`, or configure them after first
-boot. Secrets are read from `/etc/zmi/deploy.env` and copied into a root-only runtime environment
-file.
+If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
+**Advanced details** and add a script to **First-boot user data (optional)**. The script must write
+`/etc/zmi/deploy.env`. You can also configure the values after first boot. Secrets are read from
+`/etc/zmi/deploy.env` and copied into a root-only runtime environment file.
 
 | Variable                  | Description                                     |
 | ------------------------- | ----------------------------------------------- |

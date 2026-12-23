@@ -31,8 +31,9 @@ Vaultwarden consomme peu de ressources.
 
 ## Variables d'environnement
 
-Vous pouvez les définir au déploiement de Vaultwarden depuis la Marketplace. Laissez `ADMIN_TOKEN`
-vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez `ADMIN_TOKEN` vide pour générer automatiquement une valeur aléatoire
+sécurisée.
 
 | Variable             | Description                                                                             |
 | -------------------- | --------------------------------------------------------------------------------------- |

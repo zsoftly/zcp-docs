@@ -21,17 +21,17 @@ full operational footprint of a larger Kubernetes platform.
 | RAM      | 2 GB    | 4 GB        |
 | Storage  | 20 GB   | 40 GB       |
 
-The storage figure is your root disk size. Choose it on the **OS Disk Offering** step when you
-create the instance. You pay for it per GB, separate from the plan.
+The storage figure is your root disk size. Choose its tier and size under **Configure storage** when
+you create the instance. You pay for it per GB, separate from the plan.
 
 Size the instance for the workloads you plan to run. K3s itself is lightweight, but containers,
 images, logs, and persistent volumes can grow over time.
 
 ## Environment variables
 
-If deployment variable fields are available in your launch flow, use them there. Otherwise, provide
-the same values through user data that writes `/etc/zmi/deploy.env`, or configure them after first
-boot.
+If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
+**Advanced details** and add a script to **First-boot user data (optional)**. The script must write
+`/etc/zmi/deploy.env`. You can also configure the values after first boot.
 
 | Variable           | Description                                                 |
 | ------------------ | ----------------------------------------------------------- |

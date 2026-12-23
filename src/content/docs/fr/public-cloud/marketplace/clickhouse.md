@@ -18,8 +18,8 @@ protocole natif sur le port 9000.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez un champ vide pour qu'une valeur sécurisée soit générée.
 
 | Variable              | Description                  |
 | --------------------- | ---------------------------- |

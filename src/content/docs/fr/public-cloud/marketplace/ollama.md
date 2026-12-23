@@ -42,9 +42,9 @@ quantification Q4, le réglage par défaut d'Ollama.
 ## Plans recommandés par région
 
 Les noms de plans et les niveaux de stockage varient selon la région. Les plans généraux ci-dessous
-fournissent assez de RAM pour chaque modèle. Les plans couvrent seulement le CPU et la mémoire.
-Ajoutez un disque racine pour les fichiers de modèles à l'étape **OS Disk Offering**, en partant des
-tailles du tableau précédent. Consultez
+fournissent assez de RAM pour chaque modèle. Les plans couvrent seulement le CPU et la mémoire. Sous
+**Configurer le stockage**, prévoyez un disque racine assez grand pour les fichiers de modèles.
+Partez des tailles du tableau précédent. Consultez
 [Types d'instances](/fr/public-cloud/compute/instance-types/) et la
 [page de tarification](https://zsoftly.ca/pricing) pour les spécifications et prix actuels.
 

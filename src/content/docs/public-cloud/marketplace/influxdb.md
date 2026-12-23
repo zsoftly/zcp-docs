@@ -15,8 +15,8 @@ data pipelines.
 
 ## Environment variables
 
-You can optionally set these when deploying InfluxDB from the marketplace. Leave any field blank to
-have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there. Leave any
+field blank to have a secure random value generated automatically.
 
 | Variable                        | Description               |
 | ------------------------------- | ------------------------- |

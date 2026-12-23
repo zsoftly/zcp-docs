@@ -43,7 +43,8 @@ LAN depuis la console avant d'attendre que l'interface web soit joignable.
 
 ### 1. Ouvrir la console de la VM
 
-Dans la console ZCP, ouvrez la VM et sélectionnez **View Console**.
+Dans la console ZCP, ouvrez **Machines virtuelles**, choisissez la VM, puis sélectionnez
+**Accéder**. La console de l’instance s’ouvre dans le navigateur.
 
 ### 2. Se connecter avec les valeurs par défaut
 

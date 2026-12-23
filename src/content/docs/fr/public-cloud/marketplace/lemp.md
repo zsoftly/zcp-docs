@@ -29,8 +29,9 @@ authentifié sur le port 587, ou consultez
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de LEMP depuis la marketplace. Laissez un champ
-vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez un champ vide pour générer automatiquement une valeur aléatoire
+sécurisée.
 
 | Variable                | Description                                         |
 | ----------------------- | --------------------------------------------------- |

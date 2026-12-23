@@ -31,9 +31,10 @@ standard depuis Windows, macOS ou Linux. L'accès SSH est également disponible.
 
 ## Variables d'environnement
 
-Si des champs de variables de déploiement sont disponibles dans votre parcours de lancement,
-utilisez-les à cet endroit. Sinon, fournissez les mêmes valeurs via un user data qui écrit
-`/etc/zmi/deploy.env`, ou configurez-les après le premier démarrage. Les deux sont facultatives.
+Si le parcours de création affiche une section **Configuration de l’application**, entrez-y ces
+valeurs. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
+démarrage (facultatif)**. Ce script doit écrire les valeurs dans `/etc/zmi/deploy.env`. Vous pouvez
+aussi les configurer après le premier démarrage. Les deux variables sont facultatives.
 
 | Variable                      | Description                                       |
 | ----------------------------- | ------------------------------------------------- |

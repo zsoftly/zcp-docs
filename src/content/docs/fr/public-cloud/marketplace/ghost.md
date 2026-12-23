@@ -34,8 +34,9 @@ virtuelle.
 
 ## Variables d'environnement
 
-Vous pouvez les définir au déploiement de Ghost depuis la Marketplace. Laissez `GHOST_DB_PASSWORD`
-vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez `GHOST_DB_PASSWORD` vide pour générer automatiquement une valeur
+aléatoire sécurisée.
 
 | Variable            | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
