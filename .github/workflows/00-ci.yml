@@ -56,7 +56,11 @@ jobs:
       - name: '01: Setup Node.js'
         uses: ./.github/actions/setup-node
 
-      - name: '02: Run type check'
+      # Since astro 7.4, `astro sync` renders Markdown, so Mermaid needs Chromium here too.
+      - name: '02: Install Chromium for Playwright (Mermaid during astro sync)'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: '03: Run type check'
         run: pnpm typecheck
 
   security-audit:
