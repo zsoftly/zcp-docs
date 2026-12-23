@@ -3,12 +3,12 @@ title: Créer un compartiment
 sidebar_position: 1
 ---
 
-Le stockage objet ZSoftly Public Cloud est compatible S3. Utilisez-le pour les fichiers, les
+Le stockage d’objets ZSoftly Public Cloud est compatible S3. Utilisez-le pour les fichiers, les
 sauvegardes, les ressources statiques ou toute donnée non structurée.
 
 Vous créez les compartiments directement. Il n'y a ni instance de stockage ni forfait à acheter.
 Chaque compartiment a sa propre classe de stockage et son propre quota. Vous payez les données qu'il
-contient, au tarif de sa classe de stockage. Le stockage objet ne fait pas partie du forfait
+contient, au tarif de sa classe de stockage. Le stockage d’objets ne fait pas partie du forfait
 gratuit.
 
 ## Créer un compartiment
@@ -28,12 +28,12 @@ gratuit.
    laquelle une classe n'est pas offerte. Vous ne pouvez pas changer la classe par la suite.
 7. Sous **Options**, cochez ce dont vous avez besoin. Tout est désactivé par défaut.
    - **Conserver les versions précédentes des objets**.
-   - **Verrouillage des objets** : protège les objets contre la suppression pendant une période de
+   - **Verrouillage des objets** : protège les objets contre la suppression pendant une période de
      rétention. Il active la gestion des versions.
 8. Sous **Politique d’accès**, choisissez une option.
-   - **Privé** (par défaut) : seules les requêtes signées avec les clés de votre compte peuvent lire
+   - **Privé** (par défaut) : seules les requêtes signées avec les clés de votre compte peuvent lire
      et écrire.
-   - **Public** : quiconque possède l'URL d'un objet peut le lire. L'écriture exige toujours les
+   - **Public** : quiconque possède l'URL d'un objet peut le lire. L'écriture exige toujours les
      clés.
 9. Cliquez sur **Créer le compartiment**.
 
@@ -67,17 +67,17 @@ pour les effacer.
 
 Ouvrez l'onglet **Objets**.
 
-- **Parcourir** : sélectionnez un dossier pour l'ouvrir. Utilisez le chemin au-dessus de la liste
+- **Parcourir** : sélectionnez un dossier pour l'ouvrir. Utilisez le chemin au-dessus de la liste
   pour remonter. Cliquez sur **Charger plus** pour afficher d'autres objets. Sélectionnez le nom
   d'un objet pour voir sa clé, sa taille, son type de contenu, sa dernière modification et son ETag.
-- **Téléverser** : déposez des fichiers sur la zone de téléversement, ou cliquez sur **Choisir des
+- **Téléverser** : déposez des fichiers sur la zone de téléversement, ou cliquez sur **Choisir des
   fichiers**. Les fichiers vont dans le dossier ouvert, un à la fois. La console téléverse les gros
   fichiers en plusieurs parties. Vous pouvez annuler un téléversement en cours.
-- **Remplacer** : quand le dossier contient déjà un objet du même nom, la console vous demande de
+- **Remplacer** : quand le dossier contient déjà un objet du même nom, la console vous demande de
   choisir **Remplacer** ou **Ignorer**.
-- **Télécharger** : cliquez sur **Télécharger** sur la ligne de l'objet. Le lien signé est valide 5
+- **Télécharger** : cliquez sur **Télécharger** sur la ligne de l'objet. Le lien signé est valide 5
   minutes.
-- **Supprimer** : cliquez sur **Supprimer** sur la ligne de l'objet, puis confirmez. Cette action
+- **Supprimer** : cliquez sur **Supprimer** sur la ligne de l'objet, puis confirmez. Cette action
   est irréversible. Quand la gestion des versions est activée, les versions antérieures restent dans
   le compartiment et comptent dans son utilisation.
 
@@ -89,7 +89,7 @@ de l'objet. Tous les objets d'un compartiment public sont lisibles par quiconque
 
 :::caution
 
-La nouvelle console n'offre pas encore ce qui suit :
+La nouvelle console n'offre pas encore ce qui suit :
 
 - Un bouton pour créer un dossier vide. Les dossiers apparaissent à partir des clés d'objet, par
   exemple `photos/cat.jpg`. Utilisez un
@@ -134,12 +134,12 @@ Vous ne pouvez supprimer qu'un compartiment vide.
 2. Ouvrez l'onglet **Réglages** et cliquez sur **Supprimer le compartiment**.
 3. Cliquez sur **Supprimer ce compartiment** pour confirmer. Cette action est irréversible.
 
-Voir aussi : [Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys),
+Voir aussi : [Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys),
 [Utilisation de S3](/fr/public-cloud/storage/object-storage/s3-usage/)
 
 :::tip
 
-Il s'agit du stockage objet **géré et mutualisé** de ZSoftly Public Cloud. Vous avez besoin d'un
+Il s'agit du stockage d’objets **géré et mutualisé** de ZSoftly Public Cloud. Vous avez besoin d'un
 **cluster de stockage dédié, mono-locataire, avec accès root**, que vous administrez vous-même?
 Consultez [ZSoftly Cloud Storage](/fr/cloud-storage/overview).
 

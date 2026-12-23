@@ -5,11 +5,11 @@ sidebar_position: 3
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Le stockage objet ZSoftly est compatible S3. Connectez-vous avec le point de terminaison S3
+Le stockage d’objets ZSoftly est compatible S3. Connectez-vous avec le point de terminaison S3
 régional, votre clé d'accès et votre clé secrète, et le nom exact du compartiment. Créez des clés à
 la [page Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys).
 
-**Points de terminaison :**
+**Points de terminaison :**
 
 <table>
   <thead>
@@ -48,7 +48,7 @@ utilisez son nom S3.
 ### Se connecter et lister les compartiments
 
 Configurez votre client avec le point de terminaison régional et vos clés d'accès, puis listez vos
-compartiments. Choisissez votre langage :
+compartiments. Choisissez votre langage :
 
 <Tabs>
 <TabItem label="AWS CLI">
@@ -241,9 +241,9 @@ foreach ($s3->listBuckets()["Buckets"] as $bucket) {
 
 :::tip
 
-Activez toujours l'adressage path-style : `forcePathStyle` (JS/TS), `UsePathStyle` (Go),
+Activez toujours l'adressage path-style : `forcePathStyle` (JS/TS), `UsePathStyle` (Go),
 `ForcePathStyle` (C#), `pathStyleAccessEnabled` (Java), `force_path_style` (Ruby) ou
-`use_path_style_endpoint` (PHP). Le stockage objet ZSoftly l'exige. Le style virtual-hosted n'est
+`use_path_style_endpoint` (PHP). Le stockage d’objets ZSoftly l'exige. Le style virtual-hosted n'est
 pas pris en charge.
 
 :::
@@ -263,7 +263,7 @@ chiffrement lors des téléversements tant que cette page n'indique pas qu'il es
 Le SSE-C est disponible avec l'API S3 sur les points de terminaison HTTPS de YUL et de YOW. Vous
 fournissez une clé AES-256 à chaque requête. ZSoftly ne conserve pas votre clé.
 
-Générez une clé et téléversez un objet :
+Générez une clé et téléversez un objet :
 
 ```bash
 (umask 077 && openssl rand -out sse-c.key 32)
@@ -274,7 +274,7 @@ aws s3api put-object \
   --sse-customer-algorithm AES256 --sse-customer-key fileb://sse-c.key
 ```
 
-Fournissez la même clé pour télécharger l'objet :
+Fournissez la même clé pour télécharger l'objet :
 
 ```bash
 aws s3api get-object \
@@ -296,7 +296,7 @@ peut pas la récupérer.
 ### Opérations courantes
 
 Une fois votre client (ou AWS CLI) configuré, toutes les opérations S3 standard fonctionnent. Avec
-AWS CLI :
+AWS CLI :
 
 ```bash
 # Create a bucket
@@ -318,7 +318,7 @@ aws s3 rm s3://my-bucket/file.txt --endpoint-url https://objects.yul.zcp.zsoftly
 ### s3cmd
 
 [s3cmd](https://s3tools.org/s3cmd) est un client en ligne de commande autonome pour le stockage
-compatible S3. Installez-le, puis créez `~/.s3cfg` :
+compatible S3. Installez-le, puis créez `~/.s3cfg` :
 
 ```ini
 [default]
@@ -329,7 +329,7 @@ host_bucket = objects.yul.zcp.zsoftly.ca
 use_https = True
 ```
 
-Ce fichier contient votre clé secrète. Limitez donc ses autorisations :
+Ce fichier contient votre clé secrète. Limitez donc ses autorisations :
 
 ```bash
 chmod 600 ~/.s3cfg
@@ -339,7 +339,7 @@ Définir `host_bucket` sur la même valeur que `host_base`, sans espace réserv�
 force l'adressage path-style requis par le service. Pour un compartiment à Ottawa, utilisez
 `objects.yow.zcp.zsoftly.ca`.
 
-Exécutez les commandes courantes :
+Exécutez les commandes courantes :
 
 ```bash
 s3cmd ls                                    # list your buckets
@@ -350,5 +350,5 @@ s3cmd sync ./local-dir/ s3://my-bucket/dir/  # sync a folder
 s3cmd rm s3://my-bucket/file.txt             # delete an object
 ```
 
-Voir aussi : [Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys),
+Voir aussi : [Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys),
 [Créer un compartiment](/fr/public-cloud/storage/object-storage/create-bucket)

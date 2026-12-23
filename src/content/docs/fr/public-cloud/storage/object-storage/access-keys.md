@@ -3,7 +3,7 @@ title: Clés d'accès
 sidebar_position: 2
 ---
 
-## Clés d'accès au stockage objet
+## Clés d'accès au stockage d’objets
 
 Les clés d'accès S3 permettent à tout outil ou SDK compatible S3 d'accéder à vos compartiments. Les
 clés appartiennent à votre compte dans une région, et chaque clé donne accès à tous les
@@ -45,10 +45,10 @@ la mention **Utilisée par vos compartiments** désigne la clé qu'ils utilisent
 
 Un compte peut détenir un nombre limité de clés, cinq par défaut.
 
-- **Remplacer** : cliquez sur **Remplacer** sur la ligne de la clé, puis sur **Remplacer la clé**.
+- **Remplacer** : cliquez sur **Remplacer** sur la ligne de la clé, puis sur **Remplacer la clé**.
   Une nouvelle clé prend sa place et l'ancienne cesse de fonctionner immédiatement. Vos
   compartiments continuent de fonctionner.
-- **Supprimer** : cliquez sur **Supprimer** sur la ligne de la clé, puis sur **Supprimer la clé**.
+- **Supprimer** : cliquez sur **Supprimer** sur la ligne de la clé, puis sur **Supprimer la clé**.
   La clé cesse de fonctionner immédiatement. Vous ne pouvez pas supprimer la seule clé du compte.
   Remplacez-la plutôt.
 
@@ -70,7 +70,7 @@ console. Gérez les clés dans la console.
 `<ACCESS_KEY_ID>` représente votre clé d’accès et `<SECRET_ACCESS_KEY>` sa clé secrète. Remplacez
 ces valeurs dans les exemples ci-dessous.
 
-Configurez un profil nommé pour votre stockage objet ZSoftly :
+Configurez un profil nommé pour votre stockage d’objets ZSoftly :
 
 ```bash
 aws configure --profile zsoftly
@@ -80,7 +80,7 @@ aws configure --profile zsoftly
 # Default output format: json
 ```
 
-Passez ensuite le point de terminaison lors de l'exécution des commandes :
+Passez ensuite le point de terminaison lors de l'exécution des commandes :
 
 ```bash
 # YUL (Montreal)
@@ -100,5 +100,5 @@ export AWS_SECRET_ACCESS_KEY="<SECRET_ACCESS_KEY>"
 export AWS_ENDPOINT_URL="https://objects.yul.zcp.zsoftly.ca"
 ```
 
-Voir aussi : [Créer un compartiment](/fr/public-cloud/storage/object-storage/create-bucket),
+Voir aussi : [Créer un compartiment](/fr/public-cloud/storage/object-storage/create-bucket),
 [Utilisation de S3](/fr/public-cloud/storage/object-storage/s3-usage/)
