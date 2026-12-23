@@ -60,8 +60,8 @@ La console crée un utilisateur administrateur pour chaque base.
 
 ## Afficher le mot de passe
 
-Seul le propriétaire du compte peut le révéler, après une connexion multifacteur dans les cinq
-dernières minutes.
+Seul le propriétaire du compte peut révéler le mot de passe, après une connexion multifacteur dans
+les cinq dernières minutes.
 
 1. Dans l’onglet **Connexion**, sélectionnez **Afficher le mot de passe**.
 2. Si la console demande une connexion récente, sélectionnez **Se reconnecter**, terminez la

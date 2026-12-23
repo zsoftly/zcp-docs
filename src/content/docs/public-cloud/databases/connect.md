@@ -57,7 +57,8 @@ The console creates one administrator user for each database.
 
 ## Reveal the Password
 
-Only the account owner can reveal it, after a multifactor sign-in within the last five minutes.
+Only the account owner can reveal the password, after a multifactor sign-in within the last five
+minutes.
 
 1. On the **Connection** tab, select **Reveal password**.
 2. If the console asks for a recent sign-in, select **Sign in again**, complete the sign-in with
