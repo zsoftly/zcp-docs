@@ -6,17 +6,14 @@ sidebar_position: 1
 import { kubernetesLifecycles } from '../../../../data/kubernetes-versions';
 
 Managed Kubernetes on ZSoftly Public Cloud gives you a standard, upstream Kubernetes cluster without
-operating the control plane yourself. Provision it from the portal, scale on demand, and connect
-with the `kubectl` and Helm workflows your team already uses. No forked distributions and no
-proprietary operators, so what you build here runs anywhere.
+operating the control plane yourself. ZSoftly Cloud builds the network and the nodes, keeps the
+cluster running and replaces lost nodes. Connect with the `kubectl` and Helm workflows your team
+already uses.
 
 ## Supported versions
 
-The console lists the available Kubernetes versions when you create a cluster. A running cluster
-stays on its version until you upgrade it. ZCP announces any required upgrade in a lifecycle notice.
-
-Upgrade a running cluster one minor version at a time, or apply a patch within the same minor
-version. Do this in place from the [Cluster Overview](/public-cloud/kubernetes/cluster-overview).
+The console lists the Kubernetes versions offered in the current region when you create a cluster. A
+cluster stays on the version you chose. ZCP announces any required upgrade in a lifecycle notice.
 Match your `kubectl` client to the cluster's minor version. See
 [kubectl Access](/public-cloud/kubernetes/kubectl-access).
 
@@ -35,10 +32,6 @@ Match your `kubectl` client to the cluster's minor version. See
     <tr>
       <td>Distribution</td>
       <td>Standard upstream Kubernetes, no forks</td>
-    </tr>
-    <tr>
-      <td>Upgrades</td>
-      <td>In-place, one minor version at a time, or a patch within the same minor</td>
     </tr>
   </tbody>
 </table>
@@ -76,45 +69,48 @@ lines.
 
 ## What you get
 
-- **Managed control plane**: ZSoftly runs and maintains the control plane. You focus on workloads.
-- **High availability (optional)**: add control nodes for a redundant control plane.
-- **Autoscaling**: set a minimum and maximum worker-node count and the cluster scales to demand.
-- **Node plans**: choose a fixed plan (set CPU, memory, and storage) or a custom plan (your own
-  sizing and node count).
-- **Persistent volumes**: dynamically provisioned block storage through the cluster's CSI driver.
-- **Load balancers**: expose a `Service` of type `LoadBalancer` and reach it on a public address.
-- **Standard tooling**: works with `kubectl`, Helm, and the Kubernetes dashboard. Download a
-  `kubeconfig` from the portal.
-- **In-place version upgrades** and optional **SSH access** to the nodes.
+- **Managed control plane**: ZSoftly Cloud runs the control plane. Choose 1 control plane node, or 3
+  for high availability.
+- **Workers you scale**: choose the number of workers when you create the cluster, then change it
+  with **Scale workers** on the cluster's page.
+- **Plans with prices**: each node plan shows its price, and the form adds up the nodes and their
+  root disks before you create the cluster.
+- **Standard tooling**: your cluster works with `kubectl` and Helm. Download the cluster's
+  `kubeconfig` from its page in the console.
+- **Optional SSH access** to the nodes with an SSH key pair.
 
 ## Create a cluster
 
-- From the left-hand menu, click **Kubernetes**.
-- Click **Create Cluster** or the **+** icon.
+Only the account owner can create a cluster. Every member of the account can see the clusters.
 
-![Kubernetes page with the Create Cluster (+) button](../../../../assets/kubernetes/create-cluster-create-a-cluster.webp)
+1. Choose the region in the page header. The cluster is created in that region.
+2. Go to **Containers → Kubernetes → Clusters**.
+3. Click **Create cluster**. The **Create Kubernetes cluster** page opens.
+4. In **Cluster name**, enter 1 to 40 lower-case letters, digits, or hyphens. Start and end with a
+   letter or digit. For example, `web-cluster-1`.
+5. Choose a **Kubernetes version**. The list shows only the versions offered in the region. If the
+   region offers none, the page says so. Switch regions in the header.
+6. In **Control plane nodes**, choose **1 node**, or **3 nodes (high availability)**.
+7. Choose the **Control plan** for the control plane nodes. Each plan shows its price.
+8. In **Worker nodes**, enter the number of workers, from 1 to the maximum the form shows.
+9. Choose the **Worker plan** for the workers.
+10. Optional: in **SSH key pair (optional)**, choose a key pair to sign in to the nodes, or leave
+    **No SSH key pair**.
+11. Check the price summary. It lists the control plane nodes, the worker nodes, and their root
+    disks with the storage tier and size.
+12. Click **Create cluster**.
 
-### Steps
+The console returns to the cluster list, where the new cluster shows **Creating**. The page updates
+while ZSoftly Cloud builds the cluster. The cluster shows **Running** when it is ready.
 
-1. **Project**: assign to a project.
-2. **Location**: select the data center.
-3. **Select Version**: choose the Kubernetes version for the cluster.
-4. **Storage Type**: select the storage type for the cluster nodes.
-5. **Cluster Capacity**:
-   - Select a predefined **Node Plan** (fixed CPU/memory/storage)
-   - Or use a **Custom Plan** (specify CPU, memory, storage, and node count)
-6. **Advanced Settings** (optional):
-   - Enable **High Availability** for redundancy
-   - Add **Control Nodes** for additional stability
-   - Add an **SSH Key** for node access
-7. **Cluster Name**: provide a unique name.
-8. **Create**: click **Create Cluster**. The form has no billing-cycle choice. ZCP invoices the
-   cluster's usage monthly in arrears: each invoice covers the usage of the month before.
+The form has no billing-cycle choice. ZCP invoices the cluster's usage monthly in arrears: each
+invoice covers the usage of the month before.
+
+If **Create cluster** stays off, the form says why. For example, it tells you when the account has
+reached its cluster limit. Delete a cluster to create another.
 
 ## After you create
 
 - [Connect with kubectl](/public-cloud/kubernetes/kubectl-access): download your `kubeconfig` and
   run your first commands.
-- [Cluster Overview](/public-cloud/kubernetes/cluster-overview): scale, upgrade, and manage the
-  cluster.
-- [Dashboard Access](/public-cloud/kubernetes/dashboard-access): use the web dashboard.
+- [Cluster Overview](/public-cloud/kubernetes/cluster-overview): scale and manage the cluster.
