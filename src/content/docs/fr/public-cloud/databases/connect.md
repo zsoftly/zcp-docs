@@ -82,8 +82,9 @@ Ne mettez pas le mot de passe dans le code source, les tickets ou les conversati
 ## Renouveler le mot de passe
 
 Le renouvellement du mot de passe est offert là où le catalogue régional le permet pour le moteur.
-**Versions et forfaits** l’indique sous **Renouvellement du mot de passe**. La base doit être
-**Disponible**.
+**Versions et forfaits** l’indique sous **Renouvellement du mot de passe**. Seul le propriétaire du
+compte peut renouveler le mot de passe, après confirmation avec son second facteur. La base doit
+être **Disponible**.
 
 1. Dans l’onglet **Connexion**, sélectionnez **Renouveler le mot de passe**.
 2. Lisez l’avertissement. Les applications qui utilisent le mot de passe actuel perdent l’accès

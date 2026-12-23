@@ -71,8 +71,8 @@ To delete the database later, clear **Deletion protection** and save first.
 Metrics are available where the region offers them.
 
 1. Open the **Metrics** tab, or open **Monitoring** under the engine and choose the database.
-2. Under **Reporting range**, choose **24 hours**, **7 days**, **30 days**, **90 days** or
-   **Custom**. A custom range covers up to 90 days.
+2. Under **Reporting range**, choose **24 hours**, **7 days**, **30 days** or **Custom**. Metrics
+   are kept for 30 days, so a custom range must fall within the last 30 days.
 
 The charts show **CPU**, **Memory**, **Storage used**, **Connections**, **Queries per second** and
 **Reachable by monitoring**. They also show the last completed backup and the latest backup status.

@@ -73,8 +73,9 @@ enregistrez.
 Les mesures sont offertes là où la région les permet.
 
 1. Ouvrez l’onglet **Mesures**, ou ouvrez **Surveillance** sous le moteur et choisissez la base.
-2. Sous **Période**, choisissez **24 heures**, **7 jours**, **30 jours**, **90 jours** ou
-   **Personnalisée**. Une période personnalisée couvre au plus 90 jours.
+2. Sous **Période**, choisissez **24 heures**, **7 jours**, **30 jours** ou **Personnalisée**. Les
+   mesures sont conservées 30 jours, donc une période personnalisée doit se situer dans les 30
+   derniers jours.
 
 Les graphiques affichent **Processeur**, **Mémoire**, **Stockage utilisé**, **Connexions**,
 **Requêtes par seconde** et **Joignable par la surveillance**. Ils indiquent aussi la dernière

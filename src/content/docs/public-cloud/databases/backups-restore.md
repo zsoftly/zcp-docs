@@ -82,11 +82,13 @@ tab.
 
 ## Delete an On-Demand Backup
 
-You can delete on-demand backups. Scheduled backups expire after their retention period.
+Only the account owner can delete a backup, and only on-demand backups can be deleted. Scheduled
+backups expire after the database's retention period.
 
 1. On the backup list, select **Delete backup** next to an on-demand backup.
 2. Confirm with **Delete backup**.
 
+The backup is deleted and can no longer be restored. Its stored data is removed in the background.
 You cannot undo this action.
 
 ## Troubleshooting

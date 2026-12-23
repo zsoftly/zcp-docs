@@ -86,14 +86,16 @@ dans son onglet **Configuration**.
 
 ## Supprimer une sauvegarde sur demande
 
-Vous pouvez supprimer les sauvegardes sur demande. Les sauvegardes planifiées expirent à la fin de
-leur durée de conservation.
+Seul le propriétaire du compte peut supprimer une sauvegarde, et seules les sauvegardes sur demande
+peuvent être supprimées. Les sauvegardes planifiées expirent à la fin de la durée de conservation de
+la base.
 
 1. Dans la liste des sauvegardes, sélectionnez **Supprimer la sauvegarde** à côté d’une sauvegarde
    sur demande.
 2. Confirmez avec **Supprimer la sauvegarde**.
 
-Cette action est irréversible.
+La sauvegarde est supprimée et ne peut plus être restaurée. Ses données stockées sont supprimées en
+arrière-plan. Cette action est irréversible.
 
 ## Dépannage
 
