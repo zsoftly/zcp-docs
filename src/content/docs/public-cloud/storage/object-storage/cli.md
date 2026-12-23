@@ -59,9 +59,9 @@ Anything marked **CLI / S3 API only** is also available through any S3-compatibl
 ## Command reference
 
 `<storage>` is the object-storage instance slug, `<key>` an object key. `<bucket>` is the bucket
-**name** for every command that reaches the S3 gateway, and the bucket slug only for `bucket delete`
-and `bucket encryption`. Print both with `zcp object-storage bucket list <storage>`. The platform
-appends a numeric suffix at creation, so neither is the name you originally typed. See
+**name** for every command that goes through the S3 endpoint, and the bucket slug only for
+`bucket delete` and `bucket encryption`. Print both with `zcp object-storage bucket list <storage>`.
+The platform appends a numeric suffix at creation, so neither is the name you originally typed. See
 [S3 API Usage](/public-cloud/storage/object-storage/s3-usage/#find-your-bucket-name). Add `-o json`
 (or `-o yaml`) to any command for machine-readable output, and `-y` to skip confirmation prompts.
 
@@ -204,7 +204,14 @@ even on a private bucket.
 
 ## Optional server-side encryption
 
-Optional SSE-S3 and service-managed SSE-KMS are available in YUL and YOW for new and existing
+:::caution
+
+Server-side encryption with SSE-S3 or SSE-KMS is not available yet in the new console. Do not set a
+bucket encryption default.
+
+:::
+
+On the legacy CMP, optional SSE-S3 and service-managed SSE-KMS were offered for new and existing
 buckets. Prefer bucket defaults for subsequent uploads. Changing or removing a default leaves
 existing objects and versions unchanged.
 
