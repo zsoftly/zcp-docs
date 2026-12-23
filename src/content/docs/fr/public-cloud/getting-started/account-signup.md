@@ -127,10 +127,12 @@ compte. Pour les factures et les paiements par la suite, consultez
 
 ### Limites de ressources de départ
 
-Les comptes du forfait gratuit commencent avec des limites sur les instances, les vCPU, la mémoire
-et les adresses IP publiques. Ces limites empêchent l'abus du crédit gratuit et suffisent à la
-plupart des premiers projets. Pour voir vos limites et votre utilisation actuelles, ouvrez **Limites
-du compte** dans la console. Les limites augmentent lorsque vous activez un forfait payant.
+Chaque nouveau compte commence avec 4 vCPU, 8 Go de mémoire, 2 instances et 2 adresses IP publiques.
+Ces limites préviennent les abus et suffisent à la plupart des premiers projets. Activer un forfait
+payant, faire vérifier votre identité ou ajouter une carte ne les modifie pas. Elles restent en
+place jusqu'à votre premier paiement accepté. Après ce paiement, ouvrez **Limites du compte** dans
+la console et sélectionnez **Demander une hausse**. Notre équipe examine chaque demande. **Limites
+du compte** affiche aussi vos limites et votre utilisation actuelles.
 
 ### Se connecter au portail
 

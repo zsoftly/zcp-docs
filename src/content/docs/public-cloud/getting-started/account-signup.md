@@ -118,9 +118,11 @@ Free Plan credit you have left stays on your account. For invoices and payments 
 
 ### Starting Resource Limits
 
-Free Plan accounts start with limits on instances, vCPUs, memory, and public IP addresses. These
-limits prevent abuse of the free credit and fit most first projects. To see your current limits and
-usage, open **Account limits** in the console. The limits rise when you activate a paid plan.
+Every new account starts with 4 vCPUs, 8 GB of memory, 2 instances, and 2 public IP addresses. These
+limits prevent abuse and fit most first projects. Activating a paid plan, verifying your identity,
+or adding a card does not change them. They stay in place until your first successful payment. After
+your payment succeeds, open **Account limits** in the console and select **Request increase**. Our
+staff review each request. **Account limits** also shows your current limits and usage.
 
 ### Sign in to the portal
 
