@@ -119,9 +119,13 @@ export function firstLinkHref(entry: SidebarEntry): string | undefined {
   return undefined;
 }
 
+/** An archived docs version prefix, such as `/v1`, which the section rules do not include. */
+const VERSION_PREFIX = /^\/v\d+(?=\/|$)/;
+
 function sectionPath(entry: SidebarEntry, localePrefix: string): string {
   const href = firstLinkHref(entry);
-  return href ? stripLocale(href, localePrefix) : '';
+  // Classify V1 sections like their V2 counterparts. The link itself keeps its version.
+  return href ? stripLocale(href, localePrefix).replace(VERSION_PREFIX, '') || '/' : '';
 }
 
 function iconFor(entry: SidebarEntry, localePrefix: string): NavIconName {

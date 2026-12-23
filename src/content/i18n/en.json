@@ -130,5 +130,12 @@
   "zs.footbar.statusOperational": "Operational",
   "zs.footbar.statusDegraded": "Degraded",
   "zs.footbar.statusOffline": "Offline",
-  "zs.footbar.statusUnavailable": "Status unavailable"
+  "zs.footbar.statusUnavailable": "Status unavailable",
+  "starlightVersions.outdated.label": "This page describes {{label}}.",
+  "starlightVersions.outdated.slug": "This page describes the {{slug}} version.",
+  "starlightVersions.link.latest": "See the <a href={{link}}>new CMP version</a> of this page.",
+  "starlightVersions.search.outdated.label": "Search limited to {{label}}.",
+  "starlightVersions.search.outdated.slug": "Search limited to the {{slug}} version.",
+  "starlightVersions.search.link.latest": "Switch to the <a href={{link}}>new CMP docs</a> to search them.",
+  "starlightVersions.select.accessibleLabel": "Select version"
 }

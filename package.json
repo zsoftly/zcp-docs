@@ -14,7 +14,7 @@
     "fmt:check": "prettier --check \"**/*.{js,mjs,ts,tsx,astro,md,mdx,json,yml,yaml}\"",
     "lint": "eslint src",
     "test:ai-readable": "node --test src/integrations/ai-readable-content.test.mjs",
-    "test:reported-links": "node --test src/content/docs/reported-link-regressions.test.mjs",
+    "test:reported-links": "node --test scripts/reported-link-regressions.test.mjs",
     "test:oneuptime-notices": "node --test src/data/oneuptime-notices.test.mjs",
     "test:tracking": "node --test src/overrides/tracking-script.test.mjs",
     "test:software-guides": "node --test scripts/sync-software-guides.test.mjs",
@@ -25,7 +25,8 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/starlight": "^0.42.5",
     "astro": "~7.4.7",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "starlight-versions": "0.10.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
@@ -75,6 +76,9 @@
         "GHSA-vfj7-8cjw-p6xm",
         "GHSA-fc5q-39xc-vjpf"
       ]
+    },
+    "patchedDependencies": {
+      "starlight-versions@0.10.2": "patches/starlight-versions@0.10.2.patch"
     }
   },
   "engines": {
