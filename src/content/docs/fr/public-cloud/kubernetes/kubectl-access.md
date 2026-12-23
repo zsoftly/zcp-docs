@@ -46,6 +46,8 @@ $version = (Invoke-WebRequest -Uri "https://dl.k8s.io/release/stable.txt" -UseBa
 curl.exe -LO "https://dl.k8s.io/release/$version/bin/windows/amd64/kubectl.exe"
 ```
 
+Déplacez `kubectl.exe` dans un dossier qui figure dans votre `PATH`.
+
 Si votre grappe utilise une version mineure plus ancienne, remplacez la version récupérée par une
 version de la ligne mineure correspondante. Consultez les guides d'installation officiels pour les
 instructions complètes par plateforme :
@@ -77,21 +79,36 @@ pour toutes les options.
 
 ### Utiliser kubectl avec votre kubeconfig
 
+Sous Linux ou macOS, faites en sorte que seul votre utilisateur puisse lire le fichier. Remplacez le
+chemin par l'emplacement du fichier téléchargé, et gardez les guillemets si le chemin contient des
+espaces :
+
 ```bash
-# List all pods
-kubectl --kubeconfig /path/to/kube.conf get pods --all-namespaces
+chmod 600 "$HOME/Downloads/<nom-de-la-grappe>-kubeconfig.yaml"
+```
 
-# List nodes
-kubectl --kubeconfig /path/to/kube.conf get nodes
+```bash
+# Lister tous les pods
+kubectl --kubeconfig "$HOME/Downloads/<nom-de-la-grappe>-kubeconfig.yaml" get pods --all-namespaces
 
-# List services
-kubectl --kubeconfig /path/to/kube.conf get services --all-namespaces
+# Lister les nœuds
+kubectl --kubeconfig "$HOME/Downloads/<nom-de-la-grappe>-kubeconfig.yaml" get nodes
+
+# Lister les services
+kubectl --kubeconfig "$HOME/Downloads/<nom-de-la-grappe>-kubeconfig.yaml" get services --all-namespaces
 ```
 
 Pour éviter de préciser `--kubeconfig` à chaque commande :
 
 ```bash
-export KUBECONFIG=/path/to/kube.conf
+export KUBECONFIG="$HOME/Downloads/<nom-de-la-grappe>-kubeconfig.yaml"
+kubectl get nodes
+```
+
+Dans PowerShell :
+
+```powershell
+$env:KUBECONFIG = "$HOME\Downloads\<nom-de-la-grappe>-kubeconfig.yaml"
 kubectl get nodes
 ```
 
