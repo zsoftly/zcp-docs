@@ -44,8 +44,11 @@ the author. Follow these steps for every pull request:
    each pull request, whether to use an administrative merge or the standard code owner approval.
 6. An administrative merge needs the maintainer's explicit approval for that pull request. Approval
    for one pull request never applies to another. Just before merging, recheck that the clean review
-   and the required checks apply to the current head, and pin the merge to that head with
-   `gh pr merge --match-head-commit <sha>`. If the head changed, start again from step 2.
+   and the required checks apply to the current head. Pin the merge to that head:
+   `gh pr merge <number> --squash --match-head-commit <sha>` for a standard merge, with `--admin`
+   added only for an administrative merge the maintainer approved for that pull request. If the head
+   changed, request a review of the new head (**Trigger review** or `@coderabbitai review`), then
+   start again from step 2.
 7. Never disable branch protection or change repository permissions to merge.
 
 ### No AI Attribution
