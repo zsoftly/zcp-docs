@@ -1,136 +1,117 @@
 ---
 title: Exemples DNS
 description:
-  Exemples DNS complets pour ZCP. Hébergez un site Web, acheminez les courriels, vérifiez la
-  propriété d'un domaine, limitez l'émission de certificats et déléguez un sous-domaine, avec une
-  vérification pour chaque cas.
+  Des configurations DNS courantes dans une zone DNS de ZCP, étape par étape dans la console.
+  Héberger un site Web, acheminer le courriel, vérifier un domaine, restreindre les certificats,
+  déléguer un sous-domaine, et modifier ou retirer un jeu d’enregistrements.
 ---
 
-Voici des exemples pratiques pour les tâches DNS courantes. Chacun utilise la CLI `zcp` avec une
-zone dont le slug est `examplecom`, puis vérifie le résultat avec `dig`. Obtenez votre slug avec
-`zcp dns list`. Les mêmes enregistrements fonctionnent depuis la
-[console](/fr/public-cloud/dns/records) et l'[API](/fr/public-cloud/dns/api/).
-
-:::note
-
-Ajoutez vos enregistrements **avant** de déléguer le domaine à ZSoftly, puis vérifiez-les. Consultez
-[Domaines](/fr/public-cloud/dns/domains) pour la délégation et
-[Dépannage](/fr/public-cloud/dns/troubleshooting) pour vérifier la propagation.
-
-:::
+Chaque exemple utilise la zone `example.ca`. Ouvrez d’abord la zone : dans le menu de la console,
+sous **Domaines, DNS et courriel**, ouvrez **DNS**, puis **Zones DNS**, et sélectionnez la zone. La
+plupart des exemples se terminent par une commande `dig` pour vérifier la réponse.
 
 ## Héberger un site Web
 
-Faites pointer la racine et `www` vers votre serveur.
+Faites pointer le nom de la zone et `www` vers un serveur à l’adresse `203.0.113.10`.
+
+1. Sous **Modèles d’enregistrements**, choisissez le **Modèle** **Website**.
+2. Entrez l’**IPv4 address** `203.0.113.10`. Facultatif : entrez l’**IPv6 address**.
+3. Sélectionnez **Aperçu**. La console énumère un jeu `A` au nom `@` et un `CNAME` au nom `www`.
+4. Sélectionnez **Appliquer le modèle**.
+
+Pour ajouter les jeux à la main, ajoutez un jeu `A` au nom `@` avec la valeur `203.0.113.10`, puis
+un jeu `CNAME` au nom `www` avec la valeur `example.ca`. Voyez
+[Ajouter un jeu d’enregistrements](/fr/public-cloud/dns/records#ajouter-un-jeu-denregistrements).
 
 ```bash
-zcp dns record-create --domain examplecom --name @   --type A --content 203.0.113.10
-zcp dns record-create --domain examplecom --name www --type A --content 203.0.113.10
+dig +short example.ca
+dig +short www.example.ca
 ```
 
-Vérifiez depuis un résolveur public :
+## Acheminer le courriel
+
+Envoyez le courriel de `example.ca` à deux serveurs de courriel.
+
+1. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
+2. Entrez le **Nom** `@` et choisissez le **Type** `MX`.
+3. Entrez les **Valeurs** sur deux lignes : `10 mail.example.ca` et `20 mail2.example.ca`.
+4. Sélectionnez **Enregistrer le jeu d’enregistrements**.
+5. Donnez à chaque serveur de courriel un jeu `A`, comme `mail` avec la valeur `203.0.113.25`.
+6. Sous **Modèles d’enregistrements**, appliquez **SPF** avec les **Mechanisms** `mx`, puis
+   **DMARC** avec une **Policy** et une **Report address**.
+
+Si vous utilisez un fournisseur de courriel, appliquez son modèle au lieu des étapes 1 à 5.
 
 ```bash
-dig A example.com     +short   # 203.0.113.10
-dig A www.example.com +short   # 203.0.113.10
+dig +short MX example.ca
+dig +short TXT example.ca
+dig +short TXT _dmarc.example.ca
 ```
 
-## Acheminer les courriels
+## Vérifier un domaine pour un service
 
-Ajoutez un serveur de courrier et une politique SPF. `MX` reçoit la priorité dans son propre champ.
+Un service vous demande de publier `example-verification=abc123` sous le nom de la zone (`@`).
+
+1. Si la zone n’a pas de jeu `TXT` au nom `@`, sélectionnez **Ajouter un jeu d’enregistrements**,
+   entrez le **Nom** `@`, choisissez le **Type** `TXT` et entrez la valeur sans guillemets.
+2. Si un jeu `TXT` existe au nom `@`, sélectionnez **Modifier** sur celui-ci et ajoutez la valeur
+   sur une nouvelle ligne.
+3. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 ```bash
-zcp dns record-create --domain examplecom --name @ --type MX --content mail.example.com. --priority 10
-zcp dns record-create --domain examplecom --name @ --type TXT --content '"v=spf1 mx -all"'
+dig +short TXT example.ca
 ```
 
-Vérifiez :
+## Restreindre l’émission de certificats
+
+Autorisez une seule autorité de certification, `ca.example.com`, à émettre des certificats.
+
+1. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
+2. Entrez le **Nom** `@` et choisissez le **Type** `CAA`.
+3. Entrez les **Valeurs** sur deux lignes : `0 issue "ca.example.com"` et
+   `0 issuewild "ca.example.com"`.
+4. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 ```bash
-dig MX  example.com +short   # 10 mail.example.com.
-dig TXT example.com +short   # "v=spf1 mx -all"
-```
-
-Voir [Enregistrements MX](/fr/public-cloud/dns/records/mx) et
-[Enregistrements TXT](/fr/public-cloud/dns/records/txt).
-
-## Vérifier la propriété d'un domaine
-
-De nombreux services vous demandent de publier un enregistrement `TXT` pour prouver que le domaine
-vous appartient. Collez la valeur fournie.
-
-```bash
-zcp dns record-create --domain examplecom --name @ --type TXT --content '"provider-verification=abc123"'
-```
-
-```bash
-dig TXT example.com +short
-```
-
-Un nom peut contenir plusieurs valeurs `TXT`, donc cet enregistrement s'ajoute à un enregistrement
-SPF déjà présent sous `@`. Voir
-[Plusieurs valeurs par nom et par type](/fr/public-cloud/dns/records#plusieurs-valeurs-par-nom-et-par-type).
-
-## Limiter l'émission de certificats
-
-Autorisez uniquement votre autorité de certification à émettre des certificats.
-
-```bash
-zcp dns record-create --domain examplecom --name @ --type CAA --content '0 issue "letsencrypt.org"'
-```
-
-```bash
-dig CAA example.com +short   # 0 issue "letsencrypt.org"
+dig +short CAA example.ca
 ```
 
 ## Déléguer un sous-domaine
 
-Confiez `subzone.example.com` à un autre fournisseur DNS.
+Confiez les réponses pour `dev.example.ca` à un autre fournisseur DNS.
+
+1. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
+2. Entrez le **Nom** `dev` et choisissez le **Type** `NS`.
+3. Entrez les serveurs de noms du fournisseur dans **Valeurs**, un par ligne, par exemple
+   `ns1.example.com` et `ns2.example.com`.
+4. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 ```bash
-zcp dns record-create --domain examplecom --name subzone --type NS --content ns1.other-dns.com.
+dig +short NS dev.example.ca
 ```
+
+## Déplacer un site Web vers une nouvelle adresse
+
+Déplacez `www.example.ca` de `203.0.113.10` à `203.0.113.20` en réduisant l’attente auprès des
+résolveurs.
+
+1. La veille du déplacement, sélectionnez **Modifier** sur le jeu `A` de `www`. Réglez le **TTL
+   (secondes)** à `300` et sélectionnez **Enregistrer le jeu d’enregistrements**.
+2. Le jour du déplacement, sélectionnez de nouveau **Modifier** sur le jeu. Remplacez la valeur par
+   `203.0.113.20` et sélectionnez **Enregistrer le jeu d’enregistrements**.
+3. Une fois la nouvelle adresse fonctionnelle, remettez le TTL à `3600`.
 
 ```bash
-dig NS subzone.example.com +short
+dig +short www.example.ca
 ```
 
-Un nom et un type peuvent contenir plusieurs valeurs, donc un deuxième enregistrement `NS` sous le
-même nom ajoute un deuxième serveur de noms. Voir
-[Plusieurs valeurs par nom et par type](/fr/public-cloud/dns/records#plusieurs-valeurs-par-nom-et-par-type).
+## Retirer un jeu d’enregistrements
 
-:::caution
+1. Sous **Jeux d’enregistrements**, sélectionnez **Supprimer** sur le jeu.
+2. Confirmez avec **Supprimer**.
 
-Un seul enregistrement `NS` prive le sous-domaine délégué de toute redondance. Si ce serveur de noms
-cesse de répondre, le sous-domaine ne se résout plus. Pour un sous-domaine de production, ajoutez un
-deuxième enregistrement `NS` sous le même nom.
+Pour retirer une valeur et garder les autres, sélectionnez **Modifier** sur le jeu, supprimez cette
+ligne et sélectionnez **Enregistrer le jeu d’enregistrements**.
 
-:::
-
-## Modifier un enregistrement
-
-Aucune action de mise à jour n'existe. Supprimez l'enregistrement, puis recréez-le avec la nouvelle
-valeur.
-
-```bash
-zcp dns record-delete --domain examplecom --name www --type A --yes
-zcp dns record-create --domain examplecom --name www --type A --content 203.0.113.20
-```
-
-Vérifiez la nouvelle valeur après l'expiration du TTL dans les caches des résolveurs :
-
-```bash
-dig A www.example.com +short   # 203.0.113.20
-```
-
-## Supprimer un enregistrement
-
-```bash
-zcp dns record-delete --domain examplecom --name subzone --type NS
-```
-
-Ajoutez `--yes` pour ignorer la demande de confirmation dans un script.
-
-Voir aussi : [Types d'enregistrements](/fr/public-cloud/dns/records),
-[Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli),
+Voir aussi : [Enregistrements DNS](/fr/public-cloud/dns/records),
 [Dépannage](/fr/public-cloud/dns/troubleshooting)

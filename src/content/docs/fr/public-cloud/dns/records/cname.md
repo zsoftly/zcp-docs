@@ -1,62 +1,59 @@
 ---
 title: Enregistrements CNAME
 description:
-  Créez un alias d'un nom vers un autre avec un enregistrement CNAME sur ZCP DNS, en respectant les
-  règles du sommet et de coexistence.
+  Faites d’un nom l’alias d’un autre nom d’hôte avec un jeu d’enregistrements CNAME dans une zone
+  DNS de ZCP. Consultez aussi les règles d’un CNAME.
 ---
 
-Un enregistrement `CNAME` crée un alias d'un nom vers un autre. Une requête visant l'alias renvoie
-les enregistrements de la cible. Utilisez-le pour faire pointer un sous-domaine vers un nom d'hôte
-possédant déjà une adresse, comme un répartiteur de charge ou un point de terminaison de
-plateforme-service.
+Un jeu d’enregistrements `CNAME` fait d’un nom l’alias d’un autre nom d’hôte. Les résolveurs suivent
+l’alias et renvoient les adresses de la cible.
 
 ## Champs
 
-| Champ   | Exemple            | Remarques                                   |
-| ------- | ------------------ | ------------------------------------------- |
-| Nom     | `blog`             | Relatif à la zone.                          |
-| Type    | `CNAME`            |                                             |
-| Contenu | `www.example.com.` | Nom d'hôte cible. Terminez-le par un point. |
-| TTL     | `14400`            | En secondes. Valeur par défaut de 4 heures. |
+| Champ          | Exemple         | Remarques                               |
+| -------------- | --------------- | --------------------------------------- |
+| Nom            | `www` ou `shop` | Jamais `@`, le nom de la zone lui-même. |
+| Type           | `CNAME`         |                                         |
+| TTL (secondes) | `3600`          | De 60 à 86400.                          |
+| Valeurs        | `example.ca`    | Un seul nom d’hôte, écrit au complet.   |
 
-## Créer
+## Ajouter un jeu CNAME
 
-Console (affichage sous forme de fichier de zone) :
+1. Ouvrez la zone depuis la page **Zones DNS**.
+2. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
+3. Entrez le **Nom**, par exemple `www`.
+4. Choisissez le **Type** `CNAME`.
+5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
+6. Entrez le nom d’hôte cible dans **Valeurs**, par exemple `example.ca`. ZCP ajoute le point final.
+7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
-```text
-blog CNAME www.example.com. 14400
-```
+## Exemple
 
-CLI :
-
-```bash
-zcp dns record-create --domain examplecom --name blog --type CNAME --content www.example.com.
-```
-
-API : envoyez une requête `POST` avec
-`{ "name": "blog", "type": "CNAME", "content": "www.example.com.", "ttl": 14400 }`.
+| Nom    | Type    | TTL (secondes) | Valeurs             |
+| ------ | ------- | -------------- | ------------------- |
+| `www`  | `CNAME` | `3600`         | `example.ca`        |
+| `shop` | `CNAME` | `3600`         | `shops.example.com` |
 
 ## Vérifier
 
 ```bash
-dig blog.example.com +short
-# www.example.com.
-# 203.0.113.10
+dig +short CNAME www.example.ca
+dig +short www.example.ca
 ```
 
-La réponse affiche l'alias, puis l'adresse de la cible.
+La première commande renvoie la cible. La deuxième renvoie les adresses de la cible.
 
-## Remarques
+## Règles
 
-- **Jamais au sommet.** Un `CNAME` ne peut pas se trouver à la racine de la zone (`@`). Le sommet
-  possède déjà des enregistrements `SOA` et `NS`, et un `CNAME` ne peut pas coexister avec d'autres
-  enregistrements portant le même nom. Utilisez un enregistrement
-  [`A` ou `AAAA`](/fr/public-cloud/dns/records/a-aaaa) pour le sommet.
-- **Seul pour son nom.** Un nom associé à un `CNAME` ne peut pas aussi contenir un enregistrement
-  `A`, `MX`, `TXT` ou d'un autre type. Choisissez une seule option.
-- **Point final.** Terminez la cible par un point (`www.example.com.`) afin que ZCP la traite comme
-  un nom absolu et n'y ajoute pas votre zone.
+- Un jeu `CNAME` contient une seule valeur.
+- Un nom qui a un `CNAME` ne contient aucun autre enregistrement. La console refuse un `CNAME` à
+  côté d’autres enregistrements : **Cet enregistrement entre en conflit avec un autre, comme un
+  CNAME à côté d’autres enregistrements.**
+- Un `CNAME` ne peut pas être défini sur le nom de la zone lui-même. Faites plutôt pointer le nom de
+  la zone vers une adresse avec un jeu `A` ou `AAAA`. Voyez
+  [A et AAAA](/fr/public-cloud/dns/records/a-aaaa).
+- La valeur est un nom d’hôte, pas une adresse IP.
 
 Voir aussi : [A et AAAA](/fr/public-cloud/dns/records/a-aaaa),
-[Exemples pratiques](/fr/public-cloud/dns/examples),
-[Types d'enregistrements](/fr/public-cloud/dns/records)
+[Enregistrements DNS](/fr/public-cloud/dns/records),
+[Dépannage](/fr/public-cloud/dns/troubleshooting)

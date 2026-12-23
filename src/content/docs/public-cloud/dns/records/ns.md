@@ -1,65 +1,55 @@
 ---
 title: NS Records
-description: Delegate a subdomain to another set of name servers with an NS record on ZCP DNS.
+description:
+  Delegate a subdomain of a ZCP DNS zone to other name servers with an NS record set, and the rules
+  for NS records.
 ---
 
-An `NS` record names the authoritative name servers for a zone. ZCP creates the `NS` record set for
-your domain automatically (pointing at `ns1.zsoftly.ca` and `ns2.zsoftly.ca`). Add your own `NS`
-records to **delegate a subdomain** to a different DNS provider.
+An `NS` record set below the zone name delegates a subdomain to other name servers. Those name
+servers then answer for the subdomain.
+
+ZCP keeps the `NS` records at the zone name itself. They show as **Managed by ZSoftly**. To point
+your domain at ZCP, set its name servers at the registrar. See
+[Point the Domain at the Zone](/public-cloud/dns/overview#point-the-domain-at-the-zone).
 
 ## Fields
 
-| Field   | Example              | Notes                                                     |
-| ------- | -------------------- | --------------------------------------------------------- |
-| Name    | `subzone`            | The subdomain to delegate.                                |
-| Type    | `NS`                 |                                                           |
-| Content | `ns1.other-dns.com.` | A name server for the subdomain. End with a trailing dot. |
-| TTL     | `3600`               | Seconds.                                                  |
+| Field         | Example           | Notes                                   |
+| ------------- | ----------------- | --------------------------------------- |
+| Name          | `dev`             | The subdomain. Never `@` or a `*` name. |
+| Type          | `NS`              |                                         |
+| TTL (seconds) | `3600`            | From 60 to 86400.                       |
+| Values        | `ns1.example.com` | One name server host name per line.     |
 
 ## Delegate a Subdomain
 
-To hand `subzone.example.com` to another provider, add an `NS` record for `subzone`.
+1. Open the zone from the **DNS zones** page.
+2. Under **Record sets**, select **Add record set**.
+3. Enter the **Name** of the subdomain, for example `dev` for `dev.example.ca`.
+4. Choose the **Type** `NS`.
+5. Enter the **TTL (seconds)**, or keep the default.
+6. Enter the **Values**: each name server's host name on its own line, for example `ns1.example.com`
+   and `ns2.example.com`.
+7. Select **Save record set**.
 
-Console (zone-file view):
+## Example
 
-```text
-subzone NS ns1.other-dns.com. 3600
-```
-
-CLI:
-
-```bash
-zcp dns record-create --domain examplecom --name subzone --type NS --content ns1.other-dns.com.
-```
-
-After this change, ZCP returns a referral to the delegated provider for `subzone.example.com`. The
-delegated provider must host the `subzone.example.com` zone.
+| Name  | Type | TTL (seconds) | Values                                 |
+| ----- | ---- | ------------- | -------------------------------------- |
+| `dev` | `NS` | `3600`        | `ns1.example.com`<br>`ns2.example.com` |
 
 ## Verify
 
 ```bash
-dig NS subzone.example.com +short
-# ns1.other-dns.com.
+dig +short NS dev.example.ca
 ```
 
-## Several Name Servers per Delegation
+## Rules
 
-A name and type hold several values. Creating a second `NS` record at `subzone` adds it to the set.
-Delegate the subdomain to two or more name servers for redundancy. See
-[Several values per name and type](/public-cloud/dns/records#several-values-per-name-and-type).
+- You cannot add an `NS` set on the zone name itself or on a wildcard name.
+- List at least two name servers when the other provider gives two or more.
+- The values are host names, not IP addresses.
+- After you delegate a subdomain, records for it live on the other name servers. Resolvers do not
+  use records you add in this zone for names below it.
 
-## Delegating to ZCP From Elsewhere
-
-The reverse also works. To host a subdomain on ZCP while the parent domain stays at another
-provider, create the subdomain as a ZCP domain (for example, `dev.example.com`). At the parent
-provider, add `NS` records for `dev` pointing at `ns1.zsoftly.ca` and `ns2.zsoftly.ca`. See
-[Domains](/public-cloud/dns/domains).
-
-## Notes
-
-- **The child provider must host the zone.** Delegation only forwards queries. The records live at
-  the provider you delegate to.
-- **Do not delete the apex `NS` set.** ZCP manages your domain's own `ns1`/`ns2.zsoftly.ca` records.
-
-See also: [Domains](/public-cloud/dns/domains), [Worked examples](/public-cloud/dns/examples),
-[Record types](/public-cloud/dns/records)
+See also: [DNS Overview](/public-cloud/dns/overview), [DNS Records](/public-cloud/dns/records)

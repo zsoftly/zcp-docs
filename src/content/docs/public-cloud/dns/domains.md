@@ -1,175 +1,162 @@
 ---
 title: Domains
 description:
-  Register, transfer, and manage DNS domains in the ZSoftly Cloud Platform, including how to point
-  popular registrars at ZSoftly's name servers.
+  Register, transfer, renew and manage domain names in the ZCP console, connect a domain registered
+  elsewhere, and serve any of them from a ZCP DNS zone.
 ---
 
-Manage authoritative DNS for your domains directly in ZCP. Add a domain, point your registrar at
-ZSoftly's name servers, and manage all your records from one console.
+The **Domains** page lists the domain names of your account, with their status, expiry date and
+auto-renew setting. Use it to register, transfer in or renew a domain, or to connect a domain
+registered elsewhere to a [DNS zone](/public-cloud/dns/overview).
 
-## Overview
+## Open Domains in the Console
 
-The **DNS** section lets you host your domain's DNS zone on ZSoftly infrastructure. After you add a
-domain and point your registrar at ZSoftly's name servers, ZCP becomes the authoritative DNS
-provider for that domain.
+1. Sign in to the console at `https://cloud.zsoftly.ca`.
+2. In the menu, under **Domains, DNS & Email**, open **Domains**.
 
-Typical workflow:
+The **Domains** page has the tabs **Your domains**, **Register**, **Transfer in**, **Renewals** and
+**Connect external**. The menu also links to **My domains**, **Register domain**, **Transfers** and
+**Renewals**.
 
-1. **Add your domain** to ZCP (for example, `example.com`).
-2. **Update name servers** at your domain registrar to point to ZSoftly.
-3. **Add DNS records** (A, AAAA, CNAME, MX, TXT, and others) to route traffic.
-4. **Verify propagation** and you're live.
+## Before You Start
 
-## Add a Domain
+- Registering, transferring and renewing a domain, and turning auto-renew on, need an account with
+  commercial approval. Without it, the console says that new paid services are not available.
+- Add a payment card on the billing page first. You pay for domain orders by card. See
+  [Billing](/public-cloud/billing).
+- To change contacts, name servers, the transfer lock, WHOIS privacy or DNSSEC, or to request an
+  authorization code, you need a second-factor sign-in from the last 15 minutes.
 
-1. Navigate to **DNS → Domains** in the ZCP console.
-2. Click **Add Domain**.
-3. Enter your domain name (for example, `example.com`) and confirm.
-4. ZCP creates the DNS zone and shows the **name servers** you must configure at your registrar.
+## Pricing
 
-## ZSoftly Name Servers
+DNS hosting is free. A domain registration, transfer or renewal is a third-party purchase:
 
-After adding a domain, ZCP assigns **two authoritative name servers**. Point your domain's name
-server (NS) settings at these values from your registrar's control panel:
+- You pay it by card, at the full price the console shows.
+- It has its own invoice.
+- It never uses your account credit.
 
-| Name server | Value            |
-| ----------- | ---------------- |
-| Primary     | `ns1.zsoftly.ca` |
-| Secondary   | `ns2.zsoftly.ca` |
+The console shows whether WHOIS privacy is free or paid.
 
-:::note
+## Register a Domain
 
-The exact name server hostnames also appear in the ZCP console when you add your domain. If the
-console displays different values, always use the ones shown there.
+1. Open the **Register** tab, or select **Buy a domain**.
+2. Enter the **Domain name**, for example `example.ca`, and select **Search**.
+3. If the console shows **Available**, select **Select**. The console marks a premium domain as
+   **Premium domain**.
+4. Choose the registration term. Each term shows its total, and the page shows the average price per
+   year.
+5. Choose **Auto-renew** and **Transfer lock**. Choose **WHOIS privacy** where the domain extension
+   allows it.
+6. Enter the registrant contact: **Legal name**, **Organization**, **Email address**, **Phone
+   number** and **Address**.
+7. Under **Nameservers**, choose **Use ZSoftly DNS** to serve the domain from a ZCP zone, or **Use
+   custom nameservers** and enter them.
+8. Select **Confirm purchase** before the quote expires. The page shows when it expires.
 
-:::
+A `.ca` domain also asks for its **CIRA eligibility category** and your acceptance of the CIRA
+agreement. Select **View CIRA agreement** to read it.
 
-## Update Name Servers at Your Registrar
+If the purchase cannot be submitted, select **Retry**. The retry uses the details you first
+confirmed.
 
-To make ZSoftly authoritative for your domain, replace the name servers at the registrar where you
-**purchased** the domain with both ZSoftly values. The general process is the same everywhere:
+## Transfer a Domain In
 
-1. Sign in to your domain registrar.
-2. Find the **Nameservers** (or **DNS** / **Name server**) settings for your domain.
-3. Switch from the default/registrar-managed name servers to **custom name servers**.
-4. Enter both ZSoftly name servers (primary and secondary) exactly as shown in the ZCP console.
-5. Remove any leftover name servers so only the two ZSoftly values remain.
-6. Save your changes.
+1. Open the **Transfer in** tab, or select **Transfer a domain**.
+2. Enter the domain name and select **Get transfer quote**.
+3. Enter the **Authorization code** your current registrar gave you.
+4. Enter the registrant contact.
+5. Under **Nameservers**, choose **Keep current nameservers** or **Use custom nameservers**. Where
+   the console offers **Switch to ZSoftly DNS after transfer**, create the matching zone on the
+   **DNS zones** page first, then choose it.
+6. Select **Confirm transfer**.
 
-:::caution
+The status moves from **Transfer waiting for the owner** to **Transfer waiting for the registry**,
+then to **Active**. Manage WHOIS privacy on the domain's page once the transfer completes.
 
-Name server changes take 24 to 48 hours to propagate globally, and often complete much sooner.
-During propagation, visitors reach either the old or new DNS. Add your DNS records in ZCP _before_
-switching name servers to avoid downtime.
+## Connect a Domain Registered Elsewhere
 
-:::
+Connect a domain that stays at another registrar when you want ZCP to serve its DNS.
 
-### Registrar Quick Reference
+1. Create the zone for the domain first. See
+   [Create a Zone](/public-cloud/dns/overview#create-a-zone).
+2. Open the **Connect external** tab, then select **Connect external domain**.
+3. Enter the domain name and choose its **DNS zone**.
+4. Select **Connect domain**.
+5. At the domain's registrar, set its name servers to the ones the zone lists.
+6. Select **Verify delegation**.
 
-Find your registrar below and follow its official guide. Steps and menu names change over time, so
-the vendor's own documentation is always the source of truth.
+The console shows **Nameserver delegation is verified.** when public DNS returns ZCP's name servers.
 
-| Registrar                                         | Official guide for changing name servers                                                                                                             |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **GoDaddy**                                       | [Change my domain nameservers](https://www.godaddy.com/help/change-my-domain-nameservers-664)                                                        |
-| **Namecheap**                                     | [How to change DNS for a domain](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain/)                |
-| **Squarespace Domains** (formerly Google Domains) | [Making changes to nameservers](https://support.squarespace.com/hc/en-us/articles/4404183898125-Making-changes-to-nameservers)                       |
-| **Amazon Route 53**                               | [Adding or changing name servers and glue records](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-name-servers-glue-records.html)  |
-| **IONOS**                                         | [Using your own name servers for a domain](https://www.ionos.com/help/domains/using-your-own-name-servers/using-your-own-name-servers-for-a-domain/) |
-| **Name.com**                                      | [Changing nameservers for DNS management](https://www.name.com/support/articles/205934547-changing-nameservers-for-dns-management)                   |
-| **Hover**                                         | [Changing your domain nameservers](https://support.hover.com/support/solutions/articles/201000064742-changing-your-domain-nameservers)               |
-| **Porkbun**                                       | [How to change nameservers](https://kb.porkbun.com/article/22-how-to-change-nameservers)                                                             |
-| **Bluehost**                                      | [How to change your Bluehost nameservers](https://www.bluehost.com/help/article/custom-nameservers)                                                  |
-| **HostGator**                                     | [Change name servers with other registrars](https://www.hostgator.com/help/article/how-do-i-change-my-dns-or-name-servers)                           |
-| **Cloudflare Registrar**                          | See the [Cloudflare exception](#cloudflare-exception) below. Direct name server changes are **not** supported.                                       |
+**Disconnect external domain** removes the connection. The DNS zone stays.
 
-### Example: GoDaddy
+## Renew a Domain
 
-1. Sign in to your [GoDaddy Domain Portfolio](https://dcc.godaddy.com/control/portfolio).
-2. Select your domain, then choose **Domain Edit Options → Edit Nameservers** (or the **⋯** menu →
-   **Edit Nameservers**).
-3. Choose **I'll use my own nameservers** (Enter my own nameservers).
-4. Replace the existing values with the two ZSoftly name servers from the ZCP console.
-5. Click **Save**.
+1. Open the domain from **Your domains**.
+2. Choose the **Renewal term** and select **Get renewal quote**.
+3. Review the total, then select **Confirm renewal**.
 
-### Example: Namecheap
+The console shows **The renewal request was accepted.** A premium domain needs a manual renewal with
+a current quote.
 
-1. Sign in to Namecheap and open **Domain List** in the left sidebar.
-2. Click **Manage** next to your domain.
-3. In the **Nameservers** section, select **Custom DNS** from the drop-down.
-4. Enter both ZSoftly name servers in the fields provided.
-5. Click the green **✓ (checkmark)** to save.
+The **Renewals** tab lists every domain with the days left before it expires.
 
-:::tip
+## Turn Auto-Renew On or Off
 
-Most registrars use the same pattern: find **Nameservers**, switch to **Custom DNS**, and enter the
-two ZSoftly values. If you can't find the setting, search the registrar's help center for _"change
-nameservers"_.
+Open the domain and select **Enable auto-renew** or **Disable auto-renew**.
 
-:::
+## Set the Name Servers
 
-## Cloudflare Exception
+1. Open the domain. Under **Nameservers**, choose one option:
+   - **Use ZSoftly DNS**: choose the domain's **DNS zone**.
+   - **Use custom nameservers**: enter the name servers, one per line.
+2. Select **Save changes**.
 
-**Cloudflare Registrar does not allow you to point your domain at third-party name servers like
-ZSoftly's.** Per Cloudflare's [Registrar FAQ](https://developers.cloudflare.com/registrar/faq/), a
-domain registered with Cloudflare _must_ use the Cloudflare-assigned name servers. There is no field
-to enter custom name servers, and Cloudflare warns you of this at the time of purchase.
+The name servers change as soon as you save. The domain's website and email keep working only if the
+zone already holds their record sets. If the domain has no zone yet, ZSoftly creates an empty one.
 
-If your domain is registered with **Cloudflare Registrar**, choose one of these two paths instead:
+The registrar processes the change. The page shows **Nameservers updated.** when it is done. If
+support needs to check the update, the page says so.
 
-**Option A: Recreate the records in Cloudflare (keep the domain at Cloudflare).** Leave the domain
-on Cloudflare's name servers and, in the Cloudflare dashboard, manually create DNS records that
-point to your ZSoftly resources (for example, an `A` record to your ZCP instance's public IP). In
-this setup Cloudflare stays authoritative and you manage records in Cloudflare rather than in ZCP.
-Use the
-[Cloudflare DNS records guide](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/).
+## Transfer Lock and Transfer Out
 
-**Option B: Transfer the domain to a registrar that allows custom name servers.** Transfer the
-domain out of Cloudflare to a registrar such as GoDaddy, Namecheap, or Porkbun, then follow the
-[registrar quick reference](#registrar-quick-reference) to point its name servers at ZSoftly. See
-Cloudflare's
-[transfer-out guide](https://developers.cloudflare.com/registrar/account-options/transfer-out-from-cloudflare/).
-Registrar transfers take several days, and the domain must be unlocked with a valid transfer
-(EPP/auth) code.
+Keep the transfer lock on unless you are moving the domain to another registrar.
 
-:::note
+1. Open the domain and select **Disable transfer lock**.
+2. Select **Request authorization code**. The code goes to the registrant's email address.
+3. Give the code to the new registrar.
 
-This restriction applies only when Cloudflare is your **registrar**. If your domain is registered
-elsewhere and merely _uses_ Cloudflare's name servers, change the name servers back at the actual
-registrar using the guides above.
+Select **Enable transfer lock** to turn the lock back on.
 
-:::
+## Other Domain Settings
 
-## Verify Propagation
+Open the domain to:
 
-After saving, confirm the world sees ZSoftly as authoritative for your domain.
+- Edit the **Domain contacts**: registrant, administrative, technical and billing. Select **Save
+  changes**.
+- Select **Enable WHOIS privacy** or **Disable WHOIS privacy**, where the domain extension allows
+  it. For `.ca`, the registry applies privacy according to the registrant's eligibility.
+- Turn **DNSSEC** on or off. DNSSEC needs ZSoftly DNS: set the name servers to **Use ZSoftly DNS**
+  first.
+- Read the domain's **Activity**.
 
-From a terminal:
+Changes go to the registrar. The page says whether the change was accepted or needs a check by
+support.
 
-```bash
-# Query your domain's name servers
-dig NS example.com +short
+## Domain Status
 
-# Or on Windows
-nslookup -type=ns example.com
-```
+The **Your domains** list shows one of these statuses: **Payment pending**, **Registering**,
+**Payment capture pending**, **Active**, **Failed**, **Transfer waiting for the owner**, **Transfer
+waiting for the registry**, **Verification required**, **Renewal due**, **Expired**, **Redemption
+period**, **Suspended**, **Transferred away**, **Deleted** or **Waiting for delegation**.
 
-You should see the ZSoftly name servers in the response. To check global propagation, use an online
-tool such as [whatsmydns.net](https://www.whatsmydns.net/) (select the **NS** record type).
+## Read Domains With the API
 
-:::caution
-
-If the old name servers still appear after 48 hours, double-check that you saved **both** ZSoftly
-values, removed any stale entries, and that the domain isn't locked or expired at the registrar.
-
-:::
+A personal API token can read domains, their contacts, name servers, renewal state and prices. To
+register, transfer or change a domain, sign in to the console. For the API routes, see the domains
+page under **Documentation** in the console.
 
 ## Next Steps
 
-- [DNS overview](/public-cloud/dns/overview): how zones, name servers, and records fit together.
-- [Manage DNS records](/public-cloud/dns/records): add and edit A, AAAA, CNAME, MX, TXT, CAA, and NS
-  records once ZSoftly is authoritative.
-- [Worked examples](/public-cloud/dns/examples): host a website, route email, verify ownership,
-  restrict certificate issuance, or delegate a subdomain.
-- [Troubleshooting](/public-cloud/dns/troubleshooting): check propagation and fix common problems.
+- [DNS Overview](/public-cloud/dns/overview): create the zone that serves your domain.
+- [DNS Records](/public-cloud/dns/records): add the record sets for your website and email.
+- [Billing](/public-cloud/billing): payment cards and invoices.

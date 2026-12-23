@@ -1,64 +1,60 @@
 ---
 title: TXT Records
 description:
-  Store text data with a TXT record on ZCP DNS for SPF, DKIM, DMARC, and domain verification, with
-  quoting rules.
+  Publish text with a TXT record set in a ZCP DNS zone, for SPF, DKIM, DMARC and domain
+  verification, with the value format and limits.
 ---
 
-A `TXT` record stores free text at a name. The common uses are email authentication (SPF, DKIM,
-DMARC) and proving domain ownership to a third-party service.
+A `TXT` record set publishes text at a name. Mail servers read SPF, DKIM and DMARC values from `TXT`
+records. Many services ask for a `TXT` value to prove you own a domain.
 
 ## Fields
 
-| Field   | Example         | Notes                                                 |
-| ------- | --------------- | ----------------------------------------------------- |
-| Name    | `@` or a label  | Verification records often use a label like `_dmarc`. |
-| Type    | `TXT`           |                                                       |
-| Content | `"v=spf1 -all"` | The text, wrapped in double quotes.                   |
-| TTL     | `14400`         | Seconds.                                              |
+| Field         | Example          | Notes                                |
+| ------------- | ---------------- | ------------------------------------ |
+| Name          | `@`, `_dmarc`    | `@` is the zone name itself.         |
+| Type          | `TXT`            |                                      |
+| TTL (seconds) | `3600`           | From 60 to 86400.                    |
+| Values        | `v=spf1 mx -all` | The text itself, one value per line. |
 
-## Create
+## Add a TXT Record Set
 
-Console (zone-file view):
+1. Open the zone from the **DNS zones** page.
+2. Under **Record sets**, select **Add record set**.
+3. Enter the **Name**, for example `@` or `_dmarc`.
+4. Choose the **Type** `TXT`.
+5. Enter the **TTL (seconds)**, or keep the default.
+6. Enter the **Values**, one per line: the text itself, without quotes.
+7. Select **Save record set**.
 
-```text
-@      TXT "v=spf1 mx -all"                 14400
-_dmarc TXT "v=DMARC1; p=reject; rua=mailto:dmarc@example.com" 14400
-```
+For SPF, DKIM and DMARC, the **SPF**, **DKIM key** and **DMARC** record templates build the value
+for you. See [Record Templates](/public-cloud/dns/records#record-templates).
 
-CLI (wrap the content so the quotes reach the record):
+## Example
 
-```bash
-zcp dns record-create --domain examplecom --name @ --type TXT --content '"v=spf1 -all"'
-```
-
-API: `POST` with `{ "name": "@", "type": "TXT", "content": "\"v=spf1 -all\"", "ttl": 14400 }`.
+| Name                   | Type  | TTL (seconds) | Values                                            |
+| ---------------------- | ----- | ------------- | ------------------------------------------------- |
+| `@`                    | `TXT` | `3600`        | `v=spf1 mx -all`<br>`example-verification=abc123` |
+| `_dmarc`               | `TXT` | `3600`        | `v=DMARC1; p=none; rua=mailto:dmarc@example.ca`   |
+| `selector1._domainkey` | `TXT` | `3600`        | `v=DKIM1; k=rsa; p=MIIBIjANBgkq...`               |
 
 ## Verify
 
 ```bash
-dig TXT example.com +short
-# "v=spf1 -all"
+dig +short TXT example.ca
+dig +short TXT _dmarc.example.ca
 ```
 
-## Common Uses
+`dig` shows each value in double quotes. The quotes are part of the DNS answer format, not of the
+value.
 
-- **SPF**: `"v=spf1 mx -all"` lists the hosts allowed to send mail for your domain.
-- **DKIM**: a long public key at a selector name like `selector._domainkey`.
-- **DMARC**: a policy at `_dmarc`, for example `"v=DMARC1; p=reject"`.
-- **Domain verification**: a value a provider gives you to prove you control the domain.
+## Rules
 
-## Notes
+- Write the value without quotes. ZCP splits a long value into the parts DNS needs.
+- A value can hold up to 4080 bytes.
+- Several values at one name live in one set. To add a value, select **Edit** on the set and add a
+  line.
+- Keep one SPF value per name. Two SPF values make SPF fail at the receiving server.
 
-- **Quoting.** Enter the value with or without double quotes. The platform stores it quoted and
-  returns it quoted. On the CLI, to send the quotes yourself, wrap the value so the shell passes
-  them through, for example `'"v=spf1 -all"'`.
-- **One string per record.** For a long DKIM key, keep it as a single record. The platform stores it
-  as given.
-- **Several values per name.** A name holds several `TXT` values. Creating another `TXT` record at
-  the same name adds it to the set. The apex then carries an SPF record and a verification record
-  together. See
-  [Several values per name and type](/public-cloud/dns/records#several-values-per-name-and-type).
-
-See also: [MX records](/public-cloud/dns/records/mx), [Worked examples](/public-cloud/dns/examples),
-[Record types](/public-cloud/dns/records)
+See also: [MX](/public-cloud/dns/records/mx), [Worked Examples](/public-cloud/dns/examples),
+[DNS Records](/public-cloud/dns/records)

@@ -1,82 +1,215 @@
 ---
-title: Vue d'ensemble du DNS
+title: Vue d’ensemble du DNS
 description:
-  Hébergez le DNS faisant autorité de vos domaines sur la plateforme infonuagique ZSoftly. Voyez
-  comment les zones, les serveurs de noms et les enregistrements fonctionnent ensemble, puis
-  choisissez une méthode de gestion.
+  Hébergez le DNS de vos domaines chez ZCP. Créez une zone, prouvez que le domaine vous appartient,
+  faites pointer le domaine vers la zone et gérez DNSSEC dans la console.
 ---
 
-Hébergez le DNS faisant autorité de votre domaine sur ZCP. Ajoutez un domaine, faites pointer votre
-registraire vers les serveurs de noms ZSoftly, puis gérez tous vos enregistrements depuis la
-console, la CLI ou l'API.
+ZCP héberge le DNS de vos domaines. Une **zone** contient les jeux d’enregistrements d’un domaine ou
+d’un sous-domaine, comme `example.ca` ou `boutique.example.ca`. ZCP répond pour la zone dès que le
+domaine pointe vers les serveurs de noms de ZCP. Vous n’avez besoin ni d’un environnement
+infonuagique ni d’un serveur pour utiliser le DNS.
+
+L’hébergement DNS est gratuit. L’enregistrement, le transfert et le renouvellement d’un domaine sont
+des achats distincts. Voyez [Domaines](/fr/public-cloud/dns/domains).
 
 ## Fonctionnement
 
-Un **domaine** (aussi appelé zone) contient vos enregistrements, par exemple `example.com`. Lorsque
-vous ajoutez un domaine, ZCP crée la zone et ses enregistrements `SOA` et `NS`. Vous déléguez
-ensuite le domaine à ZSoftly chez votre registraire. ZCP répond alors aux requêtes DNS pour ce
-domaine.
+1. Créez une zone pour votre domaine.
+2. Prouvez que le domaine vous appartient avec un enregistrement TXT.
+3. Ajoutez vos jeux d’enregistrements pendant que votre fournisseur DNS actuel sert encore le
+   domaine.
+4. Chez le registraire du domaine, remplacez les serveurs de noms du domaine par ceux que la zone
+   énumère.
+5. Vérifiez la délégation dans la console.
 
-Suivez ce flux de travail :
+Chaque étape est décrite ci-dessous. Les types d’enregistrements sont sur la page
+[Enregistrements DNS](/fr/public-cloud/dns/records).
 
-1. **Ajoutez votre domaine** à ZCP. Voir [Domaines](/fr/public-cloud/dns/domains).
-2. **Ajoutez vos enregistrements** pendant que le domaine passe encore par son fournisseur actuel.
-3. **Déléguez** le domaine aux serveurs de noms ZSoftly chez votre registraire.
-4. **Vérifiez** la résolution mondiale des nouveaux enregistrements. Voir
-   [Dépannage](/fr/public-cloud/dns/troubleshooting).
+## Ouvrir le DNS dans la console
 
-Cet ordre évite une période avec une zone vide pendant la transition.
+1. Connectez-vous à la console à l’adresse `https://cloud.zsoftly.ca`.
+2. Dans le menu, sous **Domaines, DNS et courriel**, ouvrez **DNS**, puis **Zones DNS**.
 
-## Serveurs de noms
+La page **Zones DNS** énumère les zones du compte, avec les colonnes **Type**, **État** et
+**DNSSEC**. L’onglet **DNSSEC** donne l’état DNSSEC de chaque zone et le nombre d’enregistrements DS
+qu’elle publie.
 
-ZCP sert chaque zone depuis deux serveurs de noms faisant autorité :
+## Types de zone
 
-| Serveur de noms | Valeur           |
-| --------------- | ---------------- |
-| Principal       | `ns1.zsoftly.ca` |
-| Secondaire      | `ns2.zsoftly.ca` |
+- **Votre domaine** : un domaine ou un sous-domaine qui vous appartient. ZCP le sert une fois que
+  vous avez prouvé qu’il vous appartient. Un domaine enregistré ou transféré chez ZCP est vérifié
+  tout de suite.
+- **Sous-domaine ZSoftly** : un nom sous un domaine de ZSoftly, prêt tout de suite, sans preuve. La
+  console offre ce type seulement si ZSoftly a configuré un tel domaine.
 
-Faites pointer votre domaine vers les deux serveurs. Les valeurs exactes figurent aussi dans la
-console et dans la sortie de `zcp dns show`.
+Une zone affiche l’un de ces états :
 
-## Types d'enregistrements pris en charge
+- **En attente de vérification** : ZCP attend l’enregistrement TXT qui prouve que le domaine vous
+  appartient.
+- **Création en cours** : ZCP crée la zone. Elle est habituellement prête en une minute.
+- **Active** : ZCP sert la zone.
+- **Suppression en cours** : ZCP retire la zone.
 
-| Type         | Rôle                                                 | Détails                                          |
-| ------------ | ---------------------------------------------------- | ------------------------------------------------ |
-| `A` / `AAAA` | Associer un nom à une adresse IPv4 ou IPv6           | [A et AAAA](/fr/public-cloud/dns/records/a-aaaa) |
-| `CNAME`      | Créer un alias d'un nom vers un autre                | [CNAME](/fr/public-cloud/dns/records/cname)      |
-| `MX`         | Acheminer les courriels vers un serveur de courrier  | [MX](/fr/public-cloud/dns/records/mx)            |
-| `TXT`        | Stocker du texte (SPF, DKIM, vérification)           | [TXT](/fr/public-cloud/dns/records/txt)          |
-| `CAA`        | Limiter l'émission de certificats aux AC choisies    | [CAA](/fr/public-cloud/dns/records/caa)          |
-| `NS`         | Déléguer un sous-domaine à d'autres serveurs de noms | [NS](/fr/public-cloud/dns/records/ns)            |
+## Qui peut faire quoi
 
-:::note
+- Chaque membre du compte peut lire les zones, les jeux d’enregistrements, les modèles
+  d’enregistrements et DNSSEC.
+- Le propriétaire et les membres peuvent ajouter, modifier et supprimer des jeux d’enregistrements,
+  appliquer des modèles et vérifier la délégation. Un administrateur de la facturation n’a pas ces
+  droits.
+- Seul le propriétaire peut créer, vérifier ou supprimer une zone, modifier sa protection contre la
+  suppression et activer ou désactiver DNSSEC.
 
-Vous pouvez créer des enregistrements `SRV` et `LOC` dans la console et avec l'API. La CLI `zcp` ne
-les crée pas encore.
+Pour supprimer une zone, activer DNSSEC ou le désactiver, vous devez avoir utilisé votre deuxième
+facteur depuis moins de 15 minutes. Sinon, reconnectez-vous. Sélectionnez **Se reconnecter** quand
+la console le demande.
+
+## Créer une zone
+
+1. Sur la page **Zones DNS**, sélectionnez **Créer une zone**.
+2. Choisissez le **Type de zone** : **Votre domaine** ou **Sous-domaine ZSoftly**.
+3. Pour votre domaine, entrez le **Nom de domaine**, par exemple `example.ca`. Pour un sous-domaine
+   ZSoftly, entrez le **Nom**. Le formulaire affiche le nom complet de la zone.
+4. Facultatif : entrez une **Description (facultative)**.
+5. Sélectionnez **Créer la zone**.
+
+La console refuse un nom dans ces cas :
+
+- **Ce nom ne peut pas être utilisé pour une zone.** Le nom est réservé.
+- **Un autre compte détient déjà ce nom.**
+- **Ce compte a déjà une zone de ce nom.**
+- **Ce compte a atteint son nombre de zones DNS.**
+- **Ce nom a été libéré récemment et est réservé pendant 30 jours.** Pendant 30 jours, les autres
+  comptes ne peuvent pas utiliser un sous-domaine ZSoftly supprimé.
+
+## Prouver que le domaine vous appartient
+
+Une nouvelle zone de type **Votre domaine** attend un enregistrement TXT. Un domaine enregistré ou
+transféré chez ZCP saute cette étape.
+
+1. Ouvrez la zone. La section **Vérifiez que ce domaine vous appartient** affiche le **Nom de
+   l’enregistrement** et la **Valeur de l’enregistrement**. Le nom est `_zcp-challenge.` suivi du
+   nom de la zone, par exemple `_zcp-challenge.example.ca`.
+2. Ajoutez un enregistrement TXT avec ce nom et cette valeur là où le DNS du domaine est servi
+   aujourd’hui.
+3. Dans la console, sélectionnez **Vérifier**. Le nouvel enregistrement peut prendre quelques
+   minutes à s’afficher dans le DNS public.
+
+Quand la vérification réussit, la console affiche **Le domaine est vérifié. ZSoftly sert maintenant
+la zone.**
+
+Vérifiez dans les 7 jours. La console affiche la date limite. Passé ce délai, supprimez la zone et
+créez-la de nouveau pour obtenir un nouvel enregistrement. Tant qu’une zone n’est pas vérifiée, son
+nom n’est pas réservé : si un autre compte vérifie ce nom avant vous, il l’obtient.
+
+## Faire pointer le domaine vers la zone
+
+ZSoftly gère les serveurs de noms d’un **sous-domaine ZSoftly**. Sautez cette section pour ce type.
+
+Pour votre propre domaine :
+
+1. Ouvrez la zone. La section **Délégation** énumère les serveurs de noms à utiliser. La même liste
+   figure sous **Serveurs de noms**, en haut de la zone.
+2. Chez le registraire du domaine, remplacez les serveurs de noms du domaine par ceux-là.
+3. Dans la console, sélectionnez **Vérifier la délégation**.
+
+**Délégation** indique **Déléguée à ZSoftly** dès que le DNS public renvoie les serveurs de noms de
+ZCP pour le domaine. D’ici là, elle indique **Non déléguée à ZSoftly** et énumère les serveurs de
+noms que le DNS public renvoie.
+
+:::tip
+
+Ajoutez vos jeux d’enregistrements avant de changer les serveurs de noms. Le site Web et le courriel
+du domaine continuent ainsi de fonctionner quand le changement atteint les résolveurs.
 
 :::
 
-## Méthodes de gestion du DNS
+Pour un domaine enregistré chez ZCP, réglez les serveurs de noms sur la page du domaine. Voyez
+[Domaines](/fr/public-cloud/dns/domains#régler-les-serveurs-de-noms).
 
-- **Console** : la section DNS du portail. Consultez [Enregistrements](/fr/public-cloud/dns/records)
-  pour la référence de chaque type.
-- **CLI** : [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
-- **API** : [Gérer le DNS avec l'API](/fr/public-cloud/dns/api/).
-- **Infrastructure en tant que code** : la ressource `zcp_dns_record` du
-  [fournisseur Terraform / OpenTofu](/tutorials/manage-infrastructure-terraform/) (en anglais).
+## Activer DNSSEC
 
-Les commandes DNS s'exécutent au niveau du compte. Contrairement à la plupart des autres ressources,
-elles n'exigent ni région ni projet. Seule la création d'un domaine exige un projet.
+DNSSEC permet aux résolveurs de vérifier que les réponses d’une zone sont authentiques. Seul le
+propriétaire peut l’activer ou le désactiver.
+
+1. Ouvrez la zone. Sous **DNSSEC**, sélectionnez **Activer DNSSEC**, puis confirmez. ZCP commence à
+   signer la zone et affiche chaque **Enregistrement DS** à publier.
+2. Pour votre propre domaine, copiez les enregistrements DS et publiez-les chez votre registraire.
+   Pour un sous-domaine ZSoftly, ZSoftly gère la zone parente et vous sautez cette étape.
+3. Ouvrez la zone de nouveau plus tard. La section **DNSSEC** indique si votre registraire publie
+   les enregistrements DS : **Votre registraire publie ces enregistrements DS.** signifie que les
+   résolveurs peuvent valider la zone.
+
+Rien ne change pour les résolveurs tant que les enregistrements DS ne sont pas publiés.
+
+## Désactiver DNSSEC
+
+1. Pour votre propre domaine, retirez d’abord les enregistrements DS de la zone chez votre
+   registraire.
+2. Ouvrez la zone. Sous **DNSSEC**, sélectionnez **Désactiver DNSSEC**, puis confirmez.
+
+ZCP cesse de signer seulement quand le registraire ne publie plus les enregistrements DS et qu’un
+délai de sécurité est écoulé. Ce délai correspond à la dernière durée de vie DS observée par ZCP,
+plus une heure. Si ZCP n’a jamais observé d’enregistrement DS, le délai est de 25 heures. Si vous
+essayez trop tôt, la console affiche l’heure à laquelle réessayer.
+
+## Télécharger le fichier de zone
+
+Sous **Fichier de zone**, sélectionnez **Télécharger le fichier de zone**. Le fichier contient les
+jeux d’enregistrements de la zone au format de fichier de zone, pour les conserver ou les déplacer.
+La console n’importe pas de fichier de zone.
+
+## Protéger ou supprimer une zone
+
+Sous **Paramètres de la zone** :
+
+- **Protection contre la suppression** : tant qu’elle est activée, la zone ne peut pas être
+  supprimée. Sélectionnez-la pour l’activer ou la désactiver.
+- **Supprimer la zone** : sélectionnez cette option, lisez le message et confirmez avec **Supprimer
+  la zone**. ZCP cesse de servir la zone et retire ses jeux d’enregistrements. Les domaines qui
+  pointent vers la zone ne se résolvent plus. Cette action est irréversible.
+
+Désactivez la protection contre la suppression et DNSSEC avant de supprimer une zone.
+
+## DNS inverse
+
+Le DNS inverse donne un nom à une adresse IPv4 publique de votre compte, comme `mail.example.ca`.
+
+1. Dans le menu, sous **DNS**, ouvrez **DNS inverse**.
+2. Sélectionnez **Modifier** sur l’adresse, entrez le nom et sélectionnez **Enregistrer**.
+3. Pour revenir au nom générique, sélectionnez **Rétablir le nom générique**, puis **Confirmer le
+   rétablissement**.
+
+Le nom doit déjà pointer vers l’adresse : ajoutez d’abord un enregistrement `A` pour ce nom. Le DNS
+inverse n’est pas encore offert pour les adresses IPv6, ni pour certaines plages d’adresses. Pour
+celles-ci, ouvrez un billet de soutien.
+
+## Limites
+
+- 50 zones par compte et 5 000 jeux d’enregistrements par zone, sauf si ZSoftly a fixé d’autres
+  limites pour le compte.
+- 120 changements DNS par minute par compte.
+- 7 jours pour vérifier une nouvelle zone de votre propre domaine.
+
+## Tarifs
+
+L’hébergement DNS est gratuit. L’enregistrement, le transfert ou le renouvellement d’un domaine est
+un achat distinct. Voyez [Domaines](/fr/public-cloud/dns/domains#tarifs).
+
+## Façons de gérer le DNS
+
+- **Console** : toutes les étapes décrites sur ces pages.
+- **API** : un jeton d’API personnel peut lire les zones, les jeux d’enregistrements, DNSSEC et le
+  DNS inverse. Pour faire une modification, une personne doit être connectée à la console. Voyez
+  [Gérer le DNS avec l’API](/fr/public-cloud/dns/api/).
+- **CLI** : voyez [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli).
 
 ## Prochaines étapes
 
-- [Ajouter et déléguer un domaine](/fr/public-cloud/dns/domains)
-- [Référence des types d'enregistrements](/fr/public-cloud/dns/records)
-- [Exemples pratiques](/fr/public-cloud/dns/examples) : hébergez un site Web, acheminez les
-  courriels, vérifiez la propriété d'un domaine, limitez l'émission de certificats et déléguez un
-  sous-domaine.
-
-Voir aussi : [Gérer le DNS avec la CLI](/fr/public-cloud/dns/cli),
-[Gérer le DNS avec l'API](/fr/public-cloud/dns/api/),
-[Dépannage](/fr/public-cloud/dns/troubleshooting)
+- [Domaines](/fr/public-cloud/dns/domains) : enregistrer, transférer, renouveler ou connecter un
+  domaine.
+- [Enregistrements DNS](/fr/public-cloud/dns/records) : les jeux d’enregistrements et leurs types.
+- [Exemples pratiques](/fr/public-cloud/dns/examples) : des configurations courantes, étape par
+  étape.
+- [Dépannage](/fr/public-cloud/dns/troubleshooting) : les messages de la console et leurs solutions.

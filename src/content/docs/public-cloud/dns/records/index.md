@@ -1,104 +1,137 @@
 ---
 title: DNS Records
 description:
-  The DNS record types available on ZCP, plus shared naming and TTL rules and links to each record
-  type reference.
+  Record sets in ZCP DNS zones, the record types the console offers, the shared rules for names,
+  values and TTLs, and how to add, edit and delete a record set.
 ---
 
-DNS records connect your domain to services. Each record has a **name**, a **type**, a **value**,
-and a **TTL**. This page covers the shared rules. Each type has its own page with fields, examples,
-and constraints.
+A **record set** is every record of one name and type, such as all the `A` records of
+`www.example.ca`. In the console you add, edit and delete record sets, not single records. Each set
+has a **Name**, a **Type**, a **TTL (seconds)** and one or more **Values**.
+
+ZCP keeps the zone's `SOA` record and its own `NS` records at the zone name. They show as **Managed
+by ZSoftly** and cannot be changed.
 
 ## Record Types
 
-| Type         | Purpose                                     | Page                                           |
-| ------------ | ------------------------------------------- | ---------------------------------------------- |
-| `A` / `AAAA` | Point a name at an IPv4 or IPv6 address     | [A and AAAA](/public-cloud/dns/records/a-aaaa) |
-| `CNAME`      | Alias one name to another                   | [CNAME](/public-cloud/dns/records/cname)       |
-| `MX`         | Route email to a mail server                | [MX](/public-cloud/dns/records/mx)             |
-| `TXT`        | Store text (SPF, DKIM, verification)        | [TXT](/public-cloud/dns/records/txt)           |
-| `CAA`        | Restrict certificate issuance to chosen CAs | [CAA](/public-cloud/dns/records/caa)           |
-| `NS`         | Delegate a subdomain to other name servers  | [NS](/public-cloud/dns/records/ns)             |
+| Type         | Purpose                                         | Page                                           |
+| ------------ | ----------------------------------------------- | ---------------------------------------------- |
+| `A` / `AAAA` | Point a name at an IPv4 or IPv6 address         | [A and AAAA](/public-cloud/dns/records/a-aaaa) |
+| `CNAME`      | Make one name an alias of another               | [CNAME](/public-cloud/dns/records/cname)       |
+| `MX`         | Route email to a mail server                    | [MX](/public-cloud/dns/records/mx)             |
+| `TXT`        | Publish text, such as SPF, DKIM or verification | [TXT](/public-cloud/dns/records/txt)           |
+| `CAA`        | Choose which certificate authorities may issue  | [CAA](/public-cloud/dns/records/caa)           |
+| `NS`         | Delegate a subdomain to other name servers      | [NS](/public-cloud/dns/records/ns)             |
+| `SRV`        | Publish the host and port of a service          | This page, under [SRV](#srv)                   |
 
-:::note
+The console does not add `DS` or `PTR` record sets. To name a public IPv4 address, use
+[Reverse DNS](/public-cloud/dns/overview#reverse-dns).
 
-Create `SRV` and `LOC` records in the console or through the API. The `zcp` CLI does not create them
-yet.
+## Add a Record Set
 
-:::
+1. Open the zone from the **DNS zones** page.
+2. Under **Record sets**, select **Add record set**.
+3. Enter the **Name**. See [Names](#names).
+4. Choose the **Type**.
+5. Enter the **TTL (seconds)**. The default is 3600.
+6. Enter the **Values**, one per line.
+7. Select **Save record set**.
 
-## Names Are Relative
+The console shows **The record set was saved.** The new set appears in the **Record sets** table.
 
-The record **name** is relative to your zone. Enter `www` for `www.example.com`, not the full name.
-Use `@` for the zone root (the apex). In the CLI and API, ZCP appends the zone for you, so a full
-name like `www.example.com` becomes `www.example.com.example.com`.
+## Edit a Record Set
 
-## Values With a Trailing Dot
+1. Under **Record sets**, select **Edit** on the set.
+2. Change the **TTL (seconds)** or the **Values**. The name and the type of a set cannot change.
+3. Select **Save record set**.
 
-Hostname values, such as a `CNAME` target, an `MX` mail server, or an `NS` name server, should end
-with a trailing dot. For example, use `mail.example.com.`. The dot marks the name as fully qualified
-so ZCP does not treat it as relative to your zone.
+To change the name or the type, add a new record set, then delete the old one.
+
+If someone changed the set while you edited it, the console shows its current values. Make your
+change again.
+
+## Delete a Record Set
+
+1. Under **Record sets**, select **Delete** on the set.
+2. Confirm with **Delete**.
+
+Every record of that name and type is removed. Resolvers can keep the old answer until its TTL runs
+out.
+
+## Names
+
+- Enter `@` for the zone name itself, for example `example.ca`.
+- Enter a name relative to the zone, such as `www` for `www.example.ca`. You can also enter the full
+  name, `www.example.ca`.
+- A `*` as the first label makes a wildcard, such as `*.example.ca`.
+- Names can hold letters, digits, hyphens and underscores, as in `_dmarc`.
+
+## Values
+
+- Enter host names in full, such as `mail.example.ca`. ZCP adds the final dot. ZCP never reads a
+  host name as relative to the zone.
+- An IP address is not a valid host name value. Point a name at an address with an `A` or `AAAA`
+  record.
+- List each value only once in a set.
 
 ## TTL
 
-The **TTL** (time to live) is how long, in seconds, resolvers cache the record. The default is
-`14400` (4 hours). Lower it to `300` a day or two before you plan to change a record, so the change
-propagates quickly. Raise it again once the record is stable.
+The **TTL (seconds)** is how long resolvers may keep the answer. It is a whole number from 60
+to 86400. The default is 3600 (one hour).
+
+Lower the TTL to 300 a day before you plan to change a record set, so the change reaches resolvers
+sooner. Raise it again once the set is stable.
 
 ## Several Values per Name and Type
 
-A name and type hold several values. Creating a record at a name and type with existing values adds
-the new value to the set. The existing values stay. For example, add a second `A` record, a second
-`MX` record, or a third `TXT` record at the same name. You do not need a support ticket for this.
+One record set holds from 1 to 100 values. To add a value to a name and type that already has a set,
+select **Edit** on that set and add the value on a new line. Use this to add a second `A` address, a
+second `MX` server or a third `TXT` value.
 
-![Four TXT values at the apex of example.ca in the DNS console](../../../../../assets/dns/dns-several-txt-values.webp)
+The console refuses a new record set whose name and type already exist: **A record set with this
+name and type already exists. Edit the existing record set to change it.**
 
-Creating an exact copy of an existing value does not create a second copy, and it does not remove
-the other values.
+To remove one value, edit the set and delete that line. To remove every value, delete the set.
 
-Deleting a value in the console removes only that value. The other values stay.
+## SRV
 
-Enter a `TXT` value with or without double quotes. The platform stores it quoted and returns it
-quoted.
+An `SRV` record set publishes the host and port of a service. Its name starts with the service and
+the protocol, such as `_sip._tcp`. Enter each value as priority, weight, port and target, for
+example `10 5 5060 sip.example.ca`.
+
+## Record Templates
+
+**Record templates** add the record sets a service needs in one step.
+
+1. Open the zone. Under **Record templates**, choose the **Template**.
+2. Fill in the template's fields.
+3. Select **Preview**. The console lists the **Record sets this writes**.
+4. If the template would change record sets that are there, the console lists them under **Record
+   sets this replaces**. Select **Replace the record sets above** to go ahead, or edit those sets
+   first.
+5. Select **Apply template**.
+
+The console shows **The template was applied.**
+
+The templates include **Website**, **Let's Encrypt certificates only**, **SPF**, **DMARC**, **DKIM
+key**, and templates for common mail providers. A template adds its `TXT` and `CAA` values next to
+the values already there. Two values with the same purpose at one name conflict, such as two SPF
+values.
 
 ## Known Limitations
 
-The CNAME limitation applies to the console, the CLI, and the API. The CLI deletion limitation is
-specific to the CLI.
+- A `CNAME` cannot share a name with any other record, and it holds exactly one value.
+- You cannot set `CNAME` or `NS` on the zone name itself.
+- A wildcard name cannot hold an `NS` set.
+- The name and the type of a record set cannot change. Add a new set, then delete the old one.
+- The console does not add `DS` or `PTR` record sets.
+- A zone holds up to 5,000 record sets, unless ZSoftly has set another limit for the account.
 
-### CNAME Cannot Share a Name
+## Who Can Change Records
 
-A name holding a `CNAME` holds nothing else, so it cannot also carry an `A`, `MX`, or `TXT` record.
-Creating a `CNAME` at a name with other records fails with an error like
-`RRset www IN CNAME: Conflicts with pre-existing RRset`. Use a `CNAME` only on a name with no other
-records, and never at the zone apex.
+The owner and members of the account can add, edit and delete record sets and apply templates. A
+billing administrator can read them. A personal API token can read them with the
+[API](/public-cloud/dns/api/), but it cannot change them.
 
-### No In-Place Update
-
-There is no update action. To change a value, delete it and create it again with the new value.
-
-### CLI Delete Uses an Initial Snapshot
-
-`zcp dns record-delete` attempts to delete each value it reads initially at a name and type. Values
-added concurrently remain. The CLI is not suitable for removing one selected value. Use the console
-or the API with the exact record content instead.
-
-### CAA Is Unavailable in the Console
-
-The ZCP DNS console does not list `CAA` as a record type. Use the CLI or API to create `CAA`
-records.
-
-## How to Manage Records
-
-Use the documented surface for your workflow:
-
-- **Console**: the DNS section of the portal, then **Create Record**. The console removes one
-  selected value.
-- **CLI**: [Manage DNS with the CLI](/public-cloud/dns/cli). `zcp dns record-delete` reads the
-  matching values, then attempts to delete each one from that initial snapshot.
-- **API**: [Manage DNS with the API](/public-cloud/dns/api/).
-
-There is no update action. To change a record, delete it and create it again with the new value.
-
-See also: [DNS Overview](/public-cloud/dns/overview), [Worked examples](/public-cloud/dns/examples),
+See also: [DNS Overview](/public-cloud/dns/overview), [Worked Examples](/public-cloud/dns/examples),
 [Troubleshooting](/public-cloud/dns/troubleshooting)
