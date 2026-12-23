@@ -6,7 +6,7 @@ title: Facturation
 
 :::note[Forfait gratuit]
 
-Les nouveaux comptes admissibles reçoivent 150 $ CA de crédit à l'inscription. Ils reçoivent 150 $
+Les nouveaux comptes admissibles reçoivent 150 $ CA de crédit à l'inscription. Ils reçoivent 150 $
 CA de plus une fois la vérification d'identité renforcée réussie. Les deux crédits expirent 180
 jours après l'inscription. Consultez
 [Crédit du forfait gratuit](/fr/public-cloud/getting-started/account-signup#crédit-du-forfait-gratuit).
@@ -15,12 +15,12 @@ promotionnel de lancement.
 
 :::
 
-Ouvrez **Facturation** dans la console. Cette section comprend quatre volets :
+Ouvrez **Facturation** dans la console. Cette section comprend quatre volets :
 
-- **Aperçu** : votre forfait, votre crédit et le montant que vous devez
-- **Utilisation** : la consommation de vos services et son coût
-- **Transactions** : les paiements, les crédits et les frais de votre compte
-- **Mes commandes** : les domaines et les autres produits que vous avez achetés
+- **Aperçu** : votre forfait, votre crédit et le montant que vous devez
+- **Utilisation** : la consommation de vos services et son coût
+- **Transactions** : les paiements, les crédits et les frais de votre compte
+- **Mes commandes** : les domaines et les autres produits que vous avez achetés
 
 ## Fonctionnement de la facturation
 
@@ -63,7 +63,7 @@ compte, nous remboursons le crédit de compte acheté que vous n'avez pas utilis
 ## Ce que le crédit de compte ne paie pas
 
 Le crédit de compte et le crédit promotionnel paient les services infonuagiques de ZSoftly. Ils ne
-paient pas les produits et services que ZSoftly achète pour vous auprès d'une autre entreprise :
+paient pas les produits et services que ZSoftly achète pour vous auprès d'une autre entreprise :
 
 - L'enregistrement, le transfert, le renouvellement et la restauration de noms de domaine
 - La confidentialité WHOIS payante
@@ -77,7 +77,7 @@ l'achat a sa propre facture, et le solde de votre crédit ne change pas.
 ## Comptes transférés de l'ancienne console
 
 Si votre compte provient de l'ancienne console, il n'a plus de mode de facturation prépayé ou
-postpayé. Votre argent, vos crédits et vos abonnements sont transférés comme suit :
+postpayé. Votre argent, vos crédits et vos abonnements sont transférés comme suit :
 
 - L'argent que vous avez versé d'avance dans votre portefeuille devient du crédit de compte acheté.
 - Un solde impayé est inscrit dans votre compte comme un seul montant à payer, à titre de solde

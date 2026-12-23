@@ -10,8 +10,8 @@ facturation et vérifier votre compte.
 
 :::tip[Commencer à bâtir gratuitement]
 
-Avec le forfait gratuit, les nouveaux comptes admissibles reçoivent **150 $ CA de crédit** à
-l'inscription. Ils reçoivent **150 $ CA** de plus une fois la vérification d'identité renforcée
+Avec le forfait gratuit, les nouveaux comptes admissibles reçoivent **150 $ CA de crédit** à
+l'inscription. Ils reçoivent **150 $ CA** de plus une fois la vérification d'identité renforcée
 réussie. Les deux crédits partagent une même période de validité de **180 jours** à compter de
 l'inscription. Consultez [Crédit du forfait gratuit](#crédit-du-forfait-gratuit).
 
@@ -37,12 +37,12 @@ partagée, utilisez des comptes distincts.
    un compte**.
 2. Choisissez comment créer votre compte. Sélectionnez une des options **Continuer avec** offertes
    sur la page, ou sélectionnez **Continuer avec une adresse courriel**.
-3. Si vous continuez avec une adresse courriel, suivez les trois étapes :
-   - **Compte** : entrez votre **Adresse courriel**, votre **Prénom** et votre **Nom**, puis
+3. Si vous continuez avec une adresse courriel, suivez les trois étapes :
+   - **Compte** : entrez votre **Adresse courriel**, votre **Prénom** et votre **Nom**, puis
      sélectionnez **Continuer**.
-   - **Mot de passe** : choisissez un mot de passe qui respecte les **Exigences du mot de passe**
+   - **Mot de passe** : choisissez un mot de passe qui respecte les **Exigences du mot de passe**
      affichées sur la page, confirmez-le, puis sélectionnez **Continuer**.
-   - **Vérification** : vérifiez vos renseignements. Pour corriger un renseignement, sélectionnez
+   - **Vérification** : vérifiez vos renseignements. Pour corriger un renseignement, sélectionnez
      **Modifier**. Quand tout est exact, sélectionnez **Créer un compte**.
 
 ### Vérifier votre courriel
@@ -59,8 +59,8 @@ de facturation à l'inscription, et ZCP ne vous débite rien.
 
 ### Crédit du forfait gratuit
 
-Les nouveaux comptes admissibles reçoivent automatiquement **150 $ CA de crédit** à l'inscription.
-Une fois la vérification d'identité renforcée réussie, ZCP ajoute **150 $ CA**. Les deux crédits
+Les nouveaux comptes admissibles reçoivent automatiquement **150 $ CA de crédit** à l'inscription.
+Une fois la vérification d'identité renforcée réussie, ZCP ajoute **150 $ CA**. Les deux crédits
 partagent une même période de validité de **180 jours** à compter de la date d'inscription. Aucune
 dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaque titulaire de compte
 reçoit le crédit du forfait gratuit une seule fois.
@@ -76,21 +76,21 @@ Le crédit du forfait gratuit est distinct du crédit de compte acheté.
 #### Comptes ouverts avant le forfait gratuit
 
 Si vous avez ouvert votre compte avant le lancement du forfait gratuit, vous conservez vos
-conditions de crédit promotionnel de lancement. Vous avez reçu un crédit de **100 $ CA** à
-l'inscription, valide pendant **30 jours**. Après avoir dépensé **200 $ CA sur des plans de calcul
-admissibles**, vous pouvez demander un crédit supplémentaire de **200 $ CA**, valide pendant **60
-jours**. Le total peut atteindre **300 $ CA**. Faites la demande depuis l'adresse courriel de votre
+conditions de crédit promotionnel de lancement. Vous avez reçu un crédit de **100 $ CA** à
+l'inscription, valide pendant **30 jours**. Après avoir dépensé **200 $ CA sur des plans de calcul
+admissibles**, vous pouvez demander un crédit supplémentaire de **200 $ CA**, valide pendant **60
+jours**. Le total peut atteindre **300 $ CA**. Faites la demande depuis l'adresse courriel de votre
 compte au moyen de notre [page de contact](https://zsoftly.ca/contact?source=docs&topic=billing).
-Indiquez votre **numéro de compte** et la mention **« $200 Credit Request »**. Ce crédit
+Indiquez votre **numéro de compte** et la mention **« $200 Credit Request »**. Ce crédit
 supplémentaire s'applique aux plans de calcul admissibles, de Small à XLarge. Demandez-le au plus
 tard le **31 décembre 2026**.
 
 ### Modes de paiement
 
-ZSoftly Public Cloud accepte :
+ZSoftly Public Cloud accepte :
 
-- **Carte** : Visa, Mastercard et American Express, traitées de façon sécurisée par **Stripe**.
-- **Bank Transfer / Wire** : consultez
+- **Carte** : Visa, Mastercard et American Express, traitées de façon sécurisée par **Stripe**.
+- **Virement bancaire** : consultez
   [Payer d'avance par virement bancaire](/fr/public-cloud/billing#payer-davance-par-virement-bancaire).
 
 Votre carte sert à activer un forfait payant et à acheter des domaines et d'autres produits de
