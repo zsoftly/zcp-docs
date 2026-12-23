@@ -11,9 +11,11 @@ les outils `kubectl` et Helm que votre équipe utilise déjà.
 ## Versions prises en charge
 
 La console affiche les versions de Kubernetes offertes dans la région actuelle lorsque vous créez
-une grappe. Une grappe garde la version que vous avez choisie. ZCP annonce toute mise à niveau
-obligatoire dans un avis de cycle de vie. Utilisez un client `kubectl` de la même version mineure
-que la grappe. Voir [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access).
+une grappe. Une grappe garde la version que vous avez choisie et ne peut pas être mise à niveau sur
+place. Pour passer à une version plus récente, créez une nouvelle grappe et déplacez-y vos charges
+de travail. ZCP annonce la fin de vie de chaque version dans un avis de cycle de vie. Utilisez un
+client `kubectl` de la même version mineure que la grappe. Voir
+[Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access).
 
 | Élément      | Prise en charge                                                  |
 | ------------ | ---------------------------------------------------------------- |

@@ -13,8 +13,9 @@ already uses.
 ## Supported versions
 
 The console lists the Kubernetes versions offered in the current region when you create a cluster. A
-cluster stays on the version you chose. ZCP announces any required upgrade in a lifecycle notice.
-Match your `kubectl` client to the cluster's minor version. See
+cluster stays on the version you chose and can't be upgraded in place. To move to a newer version,
+create a new cluster and move your workloads to it. ZCP announces each version's end of life in a
+lifecycle notice. Match your `kubectl` client to the cluster's minor version. See
 [kubectl Access](/public-cloud/kubernetes/kubectl-access).
 
 <table>
@@ -63,9 +64,9 @@ maintenance period. See the Kubernetes
   </tbody>
 </table>
 
-Find your cluster's minor line in the table above. Upgrade before the line reaches its upstream end
-of life. See the [Kubernetes release history](https://kubernetes.io/releases/) for older minor
-lines.
+Find your cluster's minor line in the table above. Before the line reaches its upstream end of life,
+create a cluster on a newer version and move your workloads to it. See the
+[Kubernetes release history](https://kubernetes.io/releases/) for older minor lines.
 
 ## What you get
 
