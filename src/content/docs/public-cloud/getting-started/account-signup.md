@@ -93,9 +93,9 @@ invoices and buy account credit by bank transfer or wire.
 ### Move to a Paid Plan
 
 To move beyond the Free Plan, choose **Activate paid plan** in the console and save a card through
-**Stripe**. ZCP verifies the card without charging it, then moves your account to a paid plan. Any
-Free Plan credit you have left stays on your account. For invoices and payments after that, see
-[Billing](/public-cloud/billing).
+**Stripe**. ZCP verifies the card without charging it, then moves your account to a paid plan. Free
+Plan credit you have left pays your invoices until the 180 days end, then expires. For invoices and
+payments after that, see [Billing](/public-cloud/billing).
 
 ### Final Steps
 

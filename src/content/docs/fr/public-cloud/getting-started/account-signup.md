@@ -101,9 +101,9 @@ tiers. Vous payez les factures et achetez du crédit de compte par virement banc
 
 Pour aller au-delà du forfait gratuit, choisissez **Activer le forfait payant** dans la console et
 enregistrez une carte au moyen de **Stripe**. ZCP vérifie la carte sans la débiter, puis fait passer
-votre compte à un forfait payant. Le crédit du forfait gratuit qui vous reste demeure dans votre
-compte. Pour les factures et les paiements par la suite, consultez
-[Facturation](/fr/public-cloud/billing).
+votre compte à un forfait payant. Le crédit du forfait gratuit qui vous reste paie vos factures
+jusqu'à la fin des 180 jours, puis expire. Pour les factures et les paiements par la suite,
+consultez [Facturation](/fr/public-cloud/billing).
 
 ### Dernières étapes
 
