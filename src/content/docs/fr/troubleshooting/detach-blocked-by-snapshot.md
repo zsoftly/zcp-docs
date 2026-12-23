@@ -1,62 +1,67 @@
 ---
-title: Détachement ou suppression bloqué par une erreur d'instantané
+title: Détachement bloqué par un instantané de VM
 description:
-  Le détachement d'un volume ou la suppression d'une instance échoue avec une erreur d'instantané,
-  même si aucun instantané n'est listé. Communiquez avec le soutien pour résoudre le problème.
+  Le détachement d’un volume échoue tant que son instance a des instantanés de VM. Supprimez les
+  instantanés de VM, puis détachez de nouveau le volume.
 ---
 
 ## Symptôme
 
-Une ou plusieurs des opérations suivantes échouent de façon répétée :
-
-- Détacher un volume de stockage bloc d'une instance.
-- Supprimer une instance.
-
-Le portail affiche une notification d'erreur **Detach Disk** contenant le message suivant :
+Vous sélectionnez **Détacher le volume** sur un volume de données et vous confirmez. La tâche
+échoue, et la console affiche :
 
 ```text
-Unable to detach volume, please specify an Instance that does not have Instance Snapshots
+La modification n’a pas pu être effectuée. Réessayez dans quelques minutes. Si l’échec persiste, communiquez avec le soutien.
 ```
 
-Lorsque vous ouvrez l'instance et consultez l'onglet **Instance Snapshots**, la liste est vide. Il
-n'y a rien à supprimer, mais l'opération reste bloquée.
+Une nouvelle tentative donne le même résultat. L’instance à laquelle le volume est attaché a un ou
+plusieurs instantanés de VM.
 
 ## Cause
 
-Cela se produit lorsqu'une tentative précédente de création d'instantané d'instance a échoué en
-cours de route. L'échec laisse derrière lui un enregistrement interne d'instantané en état d'erreur.
-Le portail masque les instantanés échoués, ce qui donne l'impression que la liste est vide. La
-plateforme tient toutefois encore compte de cet enregistrement et bloque l'opération jusqu'à ce que
-notre équipe le supprime.
-
-Il s'agit d'une condition rare côté plateforme. Il n'existe aucun moyen de la corriger depuis le
-portail, la CLI ou l'API.
+Un instantané de VM capture tous les disques d’une instance au même moment. La plateforme ne détache
+pas un volume de données d’une instance tant que cette instance a des instantanés de VM, quel que
+soit leur état. Un instantané de VM à l’état **Erreur** bloque aussi le détachement. Un instantané
+de VM qui échoue en cours de route peut rester à cet état.
 
 ## Résolution
 
-[Communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien) afin que notre équipe
-d'ingénierie supprime l'enregistrement d'instantané échoué. Il s'agit d'une correction rapide et
-sécuritaire qui n'affecte pas vos données ni vos autres ressources.
+Supprimez les instantanés de VM de l’instance, puis détachez le volume.
 
-Incluez les éléments suivants dans votre demande :
+1. Ouvrez l’instance à laquelle le volume est attaché, puis son onglet **Instantanés**. La liste
+   **Instantanés de VM** affiche chaque instantané de VM de l’instance, avec son **État**.
+2. Sur un instantané de VM, sélectionnez **Supprimer**, vérifiez le résumé, puis sélectionnez
+   **Supprimer cet instantané de VM**. Vous pouvez supprimer un instantané de VM à l’état **Prêt**,
+   **Suppression** ou **Erreur**.
+3. Répétez pour chaque instantané de VM de l’instance. Attendez la fin de chaque tâche.
+4. Ouvrez **Stockage**, ouvrez les actions du volume et sélectionnez de nouveau **Détacher le
+   volume**.
 
-1. Le nom de l'instance.
-2. Le nom du volume, si le détachement échoue.
-3. La région où se trouve l'instance.
-4. Le message d'erreur exact.
-5. La date et l'heure approximatives de votre dernière tentative de création d'un instantané de
-   l'instance, si elles sont connues.
+La suppression d’un instantané de VM est définitive. L’instance elle-même ne change pas. Si vous
+avez encore besoin de ce point de récupération, sauvegardez d’abord l’instance. Consultez
+[Sauvegardes](/fr/public-cloud/backups-snapshots/backups/).
 
-Une fois l'enregistrement supprimé par notre équipe, le détachement et la suppression fonctionnent
-normalement.
+:::note
 
-:::tip
-
-Si la création d'un instantané d'instance échoue, communiquez immédiatement avec le soutien en
-indiquant le nom de l'instance et l'heure de l'échec. La condition pourra être corrigée tôt, avant
-de bloquer un détachement ou une suppression plus tard.
+La console liste aussi les instantanés de VM de toutes les instances de votre compte sous
+**Instantanés**, à la page **Instantanés de MV**.
 
 :::
 
-Voir aussi : [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots),
-[Stockage bloc](/fr/public-cloud/compute/settings/block-storage)
+## Quand communiquer avec le soutien
+
+[Communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien) dans l’un de ces cas :
+
+- La liste **Instantanés de VM** est vide, et le détachement échoue encore.
+- **Supprimer** reste indisponible sur un instantané de VM, ou la tâche de suppression échoue.
+
+Incluez les éléments suivants dans votre demande :
+
+1. Le nom de l’instance et le nom du volume.
+2. La région où se trouve l’instance.
+3. La **Référence pour le soutien** de la tâche échouée. Sélectionnez **Copier la référence pour le
+   soutien** sous **Détails pour le soutien**.
+4. La date et l’heure approximatives de votre dernière tentative.
+
+Voir aussi : [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots/),
+[Stockage](/fr/public-cloud/storage/)
