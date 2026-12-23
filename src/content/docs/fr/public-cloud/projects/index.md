@@ -24,7 +24,7 @@ depuis la page **Organisations**.
 Pour décider qui peut faire quoi dans un compte, consultez
 [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) et [Utilisateurs](/fr/public-cloud/iam/users).
 
-## Où le mot « projet » apparaît encore
+## Où le mot « projet » apparaît encore
 
 - **Projets** figure dans le menu de navigation, mais n'est pas offert. Survolez l'élément pour en
   lire la raison.
@@ -37,7 +37,7 @@ Vous ne pouvez pas créer, renommer ni supprimer de projets dans la console.
 
 ## Voir aussi
 
-- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.
-- [Utilisateurs](/fr/public-cloud/iam/users) : inviter des membres dans une organisation.
-- [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console/) : ce qui change lors
+- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.
+- [Utilisateurs](/fr/public-cloud/iam/users) : inviter des membres dans une organisation.
+- [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console/) : ce qui change lors
   du transfert de votre compte.

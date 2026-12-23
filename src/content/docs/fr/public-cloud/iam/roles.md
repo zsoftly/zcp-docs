@@ -45,7 +45,7 @@ Les actions sont **Consulter** (`read`), **Créer** (`create`), **Modifier** (`u
 **Supprimer** (`delete`) et **Gérer** (`manage`). Certains services ont leurs propres actions, comme
 `secrets.getValue` pour révéler la valeur d'un secret.
 
-Les services sont : Calcul, Stockage, Réseau, Sauvegardes, Stockage objet, KMS, Gestionnaire de
+Les services sont : Calcul, Stockage, Réseau, Sauvegardes, Stockage objet, KMS, Gestionnaire de
 secrets, Magasin de paramètres, Sauvegardes de bases de données, DNS, Gestionnaire de certificats,
 Domaines, Bases de données, Kubernetes, Applications conteneurisées, Tâches et Registre.
 
@@ -55,7 +55,7 @@ Domaines, Bases de données, Kubernetes, Applications conteneurisées, Tâches e
 2. Entrez l'adresse courriel de la personne et choisissez **Personnalisé**.
 3. Sélectionnez un rôle comme `DatabaseReader`, ou recherchez des autorisations.
 4. Vérifiez l'adresse courriel, le compte et les actions sélectionnées.
-5. Indiquez le motif et sélectionnez **Créer l'invitation**, puis transmettez le jeton d'invitation
+5. Indiquez le motif et sélectionnez **Créer l’invitation**, puis transmettez le jeton d'invitation
    comme l'explique [Inviter un membre](/fr/public-cloud/iam/users#inviter-un-membre).
 
 La console copie une seule fois les autorisations du modèle. Si le modèle change plus tard, les
@@ -80,7 +80,7 @@ Choisissez une politique gérée comme point de départ d'un rôle personnalisé
 
 | Politique                 | Ce qu'elle permet                                                                                                                                                                                                                                            |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ViewOnlyAccess`          | Affiche les noms, les états et les autres champs d'inventaire du calcul, du stockage, des sauvegardes, du stockage objet et du réseau.                                                                                                                       |
+| `ViewOnlyAccess`          | Affiche les noms, les états et les autres champs d'inventaire du calcul, du stockage, des sauvegardes, du stockage d’objets et du réseau.                                                                                                                    |
 | `ReadOnlyAccess`          | Ajoute la consultation des bases de données, de Kubernetes, du registre, du DNS, des domaines et des certificats. Exclut les secrets, les paramètres, les opérations sur les clés, le contenu des objets et la configuration des applications et des tâches. |
 | `SystemAdministrator`     | Consulte, démarre, arrête, redémarre et renomme les instances, et gère le stockage et les sauvegardes. Ne peut ni créer ni supprimer d'instances, ni modifier les réseaux.                                                                                   |
 | `ComputeOperator`         | Consulte, renomme, démarre, arrête et redémarre les instances.                                                                                                                                                                                               |
@@ -141,7 +141,7 @@ dans l'organisation.
 
 ZCP conserve la politique gérée d'origine sans la modifier.
 
-Pour attribuer la politique :
+Pour attribuer la politique :
 
 1. Ouvrez la fiche du membre dans l'onglet **Utilisateurs**.
 2. Sous **Choisir une politique pour remplacer le rôle**, sélectionnez la politique.
@@ -160,7 +160,7 @@ pas les membres qui l'ont déjà. Vérifiez chaque membre concerné séparément
 :::
 
 L'**Éditeur visuel** affiche la sélection. Les onglets **JSON** et **YAML** affichent la même
-sélection sous forme de texte :
+sélection sous forme de texte :
 
 ```yaml
 version: 1
@@ -184,5 +184,5 @@ création d'une ressource ne donne aucun accès durable à ses valeurs.
 
 ## Voir aussi
 
-- [Utilisateurs](/fr/public-cloud/iam/users) : inviter un membre avec un rôle.
-- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.
+- [Utilisateurs](/fr/public-cloud/iam/users) : inviter un membre avec un rôle.
+- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.

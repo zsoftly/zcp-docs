@@ -14,7 +14,7 @@ Seul un propriétaire peut inviter, suspendre, réactiver et retirer des membres
 ## Créer une organisation
 
 1. Sur la page **Organisations**, sélectionnez **Créer une organisation**.
-2. Entrez le **Nom de l'organisation** et confirmez.
+2. Entrez le **Nom de l’organisation** et confirmez.
 
 Vous êtes le propriétaire de la nouvelle organisation. ZSoftly examine chaque nouveau compte avant
 qu'il puisse utiliser les services payants.
@@ -45,14 +45,14 @@ contrôlez pas.
 
 1. Connectez-vous à la console.
 2. Ouvrez la page **Organisations**.
-3. Sous **Accepter l'invitation**, collez le jeton dans **Jeton d'invitation** et confirmez.
+3. Sous **Accepter l’invitation**, collez le jeton dans **Jeton d’invitation** et confirmez.
 
 L'organisation apparaît ensuite sur votre page **Comptes**.
 
 ## Invitations en attente
 
 **Invitations en attente** affiche les invitations que personne n'a encore acceptées. Pour en
-annuler une, sélectionnez **Révoquer l'invitation**.
+annuler une, sélectionnez **Révoquer l’invitation**.
 
 ## Consulter les utilisateurs et leurs accès
 
@@ -60,14 +60,14 @@ annuler une, sélectionnez **Révoquer l'invitation**.
 2. Recherchez une adresse courriel et sélectionnez un nom.
 3. Vérifiez le rôle, les autorisations effectives et l'activité récente.
 
-La colonne **AMF** indique ce que la console a enregistré au sujet d'un second facteur :
+La colonne **AMF** indique ce que la console a enregistré au sujet d'un second facteur :
 
-- **Déjà vérifiée** : la personne a déjà utilisé un second facteur.
-- **Inconnue** : la console n'en a aucune trace.
+- **Déjà vérifiée** : la personne a déjà utilisé un second facteur.
+- **Inconnue** : la console n'en a aucune trace.
 
 Aucune de ces valeurs ne prouve que la personne est inscrite aujourd'hui. Pour vérifier
 l'inscription actuelle, ouvrez la fiche d'un membre actif en tant que propriétaire du compte. Le
-champ **Application d'authentification ZCP** indique **Inscrite**, **Non inscrite** ou **Inconnue**.
+champ **Application d’authentification ZCP** indique **Inscrite**, **Non inscrite** ou **Inconnue**.
 **Inconnue** signifie que ZCP n'a pas pu confirmer l'état. Cette vérification porte seulement sur
 l'application d'authentification ZCP. Elle ne couvre pas les paramètres de sécurité d'un autre
 fournisseur que le membre utilise pour se connecter.
@@ -103,7 +103,7 @@ console. Remplacez-les séparément.
 1. Dans l'onglet **Utilisateurs**, ouvrez le menu d'actions sur la ligne de la personne inactive.
 2. Sélectionnez **Inviter à nouveau**. La console remplit le formulaire **Inviter un membre** avec
    l'adresse courriel et le rôle précédent de la personne.
-3. Vérifiez le rôle, indiquez le motif et sélectionnez **Créer l'invitation**.
+3. Vérifiez le rôle, indiquez le motif et sélectionnez **Créer l’invitation**.
 4. Sélectionnez **Copier le jeton** et envoyez le nouveau jeton à la personne.
 
 ## Membres de plusieurs comptes
@@ -115,7 +115,7 @@ personne.
 ## Lire l'équipe avec l'API
 
 Un jeton d'API personnel peut lire l'équipe d'une organisation dont vous êtes propriétaire. Il ne
-peut pas la modifier :
+peut pas la modifier :
 
 - `GET /v1/accounts/{id}/members` affiche les membres et leur rôle, et indique si chacun est actif.
 - `GET /v1/accounts/{id}/invitations` liste les invitations ouvertes. Le jeton d'invitation ne
@@ -136,6 +136,6 @@ Les membres, les invitations et les rôles sont gratuits.
 
 ## Voir aussi
 
-- [Rôles et permissions](/fr/public-cloud/iam/roles) : ce que permet chaque rôle.
-- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.
-- [Sécurité du compte](/fr/public-cloud/iam/security) : méthodes de connexion et jetons d'API.
+- [Rôles et permissions](/fr/public-cloud/iam/roles) : ce que permet chaque rôle.
+- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.
+- [Sécurité du compte](/fr/public-cloud/iam/security) : méthodes de connexion et jetons d'API.

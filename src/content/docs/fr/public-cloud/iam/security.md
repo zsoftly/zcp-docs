@@ -11,8 +11,8 @@ vous utilisez.
 ## Méthodes de connexion
 
 1. Ouvrez **Mon profil**, puis **Authentification**.
-2. Choisissez **Changer le mot de passe**, **Configurer une application d'authentification**,
-   **Enregistrer une clé de sécurité** ou **Enregistrer une clé d'accès**.
+2. Choisissez **Changer le mot de passe**, **Configurer une application d’authentification**,
+   **Enregistrer une clé de sécurité** ou **Enregistrer une clé d’accès**.
 3. Suivez les instructions sur la page de connexion. Si vous annulez, recommencez dans
    **Authentification**.
 
@@ -22,11 +22,11 @@ demande jamais votre mot de passe ni vos codes.
 **Authentification** indique si l'authentification à deux facteurs est activée et liste ces méthodes
 :
 
-- **Mot de passe** : utilisé avec votre adresse courriel.
-- **Clé de sécurité** : une clé matérielle ou une clé d'accès sur votre appareil.
-- **Application d'authentification** : des codes à six chiffres fournis par une application
+- **Mot de passe** : utilisé avec votre adresse courriel.
+- **Clé de sécurité** : une clé matérielle ou une clé d'accès sur votre appareil.
+- **Application d’authentification** : des codes à six chiffres fournis par une application
   d'authentification.
-- **Codes par courriel** : un code à usage unique que vous recevez à la connexion, à votre adresse
+- **Codes par courriel** : un code à usage unique que vous recevez à la connexion, à votre adresse
   courriel vérifiée.
 
 Si la connexion demande un deuxième code, utilisez votre application d'authentification.
@@ -34,7 +34,7 @@ Si la connexion demande un deuxième code, utilisez votre application d'authenti
 ## Remplacer une application d'authentification
 
 Si vous n'avez qu'une seule application d'authentification, configurez d'abord la nouvelle.
-Supprimez ensuite l'ancienne sous **Vos méthodes d'authentification**.
+Supprimez ensuite l'ancienne sous **Vos méthodes d’authentification**.
 
 ## Codes de récupération
 
@@ -77,9 +77,9 @@ L'application redemandera l'accès la prochaine fois que vous l'utiliserez.
 Un jeton d'API personnel permet à un script ou à un outil de lire un compte. Un jeton est en lecture
 seule. Il ne peut rien créer, modifier ni supprimer.
 
-1. Ouvrez **Mon profil**, puis **Jetons d'API**.
+1. Ouvrez **Mon profil**, puis **Jetons d’API**.
 2. Entrez un **Nom du jeton** et choisissez un **Compte**.
-3. Sélectionnez les droits de lecture requis par l'outil : **Compte et activation**, **Facturation
+3. Sélectionnez les droits de lecture requis par l'outil : **Compte et activation**, **Facturation
    et utilisation**, **Membres et invitations**, **Domaines**, **DNS et DNS inverse** ou
    **Certificats**.
 4. Choisissez la date d'expiration du jeton sous **Expire après**.
@@ -87,7 +87,7 @@ seule. Il ne peut rien créer, modifier ni supprimer.
    au cours des 15 dernières minutes. Si la console le demande, reconnectez-vous, saisissez à
    nouveau les renseignements et confirmez.
 6. Copiez le jeton dans votre coffre de secrets. La console ne l'affiche qu'une fois.
-7. Sélectionnez **Je l'ai enregistré**.
+7. Sélectionnez **Je l’ai enregistré**.
 
 Votre rôle dans le compte limite toujours ce que le jeton peut lire. Un jeton ne donne jamais accès
 à un compte que vous rejoignez plus tard.
@@ -102,7 +102,7 @@ dépôt. Si vous soupçonnez qu'un jeton a été divulgué, révoquez-le immédi
 
 :::
 
-Si la page affiche **Les jetons d'API personnels ne sont pas encore offerts.**, les jetons ne sont
+Si la page affiche **Les jetons d’API personnels ne sont pas encore offerts.**, les jetons ne sont
 pas encore activés pour vous.
 
 Pour l'adresse de l'API, les requêtes et les codes d'erreur, sélectionnez **Documentation** dans le
@@ -110,5 +110,5 @@ menu de navigation de la console et ouvrez **Pour les agents, commencez ici**.
 
 ## Voir aussi
 
-- [Utilisateurs](/fr/public-cloud/iam/users) : gérer les membres de votre organisation.
-- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.
+- [Utilisateurs](/fr/public-cloud/iam/users) : gérer les membres de votre organisation.
+- [Vue d'ensemble IAM](/fr/public-cloud/iam/overview) : comptes, rôles et politiques.

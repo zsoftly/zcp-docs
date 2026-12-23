@@ -31,7 +31,7 @@ d'abord le compte.
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | **Propriétaire** | Gère l'équipe, utilise les ressources infonuagiques et gère la facturation. Seuls les propriétaires actuels ont ce rôle.     |
 | **Membre**       | Personne qui fait partie d'une organisation. Chaque adhésion a un seul rôle.                                                 |
-| **Rôle**         | Ensemble fixe d'autorisations : **Propriétaire**, **Membre**, **Administrateur de la facturation** ou **Personnalisé**.      |
+| **Rôle**         | Ensemble fixe d'autorisations : **Propriétaire**, **Membre**, **Administrateur de la facturation** ou **Personnalisé**.      |
 | **Autorisation** | Une action sur un service, comme `compute.read` ou `dns.update`.                                                             |
 | **Politique**    | Ensemble nommé d'autorisations. ZCP fournit des politiques gérées, que les propriétaires peuvent copier.                     |
 | **Groupe**       | Liste des membres actifs qui ont le même rôle. Un groupe ne donne aucun accès supplémentaire.                                |
@@ -43,14 +43,14 @@ et chaque politique.
 ## Où gérer l'IAM
 
 Pour une organisation, ouvrez **Équipe et accès** dans le menu de navigation. La page comporte les
-onglets suivants :
+onglets suivants :
 
-- **Utilisateurs** : les membres, leur rôle et leurs accès. Consultez
+- **Utilisateurs** : les membres, leur rôle et leurs accès. Consultez
   [Utilisateurs](/fr/public-cloud/iam/users).
-- **Groupes** : les membres actifs, regroupés par rôle.
-- **Rôles** : les rôles et les autorisations de chacun.
-- **Politiques** : les politiques gérées par ZCP et vos politiques gérées par le client.
-- **Audit** : les changements récents dans l'équipe, leur auteur et leur motif.
+- **Groupes** : les membres actifs, regroupés par rôle.
+- **Rôles** : les rôles et les autorisations de chacun.
+- **Politiques** : les politiques gérées par ZCP et vos politiques gérées par le client.
+- **Audit** : les changements récents dans l'équipe, leur auteur et leur motif.
 
 Seul un propriétaire peut inviter, suspendre et retirer des membres, changer les rôles et modifier
 les politiques.
