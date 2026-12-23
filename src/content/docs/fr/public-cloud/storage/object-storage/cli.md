@@ -12,80 +12,82 @@ pour l’ancienne CMP, choisissez **V1 Legacy CMP** dans le menu des versions. C
 
 :::
 
-Le CLI `zcp` gère le stockage objet de bout en bout. Le cycle de vie de l'instance (création,
-redimensionnement, suppression, identifiants) et la **création/liste des compartiments** passent par
-le plan de contrôle ZSoftly ; tout ce qui concerne le **niveau compartiment et objet** est effectué
-directement contre le point de terminaison S3 (`https://objects.<région>.zcp.zsoftly.ca`) au moyen
-des clés d'accès que vous enregistrez lors de leur création.
+Le CLI `zcp` gère les instances de stockage d’objets par le plan de contrôle ZSoftly. Il effectue
+les opérations sur les compartiments et les objets contre le point de terminaison S3. Les commandes
+publiées du CLI recherchent toujours l’instance dans le plan de contrôle et valident les métadonnées
+de ses clés d’accès. Les commandes de chiffrement résolvent aussi le slug du compartiment dans le
+plan de contrôle.
 
-Résultat : le CLI expose l'ensemble des fonctionnalités S3 de la plateforme — y compris de
-nombreuses capacités **non disponibles dans l'interface du portail** (règles de cycle de vie, CORS,
-politiques de compartiment, étiquettes, URL pré-signées, copie/déplacement côté serveur, flux de
-gestion des versions d'objets et nettoyage des téléversements multiparties).
+L’accès S3 direct demande seulement le point de terminaison régional, la clé d’accès, la clé secrète
+et le nom littéral du compartiment. Il n’exige pas d’importer ni d’associer un compartiment dans
+ZCP. Utilisez AWS CLI ou un SDK S3 pour ce flux. Voir
+[Utilisation de l’API S3](/fr/public-cloud/storage/object-storage/s3-usage/).
 
-Installez et configurez d'abord le CLI — voir [Installation](/fr/public-cloud/cli/installation) et
-[Configuration](/fr/public-cloud/cli/configuration). Le fournisseur infonuagique pour le stockage
-objet est sélectionné automatiquement ; vous choisissez seulement une **région** et un **projet**.
+Gérez le chiffrement avec les API et les outils en ligne de commande. L’interface du portail n’offre
+aucun réglage de chiffrement.
+
+Installez et configurez d’abord le CLI. Voir [Installation](/fr/public-cloud/cli/installation) et
+[Configuration](/fr/public-cloud/cli/configuration). Le fournisseur infonuagique du stockage
+d’objets est sélectionné automatiquement. Vous choisissez seulement une **région** et un **projet**.
 
 ## Où chaque fonctionnalité est disponible
 
 | Capacité                                                        | Portail | CLI `zcp` | API / SDK S3 |
 | --------------------------------------------------------------- | :-----: | :-------: | :----------: |
 | Créer / lister / redimensionner / supprimer une instance        |   ✅    |    ✅     |      —       |
-| Gérer les clés d'accès S3                                       |   ✅    |    ✅     |      —       |
-| Bascule de mise à l'échelle automatique                         |   ✅    |     —     |      —       |
+| Gérer les clés d’accès S3                                       |   ✅    |    ✅     |      —       |
+| Bascule de mise à l’échelle automatique                         |   ✅    |     —     |      —       |
 | Créer / lister / supprimer un compartiment                      |   ✅    |    ✅     |      ✅      |
 | Téléverser / télécharger / supprimer des objets                 |   ✅    |    ✅     |      ✅      |
 | Dossiers (préfixes de clé)                                      |   ✅    |    ✅     |      ✅      |
 | Rendre un compartiment public                                   |   ✅    |    ✅     |      ✅      |
-| Gestion des versions : activer / suspendre / état               |   ✅    |    ✅     |      ✅      |
-| **Verrou d'objet (WORM) à la création du compartiment**         |   ✅    |  prévu¹   |      ✅      |
+| Gestion des versions : activer / suspendre / état               |   ✅    |    ✅     |      ✅      |
+| **Verrou d’objet (WORM) à la création du compartiment**         |   ✅    |  prévu¹   |      ✅      |
 | **Lister / télécharger / supprimer / restaurer des _versions_** |    —    |    ✅     |      ✅      |
 | **URL de téléchargement pré-signée** (`object url`)             |    —    |    ✅     |      ✅      |
 | **URL de téléversement pré-signée** (`object put-url`)          |    —    |    ✅     |      ✅      |
 | **Copie / déplacement côté serveur**                            |    —    |    ✅     |      ✅      |
-| **Stat d'objet** (HEAD : taille, type, ETag, métadonnées)       |    —    |    ✅     |      ✅      |
+| **Stat d’objet** (HEAD : taille, type, ETag, métadonnées)       |    —    |    ✅     |      ✅      |
 | **Type de contenu et métadonnées au téléversement**             |    —    |    ✅     |      ✅      |
-| **Étiquettes de compartiment et d'objet**                       |    —    |    ✅     |      ✅      |
-| **Chiffrement par défaut (SSE-S3)**                             |    —    |    —²     |      —²      |
+| **Étiquettes de compartiment et d’objet**                       |    —    |    ✅     |      ✅      |
+| **Chiffrement par défaut (SSE-S3 / SSE-KMS)**                   |    —    |    ✅²    |      ✅      |
 | **Chiffrement avec clé fournie par le client (SSE-C)**          |    —    |     —     |      ✅      |
 | **Politique de compartiment brute** (get/set/delete)            |    —    |    ✅     |      ✅      |
-| **Règles de cycle de vie / d'expiration**                       |    —    |    ✅     |      ✅      |
+| **Règles de cycle de vie / d’expiration**                       |    —    |    ✅     |      ✅      |
 | **Règles CORS**                                                 |    —    |    ✅     |      ✅      |
 | **Nettoyage des téléversements multiparties incomplets**        |    —    |    ✅     |      ✅      |
 | **Vider un compartiment / purger toutes les versions**          |    —    |    ✅     |      ✅      |
 
-¹ Le verrou d'objet ne peut être activé qu'à la création d'un compartiment. Le portail le prend en
-charge dès aujourd'hui ; la prise en charge dans le CLI est prévue (voir la note en fin de page). ²
-Le chiffrement par défaut n'est **pas encore pris en charge sur cette plateforme**, quelle que soit
-l'interface. Voir
-[Le chiffrement par défaut n'est pas disponible](#le-chiffrement-par-défaut-nest-pas-disponible)
-ci-dessous.
+¹ Le verrou d’objet ne peut être activé qu’à la création d’un compartiment. Le portail le prend en
+charge aujourd’hui. La prise en charge dans le CLI est prévue (voir la note en fin de page). Vous
+pouvez aussi l’activer directement contre le point de terminaison S3 avec un SDK, à la création du
+compartiment.
 
-Vous pouvez aussi l'activer directement contre le point de terminaison S3 avec un SDK lors de la
-création du compartiment.
+² Les commandes de chiffrement publiées du CLI ZCP exigent un enregistrement du compartiment dans le
+plan de contrôle. Les requêtes directes avec AWS CLI ou un SDK S3 ne l’exigent pas. Voir
+[Chiffrement côté serveur facultatif](#chiffrement-côté-serveur-facultatif).
 
-Tout ce qui est marqué **CLI / API S3 seulement** est aussi accessible via n'importe quel SDK
-compatible S3 — voir [Utilisation de l'API S3](/fr/public-cloud/storage/object-storage/s3-usage/)
+Tout ce qui est marqué **CLI / API S3 seulement** est aussi accessible avec n’importe quel SDK
+compatible S3. Voir [Utilisation de l’API S3](/fr/public-cloud/storage/object-storage/s3-usage/)
 pour des exemples par langage.
 
 ## Référence des commandes
 
-`<storage>` est l'identifiant (slug) de l'instance de stockage objet et `<key>` la clé d'un objet.
-`<bucket>` désigne le **nom** du compartiment pour toutes les commandes qui atteignent la passerelle
-S3, et son slug uniquement pour `bucket delete`. Affichez les deux avec
+`<storage>` est le slug de l’instance de stockage d’objets et `<key>` la clé d’un objet. `<bucket>`
+désigne le **nom** du compartiment pour toutes les commandes qui passent par le point de terminaison
+S3, et son slug seulement pour `bucket delete` et `bucket encryption`. Affichez les deux avec
 `zcp object-storage bucket list <storage>`. La plateforme ajoute un suffixe numérique à la création,
-donc aucun des deux n'est le nom que vous avez saisi. Voir
-[Utilisation de l'API S3](/fr/public-cloud/storage/object-storage/s3-usage/). Ajoutez `-o json` (ou
-`-o yaml`) à n'importe quelle commande pour une sortie lisible par machine, et `-y` pour ignorer les
-invites de confirmation.
+donc aucun des deux n’est le nom que vous avez saisi. Voir
+[Utilisation de l’API S3](/fr/public-cloud/storage/object-storage/s3-usage/#trouver-le-nom-de-votre-compartiment).
+Ajoutez `-o json` (ou `-o yaml`) à n’importe quelle commande pour une sortie lisible par machine, et
+`-y` pour ignorer les invites de confirmation.
 
 :::note
 
-Les commandes de stockage objet exigent une **région** et un **projet**. Le stockage objet utilise
-ses propres régions : `os-yul` / `os-yow` (et non les régions de calcul `yul-1`/`yow-1`).
+Les commandes de stockage d’objets exigent une **région** et un **projet**. Le stockage d’objets
+utilise ses propres régions : `os-yul` / `os-yow` (et non les régions de calcul `yul-1`/`yow-1`).
 Définissez-les avec `--region`/`--project`, `ZCP_REGION`/`ZCP_PROJECT`, ou une valeur par défaut du
-profil (`zcp profile add`). Par exemple : `export ZCP_REGION=os-yow ZCP_PROJECT=default-9` avant les
+profil (`zcp profile add`). Par exemple : `export ZCP_REGION=os-yow ZCP_PROJECT=default-9` avant les
 commandes ci-dessous.
 
 :::
@@ -95,13 +97,13 @@ commandes ci-dessous.
 ```bash
 zcp object-storage list                       # lister les instances
 zcp object-storage get <storage>              # détails + point de terminaison S3
-zcp object-storage keys list <storage>        # métadonnées des clés d'accès
+zcp object-storage keys list <storage>        # métadonnées des clés d’accès
 zcp object-storage keys create <storage>      # copiez le secret dans les cinq minutes
-zcp object-storage keys delete <storage> <key-id> -y  # révoquez une clé active non finale
+zcp object-storage keys delete <storage> <key-id> -y  # révoquer une clé active non finale
 zcp object-storage resize <storage> --size 200
 zcp object-storage delete <storage> -y
 
-# Créer — choisissez une région de stockage objet (os-yul / os-yow) et un plan
+# Créer : choisissez une région de stockage d’objets (os-yul / os-yow) et un plan
 zcp plan object-storage                        # lister les plans + tailles + prix
 zcp object-storage create \
   --name my-store --project default \
@@ -110,12 +112,12 @@ zcp object-storage create \
 
 | Option (`create`)    | Description                                                                      |
 | -------------------- | -------------------------------------------------------------------------------- |
-| `--name`             | Nom de l'instance (requis)                                                       |
-| `--region`           | Région de stockage objet : `os-yul` ou `os-yow` (requis)                         |
+| `--name`             | Nom de l’instance (requis)                                                       |
+| `--region`           | Région de stockage d’objets : `os-yul` ou `os-yow` (requis)                      |
 | `--billing-cycle`    | p. ex. `hourly`, `monthly` (requis)                                              |
-| `--project`          | Identifiant de projet (ou `ZCP_PROJECT`)                                         |
+| `--project`          | Slug du projet (ou `ZCP_PROJECT`)                                                |
 | `--plan`             | Plan issu de `zcp plan object-storage` (la catégorie de stockage en est déduite) |
-| `--storage-gb`       | Taille personnalisée en Go (alternative à `--plan` ; min. 60)                    |
+| `--storage-gb`       | Taille personnalisée en Go (au lieu de `--plan`; min. 60)                        |
 | `--storage-category` | Remplacer la catégorie de stockage (rarement nécessaire)                         |
 
 ### Compartiment
@@ -125,7 +127,7 @@ zcp object-storage bucket list <storage>
 zcp object-storage bucket get <storage> <bucket>
 zcp object-storage bucket create <storage> --name my-bucket
 zcp object-storage bucket empty <storage> <bucket> -y           # supprimer objets + versions
-zcp object-storage bucket delete <storage> <bucket> --purge -y  # --purge purge d'abord les versions
+zcp object-storage bucket delete <storage> <bucket> --purge -y  # --purge vide d’abord les versions
 
 # Public / privé (applique une politique de compartiment S3)
 zcp object-storage bucket set-acl <storage> <bucket> --acl public-read
@@ -146,7 +148,9 @@ zcp object-storage bucket tag set    <storage> <bucket> --tag env=prod --tag tea
 zcp object-storage bucket tag get    <storage> <bucket>
 zcp object-storage bucket tag delete <storage> <bucket>
 
-# Chiffrement par défaut (SSE-S3) - « enable » est refusé, voir l'avertissement ci-dessous
+# Chiffrement par défaut (l’argument compartiment est le slug du plan de contrôle)
+zcp object-storage bucket encryption enable  <storage> <bucket> --sse AES256
+zcp object-storage bucket encryption enable  <storage> <bucket> --sse aws:kms --sse-kms-key-id <service-managed-key-id>
 zcp object-storage bucket encryption status  <storage> <bucket>
 zcp object-storage bucket encryption disable <storage> <bucket>
 
@@ -166,9 +170,9 @@ zcp object-storage bucket uploads list  <storage> <bucket>
 zcp object-storage bucket uploads abort <storage> <bucket> <key>
 ```
 
-Valeurs de `set-acl` : `private`, `public-read`, `public-read-write`. Le cycle de vie accepte
-`--days` (versions courantes), `--noncurrent-days` (anciennes versions) et `--abort-multipart-days`
-; combinez avec `--prefix` pour limiter à un préfixe de clé.
+Valeurs de `set-acl` : `private`, `public-read`, `public-read-write`. Le cycle de vie accepte
+`--days` (versions courantes), `--noncurrent-days` (anciennes versions) et `--abort-multipart-days`.
+Combinez-les avec `--prefix` pour limiter la règle à un préfixe de clé.
 
 ### Objet
 
@@ -184,7 +188,7 @@ zcp object-storage object delete   <storage> <bucket> <key> -y
 zcp object-storage object url     <storage> <bucket> <key> --expires 24h   # lien de téléchargement
 zcp object-storage object put-url <storage> <bucket> <key> --expires 30m   # lien de téléversement (curl -T)
 
-# Copie / déplacement côté serveur (sans aller-retour télécharger/téléverser)
+# Copie / déplacement côté serveur (sans aller-retour de téléchargement et de téléversement)
 zcp object-storage object copy <storage> <src-bucket> <src-key> <dst-bucket> <dst-key>
 zcp object-storage object move <storage> <src-bucket> <src-key> <dst-bucket> <dst-key>
 
@@ -198,66 +202,64 @@ zcp object-storage object delete   <storage> <bucket> <key> --version-id <id>
 zcp object-storage object restore  <storage> <bucket> <key>                # restaurer (retirer le dernier marqueur de suppression)
 ```
 
-| Option           | Commandes                    | Description                                                      |
-| ---------------- | ---------------------------- | ---------------------------------------------------------------- |
-| `--key`          | `put`                        | Clé de l'objet distant (par défaut le nom du fichier local)      |
-| `--content-type` | `put`                        | Type de contenu (détecté depuis l'extension si omis)             |
-| `--metadata k=v` | `put`                        | Métadonnées utilisateur (`x-amz-meta-*`), répétable              |
-| `--dest`         | `download`                   | Fichier ou répertoire local                                      |
-| `--version-id`   | `download`, `delete`, `stat` | Cibler une version d'objet précise                               |
-| `--expires`      | `url`, `put-url`             | Durée de validité du lien (p. ex. `30m`, `24h` ; max `168h`/7 j) |
-| `--prefix`       | `versions`                   | Limiter à un préfixe de clé                                      |
+| Option           | Commandes                    | Description                                                     |
+| ---------------- | ---------------------------- | --------------------------------------------------------------- |
+| `--key`          | `put`                        | Clé de l’objet distant (par défaut le nom du fichier local)     |
+| `--content-type` | `put`                        | Type de contenu (détecté depuis l’extension si omis)            |
+| `--metadata k=v` | `put`                        | Métadonnées utilisateur (`x-amz-meta-*`), répétable             |
+| `--dest`         | `download`                   | Fichier ou répertoire local                                     |
+| `--version-id`   | `download`, `delete`, `stat` | Cibler une version d’objet précise                              |
+| `--expires`      | `url`, `put-url`             | Durée de validité du lien (p. ex. `30m`, `24h`; max `168h`/7 j) |
+| `--prefix`       | `versions`                   | Limiter à un préfixe de clé                                     |
 
 :::tip
 
-Les URL pré-signées (`object url` / `object put-url`) vous permettent de transmettre un objet unique
-à quelqu'un sans partager d'identifiants ni rendre tout le compartiment public — le lien fonctionne
-jusqu'à son expiration (max 7 jours), même sur un compartiment privé.
+Les URL pré-signées (`object url` / `object put-url`) vous permettent de transmettre un seul objet
+sans partager d’identifiants ni rendre tout le compartiment public. Le lien fonctionne jusqu’à son
+expiration (7 jours au maximum), même sur un compartiment privé.
 
 :::
 
-## Le chiffrement par défaut n'est pas disponible
+## Chiffrement côté serveur facultatif
 
-La passerelle de stockage ne dispose pas encore de backend de clés de chiffrement, donc le
-chiffrement par défaut des compartiments (SSE-S3) ne fonctionne dans aucune interface. L'activer
-fait échouer tous les téléversements suivants vers ce compartiment avec `InvalidArgument` jusqu'au
-retrait du paramètre, ce qui explique le refus pur et simple de `zcp` :
+:::caution
 
-```bash
-zcp object-storage bucket encryption enable <storage> <bucket>
-```
+Le chiffrement côté serveur avec SSE-S3 ou SSE-KMS n’est pas encore disponible dans la nouvelle
+console. Ne définissez pas de chiffrement par défaut sur un compartiment.
 
-```
-Error: bucket encryption enable is not supported on this platform yet: the object storage
-gateway has no encryption key backend, and enabling default SSE-S3 makes every upload to the
-bucket fail with InvalidArgument until it is disabled again.
-```
+:::
 
-L'API S3 accepte `PutBucketEncryption` sans ce garde-fou. Un SDK ou
-`aws s3api put-bucket-encryption` cassera donc le compartiment sans avertissement. Ne l'activez pas.
-Si un compartiment est déjà touché, inspectez et retirez le paramètre :
+Dans l’ancienne CMP, le SSE-S3 facultatif et le SSE-KMS géré par le service étaient offerts pour les
+compartiments nouveaux et existants. Privilégiez le chiffrement par défaut du compartiment pour les
+téléversements suivants. Modifier ou retirer un chiffrement par défaut ne change pas les objets ni
+les versions existants.
 
-```bash
-zcp object-storage bucket encryption status  <storage> <bucket>
-zcp object-storage bucket encryption disable <storage> <bucket>
-```
+Avec le CLI v1.3.0, définissez un chiffrement par défaut sur le compartiment, téléversez sans
+remplacer le chiffrement, puis vérifiez les métadonnées et la correspondance des téléchargements. Le
+SSE-S3 et le SSE-KMS géré par le service prennent tous deux en charge ce flux. Suivez
+[Chiffrer le stockage d’objets avec le CLI](/tutorials/encrypt-object-storage/) (en anglais) pour
+les identifiants, les commandes et le nettoyage. Définissez `ZCP_S3_ACCESS_KEY` et
+`ZCP_S3_SECRET_KEY` avec une paire de clés d’accès active pour l’instance choisie. Le jeton porteur
+du compte autorise les requêtes au plan de contrôle.
 
-Le SSE-C est disponible avec l'API S3. Voir
-[Chiffrement avec clé fournie par le client](/fr/public-cloud/storage/object-storage/s3-usage/#chiffrement-avec-clé-fournie-par-le-client-sse-c).
-Vous pouvez aussi chiffrer côté client avant le téléversement.
-[Sauvegarder Vaultwarden vers le stockage objet avec restic](/fr/tutorials/backup-vaultwarden-restic-object-storage/)
-détaille cette approche avec [restic](https://github.com/restic/restic), qui chiffre et authentifie
-chaque objet avant qu'il ne quitte la machine.
+Les commandes publiées du CLI ZCP résolvent toujours l’instance et le compartiment par le plan de
+contrôle. Le CLI n’offre pas de mode d’accès direct au point de terminaison. Pour un accès S3
+direct, utilisez AWS CLI ou un SDK S3 avec votre point de terminaison, votre clé d’accès, votre clé
+secrète et le nom du compartiment. Voir
+[Chiffrement côté serveur facultatif](/fr/public-cloud/storage/object-storage/s3-usage/#chiffrement-côté-serveur-facultatif)
+pour des exemples avec AWS CLI et les limites des copies et des téléversements multiparties. Aucune
+étape dans le portail n’est requise.
 
 ## Pas encore dans le CLI
 
-- **Verrou d'objet (WORM)** — activez-le à la création d'un compartiment dans le portail, ou
+- **Verrou d’objet (WORM)** : activez-le à la création d’un compartiment dans le portail, ou
   directement contre le point de terminaison S3 avec un SDK. La prise en charge dans le CLI est
   prévue.
-- **Mise à l'échelle automatique** de l'instance — utilisez le portail.
-- **Chiffrement par défaut (SSE-S3)** — bloqué sur toute la plateforme, voir ci-dessus.
-- **Chiffrement avec clé fournie par le client (SSE-C)** — utilisez AWS CLI ou un SDK S3. Voir
+- **Mise à l’échelle automatique** de l’instance : utilisez le portail.
+- **Accès direct au point de terminaison** sans instance ni enregistrement de compartiment dans le
+  plan de contrôle : utilisez AWS CLI ou un SDK S3.
+- **Chiffrement avec clé fournie par le client (SSE-C)** : utilisez AWS CLI ou un SDK S3. Voir
   [Chiffrement avec clé fournie par le client](/fr/public-cloud/storage/object-storage/s3-usage/#chiffrement-avec-clé-fournie-par-le-client-sse-c).
 
 Tout le reste indiqué dans le tableau ci-dessus est entièrement pris en charge par `zcp`
-aujourd'hui.
+aujourd’hui.
