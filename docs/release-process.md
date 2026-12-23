@@ -31,13 +31,15 @@ branch -> open PR -> CI passes -> merge to main -> published
    platform team deploys that ref to stg and then to prd from the internal pipeline. If a release
    needs to be reverted, the pipeline redeploys a previous release without rebuilding it.
 
-### Production hold until the V2 rewrites merge
+### Production hold until every V2 page is rewritten
 
 Production is frozen at image `sha-d922eb85`, built from commit `d922eb8` (2026-12-23). Since #219
 and #216 merged, `main` publishes the legacy CMP docs as V1 and labels the current pages V2 New CMP.
-Those V2 pages hold legacy content until the V2 rewrites (#210, #212, #213, #214 and #217) merge. Do
-not deploy `main` to production before then. Ship an urgent production fix as a hotfix built from
-`d922eb8`. This hold ends when the V2 rewrites merge and Ditah approves the release.
+Some V2 pages still hold legacy content. Do not deploy `main` to production until no V2 page does.
+That needs the V2 rewrites (#210, #212, #213, #214 and #217) and the getting started, billing, IAM,
+projects and DNS rewrites. An area that is not ready gets a short V2 page that links to the console
+help, never legacy text. Ship an urgent production fix as a hotfix built from `d922eb8`. The hold
+ends when Ditah approves the release.
 
 ---
 
