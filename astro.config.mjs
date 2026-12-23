@@ -169,6 +169,8 @@ export default defineConfig({
   redirects: {
     '/public-cloud/compute/windows-11': '/public-cloud/operating-systems/windows-11',
     '/public-cloud/compute/windows-server': '/public-cloud/operating-systems/windows-server',
+    '/public-cloud/kubernetes/dashboard-access': '/public-cloud/kubernetes/kubectl-access',
+    '/fr/public-cloud/kubernetes/dashboard-access': '/fr/public-cloud/kubernetes/kubectl-access',
   },
   // Screenshots in src/assets are already optimized .webp exported at display
   // size, so skip Sharp's build-time re-encoding — it produced near-identical
@@ -493,7 +495,6 @@ export default defineConfig({
                 { label: 'Create Cluster', slug: 'public-cloud/kubernetes/create-cluster' },
                 { label: 'Cluster Overview', slug: 'public-cloud/kubernetes/cluster-overview' },
                 { label: 'kubectl Access', slug: 'public-cloud/kubernetes/kubectl-access' },
-                { label: 'Dashboard Access', slug: 'public-cloud/kubernetes/dashboard-access' },
               ],
             },
             {
