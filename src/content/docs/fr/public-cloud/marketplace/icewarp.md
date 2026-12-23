@@ -53,6 +53,14 @@ N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère
 l'administrateur et de MariaDB au premier démarrage. Lisez les identifiants de l'administrateur avec
 `sudo cat /etc/icewarp/credentials.txt`.
 
+:::caution
+
+Les valeurs de déploiement, y compris `ICEWARP_LICENSE`, sont conservées sur la plateforme et
+peuvent être lues depuis la VM. Laissez `ICEWARP_LICENSE` vide pour utiliser le flux d'essai lorsque
+c'est possible. N'entrez une clé de licence que si l'activation d'essai n'est pas offerte.
+
+:::
+
 ## Démarrage
 
 ### 1. Se connecter à la VM

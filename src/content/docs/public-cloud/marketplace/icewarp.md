@@ -51,6 +51,14 @@ Do not put passwords in deploy-time values. The image generates the administrato
 MariaDB passwords on first boot. Read the administrator credentials with
 `sudo cat /etc/icewarp/credentials.txt`.
 
+:::caution
+
+Deploy-time values, including `ICEWARP_LICENSE`, are stored on the platform and can be read from
+inside the VM. Leave `ICEWARP_LICENSE` blank to use the trial flow when you can. Enter a license key
+only if trial activation is unavailable.
+
+:::
+
 ## Getting started
 
 ### 1. Connect to your VM
