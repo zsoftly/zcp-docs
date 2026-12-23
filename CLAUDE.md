@@ -31,16 +31,19 @@ Read-only git operations (`git status`, `git diff`, `git log`, `git show`) are f
 Agents open pull requests under the maintainer's account, so a code owner approval cannot come from
 the author. Follow these steps for every pull request:
 
-1. Comment `@coderabbitai full review` on the pull request.
-2. Evaluate every CodeRabbit finding. Reply to each comment, fix the legitimate ones and resolve the
-   threads.
-3. After the fixes, comment `@coderabbitai review` for an incremental review. Every required check
-   must pass.
-4. Ask the maintainer, for each pull request, whether to use an administrative merge or the standard
-   code owner approval.
-5. An administrative merge needs the maintainer's explicit approval for that pull request. It never
-   carries over to another one.
-6. Never disable branch protection or change repository permissions to merge.
+1. Start a full review in the GitHub UI: tick **Trigger review** in CodeRabbit's comment on the pull
+   request, or comment `@coderabbitai full review` if that comment is missing.
+2. Wait until CodeRabbit posts a completed review. A rate-limit or "processing" notice is not a
+   review. If the review cannot run or finish, stop and tell the maintainer.
+3. Evaluate every finding. Reply to each comment. Fix the legitimate findings. Resolve the threads.
+4. Wait until the fixes are pushed and the pull request shows the new head commit. Then request an
+   incremental review (**Trigger review** or `@coderabbitai review`). Repeat steps 2 to 4 until a
+   review reports no new legitimate findings.
+5. After every required check passes, ask the maintainer, for each pull request, whether to use an
+   administrative merge or the standard code owner approval.
+6. An administrative merge needs the maintainer's explicit approval for that pull request. Approval
+   for one pull request never applies to another.
+7. Never disable branch protection or change repository permissions to merge.
 
 ### No AI Attribution
 
