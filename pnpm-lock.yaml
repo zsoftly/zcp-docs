@@ -33,7 +33,7 @@ overrides:
 
 patchedDependencies:
   starlight-versions@0.10.2:
-    hash: 5a5dadd1be375b6bdb50643900ee114b8cdaaaec22344a7e76de78899f7b21f5
+    hash: 5986c53f245c1dc8cc7252db8618f0cc303194721a42fc067d854449dd1009b5
     path: patches/starlight-versions@0.10.2.patch
 
 importers:
@@ -53,7 +53,7 @@ importers:
         version: 0.35.5(@types/node@25.9.1)
       starlight-versions:
         specifier: 0.10.2
-        version: 0.10.2(patch_hash=5a5dadd1be375b6bdb50643900ee114b8cdaaaec22344a7e76de78899f7b21f5)(@astrojs/starlight@0.42.5(@astrojs/markdown-remark@7.3.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.1)(@types/node@25.9.1)(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(jiti@1.21.7)(yaml@2.9.1))(typescript@5.9.3))
+        version: 0.10.2(patch_hash=5986c53f245c1dc8cc7252db8618f0cc303194721a42fc067d854449dd1009b5)(@astrojs/starlight@0.42.5(@astrojs/markdown-remark@7.3.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.1)(@types/node@25.9.1)(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(jiti@1.21.7)(yaml@2.9.1))(typescript@5.9.3))
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.10
@@ -9990,7 +9990,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  starlight-versions@0.10.2(patch_hash=5a5dadd1be375b6bdb50643900ee114b8cdaaaec22344a7e76de78899f7b21f5)(@astrojs/starlight@0.42.5(@astrojs/markdown-remark@7.3.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.1)(@types/node@25.9.1)(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(jiti@1.21.7)(yaml@2.9.1))(typescript@5.9.3)):
+  starlight-versions@0.10.2(patch_hash=5986c53f245c1dc8cc7252db8618f0cc303194721a42fc067d854449dd1009b5)(@astrojs/starlight@0.42.5(@astrojs/markdown-remark@7.3.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.1)(@types/node@25.9.1)(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(jiti@1.21.7)(yaml@2.9.1))(typescript@5.9.3)):
     dependencies:
       '@astrojs/starlight': 0.42.5(@astrojs/markdown-remark@7.3.1)(astro@7.4.14(@astrojs/markdown-remark@7.3.1)(@types/node@25.9.1)(@typescript-eslint/types@8.77.0)(esbuild@0.28.1)(jiti@1.21.7)(yaml@2.9.1))(typescript@5.9.3)
       '@pagefind/default-ui': 1.5.2

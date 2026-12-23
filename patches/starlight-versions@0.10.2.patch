@@ -1,5 +1,5 @@
 diff --git a/libs/markdown.ts b/libs/markdown.ts
-index 18cdcdadfe9cc5f6e537864bb6ecf811543ca595..70aaa0839c1ad39e8d92f8551a7cef7de79ec820 100644
+index 18cdcdadfe9cc5f6e537864bb6ecf811543ca595..40105e366bfc2e6b5d62ca8f3a66f3a44f1d29e2 100644
 --- a/libs/markdown.ts
 +++ b/libs/markdown.ts
 @@ -114,16 +114,20 @@ function handleFrontmatter(tree: Root, file: VFile) {
@@ -35,7 +35,7 @@ index 18cdcdadfe9cc5f6e537864bb6ecf811543ca595..70aaa0839c1ad39e8d92f8551a7cef7d
  
 -  const slugVersionIndex = file.data.locale && segments[1] === file.data.locale ? 2 : 1
 +  // A link from a root locale page to another locale (/fr/...) also keeps its locale first.
-+  const slugVersionIndex = segments[1] && file.data.locales.includes(segments[1]) ? 2 : 1
++  const slugVersionIndex = segments[1] && (file.data.locales ?? []).includes(segments[1]) ? 2 : 1
  
    segments.splice(slugVersionIndex, 0, file.data.version.slug)
  
