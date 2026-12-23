@@ -11,8 +11,8 @@ create a token with the **DNS and reverse DNS** read permission.
 
 ## Before You Start
 
-Set `ZCP_API` to the API address, TODO-API-BASE-URL, without a trailing slash. Keep the token in
-`ZCP_TOKEN` and the account ID from `GET /v1/accounts` in `ZCP_ACCOUNT`.
+Set `ZCP_API` to the API address, `https://cloud.zsoftly.ca/api`, without a trailing slash. Keep the
+token in `ZCP_TOKEN` and the account ID from `GET /v1/accounts` in `ZCP_ACCOUNT`.
 
 DNS routes start with `/v1/accounts/{id}/dns`, and reverse DNS routes with
 `/v1/accounts/{id}/reverse-dns`. Every response uses this wrapper: `{"data": ..., "meta": {}}`.

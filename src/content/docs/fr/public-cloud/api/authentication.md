@@ -47,8 +47,8 @@ zcp_pat_0f3a6c2e9b8d4f1a7c5e3b2d1f0a9e8c_<43 caractères>
 
 ## Envoyer le jeton
 
-Attribuez à `ZCP_API` l’adresse de l’API (TODO-API-BASE-URL), sans barre oblique finale. Gardez le
-jeton dans `ZCP_TOKEN`. Toutes les routes commencent par `/v1`.
+Attribuez à `ZCP_API` l’adresse de l’API (`https://cloud.zsoftly.ca/api`), sans barre oblique
+finale. Gardez le jeton dans `ZCP_TOKEN`. Toutes les routes commencent par `/v1`.
 
 Envoyez le jeton dans l’en-tête `Authorization` :
 

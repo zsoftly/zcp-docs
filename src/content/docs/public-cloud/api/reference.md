@@ -3,12 +3,13 @@ title: API Reference
 sidebar_position: 3
 ---
 
-The ZSoftly Cloud API is a JSON API over HTTPS. Set `ZCP_API` to the API address, TODO-API-BASE-URL,
-without a trailing slash. Every route starts with `$ZCP_API/v1`.
+The ZSoftly Cloud API is a JSON API over HTTPS. Set `ZCP_API` to the API address,
+`https://cloud.zsoftly.ca/api`, without a trailing slash. Every route starts with `$ZCP_API/v1`.
 
 ## Specification
 
-Download the OpenAPI specification of the customer API: TODO-OPENAPI-URL.
+ZSoftly does not publish an OpenAPI file for this API. The routes a token can read are described on
+this page and the pages linked from it.
 
 The specification describes the routes the console uses, with their parameters and responses. A
 personal API token reads only the routes listed in

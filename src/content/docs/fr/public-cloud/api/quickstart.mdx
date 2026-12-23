@@ -14,12 +14,12 @@ administrateur de la facturation du compte.
 
 ## 2. Définir l’adresse et le jeton
 
-Attribuez à `ZCP_API` l’adresse de l’API (TODO-API-BASE-URL), sans barre oblique finale. Copiez le
-jeton de votre coffre de secrets et collez-le dans `ZCP_TOKEN`. Toutes les routes commencent par
-`/v1`.
+Attribuez à `ZCP_API` l’adresse de l’API (`https://cloud.zsoftly.ca/api`), sans barre oblique
+finale. Copiez le jeton de votre coffre de secrets et collez-le dans `ZCP_TOKEN`. Toutes les routes
+commencent par `/v1`.
 
 ```bash
-export ZCP_API="TODO-API-BASE-URL"
+export ZCP_API="https://cloud.zsoftly.ca/api"
 read -rs ZCP_TOKEN && export ZCP_TOKEN
 ```
 
