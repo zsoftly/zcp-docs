@@ -214,7 +214,6 @@ export default defineConfig({
             [
               'index.mdx',
               'sitemap.mdx',
-              'reported-link-regressions.test.mjs',
               'changelog/**',
               'community/**',
               'private-cloud/**',
