@@ -12,7 +12,7 @@ up billing, and verify your account.
 
 With the Free Plan, eligible new accounts receive **CA$150 in credit** at registration and another
 **CA$150** after they pass enhanced identity verification. Both credits share one validity period of
-**183 days** from registration. See [Free Plan credit](#free-plan-credit).
+**180 days** from registration. See [Free Plan credit](#free-plan-credit).
 
 :::
 
@@ -58,10 +58,10 @@ nothing.
 
 Eligible new accounts receive **CA$150 in credit** automatically at registration. After you pass
 enhanced identity verification, ZCP adds another **CA$150**. Both credits share one validity period
-of **183 days** from the date you registered. There is no spend requirement, and you don't need to
+of **180 days** from the date you registered. There is no spend requirement, and you don't need to
 request either credit. Each account owner receives the Free Plan credit once.
 
-ZCP suspends billable usage when your credit runs out or the 183 days end. If your first credit runs
+ZCP suspends billable usage when your credit runs out or the 180 days end. If your first credit runs
 out before you verify, pass verification to get the second credit and restore access. The end date
 does not change. The Free Plan does not charge your payment method automatically. Paid usage starts
 only when you choose a paid plan. ZCP then verifies your card without charging it.

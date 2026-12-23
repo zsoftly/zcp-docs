@@ -12,7 +12,7 @@ facturation et vérifier votre compte.
 
 Avec le forfait gratuit, les nouveaux comptes admissibles reçoivent **150 $ CA de crédit** à
 l'inscription. Ils reçoivent **150 $ CA** de plus une fois la vérification d'identité renforcée
-réussie. Les deux crédits partagent une même période de validité de **183 jours** à compter de
+réussie. Les deux crédits partagent une même période de validité de **180 jours** à compter de
 l'inscription. Consultez [Crédit du forfait gratuit](#crédit-du-forfait-gratuit).
 
 :::
@@ -61,11 +61,11 @@ de facturation à l'inscription, et ZCP ne vous débite rien.
 
 Les nouveaux comptes admissibles reçoivent automatiquement **150 $ CA de crédit** à l'inscription.
 Une fois la vérification d'identité renforcée réussie, ZCP ajoute **150 $ CA**. Les deux crédits
-partagent une même période de validité de **183 jours** à compter de la date d'inscription. Aucune
+partagent une même période de validité de **180 jours** à compter de la date d'inscription. Aucune
 dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaque titulaire de compte
 reçoit le crédit du forfait gratuit une seule fois.
 
-ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'échéance des 183 jours. Si
+ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'échéance des 180 jours. Si
 votre premier crédit est épuisé avant la vérification, réussissez celle-ci pour obtenir le second
 crédit et rétablir l'accès. La date de fin ne change pas. Le forfait gratuit ne débite pas
 automatiquement votre moyen de paiement. L'utilisation payante commence seulement lorsque vous

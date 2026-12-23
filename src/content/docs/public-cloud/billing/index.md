@@ -7,7 +7,7 @@ title: Billing
 :::note[Free Plan]
 
 Eligible new accounts receive CA$150 in credit at registration. They receive another CA$150 after
-they pass enhanced identity verification. Both credits expire 183 days after registration. See
+they pass enhanced identity verification. Both credits expire 180 days after registration. See
 [Free Plan credit](/public-cloud/getting-started/account-signup#free-plan-credit). Accounts opened
 before the Free Plan keep their launch promotional credit terms.
 

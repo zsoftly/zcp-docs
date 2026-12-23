@@ -7,7 +7,7 @@ title: Facturation
 :::note[Forfait gratuit]
 
 Les nouveaux comptes admissibles reçoivent 150 $ CA de crédit à l'inscription. Ils reçoivent 150 $
-CA de plus une fois la vérification d'identité renforcée réussie. Les deux crédits expirent 183
+CA de plus une fois la vérification d'identité renforcée réussie. Les deux crédits expirent 180
 jours après l'inscription. Consultez
 [Crédit du forfait gratuit](/fr/public-cloud/getting-started/account-signup#crédit-du-forfait-gratuit).
 Les comptes ouverts avant le lancement du forfait gratuit conservent leurs conditions de crédit
