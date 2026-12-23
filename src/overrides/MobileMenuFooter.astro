@@ -1,6 +1,7 @@
 ---
 import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import VersionSelect from 'starlight-versions/components/VersionSelect.astro';
 import {
   CLOUD_LOGIN_URL,
   docsNavCurrent,
@@ -11,7 +12,8 @@ import {
 } from '../data/site';
 
 // Below Starlight's 50rem breakpoint the header shows only the title and
-// search, so the documentation nav, language, theme and console live here.
+// search, so the documentation nav, language, version, theme and console live
+// here.
 const localePrefix = localePathPrefix(Astro.locals.starlightRoute.locale);
 const docsLinks = docsNavLinks.map((link) => ({
   // The menu has room for the full name where the header bar uses a short one.
@@ -43,6 +45,9 @@ const docsLinks = docsNavLinks.map((link) => ({
     <div class="mobile-utility-controls">
       <LanguageSelect />
       <ThemeSelect />
+    </div>
+    <div class="mobile-utility-controls">
+      <VersionSelect />
     </div>
   </div>
 
@@ -83,6 +88,8 @@ const docsLinks = docsNavLinks.map((link) => ({
 
     .mobile-preferences {
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       justify-content: flex-start;
     }
 
@@ -98,18 +105,21 @@ const docsLinks = docsNavLinks.map((link) => ({
     }
 
     .mobile-utility-controls :global(starlight-theme-toggle),
-    .mobile-utility-controls :global(starlight-lang-select) {
+    .mobile-utility-controls :global(starlight-lang-select),
+    .mobile-utility-controls :global(starlight-version-select) {
       display: block;
       flex: 0 0 auto;
       line-height: 0;
     }
-    .mobile-utility-controls :global(starlight-lang-select) {
+    .mobile-utility-controls :global(starlight-lang-select),
+    .mobile-utility-controls :global(starlight-version-select) {
       flex: 1 1 auto;
     }
 
     /* The theme toggle gets the same chip treatment, but outside this layer.
        See the unlayered block below. */
-    .mobile-utility-controls :global(starlight-lang-select label) {
+    .mobile-utility-controls :global(starlight-lang-select label),
+    .mobile-utility-controls :global(starlight-version-select label) {
       align-items: center;
       background-color: var(--zs-menu-chip-bg);
       border: 1px solid var(--zs-menu-chip-border);
@@ -123,7 +133,9 @@ const docsLinks = docsNavLinks.map((link) => ({
     }
 
     .mobile-utility-controls :global(starlight-lang-select label:hover),
-    .mobile-utility-controls :global(starlight-lang-select label:focus-within) {
+    .mobile-utility-controls :global(starlight-version-select label:hover),
+    .mobile-utility-controls :global(starlight-lang-select label:focus-within),
+    .mobile-utility-controls :global(starlight-version-select label:focus-within) {
       background-color: var(--zi-surface-raised);
       color: var(--zi-ink);
     }
@@ -132,13 +144,15 @@ const docsLinks = docsNavLinks.map((link) => ({
       flex-shrink: 0;
     }
 
-    .mobile-utility-controls :global(starlight-lang-select label) {
+    .mobile-utility-controls :global(starlight-lang-select label),
+    .mobile-utility-controls :global(starlight-version-select label) {
       --sl-inline-padding: 0.75rem;
       min-width: 7.25rem;
       width: 100%;
     }
 
-    .mobile-utility-controls :global(starlight-lang-select select) {
+    .mobile-utility-controls :global(starlight-lang-select select),
+    .mobile-utility-controls :global(starlight-version-select select) {
       height: 100%;
       margin: 0;
       padding-block: 0;
