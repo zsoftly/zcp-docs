@@ -66,8 +66,9 @@ dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaqu
 reçoit le crédit du forfait gratuit une seule fois.
 
 ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'échéance des 180 jours. Si
-votre premier crédit est épuisé avant la vérification, réussissez celle-ci pour obtenir le second
-crédit et rétablir l'accès. La date de fin ne change pas. Le forfait gratuit ne débite pas
+votre premier crédit est épuisé avant la vérification, réussissez celle-ci avant la fin des 180
+jours pour obtenir le second crédit et rétablir l'accès. La date de fin ne change pas, et après
+cette date, aucun des deux crédits ne peut être utilisé. Le forfait gratuit ne débite pas
 automatiquement votre moyen de paiement. L'utilisation payante commence seulement lorsque vous
 choisissez un forfait payant. ZCP vérifie alors votre carte sans la débiter.
 

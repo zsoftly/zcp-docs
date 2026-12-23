@@ -25,16 +25,16 @@ Open **Billing** in the console. It has four sections:
 Every new account starts on the Free Plan. You don't choose a billing option at signup.
 
 To use services beyond the Free Plan, choose **Activate paid plan** in the console and save a card
-through **Stripe**. ZCP verifies the card without charging it. Any Free Plan credit you have left
-stays on your account.
+through **Stripe**. ZCP verifies the card without charging it. Free Plan credit you have left pays
+your invoices until the 180 days end, then expires.
 
 If you are on a paid plan, ZCP measures your usage and invoices you for it. ZCP applies your account
 credit to your invoices first.
 
-ZCP does not charge your card for invoices. Pay whatever remains on an invoice by bank transfer, as
-described in [Pay in Advance by Bank Transfer](#pay-in-advance-by-bank-transfer). Your saved card is
-used only for the no-charge check when you activate a paid plan and for domains and other
-third-party products that you buy.
+ZCP does not charge your card for usage invoices. Pay whatever remains on a usage invoice by bank
+transfer, as described in [Pay in Advance by Bank Transfer](#pay-in-advance-by-bank-transfer). Your
+saved card is used only for the no-charge check when you activate a paid plan and for domains and
+other third-party products that you buy.
 
 ZCP invoices your usage monthly in arrears, early in the following month, for the calendar month
 just ended. Domains and other third-party products are invoiced separately when you buy them.

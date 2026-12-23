@@ -62,9 +62,10 @@ of **180 days** from the date you registered. There is no spend requirement, and
 request either credit. Each account owner receives the Free Plan credit once.
 
 ZCP suspends billable usage when your credit runs out or the 180 days end. If your first credit runs
-out before you verify, pass verification to get the second credit and restore access. The end date
-does not change. The Free Plan does not charge your payment method automatically. Paid usage starts
-only when you choose a paid plan. ZCP then verifies your card without charging it.
+out before you verify, pass verification before the 180 days end to get the second credit and
+restore access. The end date does not change, and after it neither credit can be used. The Free Plan
+does not charge your payment method automatically. Paid usage starts only when you choose a paid
+plan. ZCP then verifies your card without charging it.
 
 Free Plan credit is separate from purchased account credit.
 

@@ -29,13 +29,14 @@ facturation à l'inscription.
 
 Pour utiliser des services au-delà du forfait gratuit, choisissez **Activer le forfait payant** dans
 la console et enregistrez une carte au moyen de **Stripe**. ZCP vérifie la carte sans la débiter. Le
-crédit du forfait gratuit qui vous reste demeure dans votre compte.
+crédit du forfait gratuit qui vous reste paie vos factures jusqu'à la fin des 180 jours, puis
+expire.
 
 Avec un forfait payant, ZCP mesure votre utilisation et émet des factures. ZCP applique d'abord le
 crédit de compte à vos factures.
 
-ZCP ne débite pas votre carte pour les factures. Payez le solde d'une facture par virement bancaire,
-comme le décrit la section
+ZCP ne débite pas votre carte pour les factures d'utilisation. Payez le solde d'une facture
+d'utilisation par virement bancaire, comme le décrit la section
 [Payer d'avance par virement bancaire](#payer-davance-par-virement-bancaire). Votre carte
 enregistrée sert seulement à la vérification sans frais lorsque vous activez un forfait payant, et à
 l'achat de domaines et d'autres produits de tiers.
