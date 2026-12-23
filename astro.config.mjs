@@ -171,8 +171,9 @@ export default defineConfig({
   redirects: {
     '/public-cloud/compute/windows-11': '/public-cloud/operating-systems/windows-11',
     '/public-cloud/compute/windows-server': '/public-cloud/operating-systems/windows-server',
-    '/public-cloud/kubernetes/dashboard-access': '/public-cloud/kubernetes/kubectl-access',
-    '/fr/public-cloud/kubernetes/dashboard-access': '/fr/public-cloud/kubernetes/kubectl-access',
+    '/public-cloud/kubernetes/dashboard-access': '/v1/public-cloud/kubernetes/dashboard-access/',
+    '/fr/public-cloud/kubernetes/dashboard-access':
+      '/fr/v1/public-cloud/kubernetes/dashboard-access/',
   },
   // Screenshots in src/assets are already optimized .webp exported at display
   // size, so skip Sharp's build-time re-encoding — it produced near-identical
