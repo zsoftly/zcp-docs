@@ -98,9 +98,18 @@ Assignez le serveur à l'un de vos projets afin d'organiser les ressources.
 
 > **Note :** Par défaut, un VPC est créé avec un bloc CIDR aléatoire et un niveau de réseau.
 
-Choisissez ensuite d'activer ou non l'IPv4 publique.
-
 ![Choix d'un réseau](../../../../../../assets/compute/v1/create-instance-choose-a-network.webp)
+
+## IP publique
+
+Choisissez d'activer ou non une adresse IPv4 publique. Activez-la si l'instance doit être joignable
+directement depuis Internet. Vous pouvez aussi en attribuer une plus tard depuis la page
+[IP publiques](/fr/v1/public-cloud/networking/public-network/public-ips).
+
+## Groupes d'affinité
+
+Placez au besoin l'instance dans un groupe d'affinité pour contrôler sa répartition entre les hôtes
+physiques. Consultez [Groupes d'affinité](/fr/v1/public-cloud/affinity-groups).
 
 ## Configurer les paramètres du serveur
 

@@ -23,9 +23,10 @@ par blocs) sur des lignes distinctes.
 Nous avons vérifié les prix de cette page le 11 octobre 2026. Les commandes `zcp plan vm` et
 `zcp plan storage` affichent les prix à jour.
 
-Les noms de plans portent un `c` avant la taille. `ca2c.m` offre 2 vCPU et 4 Go de mémoire à YUL,
-sans disque racine. Il coûte 24,80 $ par mois. L'ancien plan groupé `ca2.m` coûtait 36 $ par mois,
-disque de 80 Go inclus. Consultez [Noms des plans](/fr/v1/public-cloud/compute/plan-names).
+Les noms de plans portent un `c` avant la taille. `ca2c.m` offre 2 vCPU et 4 Go de mémoire à YUL
+pour 24,80 $ par mois, sans disque racine. Son disque racine utilise par défaut `b2.g1` (NVMe
+répliqué partagé) et est facturé à part. L'ancien plan groupé `ca2.m` coûtait 36 $ par mois, disque
+de 80 Go inclus. Consultez [Noms des plans](/fr/v1/public-cloud/compute/plan-names).
 
 Les serveurs existants conservent leur plan et leur prix. Le redimensionnement du plan d'un serveur
 existant ne modifie pas son disque racine.

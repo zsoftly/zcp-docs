@@ -40,7 +40,7 @@ restic ne l’attend pas. Il chiffre côté client, donc le compartiment ne reç
 Le chiffrement côté serveur ne remplace pas cette protection côté client. :::
 
 :::note Les slugs de ce tutoriel, notamment la région `yul-1`, le projet `default-9`, le plan
-`ca2sm` et le modèle `zmi-vaultwarden-1360-ubuntu2404-100-1`, sont des exemples issus d’un compte.
+`ca2scm` et le modèle `zmi-vaultwarden-1360-ubuntu2404-100-1`, sont des exemples issus d’un compte.
 Les vôtres seront différents. Chaque étape présente la commande `zcp` qui affiche la bonne valeur
 pour votre compte. Utilisez-les au lieu de recopier les exemples. :::
 
@@ -77,6 +77,7 @@ qu’elle protège.
 zcp region list                                      # regions, including the os- ones
 zcp project list                                     # your project slug
 zcp plan vm --region yul-1                           # compute plans
+zcp plan storage --region yul-1                      # root storage plans
 zcp plan network --region yul-1                      # network plans
 zcp plan ip --region yul-1                           # public IP plans
 zcp storage-category list --region yul-1             # VM disk categories
@@ -99,7 +100,7 @@ terraform {
   required_providers {
     zcp = {
       source  = "zsoftly/zcp"
-      version = "~> 0.2"
+      version = "~> 1.3"
     }
   }
 }
@@ -136,16 +137,18 @@ resource "zcp_network" "vault" {
 }
 
 resource "zcp_instance" "vault" {
-  name             = "vault-01"
-  cloud_provider   = data.zcp_region.compute.cloud_provider
-  region           = data.zcp_region.compute.slug
-  template         = "zmi-vaultwarden-1360-ubuntu2404-100-1"
-  plan             = "ca2sm"
-  billing_cycle    = "hourly"
-  network          = zcp_network.vault.id
-  storage_category = "premium-ssd"
-  ssh_key          = zcp_ssh_key.vault.name
-  assign_public_ip = false
+  name              = "vault-01"
+  cloud_provider    = data.zcp_region.compute.cloud_provider
+  region            = data.zcp_region.compute.slug
+  template          = "zmi-vaultwarden-1360-ubuntu2404-100-1"
+  plan              = "ca2scm"
+  blockstorage_plan = "b2g2"
+  root_disk_size    = 80
+  billing_cycle     = "hourly"
+  network           = zcp_network.vault.id
+  storage_category  = "premium-ssd"
+  ssh_key           = zcp_ssh_key.vault.name
+  assign_public_ip  = false
 }
 
 resource "zcp_ip_address" "vault" {
@@ -277,6 +280,11 @@ Cela concerne la gestion directe de votre réseau. Un réseau créé automatique
 `network_plan` ou l’option `--network-plan` de la CLI, est provisionné avec un accès sortant
 fonctionnel. Prendre la responsabilité du réseau pour un `destroy` propre implique aussi de prendre
 la responsabilité de ses règles de sortie.
+
+**Le disque racine se définit à part du plan.** Les plans couvrent seulement le processeur et la
+mémoire. `blockstorage_plan` nomme le plan de stockage racine, ici `b2g2`. Obtenez-le avec
+`zcp plan storage`. `root_disk_size` fixe la taille en Go et doit être au moins égale à celle du
+modèle. Toute modification de l’une de ces deux valeurs entraîne le remplacement de la VM.
 
 **Le trafic entrant passe par des redirections de port, pas par un NAT statique.** La première IP
 publique allouée à un nouveau réseau devient son adresse source-NAT et la plateforme refuse d’y

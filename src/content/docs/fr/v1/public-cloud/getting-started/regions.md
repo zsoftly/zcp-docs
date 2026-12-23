@@ -8,10 +8,10 @@ ZCP est exploité dans deux régions canadiennes. Vous choisissez une région lo
 ressource, comme une instance, un réseau, un volume ou une grappe. Les ressources sont limitées à
 leur région : une VM utilise des réseaux et des volumes dans la même région.
 
-| Code  | Emplacement | Processeurs | Niveaux de stockage                                                         |
-| ----- | ----------- | ----------- | --------------------------------------------------------------------------- |
-| `YOW` | Ottawa      | Intel, AMD  | `b1.g1` (NVMe répliqué partagé), `b1.g3` (HDD partagé, économique)          |
-| `YUL` | Montreal    | Intel, AMD  | `b2.g1` (NVMe répliqué partagé), `b2.g2` (SSD répliqué partagé, économique) |
+| Code  | Emplacement | Rôle                                                         | Processeurs | Niveaux de stockage                                                         |
+| ----- | ----------- | ------------------------------------------------------------ | ----------- | --------------------------------------------------------------------------- |
+| `YUL` | Montréal    | Recommandée pour toutes les charges de travail en production | Intel, AMD  | `b2.g1` (NVMe répliqué partagé), `b2.g2` (SSD répliqué partagé, économique) |
+| `YOW` | Ottawa      | Développement, tests et démonstrations de nuage privé        | Intel, AMD  | `b1.g1` (NVMe répliqué partagé), `b1.g3` (HDD partagé, économique)          |
 
 `YUL` et `YOW` sont les codes de région. La CLI, l'API et Terraform reçoivent la région sous forme
 de slug, `yul-1` ou `yow-1`. Exécutez `zcp region list` pour les consulter. Le chiffre d'un slug
@@ -27,10 +27,12 @@ niveaux de stockage offerts dans chaque région.
 - **Type de charge** : exécutez les charges de production et les charges critiques pour l'entreprise
   dans YUL. Utilisez YOW pour le développement, les tests et les démonstrations de nuage privé.
 - **Latence** : choisissez la région la plus proche de vos utilisateurs.
-- **Processeur** : YOW et YUL offrent Intel et AMD. La capacité Intel de YUL utilise les familles
-  `ci2c` et `cim2c` avec le niveau de stockage `b2.g1`.
-- **Stockage** : les deux régions proposent un niveau économique pour les charges de travail
-  sensibles aux coûts. Le niveau économique est `b2.g2` à YUL et `b1.g3` à YOW.
+- **Processeur** : YOW et YUL offrent Intel et AMD. Le processeur ne détermine pas le niveau de
+  stockage.
+- **Stockage** : chaque série de plans a un niveau de disque racine par défaut. Choisissez n'importe
+  quel niveau que la console affiche pour votre région. Les séries économiques utilisent par défaut
+  `b2.g2` à YUL et `b1.g3` à YOW. Consultez
+  [Types d'instances](/fr/v1/public-cloud/compute/instance-types#niveaux-de-stockage).
 - **Résidence des données** : les deux régions sont au Canada.
 
 ## Voir aussi

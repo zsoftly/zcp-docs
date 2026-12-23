@@ -21,9 +21,10 @@ and block storage root as separate lines.
 Prices on this page were checked on 2026-10-11. The [pricing page](https://zsoftly.ca/pricing) is
 the source of truth, and `zcp plan vm` and `zcp plan storage` show current prices.
 
-Plan names carry a `c` before the size. `ca2c.m` gives you 2 vCPU and 4 GB of memory in YUL, with a
-root disk on `b2.g1` (shared replicated NVMe). It costs $24.80 per month. The earlier bundled plan
-`ca2.m` was $36 per month with an 80 GB disk. See [Plan Names](/v1/public-cloud/compute/plan-names).
+Plan names carry a `c` before the size. `ca2c.m` gives you 2 vCPU and 4 GB of memory in YUL for
+$24.80 per month, without a root disk. Its root disk defaults to `b2.g1` (shared replicated NVMe).
+You pay for the disk separately. The earlier bundled plan `ca2.m` was $36 per month with an 80 GB
+disk. See [Plan Names](/v1/public-cloud/compute/plan-names).
 
 Existing servers keep their plan and their price. Resizing an existing server's plan does not change
 its root disk.
