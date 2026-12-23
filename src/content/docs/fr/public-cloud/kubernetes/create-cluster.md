@@ -64,9 +64,7 @@ client `kubectl` à la version mineure du cluster. Voir
    - Ajoutez des **noeuds de contrôle** pour une stabilité accrue
    - Ajoutez une **clé SSH** pour l'accès aux noeuds
 6. **Nom du cluster** : fournissez un nom unique.
-7. **Créer** :
-   - Cycles de facturation : horaire, mensuel ou annuel.
-   - Cliquez sur **Créer un cluster**
+7. **Créer** : cliquez sur **Créer un cluster**. ZCP facture l'utilisation du cluster chaque mois.
 
 ![Formulaire de création de cluster Kubernetes : emplacement, projet, réseau, capacité, paramètres avancés, nom et facturation](../../../../../assets/kubernetes/create-cluster-steps.webp)
 
