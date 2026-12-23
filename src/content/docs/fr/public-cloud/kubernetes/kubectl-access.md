@@ -27,7 +27,7 @@ le client et votre grappe. Consultez la
 [politique sur les écarts de version](https://kubernetes.io/releases/version-skew-policy/) pour en
 savoir plus.
 
-**Linux / macOS :**
+**Linux / macOS :**
 
 ```bash
 curl -LO "https://dl.k8s.io/release/$(curl -Ls https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
@@ -39,7 +39,7 @@ kubectl version --client
 Pour macOS, remplacez `linux` par `darwin` dans l'URL ci-dessus. Sur un Mac à puce Apple, remplacez
 aussi `amd64` par `arm64`.
 
-**Windows (PowerShell) :**
+**Windows (PowerShell) :**
 
 ```powershell
 $version = (Invoke-WebRequest -Uri "https://dl.k8s.io/release/stable.txt" -UseBasicParsing).Content.Trim()
@@ -48,12 +48,12 @@ curl.exe -LO "https://dl.k8s.io/release/$version/bin/windows/amd64/kubectl.exe"
 
 Si votre grappe utilise une version mineure plus ancienne, remplacez la version récupérée par une
 version de la ligne mineure correspondante. Consultez les guides d'installation officiels pour les
-instructions complètes par plateforme :
+instructions complètes par plateforme :
 [Linux](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/),
 [macOS](https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/) et
 [Windows](https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/).
 
-**Ou utilisez un gestionnaire de paquets :**
+**Ou utilisez un gestionnaire de paquets :**
 
 ```bash
 # macOS
@@ -88,7 +88,7 @@ kubectl --kubeconfig /path/to/kube.conf get nodes
 kubectl --kubeconfig /path/to/kube.conf get services --all-namespaces
 ```
 
-Pour éviter de préciser `--kubeconfig` à chaque commande :
+Pour éviter de préciser `--kubeconfig` à chaque commande :
 
 ```bash
 export KUBECONFIG=/path/to/kube.conf
@@ -100,5 +100,5 @@ kubectl get nodes
 Pour utiliser le tableau de bord Kubernetes, installez-le dans votre grappe en suivant la
 [documentation du tableau de bord Kubernetes](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/).
 
-Voir aussi : [Créer une grappe](/fr/public-cloud/kubernetes/create-cluster),
+Voir aussi : [Créer une grappe](/fr/public-cloud/kubernetes/create-cluster),
 [Vue d'ensemble de la grappe](/fr/public-cloud/kubernetes/cluster-overview)
