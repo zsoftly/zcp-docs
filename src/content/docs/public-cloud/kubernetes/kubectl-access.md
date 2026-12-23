@@ -3,14 +3,6 @@ title: kubectl Access
 sidebar_position: 3
 ---
 
-:::caution
-
-The new ZSoftly Cloud console does not offer Kubernetes yet. This page still describes the legacy
-CMP. You can also read it under **V1 Legacy CMP** in the version menu. See
-[Move to the new console](/public-cloud/getting-started/new-console).
-
-:::
-
 `kubectl` is the Kubernetes command-line tool. Use it to inspect, manage, and troubleshoot resources
 in your cluster.
 

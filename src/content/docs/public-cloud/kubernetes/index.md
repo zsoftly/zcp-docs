@@ -3,14 +3,6 @@ title: Kubernetes
 description: Create and operate Kubernetes clusters in ZCP.
 ---
 
-:::caution
-
-The new ZSoftly Cloud console does not offer Kubernetes yet. This page still describes the legacy
-CMP. You can also read it under **V1 Legacy CMP** in the version menu. See
-[Move to the new console](/public-cloud/getting-started/new-console).
-
-:::
-
 ZCP Kubernetes provides managed clusters for containerized applications. Create a cluster, choose
 its node configuration and network, then use `kubectl` or the dashboard to deploy and operate your
 workloads.

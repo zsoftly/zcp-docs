@@ -3,14 +3,6 @@ title: Accès au tableau de bord
 sidebar_position: 4
 ---
 
-:::caution
-
-La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit encore l’ancienne
-CMP. Vous pouvez aussi la lire sous **V1 Legacy CMP** dans le menu des versions. Consultez
-[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
-
-:::
-
 ## Accès à l'interface Web du tableau de bord Kubernetes
 
 Le tableau de bord Kubernetes est une interface Web permettant de gérer et de surveiller votre

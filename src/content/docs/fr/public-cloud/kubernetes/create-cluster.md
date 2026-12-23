@@ -3,14 +3,6 @@ title: Créer un cluster Kubernetes
 sidebar_position: 1
 ---
 
-:::caution
-
-La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit encore l’ancienne
-CMP. Vous pouvez aussi la lire sous **V1 Legacy CMP** dans le menu des versions. Consultez
-[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
-
-:::
-
 Kubernetes géré sur ZSoftly Public Cloud vous donne un cluster Kubernetes standard et en amont, sans
 avoir à exploiter vous-même le plan de contrôle. Provisionnez-le depuis le portail, mettez-le à
 l'échelle à la demande, et connectez-vous avec les outils `kubectl` et Helm que votre équipe utilise
@@ -57,6 +49,8 @@ client `kubectl` à la version mineure du cluster. Voir
 - Dans le menu de gauche, cliquez sur **Kubernetes**.
 - Cliquez sur **Créer un cluster** ou sur l'icône **+**.
 
+![Page Kubernetes avec le bouton Créer un cluster (+)](../../../../../assets/kubernetes/create-cluster-create-a-cluster.webp)
+
 ### Étapes
 
 1. **Emplacement** : sélectionnez le centre de données.
@@ -73,6 +67,8 @@ client `kubectl` à la version mineure du cluster. Voir
 7. **Créer** :
    - Cycles de facturation : horaire, mensuel ou annuel.
    - Cliquez sur **Créer un cluster**
+
+![Formulaire de création de cluster Kubernetes : emplacement, projet, réseau, capacité, paramètres avancés, nom et facturation](../../../../../assets/kubernetes/create-cluster-steps.webp)
 
 ## Après la création
 

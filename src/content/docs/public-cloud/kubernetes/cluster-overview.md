@@ -3,14 +3,6 @@ title: Cluster Overview
 sidebar_position: 2
 ---
 
-:::caution
-
-The new ZSoftly Cloud console does not offer Kubernetes yet. This page still describes the legacy
-CMP. You can also read it under **V1 Legacy CMP** in the version menu. See
-[Move to the new console](/public-cloud/getting-started/new-console).
-
-:::
-
 ## Kubernetes Cluster Overview
 
 The Cluster Overview page provides a summary and management options for your Kubernetes cluster.
@@ -24,17 +16,23 @@ The Cluster Overview page provides a summary and management options for your Kub
 - **Power Off**: gracefully shut down the cluster
 - **Delete**: permanently delete the cluster and all resources
 
+![Cluster Overview action buttons: upgrade, refresh, download config, power off, and delete](../../../../assets/kubernetes/cluster-overview-action-buttons.webp)
+
 ### Cluster Overview
 
 - **Total CPU**, **Total RAM**
 - **Control Nodes** / **Worker Nodes**
 - **Network**, **Status**
 
+![Cluster Overview summary: total CPU and RAM, control and worker nodes, network, and status](../../../../assets/kubernetes/cluster-overview-cluster-overview.webp)
+
 ### Cluster Information
 
 - Project Name, Created At, IP Address, API Endpoint, Cloud, Username, Location
 - Kubernetes Version, Auto Scaling (min/max node count if enabled)
 - All-Time Consumption, Network, SSH Key
+
+![Cluster Information panel: project, endpoints, Kubernetes version, autoscaling, and consumption](../../../../assets/kubernetes/cluster-overview-cluster-information.webp)
 
 ### Node Config
 

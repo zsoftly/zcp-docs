@@ -3,14 +3,6 @@ title: Accès kubectl
 sidebar_position: 3
 ---
 
-:::caution
-
-La nouvelle console ZSoftly Cloud n’offre pas encore Kubernetes. Cette page décrit encore l’ancienne
-CMP. Vous pouvez aussi la lire sous **V1 Legacy CMP** dans le menu des versions. Consultez
-[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
-
-:::
-
 `kubectl` est l'outil en ligne de commande de Kubernetes. Utilisez-le pour inspecter, gérer et
 dépanner les ressources de votre cluster.
 
