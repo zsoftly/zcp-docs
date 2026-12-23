@@ -32,6 +32,10 @@ que la grappe. Voir [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access)
   de la grappe depuis sa page dans la console.
 - **Accès SSH facultatif** aux nœuds avec une paire de clés SSH.
 
+Consultez
+[Ce que comprend une nouvelle grappe](/fr/public-cloud/kubernetes/)
+pour les composants inclus dans une nouvelle grappe et ceux que vous installez vous-même.
+
 ## Créer une grappe
 
 Seul le propriétaire du compte peut créer une grappe. Tous les membres du compte voient les grappes.
