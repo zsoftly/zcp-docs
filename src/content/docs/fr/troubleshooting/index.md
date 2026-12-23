@@ -28,7 +28,7 @@ le soutien**. Sélectionnez **Copier la référence pour le soutien** et ajoutez
 - **Les inscriptions sont fermées.** Nous n’acceptons pas de nouveaux comptes pour le moment. Si
   quelqu’un vous a invité dans son organisation, ouvrez le lien du courriel d’invitation.
 - **Votre session ZSoftly Cloud a expiré. Connectez-vous de nouveau.** Connectez-vous de nouveau.
-  Vos ressources continuent de fonctionner pendant que vous êtes déconnecté, et vos jetons API
+  Vos ressources continuent de fonctionner pendant que vous êtes déconnecté, et vos jetons d’API
   personnels restent actifs.
 
 Consultez [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console/) pour la
@@ -40,11 +40,11 @@ connexion.
 Un nouveau compte est examiné avant de pouvoir utiliser les services payants. Ouvrez **Facturation**
 et vérifiez **Approbation commerciale** dans l’onglet **Aperçu**.
 
-- **Approbation commerciale en attente d’examen** : l’examen est en cours. Vous pouvez parcourir la
+- **Approbation commerciale en attente d’examen** : l’examen est en cours. Vous pouvez parcourir la
   console entre-temps.
-- **En attente d’activation** : le compte a besoin d’un mode de paiement. Un propriétaire ou un
+- **En attente d’activation** : le compte a besoin d’un mode de paiement. Un propriétaire ou un
   administrateur de la facturation en ajoute un sur la page **Facturation**, puis active le compte.
-- **Approbation commerciale suspendue** ou **L’approbation commerciale n’a pas été accordée** :
+- **Approbation commerciale suspendue** ou **L’approbation commerciale n’a pas été accordée** :
   communiquez avec le soutien pour en connaître la raison.
 
 Tant que le compte n’est pas approuvé, les pages qui en ont besoin affichent **Cette page n’est pas
@@ -64,7 +64,7 @@ encore disponible**. Survolez le nom de la page dans la navigation pour lire la 
   minutes. Si l’échec persiste, communiquez avec le soutien.
 
 Un nouveau compte commence avec 4 vCPU, 8 Go de mémoire, 2 instances et 2 adresses IP publiques. Ces
-limites restent en place jusqu’à un premier paiement réussi sur le compte : une facture payée, ou un
+limites restent en place jusqu’à un premier paiement réussi sur le compte : une facture payée, ou un
 crédit acheté qui couvre l’utilisation prévue. Le crédit promotionnel et une vérification de carte
 ne comptent pas. Après ce paiement, notre équipe examine chaque demande de limite plus élevée.
 
@@ -127,20 +127,20 @@ Sélectionnez **Soutien** dans la navigation de la console pour comparer les for
 joindre l’équipe de soutien. Chaque compte comprend le soutien Basic sans frais. La
 [page des tarifs](https://zsoftly.ca/pricing#support) compare les forfaits.
 
-Vous pouvez nous joindre de ces façons :
+Vous pouvez nous joindre de ces façons :
 
-- **Courriel** : écrivez à [support@zsoftly.ca](mailto:support@zsoftly.ca). Pour faire un suivi,
+- **Courriel** : écrivez à [support@zsoftly.ca](mailto:support@zsoftly.ca). Pour faire un suivi,
   répondez au courriel que nous vous envoyons au sujet de votre demande.
-- **Formulaire de contact** : remplissez le
+- **Formulaire de contact** : remplissez le
   [formulaire](https://zsoftly.ca/fr/contact?source=docs&topic=support) et choisissez **Aide pour un
   service existant** comme sujet.
-- **Centre de soutien** : si la page **Soutien** affiche **Centre de soutien**, vous pouvez aussi y
+- **Centre de soutien** : si la page **Soutien** affiche **Centre de soutien**, vous pouvez aussi y
   ouvrir et suivre vos demandes.
 
 Vous ne pouvez pas encore ouvrir ni suivre de billets dans la console. Nous ouvrons un billet de
 soutien pour assurer le suivi de chaque demande.
 
-Incluez les éléments suivants dans chaque demande :
+Incluez les éléments suivants dans chaque demande :
 
 1. Le nom et le type de la ressource, par exemple le nom de l’instance ou du volume.
 2. La région où se trouve la ressource.
@@ -153,9 +153,9 @@ d’écran.
 ## Nous joindre par courriel
 
 Vous n’avez pas besoin de vous connecter pour nous joindre. Écrivez à l’adresse qui correspond à
-votre demande :
+votre demande :
 
-- **Problèmes de connexion ou soutien technique** : [support@zsoftly.ca](mailto:support@zsoftly.ca)
-- **Vulnérabilité de sécurité** : [security@zsoftly.ca](mailto:security@zsoftly.ca)
-- **Abus provenant d’une adresse IP de ZSoftly** : [abuse@zsoftly.ca](mailto:abuse@zsoftly.ca)
-- **Questions générales** : [hello@zsoftly.ca](mailto:hello@zsoftly.ca)
+- **Problèmes de connexion ou soutien technique** : [support@zsoftly.ca](mailto:support@zsoftly.ca)
+- **Vulnérabilité de sécurité** : [security@zsoftly.ca](mailto:security@zsoftly.ca)
+- **Abus provenant d’une adresse IP de ZSoftly** : [abuse@zsoftly.ca](mailto:abuse@zsoftly.ca)
+- **Questions générales** : [hello@zsoftly.ca](mailto:hello@zsoftly.ca)

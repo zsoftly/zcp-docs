@@ -8,7 +8,7 @@ description:
 ## Symptôme
 
 Vous sélectionnez **Détacher le volume** sur un volume de données et vous confirmez. La tâche
-échoue, et la console affiche :
+échoue, et la console affiche :
 
 ```text
 La modification n’a pas pu être effectuée. Réessayez dans quelques minutes. Si l’échec persiste, communiquez avec le soutien.
@@ -50,12 +50,12 @@ La console liste aussi les instantanés de VM de toutes les instances de votre c
 
 ## Quand communiquer avec le soutien
 
-[Communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien) dans l’un de ces cas :
+[Communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien) dans l’un de ces cas :
 
 - La liste **Instantanés de VM** est vide, et le détachement échoue encore.
 - **Supprimer** reste indisponible sur un instantané de VM, ou la tâche de suppression échoue.
 
-Incluez les éléments suivants dans votre demande :
+Incluez les éléments suivants dans votre demande :
 
 1. Le nom de l’instance et le nom du volume.
 2. La région où se trouve l’instance.
@@ -63,5 +63,5 @@ Incluez les éléments suivants dans votre demande :
    soutien** sous **Détails pour le soutien**.
 4. La date et l’heure approximatives de votre dernière tentative.
 
-Voir aussi : [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots/),
+Voir aussi : [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots/),
 [Stockage](/fr/public-cloud/storage/)
