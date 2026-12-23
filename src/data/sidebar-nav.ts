@@ -76,6 +76,7 @@ const ICON_RULES: [string, NavIconName][] = [
   ['/public-cloud/networking', 'networking'],
   ['/public-cloud/storage', 'storage'],
   ['/public-cloud/object-storage', 'storage'],
+  ['/public-cloud/databases', 'database'],
   ['/public-cloud/kubernetes', 'kubernetes'],
   ['/public-cloud/dns', 'dns'],
   ['/public-cloud/marketplace', 'marketplace'],
