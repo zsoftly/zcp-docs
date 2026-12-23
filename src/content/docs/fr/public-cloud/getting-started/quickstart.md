@@ -107,9 +107,10 @@ exécutez :
 ssh -i ~/.ssh/id_ed25519 ubuntu@203.0.113.10
 ```
 
-Remplacez `203.0.113.10` par l'adresse IP publique affichée dans **Accès public**. Les images Ubuntu
-utilisent `ubuntu` comme utilisateur par défaut. Pour les autres images, consultez
-[Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh).
+Remplacez `~/.ssh/id_ed25519` par le chemin de la clé privée de la clé choisie, par exemple le
+fichier téléchargé depuis la console. Remplacez `203.0.113.10` par l'adresse IP publique affichée
+dans **Accès public**. Les images Ubuntu utilisent `ubuntu` comme utilisateur par défaut. Pour les
+autres images, consultez [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh).
 
 Si la connexion SSH échoue, vérifiez que l'instance est en marche dans **Calcul** et que les règles
 de pare-feu et de redirection de ports utilisent le port TCP 22. Pour voir l'écran de l'instance
@@ -130,6 +131,9 @@ Un volume ajoute du stockage distinct du disque racine.
 
 L'instance doit être en marche ou arrêtée, et dans la même région que le volume. Après avoir attaché
 le volume, partitionnez-le, formatez-le et montez-le dans le système d'exploitation de l'instance.
+Ne formatez pas un disque d'après un nom de périphérique temporaire seulement. Si vous ne pouvez pas
+associer le volume à un périphérique, consultez
+[Créer et attacher un volume](/fr/public-cloud/storage/block-storage/create-volume).
 
 ## Nettoyer
 

@@ -99,8 +99,10 @@ Connect from your terminal with the key you chose for the instance. For an Ubunt
 ssh -i ~/.ssh/id_ed25519 ubuntu@203.0.113.10
 ```
 
-Replace `203.0.113.10` with the public IP address from **Public access**. Ubuntu images use `ubuntu`
-as the default user. For other images, see [Connect With SSH](/public-cloud/compute/connect-ssh).
+Replace `~/.ssh/id_ed25519` with the path to the private key of the key you chose, such as the file
+the console downloaded. Replace `203.0.113.10` with the public IP address from **Public access**.
+Ubuntu images use `ubuntu` as the default user. For other images, see
+[Connect With SSH](/public-cloud/compute/connect-ssh).
 
 If SSH does not connect, check that the instance is Running on **Compute**, and that the firewall
 and port forwarding rules use TCP port 22. To reach the screen of the instance without SSH, select
@@ -119,7 +121,9 @@ A volume adds storage that is separate from the root disk.
    change and confirm.
 
 The instance must be Running or Stopped and in the same region as the volume. After you attach the
-volume, partition, format and mount it inside the operating system of the instance.
+volume, partition, format and mount it inside the operating system of the instance. Do not format a
+disk based only on a transient device name. If you cannot match the volume to a device, see
+[Create and Attach a Volume](/public-cloud/storage/block-storage/create-volume).
 
 ## Clean Up
 
