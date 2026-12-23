@@ -24,7 +24,7 @@ Les pages des instances, des volumes, du stockage d'objets et de Kubernetes mont
 compte possède dans la région choisie. La console crée les nouvelles instances et les nouveaux
 volumes dans la région choisie.
 
-Deux éléments appartiennent à tout le compte et ne changent pas avec la région :
+Deux éléments appartiennent à tout le compte et ne changent pas avec la région :
 
 - Vos limites de calcul et de Kubernetes. Les applications et tâches de conteneurs ont des limites
   distinctes dans chaque région. Consultez
@@ -36,16 +36,16 @@ instance de la même région.
 
 ## Choisir une région
 
-- **Type de charge de travail** : exécutez les charges de production et les charges critiques pour
+- **Type de charge de travail** : exécutez les charges de production et les charges critiques pour
   l'entreprise dans YUL. Utilisez YOW pour le développement, les tests et les démonstrations de
   nuage privé.
-- **Latence** : choisissez la région la plus proche de vos utilisateurs.
-- **Processeur** : YOW et YUL offrent Intel et AMD.
-- **Stockage** : l'onglet **Types de stockage** de la page **Stockage** liste les types de stockage
+- **Latence** : choisissez la région la plus proche de vos utilisateurs.
+- **Processeur** : YOW et YUL offrent Intel et AMD.
+- **Stockage** : l'onglet **Types de stockage** de la page **Stockage** liste les types de stockage
   de la région choisie. Choisissez n'importe quel type que la console affiche.
-- **Tailles et prix** : si la console indique qu'un forfait n'est pas vendu dans la région, passez à
+- **Tailles et prix** : si la console indique qu'un forfait n'est pas vendu dans la région, passez à
   une autre région pour le commander.
-- **Résidence des données** : les deux régions sont au Canada.
+- **Résidence des données** : les deux régions sont au Canada.
 
 ## Voir aussi
 

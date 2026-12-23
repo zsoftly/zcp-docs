@@ -16,9 +16,9 @@ facturation appartiennent à chaque compte.
 2. Sous **Votre profil**, entrez votre **Prénom** et votre **Nom**, puis sélectionnez **Enregistrer
    le nom**.
 3. Choisissez votre **Langue**. Elle détermine la langue de la console et de ses courriels.
-4. Choisissez une **Apparence** : **Système** suit votre appareil, tandis que **Clair** et
+4. Choisissez une **Apparence** : **Système** suit votre appareil, tandis que **Clair** et
    **Sombre** conservent votre choix.
-5. Choisissez un **Style** : **Épuré** affiche une seule surface, et **Classique** place chaque
+5. Choisissez un **Style** : **Épuré** affiche une seule surface, et **Classique** place chaque
    groupe sur une carte.
 6. Choisissez un **Format régional** et un **Fuseau horaire**. Ils changent l'affichage des dates,
    des heures et des nombres dans la console. Les factures et les tarifs gardent leur devise et leur
@@ -56,7 +56,7 @@ facteur.
 
 ## Limites du compte
 
-Chaque nouveau compte commence avec ces limites :
+Chaque nouveau compte commence avec ces limites :
 
 - **4** vCPU
 - **8 Go** de mémoire
@@ -67,7 +67,7 @@ Activer le forfait payant, vérifier votre identité ou ajouter une carte ne cha
 Elles restent en place jusqu'au premier paiement réussi du compte. Le crédit du forfait gratuit et
 les autres crédits promotionnels ne comptent pas comme un paiement.
 
-Pour consulter vos limites :
+Pour consulter vos limites :
 
 1. Ouvrez **Limites** dans la navigation. La page **Limites du compte** liste chaque ressource avec
    ce qui est **Utilisé**, la **Limite** et ce qui est **Disponible**.
@@ -75,16 +75,16 @@ Pour consulter vos limites :
    affiche **Illimité**.
 
 Certaines limites couvrent tout le compte, dans toutes les régions, et d'autres s'appliquent
-séparément dans chaque région :
+séparément dans chaque région :
 
-- **Tout le compte, toutes les régions :** vCPU, mémoire, instances, adresses IPv4 publiques,
+- **Tout le compte, toutes les régions :** vCPU, mémoire, instances, adresses IPv4 publiques,
   volumes, stockage principal, instantanés, réseaux, modèles et grappes Kubernetes.
-- **Chaque région séparément :** applications et tâches de conteneurs (processeur, mémoire,
+- **Chaque région séparément :** applications et tâches de conteneurs (processeur, mémoire,
   instances ou pods, et stockage du registre).
 
-Le stockage objet a un quota par compartiment, et non une limite de compte.
+Le stockage d’objets a un quota par compartiment, et non une limite de compte.
 
-Après votre premier paiement réussi, vous pouvez demander une hausse :
+Après votre premier paiement réussi, vous pouvez demander une hausse :
 
 1. Sur la page **Limites du compte**, sélectionnez **Demander une hausse** sur la ligne de la
    ressource.
@@ -101,7 +101,7 @@ augmentation est gratuite. Vous payez les tarifs habituels pour ce que vous util
 
 Ouvrez **Activité** dans la navigation. La page liste les opérations exécutées pour votre compte, de
 la plus récente à la plus ancienne. Chaque ligne indique quand elle a été exécutée, l'**Action**, la
-ressource visée et son **État** : En cours, Réussie, Échec ou Annulée. Une tâche en échec affiche sa
+ressource visée et son **État** : En cours, Réussie, Échec ou Annulée. Une tâche en échec affiche sa
 **Raison**.
 
 Choisissez les colonnes à afficher dans le menu du tableau. La page d'une instance a aussi une

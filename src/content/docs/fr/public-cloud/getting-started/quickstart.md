@@ -3,7 +3,7 @@ title: Démarrage rapide
 sidebar_position: 4
 description:
   Créez votre première instance dans la console ZCP, connectez-vous-y avec SSH et attachez un volume
-  de stockage par blocs.
+  de stockage en mode bloc.
 ---
 
 Créez une instance, autorisez-y l'accès SSH, connectez-vous depuis votre ordinateur, puis attachez
@@ -16,25 +16,25 @@ un volume. Chaque étape se fait dans la nouvelle console, à l'adresse
 - Un compte qui peut créer des ressources. Un nouveau compte commence avec le forfait gratuit, qui
   affiche uniquement les tailles qu'il inclut. Les autres tailles restent indisponibles tant que
   vous n'activez pas le forfait payant. Consultez [Facturation](/fr/public-cloud/billing).
-- Un client SSH : Terminal sur macOS et Linux, ou PowerShell ou Windows Terminal sur Windows.
+- Un client SSH : Terminal sur macOS et Linux, ou PowerShell ou Windows Terminal sur Windows.
 
 Tant qu'un compte n'a pas accès à l'infonuagique, les pages qui en ont besoin restent indisponibles.
 Survolez le nom de la page dans la navigation pour lire la raison.
 
-## Étape 1 : Choisir une région
+## Étape 1 : Choisir une région
 
 Sélectionnez **Région** dans l'en-tête et choisissez la région de votre instance. Tout ce que vous
 créez dans ce guide se trouve dans cette région. Consultez
 [Régions](/fr/public-cloud/getting-started/regions).
 
-## Étape 2 : Ajouter une clé SSH
+## Étape 2 : Ajouter une clé SSH
 
 La plateforme ne conserve que la clé publique. Ajoutez-la avant de créer l'instance pour pouvoir la
 choisir dans l'assistant.
 
-Si vous avez déjà une paire de clés, importez sa clé publique :
+Si vous avez déjà une paire de clés, importez sa clé publique :
 
-1. Affichez votre clé publique. Pour une clé Ed25519, exécutez :
+1. Affichez votre clé publique. Pour une clé Ed25519, exécutez :
 
    ```bash
    cat ~/.ssh/id_ed25519.pub
@@ -52,26 +52,26 @@ la **Nouvelle clé privée** une seule fois. Sélectionnez **Télécharger la cl
 en lieu sûr, puis sélectionnez **J’ai enregistré la clé**. La console ne peut pas afficher la clé
 privée de nouveau.
 
-## Étape 3 : Créer un réseau
+## Étape 3 : Créer un réseau
 
-1. Ouvrez **Réseau** et sélectionnez **Créer un réseau**. La console crée un **Réseau isolé** : un
+1. Ouvrez **Réseau** et sélectionnez **Créer un réseau**. La console crée un **Réseau isolé** : un
    sous-réseau privé derrière un routeur virtuel, avec NAT source, DHCP, DNS et pare-feu.
 2. Choisissez une **Zone** et une **Offre de réseau**.
 3. Laissez l'option **Autoriser tout le trafic sortant** cochée pour que l'instance puisse joindre
    Internet. Le courriel sortant sur le port 25 reste bloqué, sauf si le soutien l'active pour vous.
 4. Sélectionnez **Vérifier le réseau**, contrôlez le résumé, puis sélectionnez **Créer ce réseau**.
 
-## Étape 4 : Créer une instance
+## Étape 4 : Créer une instance
 
 1. Ouvrez **Créer une instance**. L'assistant comporte quatre étapes, et vous pouvez revenir en
    arrière pour modifier un choix.
-2. **Image** : choisissez l'image du système d'exploitation, comme Ubuntu.
-3. **Calcul** : choisissez l'offre de calcul. Elle fixe le nombre de vCPU et la mémoire. Le disque
+2. **Image** : choisissez l'image du système d'exploitation, comme Ubuntu.
+3. **Calcul** : choisissez l'offre de calcul. Elle fixe le nombre de vCPU et la mémoire. Le disque
    racine utilise la taille et les valeurs par défaut de l'image.
-4. **Configurer** : saisissez un nom, puis choisissez le réseau de l'étape 3 et la clé SSH de
+4. **Configurer** : saisissez un nom, puis choisissez le réseau de l'étape 3 et la clé SSH de
    l'étape 2. Un nom compte de 1 à 63 lettres, chiffres ou traits d'union. Il commence par une
    lettre et se termine par une lettre ou un chiffre.
-5. **Réviser** : vérifiez vos choix sous **Réviser le déploiement**, puis sélectionnez **Créer
+5. **Réviser** : vérifiez vos choix sous **Réviser le déploiement**, puis sélectionnez **Créer
    l’instance**.
 
 La console suit la tâche et ouvre la nouvelle instance quand la tâche est terminée.
@@ -81,7 +81,7 @@ avant de réessayer. Ne soumettez pas deux fois la même demande. **Vérifier ce
 redemande l'état de la même tâche. Utilisez **Nouvelle tentative** seulement après avoir vérifié
 qu'aucune instance n'a été créée.
 
-## Étape 5 : Autoriser le trafic SSH vers l'instance
+## Étape 5 : Autoriser le trafic SSH vers l'instance
 
 Le trafic Internet a besoin de deux règles pour atteindre une instance. Une règle de pare-feu sur
 une adresse IP publique autorise le trafic. Une redirection de port envoie le port vers l'instance.
@@ -98,10 +98,10 @@ une adresse IP publique autorise le trafic. Une redirection de port envoie le po
 Pour ajouter les deux règles en une seule action, sélectionnez **Ouvrir aussi le pare-feu pour ce
 port** quand vous ajoutez la redirection de ports.
 
-## Étape 6 : Se connecter avec SSH
+## Étape 6 : Se connecter avec SSH
 
 Connectez-vous depuis votre terminal avec la clé choisie pour l'instance. Pour une image Ubuntu,
-exécutez :
+exécutez :
 
 ```bash
 ssh -i ~/.ssh/id_ed25519 ubuntu@203.0.113.10
@@ -116,7 +116,7 @@ Si la connexion SSH échoue, vérifiez que l'instance est en marche dans **Calcu
 de pare-feu et de redirection de ports utilisent le port TCP 22. Pour voir l'écran de l'instance
 sans SSH, sélectionnez **Ouvrir la console** sur sa ligne dans **Calcul**.
 
-## Étape 7 : Attacher un volume (facultatif)
+## Étape 7 : Attacher un volume (facultatif)
 
 Un volume ajoute du stockage distinct du disque racine.
 
@@ -150,9 +150,9 @@ aussi cocher **Supprimer aussi le réseau**.
 
 ## Prochaines étapes
 
-- [Instances](/fr/public-cloud/compute) : gérez, redimensionnez et détruisez des instances.
-- [Réseau](/fr/public-cloud/networking) : réseaux, adresses IP publiques et règles.
-- [Stockage par blocs](/fr/public-cloud/storage/block-storage/create-volume) : volumes et
+- [Instances](/fr/public-cloud/compute) : gérez, redimensionnez et détruisez des instances.
+- [Réseau](/fr/public-cloud/networking) : réseaux, adresses IP publiques et règles.
+- [Stockage en mode bloc](/fr/public-cloud/storage/block-storage/create-volume) : volumes et
   instantanés.
-- [Configuration du profil](/fr/public-cloud/getting-started/profile-setup) : méthodes de connexion
+- [Configuration du profil](/fr/public-cloud/getting-started/profile-setup) : méthodes de connexion
   et limites du compte.
