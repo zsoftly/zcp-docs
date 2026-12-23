@@ -64,6 +64,8 @@ delete them. To remove them with the cluster, delete the claims first.
 - Each load balancer rule is CA$15 per month. A `Service` with two ports has two rules.
 - Public IP addresses and volumes have their usual price.
 - The rule for the cluster's own API address is not charged.
+- Autoscaling has no separate fee. You pay for the nodes, disks and other resources your cluster
+  uses, at their normal price.
 
 ## The Cloud Keys in Your Cluster
 

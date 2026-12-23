@@ -69,6 +69,8 @@ les demandes.
   règles.
 - Les adresses IP publiques et les volumes sont facturés à leur prix habituel.
 - La règle de l’adresse d’API de la grappe elle-même n'est pas facturée.
+- La mise à l’échelle automatique n’entraîne aucuns frais distincts. Vous payez les nœuds, les
+  disques et les autres ressources qu’utilise votre grappe, à leur prix habituel.
 
 ## Les clés infonuagiques dans votre grappe
 
