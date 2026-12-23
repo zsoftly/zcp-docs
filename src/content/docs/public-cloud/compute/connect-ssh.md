@@ -17,7 +17,8 @@ Before connecting, ensure you have:
   through a remote access VPN, use the instance's private IP instead. You do not need a public IP.
 
 The **SSH** row under **Connection information** gives a command that you can copy. It uses the
-public IP when the instance has one, and the private IP otherwise.
+public IP when the instance has one, and the private IP otherwise. Over the remote access VPN,
+replace the address in the command with the instance's private IP.
 
 The table below lists common default usernames. It is not an availability catalog.
 
@@ -106,7 +107,8 @@ Example:
 ssh ubuntu@203.0.113.10
 ```
 
-Replace `203.0.113.10` with the public IP address from the console.
+Replace `203.0.113.10` with the public IP address from the console, or with the private IP if you
+connect over the remote access VPN.
 
 ## See also
 

@@ -20,7 +20,8 @@ Avant de vous connecter, assurez-vous d'avoir :
   Aucune IP publique n'est nécessaire.
 
 La ligne **SSH** sous **Informations de connexion** donne une commande que vous pouvez copier. Elle
-utilise l'IP publique si l'instance en a une, sinon l'IP privée.
+utilise l'IP publique si l'instance en a une, sinon l'IP privée. Par le VPN d'accès à distance,
+remplacez l'adresse de la commande par l'IP privée de l'instance.
 
 Le tableau ci-dessous présente des noms d'utilisateur par défaut courants. Il ne constitue pas un
 catalogue de disponibilité.
@@ -115,7 +116,8 @@ Exemple :
 ssh ubuntu@203.0.113.10
 ```
 
-Remplacez `203.0.113.10` par l'adresse IP publique affichée dans la console.
+Remplacez `203.0.113.10` par l'adresse IP publique affichée dans la console, ou par l'IP privée si
+vous vous connectez par le VPN d'accès à distance.
 
 ## Voir aussi
 

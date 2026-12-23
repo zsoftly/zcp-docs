@@ -32,9 +32,8 @@ que la grappe. Voir [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access)
   de la grappe depuis sa page dans la console.
 - **Accès SSH facultatif** aux nœuds avec une paire de clés SSH.
 
-Consultez
-[Ce que comprend une nouvelle grappe](/fr/public-cloud/kubernetes/)
-pour les composants inclus dans une nouvelle grappe et ceux que vous installez vous-même.
+Consultez [Ce que comprend une nouvelle grappe](/fr/public-cloud/kubernetes/) pour les composants
+inclus dans une nouvelle grappe et ceux que vous installez vous-même.
 
 ## Créer une grappe
 
@@ -66,7 +65,9 @@ Le formulaire n'offre aucun choix de cycle de facturation. ZCP facture l'utilisa
 chaque mois, à terme échu : chaque facture couvre l'utilisation du mois précédent.
 
 Si **Créer la grappe** reste désactivé, le formulaire indique pourquoi. Il indique, par exemple, que
-le compte a atteint sa limite de grappes. Supprimez une grappe pour en créer une autre.
+le compte a atteint sa limite de grappes. Pour en créer une autre, supprimez une grappe dont vous
+n'avez plus besoin. La suppression retire définitivement la grappe, ses nœuds et son réseau, et elle
+est irréversible.
 
 ## Après la création
 
