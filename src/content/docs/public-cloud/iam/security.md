@@ -44,8 +44,8 @@ New codes replace the old ones.
 
 :::caution
 
-Keep your authenticator app on a device that you back up. Without it, ZSoftly support cannot yet
-restore access to a customer account.
+Keep your authenticator app on a device that you back up. Without it, ZSoftly support cannot restore
+access to a customer account.
 
 :::
 
@@ -91,8 +91,8 @@ leaked, revoke it at once.
 
 :::
 
-If the page shows **Personal API tokens are not available yet.**, ZCP has not turned on tokens for
-you yet.
+If the page says that personal API tokens are not available, ZCP has not turned on tokens for your
+account.
 
 For the API address, the requests and the error codes, select **Documentation** in the console
 navigation and open **Start here for agents**.

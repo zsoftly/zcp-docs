@@ -112,7 +112,7 @@ A personal API token can read the team of an organization you own. It cannot cha
 - `GET /v1/accounts/{id}/invitations` lists the open invitations. The invitation token is never in
   this answer.
 
-You cannot yet use a token to create an organization or remove a member. You also cannot use it to
+You cannot use a token to create an organization or remove a member. You also cannot use it to
 invite, or to accept or revoke an invitation. These routes answer `403` with the code
 `token_not_permitted`.
 

@@ -121,9 +121,9 @@ peut pas la modifier :
 - `GET /v1/accounts/{id}/invitations` liste les invitations ouvertes. Le jeton d'invitation ne
   figure jamais dans cette réponse.
 
-Avec un jeton, vous ne pouvez pas encore créer une organisation ni retirer un membre. Vous ne pouvez
-pas non plus inviter, ni accepter ou révoquer une invitation. Ces routes répondent `403` avec le
-code `token_not_permitted`.
+Avec un jeton, vous ne pouvez pas créer une organisation ni retirer un membre. Vous ne pouvez pas
+non plus inviter, ni accepter ou révoquer une invitation. Ces routes répondent `403` avec le code
+`token_not_permitted`.
 
 Les propriétaires peuvent aussi suspendre, réactiver et changer les rôles au moyen de l'API, à
 partir d'une session ouverte dans la console. Pour les requêtes, les réponses et les codes d'erreur,

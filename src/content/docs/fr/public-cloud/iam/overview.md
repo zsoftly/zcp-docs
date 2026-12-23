@@ -1,7 +1,7 @@
 ---
 title: Vue d'ensemble IAM
 description: >-
-  Fonctionnement de la gestion des identités et des accès dans la console ZSoftly Cloud : comptes,
+  Fonctionnement de la gestion des identités et des accès dans la console ZSoftly Cloud : comptes,
   membres, rôles et politiques.
 ---
 
@@ -79,8 +79,8 @@ Un jeton d'API personnel est en lecture seule. Il peut lire les membres et les i
 d'une organisation dont vous êtes propriétaire. Il ne peut inviter, modifier ni retirer personne.
 Pour faire ces changements, connectez-vous à la console.
 
-La CLI ZCP et le fournisseur Terraform de ZSoftly ne prennent pas encore en charge la nouvelle
-console. Consultez
+La CLI ZCP et le fournisseur Terraform de ZSoftly ne fonctionnent pas avec la nouvelle console.
+Consultez
 [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console/#api-cli-et-terraform).
 
 Pour tous les détails de l'API, sélectionnez **Documentation** dans le menu de navigation de la

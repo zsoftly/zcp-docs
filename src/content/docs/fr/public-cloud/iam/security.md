@@ -19,8 +19,8 @@ vous utilisez.
 Pour chaque changement, la page de connexion s'ouvre et vous demande de confirmer. La console ne
 demande jamais votre mot de passe ni vos codes.
 
-**Authentification** indique si l'authentification à deux facteurs est activée et liste ces méthodes
-:
+**Authentification** indique si l'authentification à deux facteurs est activée et liste ces
+méthodes :
 
 - **Mot de passe** : utilisé avec votre adresse courriel.
 - **Clé de sécurité** : une clé matérielle ou une clé d'accès sur votre appareil.
@@ -51,7 +51,7 @@ Les nouveaux codes remplacent les anciens.
 :::caution
 
 Conservez votre application d'authentification sur un appareil que vous sauvegardez. Sans elle,
-l'assistance ZSoftly ne peut pas encore rétablir l'accès à un compte client.
+l'assistance ZSoftly ne peut pas rétablir l'accès à un compte client.
 
 :::
 
@@ -102,8 +102,8 @@ dépôt. Si vous soupçonnez qu'un jeton a été divulgué, révoquez-le immédi
 
 :::
 
-Si la page affiche **Les jetons d’API personnels ne sont pas encore offerts.**, les jetons ne sont
-pas encore activés pour vous.
+Si la page indique que les jetons d'API personnels ne sont pas offerts, ZCP ne les a pas activés
+pour votre compte.
 
 Pour l'adresse de l'API, les requêtes et les codes d'erreur, sélectionnez **Documentation** dans le
 menu de navigation de la console et ouvrez **Pour les agents, commencez ici**.

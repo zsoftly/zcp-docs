@@ -72,7 +72,7 @@ A personal API token is read-only. It can read the members and the open invitati
 organization you own. It cannot invite, change or remove anyone. These changes need a person signed
 in to the console.
 
-The ZCP CLI and the ZSoftly Terraform provider do not support the new console yet. See
+The ZCP CLI and the ZSoftly Terraform provider do not work with the new console. See
 [Move to the New Console](/public-cloud/getting-started/new-console/#api-cli-and-terraform).
 
 For full API details, select **Documentation** in the console navigation.
