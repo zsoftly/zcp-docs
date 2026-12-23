@@ -10,7 +10,7 @@ c'est pourquoi cette image fournit les deux ensemble.
 
 :::tip[Headscale est le serveur, pas le client]
 
-L'application marketplace Tailscale de ZCP installe le **client** Tailscale qui rejoint un tailnet
+L'application Tailscale du Marché ZCP installe le **client** Tailscale qui rejoint un tailnet
 existant. Headscale est le **serveur de contrôle** auto-hébergé auquel un client se connecte, et
 Headplane en est l'interface d'administration. Exécutez Headscale + Headplane ici, puis pointez vos
 clients Tailscale vers l'URL de ce serveur.
@@ -64,7 +64,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script écrit l'adresse de la VM dans les configurations Headscale et
 Headplane, génère un secret de session, démarre les deux services, crée un utilisateur Headscale
-nommé `default` et génère une clé d'API. Comptez 1 à 2 minutes. Suivez la progression:
+nommé `default` et génère une clé d'API. Comptez 1 à 2 minutes. Suivez la progression :
 
 ```bash
 journalctl -u headplane-first-boot.service -f
@@ -74,7 +74,7 @@ Le message de connexion (MOTD) confirme que Headplane est prête et affiche la c
 
 ### 3. Récupérez la clé d'API
 
-La clé est aussi écrite dans un fichier réservé à root:
+La clé est aussi écrite dans un fichier réservé à root :
 
 ```bash
 sudo cat /etc/headplane/credentials.txt
@@ -82,7 +82,7 @@ sudo cat /etc/headplane/credentials.txt
 
 ### 4. Connectez-vous à Headplane
 
-Ouvrez un navigateur à l'adresse:
+Ouvrez un navigateur à l'adresse :
 
 ```text
 http://<your-vm-ip>:3000/admin
@@ -90,7 +90,7 @@ http://<your-vm-ip>:3000/admin
 
 Headplane s'authentifie auprès de Headscale avec une clé d'API. Collez la clé de l'étape précédente
 dans le formulaire de connexion. La clé expire après 90 jours. Vous pouvez en générer une nouvelle à
-tout moment:
+tout moment :
 
 ```bash
 docker exec headscale headscale apikeys create --expiration 90d
@@ -98,13 +98,13 @@ docker exec headscale headscale apikeys create --expiration 90d
 
 ### 5. Rattachez un appareil
 
-Pointez n'importe quel client Tailscale vers votre serveur Headscale:
+Pointez n'importe quel client Tailscale vers votre serveur Headscale :
 
 ```bash
 tailscale up --login-server http://<your-vm-ip>:8080
 ```
 
-Approuvez le nœud depuis l'interface Headplane, ou listez les nœuds en ligne de commande:
+Approuvez le nœud depuis l'interface Headplane, ou listez les nœuds en ligne de commande :
 
 ```bash
 docker exec headscale headscale nodes list
@@ -137,7 +137,7 @@ VM. UFW est activé et autorise ces ports ainsi que SSH (port 22).
 Vos appareils doivent joindre Headscale sur le port 8080, mais l'interface Headplane n'a pas besoin
 d'être publique.
 
-**Pour restreindre l'interface à une adresse IP précise:**
+**Pour restreindre l'interface à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 3000/tcp

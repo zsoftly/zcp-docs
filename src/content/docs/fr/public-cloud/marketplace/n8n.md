@@ -3,7 +3,7 @@ title: n8n
 ---
 
 n8n est une plateforme libre d'automatisation de flux de travail qui permet de connecter des
-applications, des API et des services au moyen d'un éditeur visuel à base de noeuds. Elle prend en
+applications, des API et des services au moyen d'un éditeur visuel à base de nœuds. Elle prend en
 charge des centaines d'intégrations et peut exécuter de la logique JavaScript personnalisée dans les
 flux de travail.
 
@@ -35,13 +35,13 @@ ssh ubuntu@<your-vm-ip>
 
 ### 2. Attendez la configuration au premier démarrage
 
-Au premier démarrage, un script de configuration s'exécute automatiquement. Il:
+Au premier démarrage, un script de configuration s'exécute automatiquement. Il :
 
 - génère une clé de chiffrement aléatoire pour protéger les identifiants stockés dans n8n;
 - écrit la configuration d'environnement dans `/opt/n8n/.env`;
 - démarre n8n avec Docker Compose.
 
-Cela prend moins de 60 secondes. Suivez la progression:
+Cela prend moins de 60 secondes. Suivez la progression :
 
 ```bash
 journalctl -u n8n-first-boot.service -f
@@ -49,7 +49,7 @@ journalctl -u n8n-first-boot.service -f
 
 ### 3. Accédez à l'interface n8n
 
-Ouvrez un navigateur et accédez à:
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:5678
@@ -58,14 +58,14 @@ http://<your-vm-ip>:5678
 Lors de la première visite, n8n vous demandera de créer un compte propriétaire avec l'adresse
 courriel et le mot de passe de votre choix. Ce compte est stocké localement sur la VM.
 
-## Facultatif : définir une URL de webhook personnalisée
+## Facultatif : définir une URL de webhook personnalisée
 
 Si n8n doit être accessible par un nom de domaine, fournissez l'URL au déploiement avec les userdata
 cloud-init. Les webhooks pourront ainsi utiliser votre domaine plutôt que l'adresse IP de la VM.
 
 Si le parcours de création n’a pas de section **Configuration de l’application**, il affiche
 **Données utilisateur au premier démarrage (facultatif)** sous **Détails avancés**. Ajoutez-y ceci
-au déploiement:
+au déploiement :
 
 ```yaml
 #cloud-config
@@ -101,20 +101,20 @@ cd /opt/n8n && docker compose up -d
 
 Les données de flux de travail sont conservées dans `/opt/n8n/data`.
 
-Configuration d'environnement: `/opt/n8n/.env`
+Configuration d'environnement : `/opt/n8n/.env`
 
 ## Sécurité
 
 Le port 5678 est accessible sur l'interface réseau de la VM. UFW est activé et n'autorise que SSH
 (port 22) par défaut.
 
-**Pour autoriser l'accès depuis un navigateur à partir d'une adresse IP précise:**
+**Pour autoriser l'accès depuis un navigateur à partir d'une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 5678
 ```
 
-**Pour accéder à l'interface sans ouvrir le pare-feu, utilisez un tunnel SSH:**
+**Pour accéder à l'interface sans ouvrir le pare-feu, utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local

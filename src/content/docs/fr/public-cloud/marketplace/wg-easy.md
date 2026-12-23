@@ -38,14 +38,14 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Au premier démarrage, un script de configuration génère un certificat TLS autosigné, recharge Nginx
-et lance WG-Easy avec Docker Compose. Suivez la progression :
+et lance WG-Easy avec Docker Compose. Suivez la progression :
 
 ```bash
 sudo journalctl -u wg-easy-first-boot.service -f
 ```
 
 Le message de connexion (MOTD) confirme que WG-Easy est prêt. Vous pouvez également vérifier le
-conteneur et Nginx :
+conteneur et Nginx :
 
 ```bash
 cd /data/wg-easy && docker compose ps
@@ -54,7 +54,7 @@ systemctl status nginx
 
 ### 3. Accéder à l'interface WG-Easy
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 https://<your-vm-ip>:51821
@@ -103,14 +103,14 @@ Le VPN WireGuard utilise le port 51820/udp et l'interface web relayée par Nginx
 51821/tcp. UFW est activé et autorise par défaut SSH (port 22) ainsi que les deux ports WG-Easy. Le
 port web non chiffré du conteneur est lié à `127.0.0.1:51822` et n'est pas exposé à l'extérieur.
 
-**Pour limiter l'interface web à une adresse IP précise :**
+**Pour limiter l'interface web à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 51821/tcp
 sudo ufw allow from <trusted-ip> to any port 51821
 ```
 
-**Pour accéder à l'interface web par un tunnel SSH :**
+**Pour accéder à l'interface web par un tunnel SSH :**
 
 ```bash
 # Run this on your local machine

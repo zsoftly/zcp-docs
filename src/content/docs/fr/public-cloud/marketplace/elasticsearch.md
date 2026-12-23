@@ -30,7 +30,7 @@ ssh ubuntu@<your-vm-ip>
 
 ### 2. Attendez la configuration au premier démarrage
 
-Au premier démarrage, un script de configuration s'exécute automatiquement. Il:
+Au premier démarrage, un script de configuration s'exécute automatiquement. Il :
 
 - efface les données préexistantes afin que le cluster s'initialise proprement;
 - définit le nom du cluster selon le nom d'hôte de la VM;
@@ -41,7 +41,7 @@ Au premier démarrage, un script de configuration s'exécute automatiquement. Il
 Elasticsearch 9 prend de 60 à 90 secondes pour démarrer avant que la réinitialisation du mot de
 passe puisse s'exécuter. La durée totale du premier démarrage est d'environ 2 à 3 minutes.
 
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 journalctl -u elasticsearch-first-boot.service -f
@@ -67,7 +67,7 @@ ES_PASS=$(sudo cat /etc/elasticsearch/elastic-password.txt)
 curl -k -u elastic:"$ES_PASS" https://localhost:9200
 ```
 
-Sortie attendue:
+Sortie attendue :
 
 ```json
 {
@@ -91,14 +91,14 @@ sudo systemctl restart elasticsearch
 sudo journalctl -u elasticsearch -f
 ```
 
-Répertoire de configuration: `/etc/elasticsearch/`
+Répertoire de configuration : `/etc/elasticsearch/`
 
-Fichiers importants:
+Fichiers importants :
 
-- `elasticsearch.yml`: paramètres du cluster, du réseau et du noeud
-- `jvm.options.d/`: paramètres du tas JVM et du ramasse-miettes
+- `elasticsearch.yml` : paramètres du cluster, du réseau et du nœud
+- `jvm.options.d/` : paramètres du tas JVM et du ramasse-miettes
 
-**Pour ajuster la taille du tas**, créez un fichier dans `/etc/elasticsearch/jvm.options.d/`:
+**Pour ajuster la taille du tas**, créez un fichier dans `/etc/elasticsearch/jvm.options.d/` :
 
 ```
 -Xms2g
@@ -110,16 +110,16 @@ les changements.
 
 ## Sécurité
 
-Les ports 9200 (API REST) et 9300 (transport entre noeuds) ne sont **pas** ouverts vers l'extérieur
+Les ports 9200 (API REST) et 9300 (transport entre nœuds) ne sont **pas** ouverts vers l'extérieur
 par défaut. UFW est activé et n'autorise que SSH (port 22).
 
-**Pour autoriser l'accès à l'API REST depuis une adresse IP précise:**
+**Pour autoriser l'accès à l'API REST depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 9200
 ```
 
-**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH:**
+**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local

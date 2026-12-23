@@ -39,13 +39,13 @@ ssh ubuntu@<your-vm-ip>
 Vous aurez besoin d'une clé de configuration provenant de votre console de gestion NetBird. Les clés
 de configuration sont créées sous **Setup Keys** dans le tableau de bord NetBird.
 
-**Avec NetBird Cloud (app.netbird.io):**
+**Avec NetBird Cloud (app.netbird.io) :**
 
 ```bash
 sudo netbird up --setup-key <your-setup-key>
 ```
 
-**Avec un serveur de gestion auto-hébergé:**
+**Avec un serveur de gestion auto-hébergé :**
 
 ```bash
 sudo netbird up \

@@ -45,7 +45,7 @@ Au premier démarrage, un script de configuration s'exécute automatiquement. Il
 passe `root` aléatoire et l'enregistre dans `/etc/mysql/mysql-root-password.txt`. Cela prend moins
 de 30 secondes.
 
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 journalctl -u mysql-first-boot.service -f
@@ -79,7 +79,7 @@ sudo systemctl restart mysql
 sudo journalctl -u mysql -f
 ```
 
-Répertoire de configuration: `/etc/mysql/mysql.conf.d/`
+Répertoire de configuration : `/etc/mysql/mysql.conf.d/`
 
 Pour autoriser les connexions distantes, modifiez `/etc/mysql/mysql.conf.d/mysqld.cnf` et changez
 `bind-address` de `127.0.0.1` à `0.0.0.0`, puis redémarrez MySQL. Ouvrez le pare-feu seulement pour
@@ -90,13 +90,13 @@ des adresses IP précises (voir [Sécurité](#sécurité)).
 Le port 3306 n'est **pas** ouvert vers l'extérieur par défaut. UFW est activé et n'autorise que SSH
 (port 22).
 
-**Pour autoriser l'accès depuis une adresse IP précise:**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 3306
 ```
 
-**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH:**
+**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local

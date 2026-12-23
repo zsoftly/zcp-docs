@@ -3,7 +3,7 @@ title: K3s
 ---
 
 K3s est une distribution Kubernetes légère empaquetée dans un seul binaire. Elle est conçue pour les
-petits clusters, les environnements edge, le développement, les laboratoires et les charges
+petites grappes, les environnements edge, le développement, les laboratoires et les charges
 Kubernetes simples qui n'ont pas besoin de toute la complexité opérationnelle d'une plateforme
 Kubernetes plus lourde.
 
@@ -39,7 +39,7 @@ aussi les configurer après le premier démarrage.
 | `K3S_SERVICE_CIDR` | CIDR du réseau de services. Utilise la valeur K3s par défaut si vide |
 | `K3S_NODE_NAME`    | Nom de nœud optionnel                                                |
 
-N'indiquez pas le jeton de jonction du cluster dans les valeurs de déploiement. K3s génère son
+N'indiquez pas le jeton de jonction de la grappe dans les valeurs de déploiement. K3s génère son
 propre jeton. Lisez-le sur la VM avec `sudo cat /var/lib/rancher/k3s/server/node-token`.
 
 ## Démarrage
@@ -53,7 +53,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration au premier démarrage
 
 Le premier démarrage installe et configure K3s avant de désactiver son service de configuration.
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 sudo journalctl -u k3s-first-boot.service -f
@@ -71,14 +71,14 @@ Le nœud doit afficher `Ready`, et les pods système doivent être en cours d'ex
 
 ### 4. Utiliser kubectl sur la VM
 
-K3s inclut son propre wrapper `kubectl`:
+K3s inclut son propre wrapper `kubectl` :
 
 ```bash
 sudo k3s kubectl get namespaces
 sudo k3s kubectl get services -A
 ```
 
-Le kubeconfig du cluster se trouve ici:
+Le kubeconfig de la grappe se trouve ici :
 
 ```text
 /etc/rancher/k3s/k3s.yaml
@@ -94,13 +94,13 @@ ssh ubuntu@<your-vm-ip> 'sudo cat /etc/rancher/k3s/k3s.yaml' > ./k3s.yaml
 chmod 600 ./k3s.yaml
 ```
 
-Modifiez ensuite `./k3s.yaml` et changez le serveur de `https://127.0.0.1:6443` vers:
+Modifiez ensuite `./k3s.yaml` et changez le serveur de `https://127.0.0.1:6443` vers :
 
 ```text
 https://<your-vm-ip>:6443
 ```
 
-Utilisez-le avec:
+Utilisez-le avec :
 
 ```bash
 KUBECONFIG=./k3s.yaml kubectl get nodes
@@ -124,11 +124,11 @@ sudo journalctl -u k3s -f
 k3s --version
 ```
 
-Chemins importants:
+Chemins importants :
 
 | Chemin                      | Rôle                            |
 | --------------------------- | ------------------------------- |
-| `/etc/rancher/k3s/k3s.yaml` | Kubeconfig du cluster           |
+| `/etc/rancher/k3s/k3s.yaml` | Kubeconfig de la grappe         |
 | `/var/lib/rancher/k3s`      | Données K3s et état d'exécution |
 
 ## Ports
@@ -143,9 +143,9 @@ uniquement pour les services que vous exposez volontairement.
 
 ## Sécurité
 
-Protégez `/etc/rancher/k3s/k3s.yaml`. Ce fichier donne un accès administrateur au cluster. N'exposez
-pas l'API Kubernetes publiquement à `0.0.0.0/0`. Limitez l'accès à des IPs de confiance, un VPN ou
-un réseau privé.
+Protégez `/etc/rancher/k3s/k3s.yaml`. Ce fichier donne un accès administrateur à la grappe.
+N'exposez pas l'API Kubernetes publiquement à `0.0.0.0/0`. Limitez l'accès à des IPs de confiance,
+un VPN ou un réseau privé.
 
 Cette image K3s à nœud unique convient au développement, aux environnements de test et aux petites
 charges. Pour la production, prévoyez une haute disponibilité multi-nœuds, des sauvegardes externes,

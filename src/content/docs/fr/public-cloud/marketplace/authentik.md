@@ -53,7 +53,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script génère les valeurs d'administration, de base de données et de clé
 secrete, écrit le fichier d'environnement, puis démarre la pile avec Docker Compose. Cela prend 1 a
-2 minutes. Suivez la progression:
+2 minutes. Suivez la progression :
 
 ```bash
 journalctl -u authentik-first-boot.service -f
@@ -64,7 +64,7 @@ administrateur.
 
 ### 3. Recuperer les identifiants administrateur
 
-Les identifiants sont aussi écrits dans un fichier réservé à root:
+Les identifiants sont aussi écrits dans un fichier réservé à root :
 
 ```bash
 sudo cat /etc/authentik/credentials.txt
@@ -72,7 +72,7 @@ sudo cat /etc/authentik/credentials.txt
 
 ### 4. Acceder a l'interface d'administration
 
-Ouvrez un navigateur et allez a:
+Ouvrez un navigateur et allez a :
 
 ```text
 http://<your-vm-ip>:9000
@@ -96,7 +96,7 @@ cd /opt/authentik && docker compose restart
 cd /opt/authentik && docker compose logs -f
 ```
 
-Configuration d'environnement: `/opt/authentik/.env`. Les données de base de données, médias et
+Configuration d'environnement : `/opt/authentik/.env`. Les données de base de données, médias et
 certificats sont stockées sous `/opt/authentik`.
 
 ## Sécurité
@@ -105,7 +105,7 @@ Les ports 9000 (HTTP) et 9443 (HTTPS) sont ouverts sur l'interface réseau de la
 UFW est activé et autorise ces ports ainsi que SSH (port 22). Authentik sert un certificat autosigné
 par defaut sur 9443.
 
-**Pour limiter l'accès à une adresse IP précise:**
+**Pour limiter l'accès à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 9000/tcp

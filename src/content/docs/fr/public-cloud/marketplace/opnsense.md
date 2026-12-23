@@ -2,8 +2,8 @@
 title: OPNsense
 ---
 
-OPNsense est une plateforme open source de pare-feu et de routage basée sur FreeBSD. L'image
-marketplace ZCP est un système OPNsense préinstallé, pas un installateur live, destiné aux usages de
+OPNsense est une plateforme open source de pare-feu et de routage basée sur FreeBSD. L'image du
+Marché ZCP est un système OPNsense préinstallé, pas un installateur live, destiné aux usages de
 pare-feu, routage, VPN et sécurité réseau.
 
 ## Logiciels inclus
@@ -23,14 +23,14 @@ pare-feu, routage, VPN et sécurité réseau.
 
 ## Modèle de déploiement
 
-OPNsense est différent de la plupart des images marketplace ZCP:
+OPNsense est différent de la plupart des images du Marché ZCP :
 
 - Il n'utilise pas cloud-init.
 - Il ne fournit pas d'accès SSH par défaut.
 - Il se gère d'abord via la console ZCP.
 - Son interface web est disponible seulement après configuration de l'interface LAN.
 
-Au premier démarrage, OPNsense utilise son adresse LAN par défaut:
+Au premier démarrage, OPNsense utilise son adresse LAN par défaut :
 
 ```text
 192.168.1.1/24
@@ -57,7 +57,7 @@ Changez ce mot de passe immédiatement après la première connexion.
 
 ### 3. Configurer l'interface LAN
 
-Depuis le menu console, sélectionnez:
+Depuis le menu console, sélectionnez :
 
 ```text
 2) Set interface IP address
@@ -68,7 +68,7 @@ Après configuration, OPNsense redémarre les services nécessaires de pare-feu,
 
 ### 4. Ouvrir l'interface web
 
-Ouvrez:
+Ouvrez :
 
 ```text
 https://<lan-or-forwarded-ip>/
@@ -88,7 +88,7 @@ OPNsense avant de l'utiliser. Cette configuration maintient la vérification du 
 
 Si vous devez tester la connexion avant de configurer un nom d'hôte alternatif, désactivez
 temporairement la vérification depuis le shell console, puis rétablissez-la immédiatement après le
-test:
+test :
 
 ```sh
 cp /conf/config.xml /conf/config.xml.bak
@@ -106,7 +106,7 @@ test.
 ## Ports
 
 OPNsense est le pare-feu, donc la configuration client détermine les services joignables. Au départ,
-le service important est:
+le service important est :
 
 | Port | Protocole | Rôle                     |
 | ---- | --------- | ------------------------ |

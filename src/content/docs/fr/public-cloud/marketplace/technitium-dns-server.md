@@ -31,11 +31,11 @@ aussi les configurer après le premier démarrage.
 | Variable                                 | Description                                                              |
 | ---------------------------------------- | ------------------------------------------------------------------------ |
 | `DNS_SERVER_DOMAIN`                      | Domaine principal utilisé par le serveur DNS                             |
-| `DNS_SERVER_WEB_SERVICE_LOCAL_ADDRESSES` | Adresses d'écoute de l'interface admin. Par défaut: `0.0.0.0,[::]`       |
-| `DNS_SERVER_RECURSION`                   | Politique de récursion. Par défaut: `AllowOnlyForPrivateNetworks`        |
+| `DNS_SERVER_WEB_SERVICE_LOCAL_ADDRESSES` | Adresses d'écoute de l'interface admin. Par défaut : `0.0.0.0,[::]`      |
+| `DNS_SERVER_RECURSION`                   | Politique de récursion. Par défaut : `AllowOnlyForPrivateNetworks`       |
 | `DNS_SERVER_RECURSION_NETWORK_ACL`       | ACL utilisée si la récursion vaut `UseSpecifiedNetworkACL`               |
 | `DNS_SERVER_FORWARDERS`                  | Résolveurs amont séparés par des virgules, par exemple `1.1.1.1,9.9.9.9` |
-| `DNS_SERVER_FORWARDER_PROTOCOL`          | Protocole de transfert: `Udp`, `Tcp`, `Tls`, `Https` ou `HttpsJson`      |
+| `DNS_SERVER_FORWARDER_PROTOCOL`          | Protocole de transfert : `Udp`, `Tcp`, `Tls`, `Https` ou `HttpsJson`     |
 
 N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
 `admin` au premier démarrage. Lisez-le avec `sudo cat /etc/dns/credentials.txt`.
@@ -51,7 +51,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration au premier démarrage
 
 Au premier démarrage, le service de configuration prépare Technitium, démarre `dns.service` et écrit
-les identifiants dans un fichier lisible uniquement par root. Suivez la progression:
+les identifiants dans un fichier lisible uniquement par root. Suivez la progression :
 
 ```bash
 sudo journalctl -u technitium-first-boot.service -f
@@ -68,13 +68,13 @@ serveur DNS, le mode de récursion et les paramètres de transfert.
 
 ### 4. Accéder à l'interface admin via un tunnel SSH
 
-Exécutez ceci depuis votre poste:
+Exécutez ceci depuis votre poste :
 
 ```bash
 ssh -L 5380:127.0.0.1:5380 ubuntu@<your-vm-ip>
 ```
 
-Ouvrez ensuite:
+Ouvrez ensuite :
 
 ```text
 http://127.0.0.1:5380/
@@ -85,13 +85,13 @@ soumettez pas d'identifiants administrateur via HTTP public.
 
 ### 5. Tester DNS
 
-Depuis la VM:
+Depuis la VM :
 
 ```bash
 dig @127.0.0.1 example.com
 ```
 
-Depuis un autre hôte de confiance:
+Depuis un autre hôte de confiance :
 
 ```bash
 dig @<your-vm-ip> example.com
@@ -110,7 +110,7 @@ sudo systemctl restart dns.service
 sudo journalctl -u dns.service -f
 ```
 
-Chemins courants:
+Chemins courants :
 
 | Chemin                                                   | Rôle                                      |
 | -------------------------------------------------------- | ----------------------------------------- |
@@ -121,7 +121,7 @@ Chemins courants:
 
 ## Ports
 
-Ouverts par défaut:
+Ouverts par défaut :
 
 | Port | Protocole | Rôle                               |
 | ---- | --------- | ---------------------------------- |
@@ -129,7 +129,7 @@ Ouverts par défaut:
 | 53   | TCP/UDP   | DNS                                |
 | 5380 | TCP       | Console web admin (via tunnel SSH) |
 
-Ports optionnels:
+Ports optionnels :
 
 | Port  | Protocole | Rôle                                 |
 | ----- | --------- | ------------------------------------ |

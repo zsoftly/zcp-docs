@@ -33,7 +33,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Au premier démarrage, un script de configuration prépare le stockage persistant, génère le mot de
-passe PostgreSQL et démarre les conteneurs Artifactory et PostgreSQL. Suivez la progression :
+passe PostgreSQL et démarre les conteneurs Artifactory et PostgreSQL. Suivez la progression :
 
 ```bash
 journalctl -u artifactory-first-boot.service -f
@@ -54,19 +54,19 @@ curl -fsS http://127.0.0.1:8082/ui/ > /dev/null
 ### 4. Accéder à l'interface d'Artifactory
 
 Artifactory est lié à localhost jusqu'à ce que vous ayez terminé l'assistant de configuration.
-Depuis votre machine locale, démarrez un tunnel SSH :
+Depuis votre machine locale, démarrez un tunnel SSH :
 
 ```bash
 ssh -L 8082:127.0.0.1:8082 -L 8081:127.0.0.1:8081 ubuntu@<your-vm-ip>
 ```
 
-Ouvrez ensuite :
+Ouvrez ensuite :
 
 ```text
 http://127.0.0.1:8082/ui/
 ```
 
-Connectez-vous avec les identifiants par défaut du projet amont :
+Connectez-vous avec les identifiants par défaut du projet amont :
 
 | Champ             | Valeur     |
 | ----------------- | ---------- |
@@ -104,7 +104,7 @@ Les ports 8081 et 8082 sont liés à localhost. UFW est activé et n'autorise pa
 Après avoir modifié le mot de passe administrateur, exposez Artifactory uniquement par un chemin
 réseau de confiance. Pour publier directement le port 8082, vous devez d'abord remplacer la liaison
 de port Docker Compose `127.0.0.1:8082:8082` par `8082:8082`, puis autoriser une adresse IP de
-confiance :
+confiance :
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 8082

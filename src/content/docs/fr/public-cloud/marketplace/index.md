@@ -1,12 +1,12 @@
 ---
-title: Marketplace
+title: Marché
 tableOfContents: false
 ---
 
-Les images de la Marketplace ZCP sont des images de machine virtuelle préconfigurées que vous
-déployez depuis la console ZCP. La plupart des images Linux sont fournies sur **Ubuntu 24.04 LTS**
-avec un service de premier démarrage qui termine la configuration automatiquement. OPNsense fait
-exception : il repose sur FreeBSD et vous le configurez depuis sa console.
+Les images du Marché ZCP sont des images de machine virtuelle préconfigurées que vous déployez
+depuis la console ZCP. La plupart des images Linux sont fournies sur **Ubuntu 24.04 LTS** avec un
+service de premier démarrage qui termine la configuration automatiquement. OPNsense fait exception :
+il repose sur FreeBSD et vous le configurez depuis sa console.
 
 ## Déployer une application
 
@@ -444,7 +444,7 @@ initiaux après la connexion.
     </div>
     <div>
       <p class="service-name">Rancher</p>
-      <p class="service-desc">Gérez des clusters Kubernetes depuis une console web unique.</p>
+      <p class="service-desc">Gérez des grappes Kubernetes depuis une console web unique.</p>
     </div>
   </a>
 

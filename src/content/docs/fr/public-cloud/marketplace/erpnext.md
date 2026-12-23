@@ -40,7 +40,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script de configuration génère des mots de passe uniques pour ERPNext et
 MariaDB, démarre la pile Docker Compose et crée le site initial. Cette opération peut prendre
-plusieurs minutes. Suivez la progression :
+plusieurs minutes. Suivez la progression :
 
 ```bash
 journalctl -u erpnext-first-boot.service -f
@@ -58,13 +58,13 @@ curl -fsS http://127.0.0.1:8080/login > /dev/null
 
 ### 4. Accéder à l'interface ERPNext
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:8080
 ```
 
-Récupérez les identifiants générés :
+Récupérez les identifiants générés :
 
 ```bash
 sudo cat /etc/erpnext/credentials.txt
@@ -104,16 +104,16 @@ Les données de la base, du site, des journaux et de Redis persistent dans les v
 Le port 8080 est accessible sur l'interface réseau de la VM. UFW est activé et autorise par défaut
 SSH (port 22) et ERPNext (port 8080).
 
-**Pour limiter l'interface à une adresse IP précise :**
+**Pour limiter l'interface à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 8080/tcp
 sudo ufw allow from <trusted-ip> to any port 8080
 ```
 
-**Pour accéder à ERPNext sans exposer le port 8080, utilisez un tunnel SSH :**
+**Pour accéder à ERPNext sans exposer le port 8080, utilisez un tunnel SSH :**
 
-Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
+Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
 
 ```bash
 sudo ufw delete allow 8080/tcp

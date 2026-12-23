@@ -63,7 +63,7 @@ Au premier démarrage, le service de configuration applique les métadonnées de
 régénère les clés d'hôte SSH, crée ou met à jour l'utilisateur du bureau, configure KDE Plasma comme
 session XRDP, et démarre XRDP.
 
-Suivre la progression:
+Suivre la progression :
 
 ```bash
 sudo journalctl -u agent-orchestrator-first-boot.service -f
@@ -79,7 +79,7 @@ Le fichier n'est lisible que par root.
 
 ### 4. Se connecter par RDP
 
-Ouvrez votre client RDP et connectez-vous à:
+Ouvrez votre client RDP et connectez-vous à :
 
 ```text
 <your-vm-ip>:3389
@@ -90,16 +90,16 @@ Utilisez le nom d'utilisateur configuré et le mot de passe généré du bureau.
 ### 5. Ouvrir Agent Orchestrator
 
 Double-cliquez sur l'icône **Orchestrator** sur le bureau — c'est le nom que l'application se donne
-elle-même, distinct du nom "Agent Orchestrator" utilisé dans la fiche de la marketplace (la
-recherche dans le menu des applications n'est pas fiable sur cette session de bureau à distance). Au
-premier lancement, connectez-vous avec votre propre compte GitHub et associez vos propres
-identifiants Claude Code et Codex via les paramètres de l'application — rien n'est préauthentifié.
+elle-même, distinct du nom "Agent Orchestrator" utilisé dans la fiche du Marché (la recherche dans
+le menu des applications n'est pas fiable sur cette session de bureau à distance). Au premier
+lancement, connectez-vous avec votre propre compte GitHub et associez vos propres identifiants
+Claude Code et Codex via les paramètres de l'application — rien n'est préauthentifié.
 
 Agent Orchestrator transmet par défaut des données d'utilisation et de fiabilité à Orchestrator.inc.
-Ces données ne sont pas entièrement anonymes : elles incluent un identifiant d'installation et votre
+Ces données ne sont pas entièrement anonymes : elles incluent un identifiant d'installation et votre
 nom d'utilisateur GitHub, ainsi que votre identifiant et votre adresse courriel AO Cloud si vous
 vous connectez à AO Cloud. Elles n'incluent jamais de code, d'invites ni d'identifiants. Pour la
-désactiver : Settings > General > Privacy > Share usage analytics.
+désactiver : Settings > General > Privacy > Share usage analytics.
 
 ### 6. Exécuter une tâche
 
@@ -117,7 +117,7 @@ l'interface de l'application à mesure qu'elle se termine.
 ## Persistance de session et récupération après redémarrage
 
 Agent Orchestrator conserve l'état des tâches, les worktrees et l'historique des conversations sur
-disque, et non en mémoire; un redémarrage de la VM ne fait donc pas perdre le travail en cours:
+disque, et non en mémoire; un redémarrage de la VM ne fait donc pas perdre le travail en cours :
 
 - Reconnectez-vous par RDP et rouvrez l'application; les tâches en cours et terminées sont toujours
   listées.
@@ -135,7 +135,7 @@ qui est nécessaire pour l'accès aux API GitHub, Anthropic et OpenAI.
 Si le client RDP ne peut pas se connecter, vérifiez que la VM dispose d'une IP publique accessible
 et que `3389/tcp` est autorisé par le pare-feu ou la politique de sécurité ZCP.
 
-Si la connexion réussit mais que le bureau n'apparaît pas, consultez les journaux de session XRDP:
+Si la connexion réussit mais que le bureau n'apparaît pas, consultez les journaux de session XRDP :
 
 ```bash
 sudo journalctl -u xrdp
@@ -143,13 +143,13 @@ sudo journalctl -u xrdp-sesman
 cat ~/.xsession-errors
 ```
 
-Si le mot de passe est inconnu, récupérez-le en tant que root:
+Si le mot de passe est inconnu, récupérez-le en tant que root :
 
 ```bash
 sudo cat /etc/agent-orchestrator/credentials.env
 ```
 
-Si le service de premier démarrage a échoué, relancez-le après avoir corrigé le problème signalé:
+Si le service de premier démarrage a échoué, relancez-le après avoir corrigé le problème signalé :
 
 ```bash
 sudo systemctl reset-failed agent-orchestrator-first-boot

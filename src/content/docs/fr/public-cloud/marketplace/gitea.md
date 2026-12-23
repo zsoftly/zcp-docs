@@ -39,7 +39,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Au premier démarrage, un script de configuration génère les secrets de l'application, configure
-Gitea avec SQLite, démarre le service et crée le compte administrateur. Suivez la progression :
+Gitea avec SQLite, démarre le service et crée le compte administrateur. Suivez la progression :
 
 ```bash
 journalctl -u gitea-first-boot.service -f
@@ -56,13 +56,13 @@ curl -fsS http://127.0.0.1:3000/api/healthz
 
 ### 4. Accéder à l'interface Gitea
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:3000
 ```
 
-Récupérez les identifiants générés :
+Récupérez les identifiants générés :
 
 ```bash
 sudo cat /etc/gitea/credentials.txt
@@ -99,16 +99,16 @@ sudo journalctl -u gitea -f
 Le port 3000 est accessible sur l'interface réseau de la VM. UFW est activé et autorise par défaut
 SSH (port 22) et Gitea (port 3000).
 
-**Pour limiter l'interface à une adresse IP précise :**
+**Pour limiter l'interface à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 3000/tcp
 sudo ufw allow from <trusted-ip> to any port 3000
 ```
 
-**Pour accéder à l'interface sans exposer le port 3000, utilisez un tunnel SSH :**
+**Pour accéder à l'interface sans exposer le port 3000, utilisez un tunnel SSH :**
 
-Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
+Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
 
 ```bash
 sudo ufw delete allow 3000/tcp

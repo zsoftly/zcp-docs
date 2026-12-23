@@ -39,13 +39,13 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Au premier démarrage, Mattermost génère un mot de passe de base de données et lance PostgreSQL,
-Mattermost et Nginx dans une pile Docker Compose. Suivez la progression avec :
+Mattermost et Nginx dans une pile Docker Compose. Suivez la progression avec :
 
 ```bash
 sudo journalctl -u mattermost-first-boot.service -f
 ```
 
-Vérifiez ensuite la pile :
+Vérifiez ensuite la pile :
 
 ```bash
 cd /opt/mattermost && docker compose ps
@@ -55,13 +55,13 @@ cd /opt/mattermost && docker compose ps
 
 Si vous avez défini `DOMAIN` ou `MM_SERVICESETTINGS_SITEURL` lors du déploiement, faites pointer un
 enregistrement DNS pour ce nom d'hôte vers la VM et ouvrez-le en HTTPS par un proxy inverse qui
-termine TLS :
+termine TLS :
 
 ```text
 https://<your-domain>
 ```
 
-Si vous ne les avez pas définis, accédez directement à la VM par son adresse IP :
+Si vous ne les avez pas définis, accédez directement à la VM par son adresse IP :
 
 ```text
 http://<your-vm-ip>
@@ -97,16 +97,16 @@ cd /opt/mattermost && docker compose logs -f
 Mattermost est exposé par Nginx sur le port 80. Le port 8065 de l'application reste dans le réseau
 Docker. UFW est activé et autorise HTTP (port 80) et SSH (port 22).
 
-**Pour limiter l'interface à une adresse IP précise :**
+**Pour limiter l'interface à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 80/tcp
 sudo ufw allow from <trusted-ip> to any port 80
 ```
 
-**Pour accéder à l'interface sans laisser le port 80 ouvert, utilisez un tunnel SSH :**
+**Pour accéder à l'interface sans laisser le port 80 ouvert, utilisez un tunnel SSH :**
 
-Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
+Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
 
 ```bash
 sudo ufw delete allow 80/tcp

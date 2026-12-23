@@ -44,7 +44,7 @@ aussi les configurer après le premier démarrage.
 | ------------------------------ | ---------------------------------------------------------------------- |
 | `ICEWARP_PUBLIC_HOSTNAME`      | Nom d'hôte public pour WebClient/Admin, par exemple `mail.example.com` |
 | `ICEWARP_DOMAIN`               | Domaine mail principal, par exemple `example.com`                      |
-| `ICEWARP_ADMIN_USER`           | Nom d'utilisateur admin initial. Par défaut: `admin`                   |
+| `ICEWARP_ADMIN_USER`           | Nom d'utilisateur admin initial. Par défaut : `admin`                  |
 | `ICEWARP_LICENSE`              | Clé de licence IceWarp, ou vide pour utiliser le flux d'essai          |
 | `ICEWARP_GENERATE_LETSENCRYPT` | `0` ou `1`; activez seulement après pointage DNS vers la VM            |
 | `ICEWARP_USE_HTTPS`            | `0` ou `1`; active HTTPS après configuration du DNS et de TLS          |
@@ -73,7 +73,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, IceWarp lit `/etc/zmi/deploy.env`, démarre la pile Docker Compose, configure
 le domaine et le compte administrateur, puis écrit les identifiants dans un fichier lisible
-uniquement par root. Suivez la progression:
+uniquement par root. Suivez la progression :
 
 ```bash
 sudo journalctl -u icewarp-first-boot.service -f
@@ -87,13 +87,13 @@ sudo cat /etc/icewarp/credentials.txt
 
 ### 4. Ouvrir IceWarp de manière sécurisée
 
-Pour la première connexion, utilisez un tunnel SSH depuis votre poste:
+Pour la première connexion, utilisez un tunnel SSH depuis votre poste :
 
 ```bash
 ssh -L 8080:127.0.0.1:80 ubuntu@<your-vm-ip>
 ```
 
-Ouvrez ensuite WebClient ou l'interface d'administration à l'une de ces adresses:
+Ouvrez ensuite WebClient ou l'interface d'administration à l'une de ces adresses :
 
 ```text
 http://127.0.0.1:8080/
@@ -120,7 +120,7 @@ cd /opt/icewarp && sudo docker compose restart
 cd /opt/icewarp && sudo docker compose logs -f
 ```
 
-Chemins importants:
+Chemins importants :
 
 | Chemin                            | Rôle                            |
 | --------------------------------- | ------------------------------- |
@@ -159,7 +159,7 @@ niveau réseau ZCP ou port-forward.
 ## DNS et licence
 
 L'utilisation d'IceWarp pour le courrier et la collaboration en production exige une planification
-DNS:
+DNS :
 
 - Enregistrement `A` ou `AAAA` pour le nom d'hôte public
 - Enregistrement `MX` pour le domaine mail

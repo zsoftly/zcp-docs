@@ -31,7 +31,7 @@ prévues.
 ## Variables d'environnement
 
 Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
-définir cette valeur:
+définir cette valeur :
 
 | Variable       | Description                                                                     |
 | -------------- | ------------------------------------------------------------------------------- |
@@ -52,7 +52,7 @@ ssh ubuntu@<your-vm-ip>
 
 Lors du premier démarrage, un script génère les secrets de l'application et démarre l'ensemble de la
 pile Coolify avec Docker Compose. Cette opération prend environ 1 à 2 minutes. Vous pouvez suivre la
-progression avec la commande suivante:
+progression avec la commande suivante :
 
 ```bash
 journalctl -u coolify-first-boot.service -f
@@ -62,7 +62,7 @@ Le message de connexion (MOTD) confirme quand Coolify est prêt.
 
 ### 3. Créer le compte administrateur
 
-Ouvrez le tableau de bord dans votre navigateur:
+Ouvrez le tableau de bord dans votre navigateur :
 
 ```text
 http://<your-vm-ip>:8000
@@ -108,7 +108,7 @@ l'interface réseau de la machine virtuelle. UFW est activé et autorise ces por
 
 Lorsque vous configurez un domaine personnalisé avec Let's Encrypt, accédez au tableau de bord en
 HTTPS sur le port 443. Vous pouvez ensuite fermer les ports 8000, 6001 et 6002 si l'accès direct
-n'est plus nécessaire:
+n'est plus nécessaire :
 
 ```bash
 sudo ufw delete allow 8000/tcp

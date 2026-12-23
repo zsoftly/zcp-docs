@@ -37,13 +37,13 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Nginx Proxy Manager démarre automatiquement sous forme de pile Docker Compose. Cette opération prend
-généralement moins d'une minute. Suivez la progression avec :
+généralement moins d'une minute. Suivez la progression avec :
 
 ```bash
 sudo journalctl -u nginx-proxy-manager-first-boot.service -f
 ```
 
-Vérifiez ensuite le conteneur :
+Vérifiez ensuite le conteneur :
 
 ```bash
 cd /opt/nginx-proxy-manager && docker compose ps
@@ -51,13 +51,13 @@ cd /opt/nginx-proxy-manager && docker compose ps
 
 ### 3. Accéder à l'interface d'administration
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:81
 ```
 
-Connectez-vous avec les identifiants par défaut :
+Connectez-vous avec les identifiants par défaut :
 
 | Champ            | Valeur              |
 | ---------------- | ------------------- |
@@ -93,7 +93,7 @@ Les ports 80, 81 et 443 sont ouverts sur l'interface réseau de la VM. UFW est a
 trafic proxy HTTP (port 80), l'interface d'administration (port 81), le trafic proxy HTTPS
 (port 443) et SSH (port 22).
 
-**Pour limiter l'interface d'administration à une adresse IP précise :**
+**Pour limiter l'interface d'administration à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 81/tcp

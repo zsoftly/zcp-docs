@@ -40,7 +40,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script de configuration génère le mot de passe, configure l'utilisateur
 intégré `default` et démarre ClickHouse. Cette opération prend une ou deux minutes. Suivez la
-progression :
+progression :
 
 ```bash
 journalctl -u clickhouse-first-boot.service -f
@@ -56,7 +56,7 @@ systemctl status clickhouse-server
 
 ### 4. Se connecter à ClickHouse
 
-Récupérez les identifiants générés :
+Récupérez les identifiants générés :
 
 ```bash
 sudo cat /etc/clickhouse/credentials.txt
@@ -67,13 +67,13 @@ sudo cat /etc/clickhouse/credentials.txt
 | Nom d'utilisateur | `default`                              |
 | Mot de passe      | Dans `/etc/clickhouse/credentials.txt` |
 
-Connectez-vous avec le client natif :
+Connectez-vous avec le client natif :
 
 ```bash
 clickhouse-client --user default --password
 ```
 
-Les points de terminaison HTTP et natif sont :
+Les points de terminaison HTTP et natif sont :
 
 ```text
 http://<your-vm-ip>:8123
@@ -105,14 +105,14 @@ sudo journalctl -u clickhouse-server -f
 Les ports 8123 et 9000 sont accessibles sur l'interface réseau de la VM. UFW est activé et
 n'autorise par défaut que SSH (port 22).
 
-**Pour autoriser l'accès depuis une adresse IP précise :**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 8123
 sudo ufw allow from <trusted-ip> to any port 9000
 ```
 
-**Pour accéder à ClickHouse sans ouvrir le pare-feu, utilisez un tunnel SSH :**
+**Pour accéder à ClickHouse sans ouvrir le pare-feu, utilisez un tunnel SSH :**
 
 ```bash
 # Run this on your local machine

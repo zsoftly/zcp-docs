@@ -46,13 +46,13 @@ systemctl status grafana-server
 
 ### 3. Accédez à l'interface Grafana
 
-Ouvrez un navigateur et accédez à:
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:3000
 ```
 
-Connectez-vous avec les identifiants par défaut:
+Connectez-vous avec les identifiants par défaut :
 
 | Champ             | Valeur  |
 | ----------------- | ------- |
@@ -63,7 +63,7 @@ Vous serez invité à définir un nouveau mot de passe à la première connexion
 
 ### 4. Ajoutez une source de données
 
-Une fois connecté:
+Une fois connecté :
 
 1. Allez à **Connections** → **Data sources**
 2. Cliquez sur **Add data source**
@@ -93,13 +93,13 @@ sudo journalctl -u grafana-server -f
 Le port 3000 est accessible sur l'interface réseau de la VM. UFW est activé et n'autorise que SSH
 (port 22) par défaut.
 
-**Pour autoriser l'accès depuis un navigateur à partir d'une adresse IP précise:**
+**Pour autoriser l'accès depuis un navigateur à partir d'une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 3000
 ```
 
-**Pour accéder à l'interface sans ouvrir le pare-feu, utilisez un tunnel SSH:**
+**Pour accéder à l'interface sans ouvrir le pare-feu, utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local

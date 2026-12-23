@@ -50,13 +50,13 @@ ssh ubuntu@<your-vm-ip>
 
 ### 2. Attendez la configuration au premier démarrage
 
-Au premier démarrage, un script de configuration s'exécute automatiquement. Il:
+Au premier démarrage, un script de configuration s'exécute automatiquement. Il :
 
 - crée la base de données WordPress et un utilisateur de base de données dédié avec un mot de passe
   généré aléatoirement;
 - écrit `wp-config.php` avec les identifiants de base de données et des clés secrètes uniques.
 
-Cela prend moins de 30 secondes. Suivez la progression:
+Cela prend moins de 30 secondes. Suivez la progression :
 
 ```bash
 journalctl -u wordpress-first-boot.service -f
@@ -64,13 +64,13 @@ journalctl -u wordpress-first-boot.service -f
 
 ### 3. Terminez l'assistant de configuration WordPress
 
-Ouvrez un navigateur et accédez à:
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>
 ```
 
-L'assistant de configuration WordPress vous guidera pour:
+L'assistant de configuration WordPress vous guidera pour :
 
 1. choisir votre langue;
 2. définir le titre de votre site;
@@ -85,7 +85,7 @@ Choisissez un mot de passe administrateur robuste. Ce compte contrôle tout votr
 
 ### 4. Connectez-vous au tableau de bord WordPress
 
-Après avoir terminé l'assistant, connectez-vous à:
+Après avoir terminé l'assistant, connectez-vous à :
 
 ```text
 http://<your-vm-ip>/wp-admin
@@ -93,13 +93,13 @@ http://<your-vm-ip>/wp-admin
 
 ## Gérer WordPress
 
-**Redémarrer Apache:**
+**Redémarrer Apache :**
 
 ```bash
 sudo systemctl restart apache2
 ```
 
-**Redémarrer MariaDB:**
+**Redémarrer MariaDB :**
 
 ```bash
 sudo systemctl restart mariadb
@@ -107,17 +107,17 @@ sudo systemctl restart mariadb
 
 Les **fichiers WordPress** se trouvent dans `/var/www/wordpress/`.
 
-**Configuration PHP**: `/etc/php/8.3/apache2/php.ini`
+**Configuration PHP** : `/etc/php/8.3/apache2/php.ini`
 
-**Hôte virtuel Apache**: `/etc/apache2/sites-available/wordpress.conf`
+**Hôte virtuel Apache** : `/etc/apache2/sites-available/wordpress.conf`
 
 ## Configurer HTTPS
 
-WordPress est servi sur le port 80 (HTTP) par défaut. Pour activer HTTPS:
+WordPress est servi sur le port 80 (HTTP) par défaut. Pour activer HTTPS :
 
 1. Faites pointer un nom de domaine vers l'adresse IP de votre VM
-2. Installez Certbot: `sudo apt install certbot python3-certbot-apache`
-3. Exécutez: `sudo certbot --apache -d yourdomain.com`
+2. Installez Certbot : `sudo apt install certbot python3-certbot-apache`
+3. Exécutez : `sudo certbot --apache -d yourdomain.com`
 
 Certbot configurera automatiquement Apache pour HTTPS et mettra en place le renouvellement du
 certificat.
@@ -126,7 +126,7 @@ certificat.
 
 Le port 80 est ouvert par défaut. UFW est activé.
 
-Après avoir configuré HTTPS, limitez le trafic HTTP:
+Après avoir configuré HTTPS, limitez le trafic HTTP :
 
 ```bash
 sudo ufw allow 443/tcp

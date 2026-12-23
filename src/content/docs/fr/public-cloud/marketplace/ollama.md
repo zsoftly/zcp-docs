@@ -20,7 +20,7 @@ Aucun modèle n'est préchargé. Téléchargez les modèles nécessaires au prem
 ## Prérequis
 
 Ollama fonctionne avec **CPU et RAM**. Un GPU est facultatif et accélère l'inférence. Deux éléments
-déterminent le plan nécessaire:
+déterminent le plan nécessaire :
 
 - La **RAM** doit contenir le modèle exécuté (environ la taille du fichier modèle plus une marge
   pour le contexte). Un modèle qui ne tient pas en RAM ne s'exécute pas.
@@ -55,18 +55,18 @@ Partez des tailles du tableau précédent. Consultez
 | 32-34B           | `ci1c.2xl` (8 vCPU, 32 Go)  | `ca2c.2xl` (8 vCPU, 32 Go)  |
 | 70B              | `ci1c.4xl` (16 vCPU, 64 Go) | `ca2c.4xl` (16 vCPU, 64 Go) |
 
-Ajustez ensuite:
+Ajustez ensuite :
 
-- **Même RAM, coût inférieur**: la famille axée mémoire fournit la même RAM avec moins de vCPU, ce
+- **Même RAM, coût inférieur** : la famille axée mémoire fournit la même RAM avec moins de vCPU, ce
   qui convient aux usages occasionnels. Utilisez `cim1c.*` dans YOW-1 ou `cam2c.*` dans YUL-1 (par
   exemple `cim1c.xl` ou `cam2c.xl` pour 64 Go).
-- **Réponses plus rapides**: ajoutez des vCPU avec la famille axée CPU (`cac1c.*` dans YOW-1,
+- **Réponses plus rapides** : ajoutez des vCPU avec la famille axée CPU (`cac1c.*` dans YOW-1,
   `cac2c.*` dans YUL-1). L'inférence GPU sur VM de cloud public n'est pas offerte pour le moment
   dans YOW-1 ni YUL-1. Pour de grands modèles interactifs, contactez ZSoftly au sujet d'une capacité
   GPU privée ou dédiée, ou utilisez un service d'inférence géré.
-- **Plusieurs grands modèles sur une instance**: attachez un
-  [volume de stockage bloc](/fr/public-cloud/compute/settings/block-storage/) au lieu de passer à un
-  plan plus grand.
+- **Plusieurs grands modèles sur une instance** : attachez un
+  [volume de stockage en mode bloc](/fr/public-cloud/compute/settings/block-storage/) au lieu de
+  passer à un plan plus grand.
 
 ## Démarrage
 
@@ -79,7 +79,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration au premier démarrage
 
 Au premier démarrage, un script lance le service. Cela prend moins d'une minute. Suivez la
-progression:
+progression :
 
 ```bash
 journalctl -u ollama-first-boot.service -f
@@ -96,7 +96,7 @@ ollama run llama3.2 "Hello, what can you do?"
 
 ### 4. Utiliser l'API
 
-L'API écoute sur le port `11434`. Testez-la depuis la machine virtuelle:
+L'API écoute sur le port `11434`. Testez-la depuis la machine virtuelle :
 
 ```bash
 curl http://localhost:11434/api/generate -d '{
@@ -139,14 +139,14 @@ une authentification devant elle. Avant de partager la machine virtuelle, suppri
 pare-feu invité trop large pour le port `11434` et choisissez un tunnel SSH ou un CIDR source
 restreint.
 
-**Pour limiter l'API à une adresse IP précise:**
+**Pour limiter l'API à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 11434/tcp
 sudo ufw allow from <trusted-ip> to any port 11434 proto tcp
 ```
 
-**Pour accéder à l'API sans ouvrir le pare-feu, utilisez un tunnel SSH:**
+**Pour accéder à l'API sans ouvrir le pare-feu, utilisez un tunnel SSH :**
 
 ```bash
 # Exécuter cette commande sur votre machine locale

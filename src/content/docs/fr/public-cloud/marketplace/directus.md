@@ -40,7 +40,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script de configuration génère des secrets uniques pour l'application et la
 base de données, démarre PostgreSQL/PostGIS et Directus, puis crée le compte administrateur. Suivez
-la progression :
+la progression :
 
 ```bash
 journalctl -u directus-first-boot.service -f
@@ -58,13 +58,13 @@ curl -fsS http://127.0.0.1:8055/server/ping
 
 ### 4. Accéder à l'interface Directus
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:8055
 ```
 
-Récupérez les identifiants de l'administrateur :
+Récupérez les identifiants de l'administrateur :
 
 ```bash
 sudo cat /etc/directus/credentials.txt
@@ -101,14 +101,14 @@ cd /opt/directus && docker compose logs -f
 Le port 8055 est accessible sur l'interface réseau de la VM. UFW est activé et autorise par défaut
 SSH (port 22) et Directus (port 8055).
 
-**Pour limiter l'interface et l'API à une adresse IP précise :**
+**Pour limiter l'interface et l'API à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 8055/tcp
 sudo ufw allow from <trusted-ip> to any port 8055
 ```
 
-**Pour accéder à Directus sans exposer le port 8055, utilisez un tunnel SSH :**
+**Pour accéder à Directus sans exposer le port 8055, utilisez un tunnel SSH :**
 
 ```bash
 # Run this on your local machine

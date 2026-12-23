@@ -55,7 +55,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, HermesAgent crée ses répertoires d'exécution, applique `/etc/zmi/deploy.env`
 si le fichier existe, démarre la pile Docker Compose et écrit les notes de configuration. Suivez la
-progression:
+progression :
 
 ```bash
 journalctl -u hermesagent-first-boot.service -f
@@ -75,13 +75,13 @@ et des détails d'accès.
 
 ### 4. Ouvrir le tableau de bord avec un tunnel SSH
 
-HermesAgent est volontairement limité à localhost par défaut. Exécutez ceci depuis votre poste:
+HermesAgent est volontairement limité à localhost par défaut. Exécutez ceci depuis votre poste :
 
 ```bash
 ssh -L 9119:127.0.0.1:9119 ubuntu@<your-vm-ip>
 ```
 
-Puis ouvrez:
+Puis ouvrez :
 
 ```text
 http://127.0.0.1:9119
