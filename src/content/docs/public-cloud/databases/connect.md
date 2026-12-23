@@ -57,8 +57,7 @@ The console creates one administrator user for each database.
 
 ## Reveal the Password
 
-Only an account owner can reveal the password. The reveal needs a recent sign-in with your second
-factor.
+Only the account owner can reveal it, after a multifactor sign-in within the last five minutes.
 
 1. On the **Connection** tab, select **Reveal password**.
 2. If the console asks for a recent sign-in, select **Sign in again**, complete the sign-in with
@@ -79,8 +78,9 @@ Do not put the password in source code, tickets or chat.
 ## Rotate the Password
 
 Password rotation is available where the regional catalogue offers it for the engine. **Versions &
-plans** shows it as **Password rotation**. Only the account owner can rotate the password, after
-confirming with their second factor. The database must be **Available**.
+plans** shows it as **Password rotation**. Only the account owner can rotate a managed database's
+password, after a recent multifactor sign-in. Custom roles cannot rotate it. The database must be
+**Available**.
 
 1. On the **Connection** tab, select **Rotate password**.
 2. Read the warning. Applications that use the current password lose access until they use the new

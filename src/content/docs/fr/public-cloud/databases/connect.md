@@ -60,8 +60,8 @@ La console crée un utilisateur administrateur pour chaque base.
 
 ## Afficher le mot de passe
 
-Seul un propriétaire du compte peut afficher le mot de passe. L’affichage exige une connexion
-récente avec votre second facteur.
+Seul le propriétaire du compte peut le révéler, après une connexion multifacteur dans les cinq
+dernières minutes.
 
 1. Dans l’onglet **Connexion**, sélectionnez **Afficher le mot de passe**.
 2. Si la console demande une connexion récente, sélectionnez **Se reconnecter**, terminez la
@@ -83,8 +83,8 @@ Ne mettez pas le mot de passe dans le code source, les tickets ou les conversati
 
 Le renouvellement du mot de passe est offert là où le catalogue régional le permet pour le moteur.
 **Versions et forfaits** l’indique sous **Renouvellement du mot de passe**. Seul le propriétaire du
-compte peut renouveler le mot de passe, après confirmation avec son second facteur. La base doit
-être **Disponible**.
+compte peut renouveler le mot de passe d'une base de données gérée, après une connexion multifacteur
+récente. Les rôles personnalisés ne peuvent pas le renouveler. La base doit être **Disponible**.
 
 1. Dans l’onglet **Connexion**, sélectionnez **Renouveler le mot de passe**.
 2. Lisez l’avertissement. Les applications qui utilisent le mot de passe actuel perdent l’accès
