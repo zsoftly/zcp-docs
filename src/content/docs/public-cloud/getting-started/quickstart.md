@@ -2,143 +2,139 @@
 title: Quickstart
 sidebar_position: 4
 description:
-  Deploy your first VM on ZSoftly Public Cloud and submit a request to create and attach a block
-  storage volume.
+  Create your first instance in the ZCP console, connect to it with SSH, and attach a block storage
+  volume.
 ---
 
-Deploy a VM, connect to it via SSH, then submit a request to create and attach a block storage
-volume.
+Create an instance, allow SSH traffic to it, connect from your computer, then attach a volume. Every
+step uses the new console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca).
 
 ## Prerequisites
 
-- A ZSoftly Public Cloud account ([sign up](/public-cloud/getting-started/account-signup))
-- An SSH client (Terminal on macOS/Linux, PowerShell or Windows Terminal on Windows)
-- An SSH key pair
+- A ZCP account. See [Account Signup](/public-cloud/getting-started/account-signup).
+- An account that can create resources. A new account starts on the Free Plan, which lists only the
+  sizes it includes. Other sizes show as unavailable until you activate your paid plan. See
+  [Billing](/public-cloud/billing).
+- An SSH client: Terminal on macOS and Linux, or PowerShell or Windows Terminal on Windows.
 
-If you already have an SSH key, display the contents of its `.pub` file. Otherwise, generate an
-Ed25519 key:
+If an account cannot use the cloud yet, the pages that need it stay unavailable. Hover over the page
+name in the navigation to read the reason.
+
+## Step 1: Choose a Region
+
+Select **Region** in the header and choose the region for your instance. Everything you create in
+this guide goes in that region. See [Regions](/public-cloud/getting-started/regions).
+
+## Step 2: Add an SSH Key
+
+The platform keeps only the public key. Add it before you create the instance so you can pick it in
+the wizard.
+
+If you already have a key pair, import its public key:
+
+1. Display your public key. For an Ed25519 key, run:
+
+   ```bash
+   cat ~/.ssh/id_ed25519.pub
+   ```
+
+   If you have no key yet, create one with `ssh-keygen -t ed25519`.
+
+2. Open **SSH keys**. Under **Import key pair**, enter a name.
+3. Paste the key on a single line in **Public key**. It starts with `ssh-ed25519`.
+4. Select **Import key pair**.
+
+You can also let the console create the key pair. Under **Create key pair**, enter a **Key pair
+name** and select **Create key pair**. The page shows the **New private key** once. Select
+**Download private key**, store it safely, then select **I saved the key**. The console cannot show
+the private key again.
+
+## Step 3: Create a Network
+
+1. Open **Network** and select **Create network**. The console creates an **Isolated network**: a
+   private subnet behind a virtual router, with source NAT, DHCP, DNS and a firewall.
+2. Choose a **Zone** and a **Network offering**.
+3. Leave **Allow all outbound traffic** selected so the instance can reach the internet. Outbound
+   email on port 25 stays blocked unless support enables it for you.
+4. Select **Review network**, check the summary, then select **Create this network**.
+
+## Step 4: Create an Instance
+
+1. Open **Create instance**. The wizard has four steps, and you can go back to change a choice.
+2. **Image**: choose the operating system image, such as Ubuntu.
+3. **Compute**: choose the compute offering. It sets the number of vCPUs and the memory. The root
+   disk uses the size and defaults of the image.
+4. **Configure**: enter a name, then choose the network from Step 3 and the SSH key from Step 2. A
+   name has 1 to 63 letters, digits or hyphens. It starts with a letter and ends with a letter or a
+   digit.
+5. **Review**: check your choices under **Review deployment**, then select **Create instance**.
+
+The console follows the job and opens the new instance when the job completes.
+
+If the job fails, or the console cannot confirm its status, check **Compute** before you try again.
+Do not submit the same request twice. **Check this job again** asks for the status of the same job.
+Use **Start new attempt** only after you confirm that the job created no instance.
+
+## Step 5: Allow SSH Traffic to the Instance
+
+Internet traffic needs two rules to reach an instance. A firewall rule on a public IP allows the
+traffic. A port forwarding rule sends the port to the instance.
+
+1. Open **Public access**. Under **Public IP addresses**, find the address of your network and
+   select **Manage rules**. To use a separate address, select **Acquire a public IP** first.
+2. Under **Firewall rules**, select **Add firewall rule**. Choose the TCP **Protocol**. Enter `22`
+   as the **Start port** and **End port**. In **Source CIDR**, enter the addresses allowed to
+   connect, such as your own public address.
+3. Under **Port forwarding rules**, select **Add port forwarding**. Choose your **Instance**, and
+   enter `22` as the **Public port** and the **Private port**.
+
+To add both rules in one action, select **Also open the firewall for this port** when you add the
+port forwarding rule.
+
+## Step 6: Connect With SSH
+
+Connect from your terminal with the key you chose for the instance. For an Ubuntu image, run:
 
 ```bash
-ssh-keygen -t ed25519 -C "your@email.com"
+ssh -i ~/.ssh/id_ed25519 ubuntu@203.0.113.10
 ```
 
-Copy the public key contents for Step 2. For the Ed25519 key generated above, run:
+Replace `203.0.113.10` with the public IP address from **Public access**. Ubuntu images use `ubuntu`
+as the default user. For other images, see [Connect With SSH](/public-cloud/compute/connect-ssh).
 
-```bash
-cat ~/.ssh/id_ed25519.pub
-```
+If SSH does not connect, check that the instance is Running on **Compute**, and that the firewall
+and port forwarding rules use TCP port 22. To reach the screen of the instance without SSH, select
+**Open console** on its row in **Compute**.
 
-## Step 1: Create a network
+## Step 7: Attach a Volume (Optional)
 
-Your VM needs a network. For a simple setup, use a Public Network.
+A volume adds storage that is separate from the root disk.
 
-1. In the portal, go to **Networks → Public Network**
-2. Click the **+** icon. The page title is **Create Isolated Network**.
-3. Complete **Choose Project**, then **Select Location**.
-4. In **Network Details**, enter a **Network Name**.
-5. Under **Choose Network Plan**, select a network plan.
-6. In **Network Configuration**, ZSoftly has not verified whether **Gateway** and **Netmask** are
-   required. If the portal populates a field with a value for the selected network, leave that value
-   unchanged. If either field is blank or appears to show placeholder text, do not enter or infer a
-   value. Stop and contact Support.
-7. Choose a **Billing Cycle** and review the **Price Summary**.
-8. Click **Create Network**.
+1. Open **Storage** and select **Create volume**.
+2. Enter a **Volume name** of 1 to 255 characters.
+3. Choose a **Storage type**. Where you choose the size, enter a whole number of GiB within the
+   range shown below the field.
+4. Select **Review volume creation**, check the summary, then select **Confirm storage operation**.
+5. Open the actions of the new volume and select **Attach volume**. Choose your instance, review the
+   change and confirm.
 
-If the wizard rejects an input, record the exact field and error message. Contact
-[support](/troubleshooting#contact-support) and include the project, location, exact message, and
-non-sensitive resource details.
+The instance must be Running or Stopped and in the same region as the volume. After you attach the
+volume, partition, format and mount it inside the operating system of the instance.
 
-## Step 2: Create a VM
+## Clean Up
 
-1. In the portal, go to **Instances**
-2. Click the **+** icon
-3. Configure:
-   - **Location**: same as your network
-   - **Image**: choose an OS (e.g., Ubuntu 24.04)
-   - **CPU Type**: Shared CPU for dev/test, Dedicated CPU for prd workloads
-   - **Plan**: General Compute, pick the smallest that fits
-   - **Project**: assign to your project
-   - **Network**: select the public network you just created
-   - **Public IPv4**: enable this
-   - **SSH Key**: in **Server Settings**, click **Add now** beside **Add SSH Key To Your Instance**.
-     In the dialog, either enter a key name and paste your public key, or select an existing key.
-   - **Server Name**: give your VM a name
-   - **Server Hostname**: review the prefilled value and change it if your naming standard requires
-     it
-4. On the **OS Disk Offering** step, choose the tier and the size of the root disk. Plans cover CPU
-   and memory only, and the root disk is billed per GB. The minimum is the template size.
-5. Choose a **Billing Cycle** (Hourly for testing)
-6. Click **Review & Deploy**
+You pay for what you keep until you delete it. ZSoftly invoices usage monthly in arrears.
 
-After deployment, refresh the instance list or Overview page until the VM shows as **Running**.
-Startup time varies. If the status does not change, open the instance details and record the exact
-error message. Contact [support](/troubleshooting#contact-support) if the portal cannot start the VM
-or the error remains. Include the project, location, instance name, and exact message.
+1. On the instance page, select **Destroy instance**.
+2. Type the name of the instance, then select **Destroy this instance**.
 
-## Step 3: Connect via SSH
+The console keeps attached data volumes by default. Select a volume in the confirmation only if you
+want to delete it. Volumes you keep stay under **Storage**, and you keep paying for their storage.
+If the instance is the only one on its network, you can also select **Also delete the network**.
 
-Once the VM shows as **Running**:
+## Next Steps
 
-1. Go to the VM's **Overview** page to find the **Public IP Address**
-2. In **VM Settings**, add a [firewall](/public-cloud/compute/settings/firewall) rule for TCP
-   **22**. Then add a [port-forwarding](/public-cloud/compute/settings/port-forwarding) rule that
-   maps port 22 on the public IP to port 22 on the VM.
-3. Connect from your terminal. For an Ubuntu image, use:
-
-```bash
-ssh ubuntu@203.0.113.10
-```
-
-Replace `203.0.113.10` with the public IP address from the portal. Ubuntu images use `ubuntu` by
-default. For other images, use the default username listed in
-[Connect With SSH](/public-cloud/compute/connect-ssh). Use `root` only when the image identifies it
-as the default user.
-
-If SSH does not connect, record the terminal error, confirm that the VM is **Running**, and confirm
-the public IP, firewall rule, and port-forwarding rule allow TCP port 22. Then review
-[SSH key settings](/public-cloud/compute/settings/ssh-keys) and
-[Connect With SSH](/public-cloud/compute/connect-ssh) for the image username and authentication
-method. If it still fails, contact [support](/troubleshooting#contact-support) with the project,
-location, instance name, and non-sensitive error details.
-
-## Step 4: Attach block storage (optional)
-
-To add persistent storage separate from the root disk, submit a volume creation and attachment
-request for the target VM.
-
-1. Go to **Volumes** in the portal
-2. Click the **+** icon
-3. Under **Choose Project**, select the project assigned to your VM
-4. Under **Select Location**, select the VM's location
-5. Under **Select Instance to attach Volumes**, select your VM
-6. Under **Choose Storage Type**, select a storage type, then select the size under **Select Volumes
-   Size**
-7. Under **Choose Name**, enter a **Volumes Name**, choose a **Billing Cycle**, and review the
-   **Price Summary**
-8. Click **Review & Deploy**
-9. Review the summary, then click **Create Volumes**
-
-If the wizard rejects an input, record the exact field and error message.
-[Create Volume](/public-cloud/storage/block-storage/create-volume) documents the published
-screenshots and visible labels. If the message is unclear or the portal still rejects the value,
-contact [support](/troubleshooting#contact-support) with the project, location, non-sensitive
-resource details, and exact message.
-
-The published wizard screenshot shows the text `Minimum 8GB storage is required`. This screenshot is
-for reference only. Use the current value shown for the selected storage plan in the portal.
-
-The public documentation ends after you submit the volume creation and attachment request. Do not
-format a disk based only on a transient device name or a manual selection. Ask
-[support](/troubleshooting#contact-support) whether the portal volume can be mapped to the guest
-device and whether a tested initialization and mount procedure is available. If an error appears,
-include the project, location, and exact error. In all cases, include non-sensitive resource
-details.
-
-## Next steps
-
-- [VPC networking](/public-cloud/networking/vpc/create-vpc): isolate your infrastructure with
-  private networks
-- [Object storage](/public-cloud/storage/object-storage/create-bucket): S3-compatible storage for
-  files and backups
-- [Kubernetes](/public-cloud/kubernetes/create-cluster): managed container clusters
-- [ZCP CLI](/public-cloud/cli/installation): manage everything from the terminal
+- [Instances](/public-cloud/compute): manage, resize and destroy instances.
+- [Networking](/public-cloud/networking): networks, public IP addresses and rules.
+- [Block storage](/public-cloud/storage/block-storage/create-volume): volumes and snapshots.
+- [Profile Setup](/public-cloud/getting-started/profile-setup): sign-in methods and account limits.

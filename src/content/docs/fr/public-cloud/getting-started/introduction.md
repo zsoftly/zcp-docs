@@ -1,50 +1,63 @@
 ---
 title: Introduction
 sidebar_position: 1
-description: Bienvenue dans la documentation de ZSoftly Cloud Platform (ZCP).
+description:
+  Ce qu'est ZSoftly Cloud Platform (ZCP), ce qu'offre la nouvelle console et par où commencer.
 ---
 
-**ZCP** (ZSoftly Cloud Platform) est une plateforme d'infrastructure infonuagique qui vous permet de
-provisionner et de gérer des machines virtuelles, des réseaux privés, du stockage bloc, du stockage
-objet et des grappes Kubernetes à partir d'un portail unique.
+**ZCP** (ZSoftly Cloud Platform) est un nuage public canadien. Vous créez et gérez des machines
+virtuelles, des réseaux, du stockage, des grappes Kubernetes et le DNS à partir d'une seule console,
+à l'adresse [cloud.zsoftly.ca](https://cloud.zsoftly.ca).
+
+Ces pages décrivent la nouvelle console, que les clients pourront utiliser à compter du 26 décembre.
+Vous trouverez la documentation de l'ancien portail sous **V1 Legacy CMP**. Pour transférer un
+compte existant, lisez [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console).
 
 :::note
 
 Dans cette documentation :
 
-- **ZCP** : ZSoftly Cloud Platform, soit le portail de nuage public.
-- **ZPCP** : ZSoftly Private Cloud Platform, soit le produit de nuage privé dédié ou sur site.
-- **ZCP CLI** : l'outil en ligne de commande `zcp` pour gérer les ressources ZCP.
+- **ZCP** : ZSoftly Cloud Platform, le nuage public et sa console.
+- **ZPCP** : ZSoftly Private Cloud Platform, le produit de nuage privé dédié.
 
 :::
 
-## Fonctionnalités
+## Ce que vous pouvez faire dans la console
 
-- **Calcul** : lancez des VM avec CPU partagé, CPU dédié, haute fréquence ou GPU.
-- **Réseautage** : créez des réseaux publics ou des VPC entièrement isolés avec sous-réseaux, ACL et
-  passerelles VPN.
-- **Stockage bloc** : attachez des volumes SSD NVMe locaux, des volumes SSD SATA locaux ou des
-  volumes de stockage partagé répliqué à vos VM pour ajouter du stockage persistant.
-- **Stockage objet** : utilisez un stockage objet compatible S3.
-- **Kubernetes** : gérez des grappes Kubernetes avec haute disponibilité et autoscaling.
-- **Équilibreur de charge** : répartissez le trafic entre des instances VM avec des options de
-  persistance de session.
-- **DNS** : gérez les domaines et les enregistrements DNS à partir du portail.
+- **Calcul** : créez, démarrez, arrêtez, redimensionnez et détruisez des instances (machines
+  virtuelles), et ouvrez leur console.
+- **Réseau** : créez des réseaux isolés, obtenez des adresses IP publiques et ouvrez des ports avec
+  des règles de pare-feu et de redirection de ports. Un VPN d'accès à distance est offert sur les
+  réseaux dont l'offre l'inclut.
+- **Stockage par blocs** : créez des volumes, attachez-les à des instances et prenez des
+  instantanés.
+- **Stockage d'objets** : créez des compartiments compatibles S3 et gérez leurs objets.
+- **Sauvegardes** : protégez vos instances, sauvegardez selon un calendrier et restaurez.
+- **Kubernetes** : créez des grappes et connectez-vous-y avec `kubectl`.
+- **DNS et domaines** : hébergez des zones DNS, et recherchez, enregistrez et transférez des noms de
+  domaine.
+- **Clés SSH et images** : créez ou importez des paires de clés SSH, et enregistrez vos propres
+  modèles et ISO.
+- **Compte** : consultez vos limites, l'activité de votre compte, la facturation, l'utilisation et
+  votre équipe.
 
 ## Méthodes d'accès
 
-| Méthode | Utilisation                                                                                                                         |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Portail | Interface Web à [cloud.zcp.zsoftly.ca](https://cloud.zcp.zsoftly.ca)                                                                |
-| CLI     | [`zcp`](/fr/public-cloud/cli/installation) : outil CLI multiplateforme scriptable                                                   |
-| API     | API REST : [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Stockage objet](https://api.zcp.zsoftly.ca/api/docs/ceph) |
+| Méthode   | Ce qui est offert                                                                                                                                                                                                                                                          |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Console   | La console Web, à l'adresse [cloud.zsoftly.ca](https://cloud.zsoftly.ca).                                                                                                                                                                                                  |
+| API       | Un jeton d'API personnel lit vos comptes, la facturation, l'utilisation, l'équipe, les domaines, le DNS et les certificats. Un jeton ne peut pas encore créer ni modifier de ressources. Demandez l'adresse de l'API au [soutien](/fr/troubleshooting#joindre-le-soutien). |
+| CLI       | Pas encore offerte dans la nouvelle console. L'outil `zcp` fonctionne seulement avec l'ancien portail.                                                                                                                                                                     |
+| Terraform | Pas encore offert dans la nouvelle console. Le fournisseur Terraform de ZSoftly fonctionne seulement avec l'ancien portail.                                                                                                                                                |
 
 ## Commencer
 
-1. [Créer votre compte](/fr/public-cloud/getting-started/account-signup) : inscrivez-vous, vérifiez
-   votre courriel et configurez la facturation.
-2. [Configurer votre profil](/fr/public-cloud/getting-started/profile-setup) : renseignements
-   personnels, 2FA et rôles d'utilisateur.
-3. [Démarrage rapide](/fr/public-cloud/getting-started/quickstart) : déployez votre première VM,
-   connectez-vous avec SSH, puis envoyez une demande de création et d’attachement de volume de
-   stockage bloc.
+1. [Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console) : dates et première
+   connexion pour les clients existants.
+2. [Créer votre compte](/fr/public-cloud/getting-started/account-signup) : inscrivez-vous et
+   vérifiez votre courriel.
+3. [Configurer votre profil](/fr/public-cloud/getting-started/profile-setup) : votre nom, votre
+   langue, vos méthodes de connexion et les limites du compte.
+4. [Régions](/fr/public-cloud/getting-started/regions) : choisissez où vos ressources s'exécutent.
+5. [Démarrage rapide](/fr/public-cloud/getting-started/quickstart) : créez votre première instance,
+   connectez-vous avec SSH et attachez un volume.

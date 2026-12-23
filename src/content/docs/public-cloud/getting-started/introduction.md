@@ -1,47 +1,57 @@
 ---
 title: Introduction
 sidebar_position: 1
-description: Welcome to ZSoftly Cloud Platform (ZCP) documentation.
+description: What ZSoftly Cloud Platform (ZCP) is, what the new console offers, and where to start.
 ---
 
-**ZCP** (ZSoftly Cloud Platform) is a cloud infrastructure platform that lets you provision and
-manage virtual machines, private networks, block storage, object storage, and Kubernetes clusters
-from a single portal.
+**ZCP** (ZSoftly Cloud Platform) is a Canadian public cloud. You create and manage virtual machines,
+networks, storage, Kubernetes clusters and DNS from one console at
+[cloud.zsoftly.ca](https://cloud.zsoftly.ca).
+
+These pages describe the new console, which opens to customers on December 26. You find the
+documentation for the previous portal under **V1 Legacy CMP**. To move an existing account, read
+[Move to the New Console](/public-cloud/getting-started/new-console).
 
 :::note
 
 Throughout these docs:
 
-- **ZCP**: ZSoftly Cloud Platform (this product, the public cloud portal)
-- **ZPCP**: ZSoftly Private Cloud Platform (the on-premises / dedicated private cloud product)
-- **ZCP CLI**: the `zcp` command-line tool for managing ZCP resources
+- **ZCP**: ZSoftly Cloud Platform, the public cloud and its console.
+- **ZPCP**: ZSoftly Private Cloud Platform, the dedicated private cloud product.
 
 :::
 
-## Capabilities
+## What You Can Do in the Console
 
-- **Compute**: Launch VMs with shared CPU, dedicated CPU, high-frequency, or GPU configurations
-- **Networking**: Create public networks or fully isolated VPCs with subnets, ACLs, and VPN gateways
-- **Block Storage**: Attach local NVMe SSD, local SATA SSD, or replicated shared-storage volumes to
-  your VMs for additional persistent storage
-- **Object Storage**: S3-compatible object storage
-- **Kubernetes**: Managed Kubernetes clusters with HA and autoscaling support
-- **Load Balancer**: Distribute traffic across VM instances with session persistence options
-- **DNS**: Manage domains and DNS records from the portal
+- **Compute**: create, start, stop, resize and destroy instances (virtual machines), and open their
+  console.
+- **Networking**: create isolated networks, get public IP addresses, and open ports with firewall
+  and port forwarding rules. Some network offerings include a remote access VPN.
+- **Block storage**: create volumes, attach them to instances, and take snapshots.
+- **Object storage**: create S3-compatible buckets and manage their objects.
+- **Backups**: protect instances, back up on a schedule and restore.
+- **Kubernetes**: create clusters and connect to them with `kubectl`.
+- **DNS and domains**: host DNS zones, and search, register and transfer domain names.
+- **SSH keys and images**: create or import SSH key pairs, and register your own templates and ISOs.
+- **Account**: see your limits, the activity of your account, billing, usage and your team.
 
-## Access methods
+## Access Methods
 
-| Method | Use case                                                                                                                           |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Portal | Web UI at [cloud.zcp.zsoftly.ca](https://cloud.zcp.zsoftly.ca)                                                                     |
-| CLI    | [`zcp`](/public-cloud/cli/installation): scriptable, cross-platform CLI tool                                                       |
-| API    | REST API: [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Object Storage](https://api.zcp.zsoftly.ca/api/docs/ceph) |
+| Method    | What is available                                                                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Console   | The web console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca).                                                                                                                                                   |
+| API       | A personal API token reads your accounts, billing, usage, team, domains, DNS and certificates. A token cannot create or change resources yet. Ask [support](/troubleshooting#contact-support) for the API address. |
+| CLI       | Not available yet in the new console. The `zcp` tool works only with the previous portal.                                                                                                                          |
+| Terraform | Not available yet in the new console. The ZSoftly Terraform provider works only with the previous portal.                                                                                                          |
 
-## Get started
+## Get Started
 
-1. [Create your account](/public-cloud/getting-started/account-signup): sign up, verify email, set
-   up billing
-2. [Set up your profile](/public-cloud/getting-started/profile-setup): personal info, 2FA, user
-   roles
-3. [Quickstart](/public-cloud/getting-started/quickstart): deploy your first VM, connect via SSH,
-   and submit a block storage volume creation and attachment request
+1. [Move to the New Console](/public-cloud/getting-started/new-console): dates and first sign-in for
+   existing customers.
+2. [Create your account](/public-cloud/getting-started/account-signup): sign up and verify your
+   email.
+3. [Set up your profile](/public-cloud/getting-started/profile-setup): your name, language, sign-in
+   methods and account limits.
+4. [Regions](/public-cloud/getting-started/regions): choose where your resources run.
+5. [Quickstart](/public-cloud/getting-started/quickstart): create your first instance, connect with
+   SSH and attach a volume.

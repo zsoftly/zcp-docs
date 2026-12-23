@@ -1,40 +1,52 @@
 ---
 title: Régions
-description: Régions de ZSoftly Cloud Platform (YOW et YUL) et ce que chacune offre.
+description:
+  Régions de ZSoftly Cloud Platform (YOW et YUL), ce que chacune offre et comment changer de région
+  dans la console.
 ---
 
-ZCP est exploité dans deux régions canadiennes. Vous choisissez une région lorsque vous créez une
-ressource, comme une instance, un réseau, un volume ou une grappe. Les ressources sont limitées à
-leur région : une VM utilise des réseaux et des volumes dans la même région.
+ZCP fonctionne dans deux régions canadiennes.
 
-| Code  | Emplacement | Rôle                                                         | Processeurs | Niveaux de stockage                                                         |
-| ----- | ----------- | ------------------------------------------------------------ | ----------- | --------------------------------------------------------------------------- |
-| `YUL` | Montréal    | Recommandée pour toutes les charges de travail en production | Intel, AMD  | `b2.g1` (NVMe répliqué partagé), `b2.g2` (SSD répliqué partagé, économique) |
-| `YOW` | Ottawa      | Développement, tests et démonstrations de nuage privé        | Intel, AMD  | `b1.g1` (NVMe répliqué partagé), `b1.g3` (HDD partagé, économique)          |
+| Code  | Emplacement | Rôle                                                         | Processeurs |
+| ----- | ----------- | ------------------------------------------------------------ | ----------- |
+| `YUL` | Montréal    | Recommandée pour toutes les charges de travail en production | Intel, AMD  |
+| `YOW` | Ottawa      | Développement, tests et démonstrations de nuage privé        | Intel, AMD  |
 
-`YUL` et `YOW` sont les codes de région. La CLI, l'API et Terraform reçoivent la région sous forme
-de slug, `yul-1` ou `yow-1`. Exécutez `zcp region list` pour les consulter. Le chiffre d'un slug
-n'est pas le chiffre de région d'un ID de plan. YUL porte le slug `yul-1` et le chiffre de plan `2`.
+## Changer de région dans la console
 
-La région est encodée dans chaque ID de plan (`1` = YOW, `2` = YUL). Consultez
-[Noms des plans](/fr/public-cloud/compute/plan-names) pour le schéma de nommage et
-[Types d'instances](/fr/public-cloud/compute/instance-types) pour les caractéristiques et les
-niveaux de stockage offerts dans chaque région.
+La console affiche une seule région à la fois. Le bouton **Région** de l'en-tête indique la région
+sélectionnée.
+
+1. Sélectionnez **Région** dans l'en-tête.
+2. Choisissez une région dans la liste. La console affiche les ressources de cette région.
+
+Les pages des instances, des volumes, du stockage d'objets et de Kubernetes montrent ce que votre
+compte possède dans la région choisie. La console crée les nouvelles instances et les nouveaux
+volumes dans la région choisie.
+
+Deux éléments appartiennent à tout le compte et ne changent pas avec la région :
+
+- Les limites de votre compte. Consultez
+  [Configuration du profil](/fr/public-cloud/getting-started/profile-setup).
+- Vos paires de clés SSH.
+
+Une instance utilise les réseaux et les volumes de sa propre région. Un volume ne s'attache qu'à une
+instance de la même région.
 
 ## Choisir une région
 
-- **Type de charge** : exécutez les charges de production et les charges critiques pour l'entreprise
-  dans YUL. Utilisez YOW pour le développement, les tests et les démonstrations de nuage privé.
+- **Type de charge de travail** : exécutez les charges de production et les charges critiques pour
+  l'entreprise dans YUL. Utilisez YOW pour le développement, les tests et les démonstrations de
+  nuage privé.
 - **Latence** : choisissez la région la plus proche de vos utilisateurs.
-- **Processeur** : YOW et YUL offrent Intel et AMD. Le processeur ne détermine pas le niveau de
-  stockage.
-- **Stockage** : chaque série de plans a un niveau de disque racine par défaut. Choisissez n'importe
-  quel niveau que la console affiche pour votre région. Les séries économiques utilisent par défaut
-  `b2.g2` à YUL et `b1.g3` à YOW. Consultez
-  [Types d'instances](/fr/public-cloud/compute/instance-types#niveaux-de-stockage).
+- **Processeur** : YOW et YUL offrent Intel et AMD.
+- **Stockage** : l'onglet **Types de stockage** de la page **Stockage** liste les types de stockage
+  de la région choisie. Choisissez n'importe quel type que la console affiche.
+- **Tailles et prix** : si la console indique qu'un forfait n'est pas vendu dans la région, passez à
+  une autre région pour le commander.
 - **Résidence des données** : les deux régions sont au Canada.
 
 ## Voir aussi
 
-- [Créer une instance](/fr/public-cloud/compute/create-instance)
+- [Démarrage rapide](/fr/public-cloud/getting-started/quickstart)
 - [Types d'instances](/fr/public-cloud/compute/instance-types)

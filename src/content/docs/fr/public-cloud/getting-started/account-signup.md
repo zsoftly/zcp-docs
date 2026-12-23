@@ -189,7 +189,7 @@ Les nouveaux comptes commencent avec 4 vCPU, 8 Go de mémoire, 2 instances et 2 
 publiques. Ces limites empêchent l'abus du crédit promotionnel et suffisent à la plupart des
 premiers projets. Elles restent en place jusqu'à votre premier paiement accepté. Pour en demander
 davantage après ce paiement, consultez
-[Définir les limites du compte](/fr/public-cloud/getting-started/profile-setup#définir-les-limites-du-compte).
+[Limites du compte](/fr/public-cloud/getting-started/profile-setup#limites-du-compte).
 
 ### Se connecter au portail
 

@@ -32,9 +32,11 @@ Until then, keep using the old portal. Team members see the change the next time
 
 Your old password doesn't carry over. These steps are the same however you sign in today.
 
-1. Go to `https://cloud.zsoftly.ca` and enter the email address you use with us today.
-2. Enter the one-time code we email you.
-3. If the console asks, set up an authenticator app by scanning the QR code. The console asks
+1. Go to `https://cloud.zsoftly.ca` and select **Email me a sign-in code**.
+2. Enter the email address you use with us today, then select **Send code**.
+3. In **Sign-in code**, enter the 6-digit code we email you. The email also has a sign-in link you
+   can open in the same browser.
+4. If the console asks, set up an authenticator app by scanning the QR code. The console asks
    organization owners, and people who use two-factor sign-in today. You do this once. Turn on
    backup in the app, or scan the same QR code with a second device, so a lost phone doesn't lock
    you out.
@@ -43,13 +45,13 @@ The console shows the updated terms to the account owner at their next sign-in.
 
 ## API, CLI and Terraform
 
-| What you use                                                     | After your account moves                                           |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------ |
-| CloudStack API keys at `https://compute.zsoftly.ca/client/api`   | They keep working.                                                 |
-| CloudStack API keys at the old address, `compute.zcp.zsoftly.ca` | They keep working for now. Change to the new address when you can. |
-| API tokens from the old portal, used at `api.zcp.zsoftly.ca`     | They stop working.                                                 |
-| The `zcp` command line tool                                      | It stops working. It uses the old portal's API.                    |
-| The ZSoftly Terraform provider, `zsoftly/zcp`                    | It stops working. It uses the old portal's API.                    |
+| What you use                                                                   | After your account moves                                           |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Native API keys for signed requests at `https://compute.zsoftly.ca/client/api` | They keep working.                                                 |
+| Native API keys at the old address, `compute.zcp.zsoftly.ca`                   | They keep working for now. Change to the new address when you can. |
+| API tokens from the old portal, used at `api.zcp.zsoftly.ca`                   | They stop working.                                                 |
+| The `zcp` command line tool                                                    | It stops working. It uses the old portal's API.                    |
+| The ZSoftly Terraform provider, `zsoftly/zcp`                                  | It stops working. It uses the old portal's API.                    |
 
 There is no version of the `zcp` tool or the Terraform provider for the new console yet. If you use
 either one, or call the old portal's API from your own scripts, write to
@@ -57,6 +59,10 @@ either one, or call the old portal's API from your own scripts, write to
 change.
 
 The servers and networks you created with these tools keep running.
+
+In the new console, a personal API token can read your accounts, billing, usage, team, domains, DNS
+and certificates. Create one under **My Profile**, then **API tokens**. A token cannot create or
+change resources yet. Never send a personal token to `compute.zsoftly.ca`.
 
 ## Billing
 
