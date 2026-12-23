@@ -7,15 +7,6 @@ sidebar:
   label: 'Héberger le DNS sur ZCP (CLI)'
 ---
 
-:::caution
-
-L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancienne CMP fonctionnent
-seulement avec l’ancienne CMP. La nouvelle console ne les prend pas en charge. Pour lire cette page
-pour l’ancienne CMP, choisissez **V1 Legacy CMP** dans le menu des versions. Consultez
-[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
-
-:::
-
 Ce tutoriel transforme un domaine que vous possédez déjà en une zone DNS faisant autorité hébergée
 par ZSoftly. Vous créez la zone, consultez les serveurs de noms, ajoutez des enregistrements,
 déléguez le domaine chez votre registraire, puis confirmez sa résolution sur Internet. Chaque étape

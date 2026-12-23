@@ -9,15 +9,6 @@ sidebar:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-:::caution
-
-The `zcp` command line tool, the Terraform provider and the legacy API work with the legacy CMP
-only. The new console does not support them. To read this page for the legacy CMP, choose **V1
-Legacy CMP** in the version menu. See
-[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
-
-:::
-
 [restic](https://github.com/restic/restic) is a backup program that encrypts and signs every byte on
 the machine being backed up, before anything reaches the storage backend. Its
 [Amazon S3 walkthrough](https://restic.readthedocs.io/en/stable/080_examples.html) is a well-known
@@ -40,8 +31,9 @@ Plan for about 45 minutes.
 
 :::caution
 
-Server-side encryption with SSE-S3 or SSE-KMS is not available yet in the new console. Do not set a
-bucket encryption default.
+Optional SSE-S3 and service-managed SSE-KMS are available in YUL and YOW. See
+[S3 API usage](/public-cloud/storage/object-storage/s3-usage/#optional-server-side-encryption) for
+bucket defaults and copy limitations.
 
 restic encrypts on the client before upload. Its repository password remains necessary to read a
 backup, including after an authorized S3 download. Server-side encryption does not replace this

@@ -7,15 +7,6 @@ sidebar:
   label: 'Deploy OpenClaw (Marketplace, CLI)'
 ---
 
-:::caution
-
-The `zcp` command line tool, the Terraform provider and the legacy API work with the legacy CMP
-only. The new console does not support them. To read this page for the legacy CMP, choose **V1
-Legacy CMP** in the version menu. See
-[API, CLI and Terraform](/public-cloud/getting-started/new-console#api-cli-and-terraform).
-
-:::
-
 This tutorial takes you from a brand-new ZSoftly Public Cloud account to a running
 [OpenClaw](https://openclaw.ai) instance, a self-hosted **personal AI assistant** that answers you
 on the messaging channels you already use (WhatsApp, Telegram, Slack, Discord, and more). OpenClaw
@@ -84,6 +75,8 @@ Then verify and let the CLI detect your cloud provider:
 zcp auth validate
 ```
 
+![zcp auth validate reporting the credentials are valid](../../../assets/deploy-openclaw-marketplace-cli/01-auth-validate.webp)
+
 :::note
 
 Every command that touches a region-specific resource requires a **region** and a **project**
@@ -105,6 +98,8 @@ List the templates for your region and filter for it:
 ```bash
 zcp template list --region yow-1 | grep -i openclaw
 ```
+
+![zcp template list showing the OpenClaw Market Place App template](../../../assets/deploy-openclaw-marketplace-cli/02-template-openclaw.webp)
 
 Note the **SLUG** (for example `zmi-openclaw-202668-ubuntu2404-100`). The template slug differs by
 region, so always take it from your own `template list`.
@@ -149,6 +144,8 @@ zcp ssh-key import \
 zcp ssh-key list
 ```
 
+![zcp ssh-key list showing the imported key](../../../assets/deploy-openclaw-marketplace-cli/03-sshkey-list.webp)
+
 :::note
 
 The key **name** must be 20 characters or fewer, and the public key itself must be unique.
@@ -177,6 +174,8 @@ zcp instance create \
   --wait
 ```
 
+![zcp instance create deploying the OpenClaw template](../../../assets/deploy-openclaw-marketplace-cli/04-instance-create.webp)
+
 `--wait` blocks until the VM reaches **Running**, usually one to three minutes.
 
 ## Step 6: Find the public IP and open SSH
@@ -186,6 +185,8 @@ Read the VM details for the login **Username** (the image logs in as `ubuntu`):
 ```bash
 zcp instance get openclaw
 ```
+
+![zcp instance get showing the OpenClaw VM Running](../../../assets/deploy-openclaw-marketplace-cli/05-instance-get.webp)
 
 :::note
 
@@ -197,6 +198,8 @@ instead.
 ```bash
 zcp ip list
 ```
+
+![zcp ip list showing the source-NAT public IP for the VM](../../../assets/deploy-openclaw-marketplace-cli/06-ip-list.webp)
 
 Note the **IP ADDRESS** and the **SLUG** of the row whose `VM` is `openclaw`. The source-NAT IP
 gives the VM outbound internet. Inbound is blocked until you open it. Open SSH (port `22`):

@@ -107,6 +107,8 @@ Trouvez le modèle Headplane (il regroupe le serveur de contrôle Headscale et u
 zcp template list | grep -i headplane
 ```
 
+![sortie de zcp template list montrant le modèle Headplane](../../../../assets/build-private-network-headscale/01-template-list.png)
+
 Notez le **SLUG** (par exemple `zmi-headplane-070-ubuntu2404-100-1`). Les slugs de modèles varient
 selon la région et la version.
 
@@ -276,6 +278,8 @@ plateforme sont sans état : une règle d'entrée seule ne couvre pas le trafic 
 
 Vérifiez que les règles ont été appliquées (consultez `zcp acl rules` dans « Inspecter les
 ressources créées » ci-dessous) :
+
+![sortie de zcp acl rules montrant les quatre règles Active](../../../../assets/build-private-network-headscale/05-acl-rules-list.png)
 
 ### Headplane
 

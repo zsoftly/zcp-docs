@@ -104,6 +104,8 @@ Find the Headplane template (it bundles the Headscale control server and a web U
 zcp template list | grep -i headplane
 ```
 
+![zcp template list output showing the Headplane template](../../../assets/build-private-network-headscale/01-template-list.png)
+
 Note the **SLUG** (for example `zmi-headplane-070-ubuntu2404-100-1`). Template slugs vary by region
 and version.
 
@@ -270,6 +272,8 @@ rule doesn't cover return traffic.
 :::
 
 Verify the rules landed (see `zcp acl rules` under Inspect what was created, below):
+
+![zcp acl rules output showing all four rules Active](../../../assets/build-private-network-headscale/05-acl-rules-list.png)
 
 ### Headplane
 

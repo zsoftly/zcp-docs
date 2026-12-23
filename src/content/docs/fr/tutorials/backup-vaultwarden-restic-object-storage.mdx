@@ -9,15 +9,6 @@ sidebar:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-:::caution
-
-L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancienne CMP fonctionnent
-seulement avec l’ancienne CMP. La nouvelle console ne les prend pas en charge. Pour lire cette page
-pour l’ancienne CMP, choisissez **V1 Legacy CMP** dans le menu des versions. Consultez
-[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
-
-:::
-
 [restic](https://github.com/restic/restic) est un programme de sauvegarde qui chiffre et signe
 chaque octet sur la machine sauvegardée, avant que quoi que ce soit atteigne le stockage. Son
 [guide Amazon S3](https://restic.readthedocs.io/en/stable/080_examples.html) est une référence
@@ -41,12 +32,13 @@ Prévoyez environ 45 minutes.
 
 :::caution
 
-Le chiffrement côté serveur avec SSE-S3 ou SSE-KMS n’est pas encore offert dans la nouvelle console.
-Ne définissez pas de chiffrement par défaut sur un compartiment.
+Le chiffrement par défaut des compartiments (SSE-S3) n’est pas encore disponible dans le stockage
+objet ZCP. `zcp object-storage bucket encryption enable` refuse de s’exécuter, car la passerelle de
+stockage ne dispose pas de serveur principal de chiffrement et l’activation de SSE-S3 par défaut
+fait échouer chaque envoi ultérieur dans ce compartiment avec `InvalidArgument`.
 
-restic chiffre côté client avant le téléversement. Le mot de passe de son dépôt reste nécessaire
-pour lire une sauvegarde, même après un téléchargement S3 autorisé. Le chiffrement côté serveur ne
-remplace pas cette protection côté client.
+restic ne l’attend pas. Il chiffre côté client, donc le compartiment ne reçoit que du texte chiffré.
+Le chiffrement côté serveur ne remplace pas cette protection côté client.
 
 :::
 

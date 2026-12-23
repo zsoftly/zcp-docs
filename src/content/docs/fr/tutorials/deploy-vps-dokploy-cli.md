@@ -7,15 +7,6 @@ sidebar:
   label: 'Déployer un VPS avec Dokploy (CLI)'
 ---
 
-:::caution
-
-L’outil en ligne de commande `zcp`, le fournisseur Terraform et l’API de l’ancienne CMP fonctionnent
-seulement avec l’ancienne CMP. La nouvelle console ne les prend pas en charge. Pour lire cette page
-pour l’ancienne CMP, choisissez **V1 Legacy CMP** dans le menu des versions. Consultez
-[API, CLI et Terraform](/fr/public-cloud/getting-started/new-console#api-cli-et-terraform).
-
-:::
-
 Ce tutoriel vous mène d'un compte ZSoftly Public Cloud tout neuf à un VPS fonctionnel qui exécute
 [Dokploy](https://dokploy.com), une plateforme auto-hébergée pour déployer des applications et des
 bases de données. Vous réalisez chaque étape depuis votre terminal avec le CLI `zcp`.
