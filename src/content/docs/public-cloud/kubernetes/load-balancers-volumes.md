@@ -47,10 +47,10 @@ spec:
 The volume is created when the first pod uses the claim. One node at a time can use it. You can make
 a claim larger later, but not smaller.
 
-| Storage class                | When you delete the claim |
-| ---------------------------- | ------------------------- |
-| `cloudstack-block` (default) | The volume is deleted     |
-| `cloudstack-block-retain`    | The volume is kept        |
+| Storage class         | When you delete the claim |
+| --------------------- | ------------------------- |
+| `zcp-block` (default) | The volume is deleted     |
+| `zcp-block-retain`    | The volume is kept        |
 
 :::caution[Volumes stay when you delete the cluster]
 

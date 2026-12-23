@@ -50,10 +50,10 @@ spec:
 Le volume est créé lorsque le premier pod utilise la demande. Un seul nœud à la fois peut
 l'utiliser. Vous pouvez agrandir une demande plus tard, mais pas la réduire.
 
-| Classe de stockage              | Lorsque vous supprimez la demande |
-| ------------------------------- | --------------------------------- |
-| `cloudstack-block` (par défaut) | Le volume est supprimé            |
-| `cloudstack-block-retain`       | Le volume est conservé            |
+| Classe de stockage       | Lorsque vous supprimez la demande |
+| ------------------------ | --------------------------------- |
+| `zcp-block` (par défaut) | Le volume est supprimé            |
+| `zcp-block-retain`       | Le volume est conservé            |
 
 :::caution[Les volumes restent lorsque vous supprimez la grappe]
 
