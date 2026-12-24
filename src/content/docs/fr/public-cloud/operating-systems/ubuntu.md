@@ -41,29 +41,29 @@ Confirmez-les sur la page du
 ## Cas d'usage
 
 Ubuntu Server est le Linux le plus déployé dans le nuage et le choix par défaut pour les nouvelles
-charges de travail Linux sur ZCP :
+charges de travail Linux sur ZCP :
 
-- **Hébergement Web et d'applications** : Nginx, Apache, Node.js, Python/Django, PHP/Laravel, Ruby
+- **Hébergement Web et d'applications** : Nginx, Apache, Node.js, Python/Django, PHP/Laravel, Ruby
   on Rails et serveurs d'applications Java/Spring.
-- **Conteneurs et Kubernetes** : hôtes Docker et containerd, et nœuds du plan de contrôle ou nœuds
+- **Conteneurs et Kubernetes** : hôtes Docker et containerd, et nœuds du plan de contrôle ou nœuds
   de travail Kubernetes. C'est la base standard pour les exécuteurs CI/CD nés du nuage.
-- **Bases de données et données** : PostgreSQL, MySQL/MariaDB, MongoDB, Redis/Valkey, et charges de
+- **Bases de données et données** : PostgreSQL, MySQL/MariaDB, MongoDB, Redis/Valkey, et charges de
   travail d'analytique ou de pipelines de données.
-- **DevOps et automatisation** : Jenkins, exécuteurs GitLab, nœuds de contrôle Ansible/Terraform, et
+- **DevOps et automatisation** : Jenkins, exécuteurs GitLab, nœuds de contrôle Ansible/Terraform, et
   serveurs de compilation et d'empaquetage.
-- **Charges de travail IA/AA et GPU** : TensorFlow, PyTorch et les chaînes d'outils CUDA
+- **Charges de travail IA/AA et GPU** : TensorFlow, PyTorch et les chaînes d'outils CUDA
   fonctionnent sur la pile de pilotes bien prise en charge d'Ubuntu.
-- **Périphérie, IdO et développement** : environnements de développement reproductibles,
+- **Périphérie, IdO et développement** : environnements de développement reproductibles,
   microservices et passerelles de périphérie légères.
-- **Applications en un clic** : Ubuntu est la base de la plupart des images de la
-  [Place de marché](/fr/public-cloud/marketplace/), donc tout ce qui y est déployé fonctionne sur le
-  même SE que celui que vous obtenez ici.
+- **Applications en un clic** : Ubuntu est la base de la plupart des images du
+  [Marché](/fr/public-cloud/marketplace/), donc tout ce qui y est déployé fonctionne sur le même SE
+  que celui que vous obtenez ici.
 
 ## Utilisateur de connexion par défaut
 
 L'utilisateur par défaut est **`ubuntu`**, avec `sudo` pour l'administration. Connectez-vous par
 [SSH](/fr/public-cloud/compute/connect-ssh/) avec la clé que vous avez jointe lors de la création,
-ou avec le mot de passe généré par le portail.
+ou avec le mot de passe que la console affiche une seule fois après la création de l'instance.
 
 ```bash
 ssh ubuntu@<your-instance-ip>
@@ -71,16 +71,18 @@ ssh ubuntu@<your-instance-ip>
 
 ## Déployer une instance Ubuntu
 
-1. Allez à **Compute → Create Instance** (consultez
-   [Créer une instance](/fr/public-cloud/compute/create-instance/)).
-2. Choisissez une image **Ubuntu** et la version que vous voulez.
-3. Choisissez une région et un [forfait](/fr/public-cloud/compute/instance-types/), et joignez une
-   clé SSH.
-4. Rattachez l'instance à un réseau et créez-la.
+1. Choisissez la région dans l'en-tête de la page.
+2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
+   (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
+3. Sous **Images d’applications et de systèmes**, choisissez une image **Ubuntu** et la version
+   voulue.
+4. Choisissez un [type d'instance](/fr/public-cloud/compute/instance-types/), une clé SSH, un réseau
+   et un niveau de disque racine.
+5. Cliquez sur **Lancer l’instance**.
 
 ## Premières étapes recommandées
 
-- Mettez à jour les paquets : `sudo apt update && sudo apt upgrade -y`.
+- Mettez à jour les paquets : `sudo apt update && sudo apt upgrade -y`.
 - Confirmez que l'accès par clé SSH fonctionne, puis désactivez la connexion par mot de passe si
   vous n'utilisez que des clés.
 - Verrouillez l'accès avec une [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/).
@@ -88,7 +90,7 @@ ssh ubuntu@<your-instance-ip>
 ## Documentation Ubuntu
 
 Pour l'administration, les paquets et les détails de version, consultez la documentation officielle
-de Canonical :
+de Canonical :
 
 - [Documentation Ubuntu Server](https://documentation.ubuntu.com/server/)
 - [Versions et cycle de vie d'Ubuntu](https://ubuntu.com/about/release-cycle)
@@ -98,7 +100,7 @@ de Canonical :
 - **Les instantanés et les sauvegardes** fonctionnent avec l'agent invité installé. Consultez
   [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots/) et
   [Sauvegardes](/fr/public-cloud/backups-snapshots/backups/).
-- Besoin d'une autre famille Linux ? Consultez
+- Besoin d'une autre famille Linux? Consultez
   [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/),
   [AlmaLinux](/fr/public-cloud/operating-systems/alma-linux/) ou
   [Oracle Linux](/fr/public-cloud/operating-systems/oracle-linux/).

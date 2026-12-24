@@ -10,12 +10,16 @@ Chaque plan de calcul possède un ID court et structuré, comme `ca2c.l` ou `cam
 modèle compris, vous pouvez lire directement le processeur, la famille, la région, le niveau de
 stockage et la taille à partir du nom du plan. Aucune table de correspondance n'est nécessaire.
 
+Dans la console, la liste **Type d’instance** affiche le code du forfait avec chaque forfait. Les
+codes de niveaux de stockage, comme `b2.g1`, n'y sont pas affichés. La console liste les niveaux de
+disque racine par leur nom.
+
 Depuis le 11 octobre 2026, les plans couvrent seulement le CPU et la mémoire. Le disque racine est
 facturé séparément, au Go. Consultez [Types d'instances](/fr/public-cloud/compute/instance-types).
 
 ## Anatomie d'un ID de plan
 
-Un ID de plan est composé d'une **série**, suivie d'un `.` et d'une **taille** :
+Un ID de plan est composé d'une **série**, suivie d'un `.` et d'une **taille** :
 
 ```mermaid
 graph LR
@@ -28,7 +32,7 @@ graph LR
 ```
 
 Les plans optimisés pour la mémoire et le CPU ajoutent une lettre de famille. Les niveaux de
-stockage économiques ajoutent un `s` final (`b2.g2`, YUL) ou un `h` final (`b1.g3`, YOW) :
+stockage économiques ajoutent un `s` final (`b2.g2`, YUL) ou un `h` final (`b1.g3`, YOW) :
 
 ```mermaid
 graph LR
@@ -75,7 +79,7 @@ graph LR
 
 ## Ratios vCPU/RAM
 
-La famille détermine l'évolution conjointe des vCPU et de la RAM :
+La famille détermine l'évolution conjointe des vCPU et de la RAM :
 
 | Famille                        | Ratio (RAM:vCPU) | Notes                                         |
 | ------------------------------ | ---------------- | --------------------------------------------- |

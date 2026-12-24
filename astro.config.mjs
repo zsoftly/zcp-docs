@@ -39,6 +39,7 @@ const frSidebarLabels = {
   'Create Instance': 'Créer une instance',
   'Instance Overview': "Vue d'ensemble de l'instance",
   'Plan Names': 'Noms des plans',
+  'Templates and ISOs': 'Modèles et ISO',
   'Instance Types': "Types d'instances",
   'Connect via SSH': 'Connexion par SSH',
   'Connect via RDP': 'Connexion par RDP',
@@ -355,6 +356,10 @@ export default defineConfig({
                 { label: 'Overview', slug: 'public-cloud/compute' },
                 { label: 'Create Instance', slug: 'public-cloud/compute/create-instance' },
                 { label: 'Instance Overview', slug: 'public-cloud/compute/instance-overview' },
+                {
+                  label: 'Templates and ISOs',
+                  slug: 'public-cloud/compute/templates-and-isos',
+                },
                 { label: 'Plan Names', slug: 'public-cloud/compute/plan-names' },
                 { label: 'Instance Types', slug: 'public-cloud/compute/instance-types' },
                 { label: 'Connect via SSH', slug: 'public-cloud/compute/connect-ssh' },

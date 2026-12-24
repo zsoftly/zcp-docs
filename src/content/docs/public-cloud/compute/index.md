@@ -4,32 +4,46 @@ description: Deploy and manage virtual machines in ZCP.
 ---
 
 Compute provides virtual machines for applications, development environments, and workloads that
-need dedicated resources. Create an instance, select its plan and operating system image, then
-connect through SSH, RDP, or the console.
+need dedicated resources. Launch an instance, choose its operating system and instance type, then
+connect through SSH, RDP, or the browser console.
+
+## Where to Find Compute
+
+The console menu has a **Compute** section:
+
+- **Virtual machines**: **Instances**, **Metrics**, and **Affinity groups**. Affinity groups appear
+  only for accounts that are offered them.
+- **Templates & ISOs**: your own images.
+
+SSH key pairs are under **Security → Access keys → SSH key pairs**.
+
+The console shows one region at a time. Choose the region in the page header before you create or
+look for a resource.
 
 ## Choose Your Instance
 
-When you create an instance, select:
+When you launch an instance, you choose:
 
-- A region and project for the workload
-- A plan with the CPU, memory, and storage that it needs
-- An operating system image or a Marketplace application image
-- A network and access method
+- A name
+- An operating system image or your own image
+- An instance type (vCPU and memory)
+- A key pair for SSH sign-in
+- A network
+- A root disk tier and size
 
-See [Create Instance](/public-cloud/compute/create-instance) for the full portal workflow. See
+See [Create Instance](/public-cloud/compute/create-instance) for every field. See
 [Instance Types](/public-cloud/compute/instance-types) to compare plans.
 
 ## Operate Your Instance
 
-After deployment, use the instance page to view its status, resource usage, network addresses, and
-available actions. You can start, stop, reboot, resize, change settings, and review activity from
-the portal.
-
-Use [Instance Overview](/public-cloud/compute/instance-overview) for the available controls.
+Open an instance to see its addresses, resource usage, and protection. From its page you can
+connect, start, stop, reboot, resize, reinstall, and delete it. See
+[Instance Overview](/public-cloud/compute/instance-overview).
 
 ## Next Steps
 
 - [Create an instance](/public-cloud/compute/create-instance)
 - [Choose an operating system image](/public-cloud/operating-systems)
+- [Register templates and ISOs](/public-cloud/compute/templates-and-isos)
 - [Connect with SSH](/public-cloud/compute/connect-ssh)
 - [Configure instance settings](/public-cloud/compute/settings/networks)
