@@ -16,11 +16,12 @@ Dans la console, un sous-réseau de VPC s'appelle un niveau.
    redirection de ports et un équilibreur de charge. Un sous-réseau privé n'a qu'un accès sortant.
 5. Choisissez la liste **ACL réseau (option avancée)**. La valeur par défaut est **Refuser l'entrant
    venant d'Internet (recommandé)**. Elle autorise tout le trafic sortant et le trafic entre les
-   niveaux du VPC. Elle refuse les nouvelles connexions venant d'Internet jusqu'à ce que vous
-   ajoutiez une règle d'autorisation. La redirection de ports et la répartition de charge vers ce
-   niveau exigent une telle règle. **Autoriser tout le trafic, entrant et sortant** rend accessibles
-   depuis Internet tous les ports ouverts par une règle d'adresse IP publique. **Bloquer tout le
-   trafic, entrant et sortant** interrompt la circulation dans les deux sens.
+   niveaux du VPC. Elle refuse les nouvelles connexions venant d'Internet par la NAT statique ou la
+   redirection de ports jusqu'à ce que vous ajoutiez une règle d'autorisation. Une règle de
+   répartition de charge ouvre son port à Internet, quelle que soit la liste. **Autoriser tout le
+   trafic, entrant et sortant** rend accessibles depuis Internet tous les ports ouverts par une
+   règle d'adresse IP publique. **Bloquer tout le trafic, entrant et sortant** interrompt la
+   circulation dans les deux sens.
 6. Cliquez sur **Ajouter le niveau**.
 
 ![Le formulaire Ajouter un niveau affiche les champs Nom, CIDR du niveau, Type de sous-réseau et ACL réseau (option avancée).](../../../../../../assets/networking/new-console/fr/14-vpc-add-tier.webp)

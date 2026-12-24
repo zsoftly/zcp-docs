@@ -15,10 +15,10 @@ A subnet in a VPC is called a tier in the console.
    balancer. A private subnet has outbound access only.
 5. Choose the **Network ACL (advanced)** list. The default is **Deny inbound from the internet
    (recommended)**. It allows all outbound traffic and traffic between the VPC's tiers. It refuses
-   new connections from the internet until you add an allow rule. Port forwarding and load balancing
-   to this tier need such a rule. **Allow all traffic, inbound and outbound** lets the internet
-   reach every port a public IP rule opens. **Block all traffic, inbound and outbound** stops
-   traffic both ways.
+   new connections from the internet through static NAT or port forwarding until you add an allow
+   rule. A load balancer rule opens its port to the internet whatever the list allows. **Allow all
+   traffic, inbound and outbound** lets the internet reach every port a public IP rule opens.
+   **Block all traffic, inbound and outbound** stops traffic both ways.
 6. Click **Add tier**.
 
 ![The Add a tier form shows the Name, Tier CIDR, Subnet type, and Network ACL (advanced) fields.](../../../../../assets/networking/new-console/14-vpc-add-tier.webp)

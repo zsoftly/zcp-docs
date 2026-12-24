@@ -28,9 +28,9 @@ an existing load balancer yet.
 6. Enter the **Public port** and the **Private port**.
 7. On an isolated network, keep **Also open the firewall for this port** selected to allow traffic
    from the internet. In a VPC, choose the **Tier** whose instances receive the traffic. It must be
-   a public tier, because a private tier has outbound access only. Then allow the private port in
-   that tier's [network ACL](/public-cloud/networking/vpc/network-acls). Otherwise, the ACL blocks
-   the traffic.
+   a public tier, because a private tier has outbound access only. The tier's
+   [network ACL](/public-cloud/networking/vpc/network-acls) does not limit who reaches a load
+   balancer: the rule opens its public port to the internet.
 8. Click **Review load balancer rule**, then **Create this rule**.
 
 ![The Load balancing tab shows the Add load balancer rule form with the Name, Algorithm, Protocol, Public port, and Private port fields.](../../../../assets/load-balancer/new-console/04-public-ip-load-balancing.webp)
