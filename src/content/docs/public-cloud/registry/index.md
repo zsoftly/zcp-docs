@@ -30,6 +30,14 @@ Each pushed image also has a **digest**, such as `sha256:3f2a…`. A tag can mov
 a digest always names the same one, and an image without a tag is named only by its digest. To run
 exactly one version, use the digest: `<registry endpoint>/<repository>@sha256:…`.
 
+## What an Image Needs
+
+- **A non-root user, set as a number.** Set it in the Dockerfile, for example `USER 65532`. An image
+  that runs as root doesn't start, and a user name such as `USER app` is refused, because ZCP can't
+  check what it maps to.
+- **Port 8080 for an app.** An app answers HTTP on port 8080. A job needs no port.
+- **x86.** Build or pull images for `linux/amd64`.
+
 ## Create an Access Token
 
 Docker signs in with a registry access token, not with your personal API token.

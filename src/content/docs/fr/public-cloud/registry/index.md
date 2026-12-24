@@ -32,6 +32,15 @@ nouvelle image, mais un condensé désigne toujours la même, et une image sans 
 que par son condensé. Pour exécuter exactement une version, utilisez le condensé :
 `<point d’accès du registre>/<dépôt>@sha256:…`.
 
+## Ce qu’une image doit respecter
+
+- **Un utilisateur autre que root, indiqué par un numéro.** Définissez-le dans le Dockerfile, par
+  exemple `USER 65532`. Une image qui s’exécute en tant que root ne démarre pas, et un nom
+  d’utilisateur comme `USER app` est refusé, car ZCP ne peut pas vérifier à quoi il correspond.
+- **Le port 8080 pour une application.** Une application répond en HTTP sur le port 8080. Une tâche
+  n’a besoin d’aucun port.
+- **x86.** Construisez ou extrayez les images pour `linux/amd64`.
+
 ## Créer un jeton d’accès
 
 Docker se connecte avec un jeton d’accès au registre, et non avec votre jeton d’API personnel.
