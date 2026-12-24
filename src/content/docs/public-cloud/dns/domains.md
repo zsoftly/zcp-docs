@@ -70,10 +70,11 @@ confirmed.
    **DNS zones** page first and copy the domain's service records to it, such as its website, email
    and verification records. Skip the `SOA` and `NS` records at the zone name, which ZCP manages. Do
    copy any `NS` set that delegates a subdomain, such as `dev`. A ZCP zone cannot hold `DS` record
-   sets, so a signed subdomain delegated this way loses its DNSSEC chain: turn off DNSSEC for that
-   subdomain at its DNS provider before you switch. Then choose the zone. ZCP verifies the zone
-   before it changes the name servers. If the domain uses DNSSEC, remove its DS records and wait
-   first, as in
+   sets, so a signed subdomain delegated this way loses its DNSSEC chain: first remove that
+   subdomain's `DS` records from the current parent zone, wait for their TTL to pass, then turn off
+   DNSSEC for the subdomain at its DNS provider before you switch. Then choose the zone. ZCP
+   verifies the zone before it changes the name servers. If the domain uses DNSSEC, remove its DS
+   records and wait first, as in
    [Point the Domain at the Zone](/public-cloud/dns/overview#point-the-domain-at-the-zone).
 6. Select **Confirm transfer**.
 
@@ -91,8 +92,9 @@ Connect a domain that stays at another registrar when you want ZCP to serve its 
 3. Copy the domain's service records to the zone, such as its website, email and verification
    records. Skip the `SOA` and `NS` records at the zone name, which ZCP manages. Do copy any `NS`
    set that delegates a subdomain, such as `dev`. A ZCP zone cannot hold `DS` record sets, so a
-   signed subdomain delegated this way loses its DNSSEC chain: turn off DNSSEC for that subdomain at
-   its DNS provider before you switch.
+   signed subdomain delegated this way loses its DNSSEC chain: first remove that subdomain's `DS`
+   records from the current parent zone, wait for their TTL to pass, then turn off DNSSEC for the
+   subdomain at its DNS provider before you switch.
 4. Open the **Connect external** tab, then select **Connect external domain**.
 5. Enter the domain name and choose its **DNS zone**.
 6. Select **Connect domain**.
