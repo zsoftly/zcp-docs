@@ -30,9 +30,9 @@ internes ni la modification de l'algorithme d'un équilibreur existant.
 6. Saisissez le **Port public** et le **Port privé**.
 7. Sur un réseau isolé, laissez la case **Ouvrir aussi le pare-feu pour ce port** cochée pour
    autoriser le trafic d'Internet. Dans un VPC, choisissez le **Niveau** dont les instances
-   reçoivent le trafic. Autorisez ensuite le port privé dans
-   l'[ACL réseau](/fr/public-cloud/networking/vpc/network-acls) de ce niveau. Sinon, l'ACL bloque le
-   trafic.
+   reçoivent le trafic. Ce doit être un niveau public, car un niveau privé n'a qu'un accès sortant.
+   Autorisez ensuite le port privé dans l'[ACL réseau](/fr/public-cloud/networking/vpc/network-acls)
+   de ce niveau. Sinon, l'ACL bloque le trafic.
 8. Cliquez sur **Vérifier la règle d'équilibrage**, puis sur **Créer cette règle**.
 
 ![L’onglet Répartition de charge affiche le formulaire Ajouter une règle de répartition de charge, avec l’algorithme, le protocole et les ports.](../../../../../assets/load-balancer/new-console/fr/04-public-ip-load-balancing.webp)
