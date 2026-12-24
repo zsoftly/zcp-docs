@@ -1,104 +1,108 @@
 ---
 title: DNS Troubleshooting
 description:
-  Check DNS propagation, query ZSoftly's name servers directly, and fix the most common DNS record
-  problems on ZCP.
+  Fix common problems with ZCP DNS zones and record sets. Console messages, delegation, DNSSEC and
+  changes that have not reached resolvers yet.
 ---
 
-Use these checks to confirm a DNS change and resolve common problems.
+Start with the message the console shows. Each one below comes with its fix.
 
-## Check a Record Before Propagation
+## Check What Resolvers See
 
-A ZSoftly name server answers for your zone as soon as you save a record, even before the world sees
-it. Query it directly to confirm the record is correct:
-
-```bash
-dig A www.example.com @ns1.zsoftly.ca +short
-dig A www.example.com @ns2.zsoftly.ca +short
-```
-
-Both name servers should return the same answer. If the direct query is right but public resolvers
-are wrong, the record is fine and you are waiting on propagation or a cached old value.
-
-## Confirm Delegation
-
-Public resolvers reach your ZCP records after you delegate the domain to ZSoftly. Confirm the public
-response lists the ZSoftly name servers:
+Query a public resolver for the name and type:
 
 ```bash
-dig NS example.com +short
-# ns1.zsoftly.ca.
-# ns2.zsoftly.ca.
+dig @1.1.1.1 +short A www.example.ca
+dig @1.1.1.1 NS example.ca
 ```
 
-If this still shows the old name servers, the delegation has not propagated or was not saved at the
-registrar. See [Domains](/public-cloud/dns/domains).
+Read the `status` in the header of the `NS` answer first. `SERVFAIL` means the resolver could not
+answer, often because of a DNSSEC problem: see [DNSSEC](#dnssec). If the status is `NOERROR` and the
+answer does not list the name servers that the zone lists under **Name servers**, the domain is not
+delegated to ZCP. Resolvers still ask the old name servers, and your record sets in ZCP are not
+used.
 
-## Check Worldwide Propagation
+## The Change Has Not Shown Up
 
-Query several public resolvers in different regions. They should all agree:
+Resolvers can keep an old answer until its TTL runs out. With the default TTL of 3600, wait up to an
+hour. Lower the TTL before planned changes. See [TTL](/public-cloud/dns/records#ttl).
+
+## Zone Creation
+
+- **This name cannot be used for a zone.** The name is reserved. Choose another name.
+- **Another account already holds this name.** Another account has verified this name, a parent or a
+  child of it. Contact support if you own the domain.
+- **This account already has a zone with this name.** Open the existing zone.
+- **This account has reached its number of DNS zones.** Delete a zone you no longer need, or contact
+  support.
+- **This name was released recently and is held for 30 days.** Choose another name, or wait.
+- **This name is already hosted elsewhere at ZSoftly. Contact support to move it.**
+
+## Verification
+
+- **The TXT record was not found yet.** Check that the record name starts with `_zcp-challenge.` and
+  that the value matches the one in the console. Add the record where the domain's DNS is served
+  today, not in the new zone. Wait a few minutes, then select **Verify** again.
+- **The time to verify has passed.** Delete the zone and create it again for a new record.
+- **Public DNS could not be read just now.** Try again in a few minutes.
+
+## Delegation
+
+**Not delegated to ZSoftly** means public DNS does not return ZCP's name servers for the domain yet.
+
+1. At the registrar, check that the domain's name servers are exactly those the zone lists.
+2. Wait for the change to reach public DNS. It can take some hours.
+3. Select **Check delegation** again.
+
+## Record Sets
+
+- **A record set with this name and type already exists.** Select **Edit** on the existing set and
+  add your value on a new line.
+- **This record conflicts with another one, such as a CNAME next to other records.** A name with a
+  `CNAME` holds no other record. Delete the other sets at that name, or use a different name.
+- **This type of record cannot be set on the zone's own name.** `CNAME` and `NS` are not allowed at
+  `@`. Use an `A` or `AAAA` set at `@`.
+- **This record set changed since you opened it.** Someone else saved the set. The console shows its
+  current values. Make your change again.
+- **This zone has reached its number of record sets.** Delete sets you no longer need, or contact
+  support.
+- **The template would change records that are there.** Select **Replace the record sets above**, or
+  edit those sets first.
+- **Too many changes in a short time.** Wait a minute, then try again.
+
+## Permissions
+
+- **Your role in this account does not allow this change.** Only the owner manages zones and DNSSEC.
+  The owner and members change record sets.
+- **For this change, sign in again with your second factor.** Select **Sign in again**, then repeat
+  the change.
+
+## DNSSEC
+
+- **DNSSEC must stay on while the parent zone publishes a DS record.** Remove the zone's DS records
+  at your registrar first, then select **Turn off DNSSEC** again.
+- **DNSSEC must stay on until the safety period ends.** Try again after the time the console shows.
+- **Your registrar publishes a different DS record.** Replace the DS records at your registrar with
+  the ones the zone shows.
+
+Check that the parent zone publishes the DS records:
 
 ```bash
-for r in 1.1.1.1 8.8.8.8 9.9.9.9 208.67.222.222; do
-  echo "$r:"; dig A www.example.com @$r +short
-done
+dig +dnssec +short DS example.ca
 ```
 
-For a visual world map, use an online checker such as [whatsmydns.net](https://www.whatsmydns.net/)
-and pick the record type.
+## Deleting a Zone
 
-## Common Problems
+- **Turn off deletion protection before deleting the zone.** Under **Zone settings**, turn off
+  **Deletion protection**.
+- **Turn off DNSSEC before deleting the zone.** See
+  [Turn Off DNSSEC](/public-cloud/dns/overview#turn-off-dnssec).
 
-### The Change Has Not Shown Up
+## Still Stuck
 
-Resolvers cache records for the TTL. With the default `14400` (4 hours), a resolver holding the old
-value waits up to four hours before refreshing it. Lower the TTL to `300` a day or two before a
-planned change, then raise it again afterward.
+- **This zone needs a check by ZSoftly support before it can be changed.** Open a support ticket
+  with the zone name.
+- **DNS is not available right now.** Try again in a few minutes. If the problem continues, contact
+  support.
 
-### CNAME at the Root Does Not Work
-
-A `CNAME` cannot sit at the apex (`@`) and cannot share a name with any other record. Use an `A` or
-`AAAA` record for the root. See [CNAME records](/public-cloud/dns/records/cname).
-
-### Fix MX Record Rejection
-
-An `MX` record needs a **priority** in its own field. From the CLI, pass `--priority`. From the API,
-send `priority` as a separate field. See [MX records](/public-cloud/dns/records/mx).
-
-### A CNAME Is Refused
-
-Creating a `CNAME` at a name with other records fails with an error like
-`RRset www IN CNAME: Conflicts with pre-existing RRset`. A `CNAME` cannot share a name with any
-other record. Delete the other records at that name first, or use a different name. See
-[Known limitations](/public-cloud/dns/records#known-limitations).
-
-### A New Record Was Added Instead of Replacing One
-
-A name and type hold several values. Creating a record at a name and type with existing values adds
-the new value to the set. To remove a value you no longer want, delete it in the console, which
-removes only that value. `zcp dns record-delete` attempts to delete each value it reads initially,
-while values added concurrently remain. It is not suitable for removing one selected value. Use the
-console or the API with the exact record content instead. See
-[Several values per name and type](/public-cloud/dns/records#several-values-per-name-and-type).
-
-### A TXT Value Appears With Quotes
-
-The platform stores a `TXT` value quoted and returns it quoted, whether or not you typed the quotes.
-`dig` shows the quotes. See [TXT records](/public-cloud/dns/records/txt).
-
-### NXDOMAIN Versus No Answer
-
-`NXDOMAIN` means the name does not exist in the zone. An empty answer with `NOERROR` means the name
-exists but has no record of the requested type. Check the requested name and type.
-
-## Read the Zone as the Platform Sees It
-
-`zcp dns show <slug>` prints the domain and every record it holds, including the `SOA` and `NS`
-records ZCP manages. Compare it against what `dig` returns to find a missing or mistyped record.
-
-```bash
-zcp dns show examplecom
-```
-
-See also: [DNS Overview](/public-cloud/dns/overview), [Domains](/public-cloud/dns/domains),
-[Worked examples](/public-cloud/dns/examples)
+See also: [DNS Overview](/public-cloud/dns/overview), [DNS Records](/public-cloud/dns/records)
