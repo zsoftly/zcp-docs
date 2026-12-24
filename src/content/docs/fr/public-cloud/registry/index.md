@@ -5,28 +5,32 @@ description: Stockez, analysez et exécutez vos propres images de conteneurs dan
 
 Le registre de conteneurs stocke les images de conteneurs de votre compte dans la région choisie.
 Les tâches et les applications n’exécutent que des images de votre propre registre, dans la même
-région. Poussez donc une image ici avant de l’utiliser.
+région. Poussez donc une image ici avant de l’utiliser. Les tâches et les applications ne démarrent
+pas une image qui s’exécute en tant que root.
 
 Ouvrez **Registre de conteneurs** dans la console. Le **Point d’accès du registre** affiché est
 l’adresse à utiliser avec Docker. Copiez-le à partir de la page plutôt que de le taper.
 
 ## Nommer les images
 
-Un nom d’image compte trois parties après le point d’accès du registre :
+Le point d’accès du registre compte deux parties : l’hôte du registre, puis le projet de votre
+compte après la première barre oblique `/`, comme `registry.example.com/zcp-0123456789abcdef`. Un
+nom d’image ajoute un dépôt et une étiquette au point d’accès :
 
 ```text
-<point d’accès du registre>/<projet>/<dépôt>:<étiquette>
+<point d’accès du registre>/<dépôt>:<étiquette>
 ```
 
-- **Projet** : l’espace de votre compte dans le registre, créé pour vous. La page du dépôt affiche
-  le nom complet à copier.
+- **Projet** : la dernière partie du point d’accès, l’espace de votre compte dans le registre. ZCP
+  le crée pour vous.
 - **Dépôt** : une image, comme `web` ou `worker`. Tous les dépôts sont privés à votre compte.
-- **Étiquette** : une étiquette de version, comme `1.4.0`. Une image sans étiquette correspond à
-  `latest`.
+- **Étiquette** : une étiquette de version, comme `1.4.0`. Si vous nommez une image sans étiquette,
+  `latest` est utilisée.
 
 Chaque image poussée a aussi un **condensé**, comme `sha256:3f2a…`. Une étiquette peut passer à une
-nouvelle image, mais un condensé désigne toujours la même. Pour exécuter exactement une version,
-utilisez le condensé : `<point d’accès du registre>/<projet>/<dépôt>@sha256:…`.
+nouvelle image, mais un condensé désigne toujours la même, et une image sans étiquette n’est nommée
+que par son condensé. Pour exécuter exactement une version, utilisez le condensé :
+`<point d’accès du registre>/<dépôt>@sha256:…`.
 
 ## Créer un jeton d’accès
 
@@ -44,19 +48,26 @@ jetons actifs. Révoquez un jeton inutilisé à partir de la même page.
 ## Se connecter et pousser une image
 
 1. Créez un dépôt : ouvrez **Dépôts** et sélectionnez **Créer un dépôt**.
-2. Connectez-vous avec le nom d’utilisateur exactement tel que la console l’affiche. Docker lit le
-   secret sur l’entrée standard, pour qu’il n’apparaisse pas dans l’historique de votre terminal :
+2. Connectez-vous à l’hôte du registre, la partie du point d’accès avant la première barre oblique
+   `/`. Utilisez le nom d’utilisateur exactement tel que la console l’affiche. Docker lit le secret
+   sur l’entrée standard, pour qu’il n’apparaisse pas dans l’historique de votre terminal :
 
    ```bash
-   printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <point d’accès du registre> \
+   printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <hôte du registre> \
      --username '<nom d’utilisateur du jeton>' --password-stdin
    ```
 
-3. Étiquetez votre image locale avec son nom complet, puis poussez-la :
+3. Construisez l’image pour `linux/amd64`, car les serveurs de ZCP utilisent des processeurs x86.
+   C’est important sur un Mac doté d’une puce Apple, où Docker construit par défaut des images ARM :
 
    ```bash
-   docker tag web:1.4.0 <point d’accès du registre>/<projet>/web:1.4.0
-   docker push <point d’accès du registre>/<projet>/web:1.4.0
+   docker build --platform linux/amd64 -t <point d’accès du registre>/web:1.4.0 .
+   ```
+
+4. Poussez-la :
+
+   ```bash
+   docker push <point d’accès du registre>/web:1.4.0
    ```
 
 La page du dépôt affiche ces commandes avec vos propres noms.
@@ -64,16 +75,17 @@ La page du dépôt affiche ces commandes avec vos propres noms.
 ## Utiliser une image publique
 
 Pour exécuter une image publique, comme une image de Docker Hub, copiez-la d’abord dans votre
-registre :
+registre. Extrayez la version `linux/amd64`, pour obtenir l’image x86 même sur un Mac doté d’une
+puce Apple :
 
 ```bash
-docker pull nginx:1.27
-docker tag nginx:1.27 <point d’accès du registre>/<projet>/nginx:1.27
-docker push <point d’accès du registre>/<projet>/nginx:1.27
+docker pull --platform linux/amd64 <image>:<étiquette>
+docker tag <image>:<étiquette> <point d’accès du registre>/<dépôt>:<étiquette>
+docker push <point d’accès du registre>/<dépôt>:<étiquette>
 ```
 
-Choisissez ensuite `<point d’accès du registre>/<projet>/nginx:1.27` dans le formulaire de la tâche
-ou de l’application.
+Choisissez ensuite `<point d’accès du registre>/<dépôt>:<étiquette>` dans le formulaire de la tâche
+ou de l’application. Vérifiez que l’image ne s’exécute pas en tant que root.
 
 ## Analyse
 
@@ -88,10 +100,10 @@ résultats avant de déployer.
 ## Rétention
 
 Dans **Sécurité et rétention**, une règle de rétention supprime les anciennes images pour vous. Par
-défaut, la règle garde les 10 dernières images d’un dépôt, supprime les images de plus de 30 jours
-et protège les images étiquetées.
+défaut, le registre ne supprime une image que si elle n’a pas d’étiquette, date de plus de 30 jours
+et ne fait pas partie des 10 dernières de son dépôt.
 
 ## Quota de stockage
 
-Chaque compte dispose de 10 Gio de stockage de registre par région. **Stockage et quotas** affiche
-votre utilisation. Pour modifier le quota, communiquez avec le soutien.
+Par défaut, chaque compte dispose de 10 Gio de stockage de registre par région. **Stockage et
+quotas** affiche votre utilisation. Pour modifier le quota, communiquez avec le soutien.

@@ -5,28 +5,30 @@ description: Store, scan and run your own container images in ZCP.
 
 The Container Registry stores your account's container images in the region you select. Jobs and
 apps run only images from your own registry in the same region, so push an image here before you use
-it.
+it. Jobs and apps don't start an image that runs as root.
 
 Open **Container Registry** in the console. The **Registry endpoint** shown there is the address you
 use with Docker. Copy it from the page rather than typing it.
 
 ## How Images Are Named
 
-An image name has three parts after the registry endpoint:
+The registry endpoint has two parts: the registry host, and your account's project after the first
+`/`, such as `registry.example.com/zcp-0123456789abcdef`. An image name adds a repository and a tag
+to the endpoint:
 
 ```text
-<registry endpoint>/<project>/<repository>:<tag>
+<registry endpoint>/<repository>:<tag>
 ```
 
-- **Project**: your account's own space in the registry, created for you. The repository page shows
-  the full name to copy.
+- **Project**: the last part of the endpoint, your account's own space in the registry. ZCP creates
+  it for you.
 - **Repository**: one image, such as `web` or `worker`. All repositories are private to your
   account.
-- **Tag**: a version label, such as `1.4.0`. An image without a tag means `latest`.
+- **Tag**: a version label, such as `1.4.0`. If you name an image without a tag, `latest` is used.
 
 Each pushed image also has a **digest**, such as `sha256:3f2a…`. A tag can move to a new image, but
-a digest always names the same one. To run exactly one version, use the digest:
-`<registry endpoint>/<project>/<repository>@sha256:…`.
+a digest always names the same one, and an image without a tag is named only by its digest. To run
+exactly one version, use the digest: `<registry endpoint>/<repository>@sha256:…`.
 
 ## Create an Access Token
 
@@ -43,34 +45,43 @@ tokens. Revoke a token you no longer use from the same page.
 ## Sign In and Push an Image
 
 1. Create a repository: open **Repositories** and select **Create repository**.
-2. Sign in, using the username exactly as the console shows it. Docker reads the secret from
-   standard input, so it does not appear in your shell history:
+2. Sign in to the registry host, the part of the endpoint before the first `/`. Use the username
+   exactly as the console shows it. Docker reads the secret from standard input, so it does not
+   appear in your shell history:
 
    ```bash
-   printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <registry endpoint> \
+   printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <registry host> \
      --username '<token username>' --password-stdin
    ```
 
-3. Tag your local image with its full name, then push it:
+3. Build the image for `linux/amd64`, because ZCP servers use x86 processors. This matters on a Mac
+   with an Apple chip, where Docker builds ARM images by default:
 
    ```bash
-   docker tag web:1.4.0 <registry endpoint>/<project>/web:1.4.0
-   docker push <registry endpoint>/<project>/web:1.4.0
+   docker build --platform linux/amd64 -t <registry endpoint>/web:1.4.0 .
+   ```
+
+4. Push it:
+
+   ```bash
+   docker push <registry endpoint>/web:1.4.0
    ```
 
 The repository page shows these commands with your own names filled in.
 
 ## Use a Public Image
 
-To run a public image, such as one from Docker Hub, copy it into your registry first:
+To run a public image, such as one from Docker Hub, copy it into your registry first. Pull the
+`linux/amd64` version, so you get the x86 image even on a Mac with an Apple chip:
 
 ```bash
-docker pull nginx:1.27
-docker tag nginx:1.27 <registry endpoint>/<project>/nginx:1.27
-docker push <registry endpoint>/<project>/nginx:1.27
+docker pull --platform linux/amd64 <image>:<tag>
+docker tag <image>:<tag> <registry endpoint>/<repository>:<tag>
+docker push <registry endpoint>/<repository>:<tag>
 ```
 
-Then choose `<registry endpoint>/<project>/nginx:1.27` in the job or app form.
+Then choose `<registry endpoint>/<repository>:<tag>` in the job or app form. Check that the image
+doesn't run as root.
 
 ## Scanning
 
@@ -83,11 +94,11 @@ deploy.
 
 ## Retention
 
-In **Security & retention**, a retention rule removes older images for you. By default, the rule
-keeps the last 10 images of a repository, removes images older than 30 days and protects tagged
-images.
+In **Security & retention**, a retention rule removes old images for you. By default, the registry
+removes an image only if it has no tag, is older than 30 days and is not one of the last 10 in its
+repository.
 
 ## Storage Quota
 
-Each account has 10 GiB of registry storage per region. **Storage and quotas** shows how much you
-use. To change the quota, contact support.
+By default, each account has 10 GiB of registry storage per region. **Storage and quotas** shows how
+much you use. To change the quota, contact support.
