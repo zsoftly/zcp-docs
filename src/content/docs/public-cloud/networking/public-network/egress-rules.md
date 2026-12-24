@@ -3,38 +3,44 @@ title: Egress Rules
 sidebar_position: 4
 ---
 
-An egress rule controls outbound network traffic from a source to a specified destination based on
-defined protocols and IP ranges.
+Egress rules control outbound traffic from an isolated network. VPC tiers use
+[network ACLs](/public-cloud/networking/vpc/network-acls) instead.
+
+## Check the Default
+
+Open the network's **Overview** tab and read **Default outbound traffic**.
+
+- **Blocked until egress rules exist**: instances reach only the destinations your rules allow.
+- **Allowed**: outbound traffic is open. The console does not offer to add rules on this network.
+
+![The Egress rules tab of a network where outbound traffic is open by default shows an empty rule list.](../../../../../assets/networking/new-console/02-egress-rules.webp)
+
+When you create a network that blocks outbound traffic, **Allow all outbound traffic** is selected
+and adds one rule for all protocols. If you clear it, instances cannot reach package archives,
+registries, or other internet hosts until you add rules.
+
+## Add an Egress Rule
+
+1. Open **Networking**, then **Network security**, then **Egress rules**. Choose a **Network**. You
+   can also open the network and select its **Egress rules** tab.
+2. Under **Add egress rule**, click a preset (**HTTPS (tcp 443)**, **HTTP (tcp 80)**, or **DNS
+   (udp 53)**), or choose the **Protocol**: tcp, udp, or icmp.
+3. For tcp or udp, enter the **Start port** and, for a range, the **End port**.
+4. Enter the **Destination CIDR**. The default is `0.0.0.0/0`, which means any destination.
+5. Click **Add egress rule**.
+
+The rule applies to all instances in the network's own CIDR. You do not enter a source.
+
+## Delete an Egress Rule
+
+Click **Delete rule**, then **Confirm delete**. The add form does not offer an all-protocols option.
+If you delete the all-outbound rule, add separate tcp, udp, and icmp rules.
 
 :::caution
 
-Whether a network starts with working outbound access depends on how it was created.
-
-When a VM is deployed with a network plan, through the portal, `zcp instance create --network-plan`,
-or the provider's `network_plan` argument, the platform provisions the network with outbound access
-already working. You do not need to add anything.
-
-A network you create as its own resource, through `zcp network create` or the `zcp_network`
-Terraform resource, starts with no egress rules and blocks all outbound traffic. VMs on it cannot
-reach package archives, container registries, or any other internet host until you add rules. The
-symptom is every outbound command timing out while the VM is otherwise healthy and reachable over
-SSH.
-
-Check which situation you are in:
-
-```bash
-zcp egress list --network <network-slug> --region <region-slug>
-```
+The new console does not offer CLI or Terraform management of egress rules yet.
 
 :::
 
-- In the **Egress Rules** tab, view all current egress rules.
-- Click **Add Egress Rule** to open the rule configuration form.
-
-![Egress Rules tab listing outbound rules with the Add Egress Rule button](../../../../../assets/networking/egress-rules-list.webp)
-
-### Add a New Egress Rule
-
-- Enter the **Source CIDR** and **Destination CIDR**.
-- Choose protocol: TCP, UDP, ICMP, or All.
-- Click **Add Egress Rule**.
+Outbound TCP port 25 stays blocked. See
+[SMTP Port 25](/public-cloud/networking/public-network/smtp-port-25).

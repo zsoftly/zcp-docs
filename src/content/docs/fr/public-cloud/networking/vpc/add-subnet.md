@@ -3,32 +3,33 @@ title: Ajouter un sous-réseau
 sidebar_position: 3
 ---
 
-## Ajouter un sous-réseau
+Dans la console, un sous-réseau de VPC s'appelle un niveau.
 
-L'onglet Réseau affiche tous les réseaux (sous-réseaux) créés dans le VPC. Ajoutez de nouveaux
-sous-réseaux au besoin.
+## Ajouter un niveau
 
-- Accédez à l'onglet **Réseau** dans votre VPC.
-- Cliquez sur **Ajouter Réseau**.
+1. Ouvrez le VPC et sélectionnez l'onglet **Niveaux**.
+2. Sous **Ajouter un niveau**, saisissez un **Nom**.
+3. Saisissez le **CIDR du niveau**, de /16 à /29. Il doit se trouver dans le CIDR du VPC et ne
+   chevaucher aucun autre niveau. La console propose un bloc libre et affiche la passerelle et le
+   masque de votre valeur.
+4. Choisissez un **Type de sous-réseau**. Un sous-réseau public peut recevoir des IP publiques, une
+   redirection de ports et un équilibreur de charge. Un sous-réseau privé n'a qu'un accès sortant.
+5. Choisissez la liste **ACL réseau (option avancée)**. La valeur par défaut, **Autoriser le trafic
+   sortant**, permet aux instances de joindre Internet. **Restreindre le trafic sortant** bloque cet
+   accès.
+6. Cliquez sur **Ajouter le niveau**.
 
-### Champs du sous-réseau
+![Le formulaire Ajouter un niveau affiche les champs Nom, CIDR du niveau, Type de sous-réseau et ACL réseau (option avancée).](../../../../../../assets/networking/new-console/fr/14-vpc-add-tier.webp)
 
-- **Nom** : identifiant du sous-réseau.
-- **Description** : résumé de l'objectif du sous-réseau.
-- **Réseau** : bloc CIDR du sous-réseau (par exemple, `192.168.1.0/24`).
-- **ACL** : sélectionnez une ACL prédéfinie ou créez-en une pour contrôler le trafic entrant et
-  sortant.
-- **Gateway** : passerelle réseau pour le routage du trafic.
-- **Réseau Mask** : masque réseau du sous-réseau.
+Le niveau apparaît dans le tableau avec son CIDR, sa passerelle, son état, sa liste ACL et son type
+de sous-réseau.
 
-Cliquez sur **Soumettre** pour créer le sous-réseau.
+![Le tableau Niveaux liste un niveau avec son CIDR IPv4, sa passerelle, son état, sa liste ACL et son type de sous-réseau.](../../../../../../assets/networking/new-console/fr/14b-vpc-tiers.webp)
 
-![Boîte de dialogue d'ajout d'un réseau VPC avec les champs Nom, Description, liste ACL réseau et masque réseau](../../../../../../assets/networking/vpc-add-subnet.webp)
+## Supprimer un niveau
 
-Le nouveau sous-réseau apparaît ensuite dans l'onglet **Réseau** avec son CIDR, son ACL et son état
-d'allocation.
+Retirez d'abord ses instances. Dans le tableau des niveaux, cliquez sur **Supprimer**, puis
+confirmez.
 
-![Onglet Réseau du VPC listant le sous-réseau créé avec le CIDR, l'ACL et l'état Allocated](../../../../../../assets/networking/vpc-subnet-list.webp)
-
-Voir aussi : [ACL réseau](/fr/public-cloud/networking/vpc/network-acls),
-[Vue d'ensemble du VPC](/fr/public-cloud/networking/vpc/create-vpc)
+Voir aussi : [ACL réseau](/fr/public-cloud/networking/vpc/network-acls),
+[Créer un VPC](/fr/public-cloud/networking/vpc/create-vpc)
