@@ -71,7 +71,9 @@ détails que vous avez confirmés la première fois.
 4. Entrez le contact du titulaire.
 5. Sous **Serveurs de noms**, choisissez **Conserver les serveurs de noms actuels** ou **Utiliser
    des serveurs de noms personnalisés**. Si la console offre **Passer au DNS ZSoftly après le
-   transfert**, créez d’abord la zone correspondante sur la page **Zones DNS**, puis choisissez-la.
+   transfert**, créez d’abord la zone correspondante sur la page **Zones DNS** et ajoutez-y les jeux
+   d’enregistrements actuels du domaine, comme ceux de son site Web et de son courriel.
+   Choisissez-la ensuite.
 6. Sélectionnez **Confirmer le transfert**.
 
 L’état passe de **Transfert en attente du titulaire** à **Transfert en attente du registre**, puis à
@@ -83,11 +85,16 @@ Connectez un domaine qui reste chez un autre registraire quand vous voulez que Z
 
 1. Créez d’abord la zone du domaine. Voyez
    [Créer une zone](/fr/public-cloud/dns/overview#créer-une-zone).
-2. Ouvrez l’onglet **Connexion externe**, puis sélectionnez **Connecter un domaine externe**.
-3. Entrez le nom de domaine et choisissez sa **Zone DNS**.
-4. Sélectionnez **Connecter le domaine**.
-5. Chez le registraire du domaine, remplacez ses serveurs de noms par ceux que la zone énumère.
-6. Sélectionnez **Vérifier la délégation**.
+2. Prouvez que le domaine vous appartient pendant que son fournisseur DNS actuel le sert encore.
+   Voyez
+   [Prouver que le domaine vous appartient](/fr/public-cloud/dns/overview#prouver-que-le-domaine-vous-appartient).
+3. Ajoutez à la zone les jeux d’enregistrements actuels du domaine, comme ceux de son site Web et de
+   son courriel.
+4. Ouvrez l’onglet **Connexion externe**, puis sélectionnez **Connecter un domaine externe**.
+5. Entrez le nom de domaine et choisissez sa **Zone DNS**.
+6. Sélectionnez **Connecter le domaine**.
+7. Chez le registraire du domaine, remplacez ses serveurs de noms par ceux que la zone énumère.
+8. Sélectionnez **Vérifier la délégation**.
 
 La console affiche **La délégation des serveurs de noms est vérifiée.** quand le DNS public renvoie
 les serveurs de noms de ZCP.

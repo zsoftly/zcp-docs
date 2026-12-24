@@ -34,10 +34,11 @@ They add the provider's `MX` values and, for most, its SPF value. See
 
 ## Example
 
-| Name   | Type | TTL (seconds) | Values                                        |
-| ------ | ---- | ------------- | --------------------------------------------- |
-| `@`    | `MX` | `3600`        | `10 mail.example.ca`<br>`20 mail2.example.ca` |
-| `mail` | `A`  | `3600`        | `203.0.113.25`                                |
+| Name    | Type | TTL (seconds) | Values                                        |
+| ------- | ---- | ------------- | --------------------------------------------- |
+| `@`     | `MX` | `3600`        | `10 mail.example.ca`<br>`20 mail2.example.ca` |
+| `mail`  | `A`  | `3600`        | `203.0.113.25`                                |
+| `mail2` | `A`  | `3600`        | `203.0.113.26`                                |
 
 ## Verify
 
@@ -51,7 +52,8 @@ dig +short MX example.ca
 - Several mail servers at one name live in one set. To add a server, select **Edit** on the set and
   add a line.
 - The host is a host name, not an IP address. Give that host an `A` or `AAAA` record set.
-- The value `0 .` means the name receives no mail.
+- The value `0 .` means the name receives no mail. It must be the only value of the set: remove the
+  other `MX` values first.
 - Add SPF, DKIM and DMARC as `TXT` record sets. See [TXT](/public-cloud/dns/records/txt).
 
 See also: [TXT](/public-cloud/dns/records/txt), [Worked Examples](/public-cloud/dns/examples),

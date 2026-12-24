@@ -12,13 +12,15 @@ Start with the message the console shows. Each one below comes with its fix.
 Query a public resolver for the name and type:
 
 ```bash
-dig +short A www.example.ca
-dig +short NS example.ca
+dig @1.1.1.1 +short A www.example.ca
+dig @1.1.1.1 NS example.ca
 ```
 
-If `dig +short NS example.ca` does not return the name servers that the zone lists under **Name
-servers**, the domain is not delegated to ZCP yet. Resolvers still ask the old name servers, and
-your record sets in ZCP are not used.
+Read the `status` in the header of the `NS` answer first. `SERVFAIL` means the resolver could not
+answer, often because of a DNSSEC problem: see [DNSSEC](#dnssec). If the status is `NOERROR` and the
+answer does not list the name servers that the zone lists under **Name servers**, the domain is not
+delegated to ZCP. Resolvers still ask the old name servers, and your record sets in ZCP are not
+used.
 
 ## The Change Has Not Shown Up
 

@@ -40,7 +40,9 @@ Envoyez le courriel de `example.ca` à deux serveurs de courriel.
 6. Sous **Modèles d’enregistrements**, appliquez **SPF** avec les **Mechanisms** `mx`, puis
    **DMARC** avec une **Policy** et une **Report address**.
 
-Si vous utilisez un fournisseur de courriel, appliquez son modèle au lieu des étapes 1 à 5.
+Si vous utilisez un fournisseur de courriel, appliquez son modèle au lieu des étapes 1 à 5. Si le
+modèle ajoute une valeur SPF, appliquez seulement **DMARC** à l’étape 6, pour que le nom garde une
+seule valeur SPF.
 
 ```bash
 dig +short MX example.ca
@@ -95,6 +97,10 @@ dig +short NS dev.example.ca
 Déplacez le site Web configuré dans [Héberger un site Web](#héberger-un-site-web) de `203.0.113.10`
 à `203.0.113.20`. Réduisez l’attente auprès des résolveurs. `www` est un alias du nom de la zone :
 vous modifiez seulement le jeu `A` de `@`.
+
+Si un jeu `AAAA` de `@` contient l’adresse IPv6 de l’ancien serveur, faites aussi les étapes 1 à 3
+sur ce jeu, avec la nouvelle adresse IPv6. Si le nouveau serveur n’a pas d’adresse IPv6, supprimez
+le jeu le jour du déplacement.
 
 1. La veille du déplacement, sélectionnez **Modifier** sur le jeu `A` de `@`. Réglez le **TTL
    (secondes)** à `300` et sélectionnez **Enregistrer le jeu d’enregistrements**.

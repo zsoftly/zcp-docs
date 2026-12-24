@@ -13,13 +13,15 @@ solution.
 Interrogez un résolveur public pour le nom et le type :
 
 ```bash
-dig +short A www.example.ca
-dig +short NS example.ca
+dig @1.1.1.1 +short A www.example.ca
+dig @1.1.1.1 NS example.ca
 ```
 
-Si `dig +short NS example.ca` ne renvoie pas les serveurs de noms que la zone énumère sous
-**Serveurs de noms**, le domaine n’est pas encore délégué à ZCP. Les résolveurs interrogent encore
-les anciens serveurs de noms, et vos jeux d’enregistrements chez ZCP ne sont pas utilisés.
+Lisez d’abord le `status` dans l’en-tête de la réponse `NS`. `SERVFAIL` signifie que le résolveur
+n’a pas pu répondre, souvent à cause d’un problème DNSSEC : voyez [DNSSEC](#dnssec). Si le statut
+est `NOERROR` et que la réponse n’énumère pas les serveurs de noms que la zone énumère sous
+**Serveurs de noms**, le domaine n’est pas délégué à ZCP. Les résolveurs interrogent encore les
+anciens serveurs de noms, et vos jeux d’enregistrements chez ZCP ne sont pas utilisés.
 
 ## Le changement n’apparaît pas
 

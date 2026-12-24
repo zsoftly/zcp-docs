@@ -37,10 +37,11 @@ plupart, sa valeur SPF. Voyez
 
 ## Exemple
 
-| Nom    | Type | TTL (secondes) | Valeurs                                       |
-| ------ | ---- | -------------- | --------------------------------------------- |
-| `@`    | `MX` | `3600`         | `10 mail.example.ca`<br>`20 mail2.example.ca` |
-| `mail` | `A`  | `3600`         | `203.0.113.25`                                |
+| Nom     | Type | TTL (secondes) | Valeurs                                       |
+| ------- | ---- | -------------- | --------------------------------------------- |
+| `@`     | `MX` | `3600`         | `10 mail.example.ca`<br>`20 mail2.example.ca` |
+| `mail`  | `A`  | `3600`         | `203.0.113.25`                                |
+| `mail2` | `A`  | `3600`         | `203.0.113.26`                                |
 
 ## Vérifier
 
@@ -54,7 +55,8 @@ dig +short MX example.ca
 - Regroupez les serveurs de courriel d’un même nom dans un seul jeu. Pour ajouter un serveur,
   sélectionnez **Modifier** sur le jeu et ajoutez une ligne.
 - L’hôte est un nom d’hôte, pas une adresse IP. Donnez à cet hôte un jeu `A` ou `AAAA`.
-- La valeur `0 .` indique que le nom ne reçoit aucun courriel.
+- La valeur `0 .` indique que le nom ne reçoit aucun courriel. Elle doit être la seule valeur du
+  jeu : retirez d’abord les autres valeurs `MX`.
 - Ajoutez SPF, DKIM et DMARC sous forme de jeux `TXT`. Voyez
   [TXT](/fr/public-cloud/dns/records/txt).
 

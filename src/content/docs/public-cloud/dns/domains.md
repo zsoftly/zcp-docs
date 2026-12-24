@@ -67,7 +67,8 @@ confirmed.
 4. Enter the registrant contact.
 5. Under **Nameservers**, choose **Keep current nameservers** or **Use custom nameservers**. Where
    the console offers **Switch to ZSoftly DNS after transfer**, create the matching zone on the
-   **DNS zones** page first, then choose it.
+   **DNS zones** page first and add the domain's current record sets to it, such as its website and
+   email records. Then choose it.
 6. Select **Confirm transfer**.
 
 The status moves from **Transfer waiting for the owner** to **Transfer waiting for the registry**,
@@ -79,11 +80,14 @@ Connect a domain that stays at another registrar when you want ZCP to serve its 
 
 1. Create the zone for the domain first. See
    [Create a Zone](/public-cloud/dns/overview#create-a-zone).
-2. Open the **Connect external** tab, then select **Connect external domain**.
-3. Enter the domain name and choose its **DNS zone**.
-4. Select **Connect domain**.
-5. At the domain's registrar, set its name servers to the ones the zone lists.
-6. Select **Verify delegation**.
+2. Prove you own the domain while its current DNS provider still serves it. See
+   [Prove You Own the Domain](/public-cloud/dns/overview#prove-you-own-the-domain).
+3. Add the domain's current record sets to the zone, such as its website and email records.
+4. Open the **Connect external** tab, then select **Connect external domain**.
+5. Enter the domain name and choose its **DNS zone**.
+6. Select **Connect domain**.
+7. At the domain's registrar, set its name servers to the ones the zone lists.
+8. Select **Verify delegation**.
 
 The console shows **Nameserver delegation is verified.** when public DNS returns ZCP's name servers.
 

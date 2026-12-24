@@ -110,9 +110,20 @@ ZSoftly gère les serveurs de noms d’un **sous-domaine ZSoftly**. Sautez cette
 
 Pour votre propre domaine :
 
+:::caution
+
+Si le domaine utilise DNSSEC chez son fournisseur actuel, retirez d’abord ses enregistrements DS
+chez le registraire. Attendez que le TTL des anciens enregistrements DS soit écoulé avant de changer
+les serveurs de noms, sinon les résolveurs qui valident rejettent les réponses de la zone. Activez
+DNSSEC dans ZCP après le changement.
+
+:::
+
 1. Ouvrez la zone. La section **Délégation** énumère les serveurs de noms à utiliser. La même liste
    figure sous **Serveurs de noms**, en haut de la zone.
-2. Chez le registraire du domaine, remplacez les serveurs de noms du domaine par ceux-là.
+2. Chez le registraire du domaine, remplacez les serveurs de noms du domaine par ceux-là. Pour un
+   sous-domaine comme `shop.example.ca`, ajoutez-les plutôt sous forme de jeu `NS` nommé `shop` dans
+   la zone parente, celle de `example.ca`.
 3. Dans la console, sélectionnez **Vérifier la délégation**.
 
 **Délégation** indique **Déléguée à ZSoftly** dès que le DNS public renvoie les serveurs de noms de
@@ -137,7 +148,9 @@ propriétaire peut l’activer ou le désactiver.
 1. Ouvrez la zone. Sous **DNSSEC**, sélectionnez **Activer DNSSEC**, puis confirmez. ZCP commence à
    signer la zone et affiche chaque **Enregistrement DS** à publier.
 2. Pour votre propre domaine, copiez les enregistrements DS et publiez-les chez votre registraire.
-   Pour un sous-domaine ZSoftly, ZSoftly gère la zone parente et vous sautez cette étape.
+   Pour un de vos sous-domaines, comme `shop.example.ca`, publiez-les plutôt chez le fournisseur DNS
+   qui héberge la zone parente. La console n’ajoute pas de jeux d’enregistrements `DS`. Pour un
+   sous-domaine ZSoftly, ZSoftly gère la zone parente et vous sautez cette étape.
 3. Ouvrez la zone de nouveau plus tard. La section **DNSSEC** indique si votre registraire publie
    les enregistrements DS : **Votre registraire publie ces enregistrements DS.** signifie que les
    résolveurs peuvent valider la zone.
@@ -147,7 +160,7 @@ Rien ne change pour les résolveurs tant que les enregistrements DS ne sont pas 
 ## Désactiver DNSSEC
 
 1. Pour votre propre domaine, retirez d’abord les enregistrements DS de la zone chez votre
-   registraire.
+   registraire, ou dans la zone parente pour un de vos sous-domaines.
 2. Ouvrez la zone. Sous **DNSSEC**, sélectionnez **Désactiver DNSSEC**, puis confirmez.
 
 ZCP cesse de signer seulement quand le registraire ne publie plus les enregistrements DS et qu’un

@@ -99,9 +99,19 @@ ZSoftly manages the name servers of a **ZSoftly subdomain**. Skip this section f
 
 For your own domain:
 
+:::caution
+
+If the domain uses DNSSEC at its current provider, remove its DS records at the registrar first.
+Wait for the old DS records' TTL to pass before you change the name servers, or validating resolvers
+reject the zone's answers. Turn on DNSSEC in ZCP after the change.
+
+:::
+
 1. Open the zone. The **Delegation** section lists the name servers to use. The same list is under
    **Name servers** at the top of the zone.
-2. At the domain's registrar, replace the domain's name servers with those.
+2. At the domain's registrar, replace the domain's name servers with those. For a subdomain such as
+   `shop.example.ca`, add them instead as an `NS` record set named `shop` in the parent zone, the
+   zone of `example.ca`.
 3. In the console, select **Check delegation**.
 
 **Delegation** shows **Delegated to ZSoftly** once public DNS returns ZCP's name servers for the
@@ -125,8 +135,10 @@ or off.
 
 1. Open the zone. Under **DNSSEC**, select **Turn on DNSSEC**, then confirm. ZCP starts signing the
    zone and shows each **DS record** to publish.
-2. For your own domain, copy the DS records and publish them at your registrar. For a ZSoftly
-   subdomain, ZSoftly manages the parent zone and you skip this step.
+2. For your own domain, copy the DS records and publish them at your registrar. For a subdomain of
+   your own, such as `shop.example.ca`, publish them instead at the DNS provider that hosts the
+   parent zone. The console does not add `DS` record sets. For a ZSoftly subdomain, ZSoftly manages
+   the parent zone and you skip this step.
 3. Open the zone again later. The **DNSSEC** section says whether your registrar publishes the DS
    records: **Your registrar publishes these DS records.** means resolvers can validate the zone.
 
@@ -134,7 +146,8 @@ Nothing changes for resolvers until the DS records are published.
 
 ## Turn Off DNSSEC
 
-1. For your own domain, remove the zone's DS records at your registrar first.
+1. For your own domain, remove the zone's DS records at your registrar first, or in the parent zone
+   for a subdomain of your own.
 2. Open the zone. Under **DNSSEC**, select **Turn off DNSSEC**, then confirm.
 
 ZCP stops signing only after the registrar no longer publishes the DS records and a safety period
