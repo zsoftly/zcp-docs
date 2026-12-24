@@ -58,12 +58,15 @@ jetons actifs. Révoquez un jeton inutilisé à partir de la même page.
 
 1. Créez un dépôt : ouvrez **Dépôts** et sélectionnez **Créer un dépôt**.
 2. Connectez-vous à l’hôte du registre, la partie du point d’accès avant la première barre oblique
-   `/`. Utilisez le nom d’utilisateur exactement tel que la console l’affiche. Docker lit le secret
-   sur l’entrée standard, pour qu’il n’apparaisse pas dans l’historique de votre terminal :
+   `/`. Utilisez le nom d’utilisateur exactement tel que la console l’affiche. Collez le secret à
+   l’invite masquée. Docker le lit sur l’entrée standard, pour qu’il n’apparaisse ni à l’écran ni
+   dans l’historique de votre terminal :
 
    ```bash
+   read -r -s -p 'Secret du jeton : ' REGISTRY_TOKEN_SECRET; echo
    printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <hôte du registre> \
      --username '<nom d’utilisateur du jeton>' --password-stdin
+   unset REGISTRY_TOKEN_SECRET
    ```
 
 3. Construisez l’image pour `linux/amd64`, car les serveurs de ZCP utilisent des processeurs x86.

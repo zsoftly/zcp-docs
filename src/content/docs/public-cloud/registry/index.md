@@ -54,12 +54,14 @@ tokens. Revoke a token you no longer use from the same page.
 
 1. Create a repository: open **Repositories** and select **Create repository**.
 2. Sign in to the registry host, the part of the endpoint before the first `/`. Use the username
-   exactly as the console shows it. Docker reads the secret from standard input, so it does not
-   appear in your shell history:
+   exactly as the console shows it. Paste the secret at the hidden prompt. Docker reads it from
+   standard input, so it does not appear on screen or in your shell history:
 
    ```bash
+   read -r -s -p 'Token secret: ' REGISTRY_TOKEN_SECRET; echo
    printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <registry host> \
      --username '<token username>' --password-stdin
+   unset REGISTRY_TOKEN_SECRET
    ```
 
 3. Build the image for `linux/amd64`, because ZCP servers use x86 processors. This matters on a Mac
