@@ -57,8 +57,8 @@ tokens. Revoke a token you no longer use from the same page.
    exactly as the console shows it. Paste the secret at the hidden prompt. Docker reads it from
    standard input, so it does not appear on screen or in your shell history:
 
-   ```bash
-   read -r -s -p 'Token secret: ' REGISTRY_TOKEN_SECRET; echo
+   ```sh
+   printf 'Token secret: '; stty -echo; read -r REGISTRY_TOKEN_SECRET; stty echo; echo
    printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <registry host> \
      --username '<token username>' --password-stdin
    unset REGISTRY_TOKEN_SECRET

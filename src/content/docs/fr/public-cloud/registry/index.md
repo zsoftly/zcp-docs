@@ -62,8 +62,8 @@ jetons actifs. Révoquez un jeton inutilisé à partir de la même page.
    l’invite masquée. Docker le lit sur l’entrée standard, pour qu’il n’apparaisse ni à l’écran ni
    dans l’historique de votre terminal :
 
-   ```bash
-   read -r -s -p 'Secret du jeton : ' REGISTRY_TOKEN_SECRET; echo
+   ```sh
+   printf 'Secret du jeton : '; stty -echo; read -r REGISTRY_TOKEN_SECRET; stty echo; echo
    printf '%s' "$REGISTRY_TOKEN_SECRET" | docker login <hôte du registre> \
      --username '<nom d’utilisateur du jeton>' --password-stdin
    unset REGISTRY_TOKEN_SECRET
