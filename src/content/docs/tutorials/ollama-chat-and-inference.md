@@ -76,7 +76,7 @@ about CA$0.0622 per hour.
 | Resource                    |    Hourly |      Monthly |
 | --------------------------- | --------: | -----------: |
 | `ci2c.4xl` VM (compute)     |  CA$0.738 |    CA$531.20 |
-| 320 GB root disk, `b2.g1`   |  CA$0.062 |     CA$44.80 |
+| 320 GB root disk, `b2.g1`   | CA$0.0622 |     CA$44.80 |
 | VM and root disk            |   CA$0.80 |       CA$576 |
 | `pnet-yul` isolated network | CA$0.0041 |         CA$3 |
 | One YUL IPv4 address        | CA$0.0041 |         CA$3 |

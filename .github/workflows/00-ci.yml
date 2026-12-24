@@ -56,7 +56,11 @@ jobs:
       - name: '01: Setup Node.js'
         uses: ./.github/actions/setup-node
 
-      - name: '02: Run type check'
+      # Since astro 7.4, `astro sync` renders Markdown, so Mermaid needs Chromium here too.
+      - name: '02: Install Chromium for Playwright (Mermaid during astro sync)'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: '03: Run type check'
         run: pnpm typecheck
 
   security-audit:
@@ -73,6 +77,27 @@ jobs:
 
       - name: '02: Run dependency audit'
         run: pnpm audit --audit-level=high
+
+  # The V1 snapshot is generated content, too large for a line-by-line review.
+  # Regenerate it from its pinned source and fail on any difference.
+  v1-snapshot:
+    name: V1 snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: '00: Checkout'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: '01: Setup Node.js'
+        uses: ./.github/actions/setup-node
+
+      - name: '02: Install Chromium for Playwright (build-time Mermaid SVG)'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: '03: Regenerate and compare the V1 snapshot'
+        run: .github/scripts/check-v1-snapshot.sh
 
   # The deploy adds Core's private docs-only image under /docs (ZCP-1804). Prove
   # this repo can still read the pinned digest before merge. Fork PRs skip it so

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Ubuntu GNOME</title>
+  <rect width="128" height="128" rx="16" fill="#e95420"/>
+  <circle cx="64" cy="64" r="37" fill="none" stroke="#ffffff" stroke-width="10"/>
+  <circle cx="64" cy="23" r="8" fill="#ffffff"/>
+  <circle cx="29" cy="84" r="8" fill="#ffffff"/>
+  <circle cx="99" cy="84" r="8" fill="#ffffff"/>
+  <path d="M58 49h12v30H58zM49 58h30v12H49z" fill="#ffffff"/>
+</svg>
