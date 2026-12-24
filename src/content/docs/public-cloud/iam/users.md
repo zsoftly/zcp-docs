@@ -22,8 +22,9 @@ services.
 
 1. Open **Team & access** for the organization and select **Invite member**.
 2. Enter the person's **Email address**.
-3. Choose **Member**, **Billing administrator** or **Custom**. For **Custom**, see
-   [Create a custom role](/public-cloud/iam/roles#create-a-custom-role).
+3. Choose **Member**, **Billing administrator** or **Custom**. For **Custom**, select a role such as
+   `DatabaseReader`, or search for individual permissions. See
+   [Roles & Permissions](/public-cloud/iam/roles) for what each one allows.
 4. Enter a reason, review the email address and the role, then select **Create invitation**. If the
    console asks, sign in again with your second factor.
 5. Select **Copy token**, then send the invitation token to the person yourself. ZCP does not send

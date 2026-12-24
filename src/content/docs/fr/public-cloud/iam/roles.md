@@ -101,9 +101,10 @@ pour toutes les actions délégables du service. Par exemple, recherchez `Databa
 `ContainerApps`, `Jobs`, `Registry`, `DNS`, `Domain`, `CertificateManager`, `KMS`, `SecretsManager`
 ou `ParameterStore`.
 
-Les politiques gérées n'incluent jamais les contrôles du propriétaire, comme l'émission
+Les politiques de service n'incluent jamais les contrôles du propriétaire, comme l'émission
 d'identifiants, la récupération d'un kubeconfig ou la modification de l'accès public à un
-compartiment. Elles ne peuvent pas accorder de droits de facturation.
+compartiment. Elles ne peuvent pas accorder de droits de facturation : seule la politique
+**Billing**, utilisée par le rôle **Administrateur de la facturation**, le peut.
 
 Pour les autorisations exactes requises par chaque service, sélectionnez **Documentation** dans le
 menu de navigation de la console et ouvrez **Équipe et accès**.
@@ -119,9 +120,9 @@ Pour un compte payant approuvé, vous pouvez limiter la lecture à certaines res
 
 Une autorisation sur tout le compte, comme `compute.read`, couvre toutes les instances. Une
 autorisation limitée couvre une seule ressource, par exemple
-`compute.read:instances:8db466f3-779d-4fdb-b49c-9a56d3d62a18`. Utilisez l'identifiant de votre
-compte, et ajoutez une entrée par ressource. La personne voit ensuite cet inventaire dans
-**Aperçu**.
+`compute.read:instances:8db466f3-779d-4fdb-b49c-9a56d3d62a18`. Utilisez l'identifiant de la
+ressource sélectionnée, et ajoutez une entrée par ressource. La personne voit ensuite cet inventaire
+dans **Aperçu**.
 
 Les droits sur l'inventaire sont en lecture seule. Si vous accordez aussi des droits de création, la
 personne peut créer des ressources facturées au compte.

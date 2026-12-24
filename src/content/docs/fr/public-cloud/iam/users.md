@@ -24,8 +24,8 @@ qu'il puisse utiliser les services payants.
 1. Ouvrez **Équipe et accès** pour l'organisation et sélectionnez **Inviter un membre**.
 2. Entrez l'**Adresse courriel** de la personne.
 3. Choisissez **Membre**, **Administrateur de la facturation** ou **Personnalisé**. Pour
-   **Personnalisé**, consultez
-   [Créer un rôle personnalisé](/fr/public-cloud/iam/roles#créer-un-rôle-personnalisé).
+   **Personnalisé**, sélectionnez un rôle comme `DatabaseReader`, ou cherchez des autorisations
+   précises. Consultez [Rôles et permissions](/fr/public-cloud/iam/roles) pour ce que chacun permet.
 4. Indiquez le motif, vérifiez l'adresse courriel et le rôle, puis sélectionnez **Créer
    l'invitation**. Si la console le demande, reconnectez-vous avec votre second facteur.
 5. Sélectionnez **Copier le jeton**, puis envoyez vous-même le jeton d'invitation à la personne. ZCP

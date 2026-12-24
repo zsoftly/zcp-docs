@@ -97,8 +97,9 @@ the actions you can delegate on that service. For example, search for `Database`
 `ContainerApps`, `Jobs`, `Registry`, `DNS`, `Domain`, `CertificateManager`, `KMS`, `SecretsManager`
 or `ParameterStore`.
 
-Managed policies never include owner controls, such as issuing credentials, retrieving a kubeconfig
-or changing public bucket access. They cannot grant billing rights.
+The service policies never include owner controls, such as issuing credentials, retrieving a
+kubeconfig or changing public bucket access. They cannot grant billing rights: only the **Billing**
+policy, used by the **Billing administrator** role, does.
 
 For the exact permissions each service needs, select **Documentation** in the console navigation and
 open **Team and access**.
@@ -114,8 +115,8 @@ On an approved paid account, you can limit read access to single resources.
 
 An account-wide permission such as `compute.read` covers every instance. A scoped permission covers
 one resource, for example `compute.read:instances:8db466f3-779d-4fdb-b49c-9a56d3d62a18`. Use the ID
-from your account, and add one entry for each resource. The person then sees that inventory on
-**Overview**.
+of the resource you selected, and add one entry for each resource. The person then sees that
+inventory on **Overview**.
 
 Inventory grants are read-only. If you also grant creation rights, the person can create resources
 that the account pays for.
