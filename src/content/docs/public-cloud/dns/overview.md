@@ -103,7 +103,8 @@ For your own domain:
 
 If the domain uses DNSSEC at its current provider, remove its DS records at the registrar first.
 Wait for the old DS records' TTL to pass before you change the name servers, or validating resolvers
-reject the zone's answers. Turn on DNSSEC in ZCP after the change.
+reject the zone's answers. Turn on DNSSEC in ZCP after the change, then wait for the old name
+servers' TTL to pass before you publish the new DS records at the registrar.
 
 :::
 
@@ -137,8 +138,9 @@ or off.
    zone and shows each **DS record** to publish.
 2. For your own domain, copy the DS records and publish them at your registrar. For a subdomain of
    your own, such as `shop.example.ca`, publish them instead at the DNS provider that hosts the
-   parent zone. The console does not add `DS` record sets. For a ZSoftly subdomain, ZSoftly manages
-   the parent zone and you skip this step.
+   parent zone. This gives a chain of trust only if the parent zone is signed too. The console does
+   not add `DS` record sets. For a ZSoftly subdomain, ZSoftly manages the parent zone and you skip
+   this step.
 3. Open the zone again later. The **DNSSEC** section says whether your registrar publishes the DS
    records: **Your registrar publishes these DS records.** means resolvers can validate the zone.
 

@@ -46,9 +46,11 @@ The console shows **The record set was saved.** The new set appears in the **Rec
 3. Select **Save record set**.
 
 To change the name or the type, add a new record set, then delete the old one. A `CNAME` is the
-exception, because it cannot share a name with another set. To replace an `A` set with a `CNAME`, or
-a `CNAME` with an `A` set, delete the old set first. Otherwise the console shows **This record
-conflicts with another one, such as a CNAME next to other records.**
+exception when the new set keeps the old name, because a `CNAME` cannot share a name with another
+set. A `CNAME` is not allowed at the zone name, so this never applies there. To replace an `A` set
+with a `CNAME` of the same name, or the reverse, first delete every set of that name, such as both
+its `A` and `AAAA` sets. Otherwise the console shows **This record conflicts with another one, such
+as a CNAME next to other records.**
 
 If someone changed the set while you edited it, the console shows its current values. Make your
 change again.
@@ -127,7 +129,8 @@ values.
 - You cannot set `CNAME` or `NS` on the zone name itself.
 - A wildcard name cannot hold an `NS` set.
 - The name and the type of a record set cannot change. Add a new set, then delete the old one. When
-  a `CNAME` is involved, delete the old sets of that name first.
+  a `CNAME` takes the name of another set, or gives its name to one, delete the old sets of that
+  name first. This never applies at the zone name, where a `CNAME` is not allowed.
 - The console does not add `DS` or `PTR` record sets.
 - A zone holds up to 5,000 record sets, unless ZSoftly has set another limit for the account.
 

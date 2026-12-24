@@ -71,9 +71,12 @@ détails que vous avez confirmés la première fois.
 4. Entrez le contact du titulaire.
 5. Sous **Serveurs de noms**, choisissez **Conserver les serveurs de noms actuels** ou **Utiliser
    des serveurs de noms personnalisés**. Si la console offre **Passer au DNS ZSoftly après le
-   transfert**, créez d’abord la zone correspondante sur la page **Zones DNS** et ajoutez-y les jeux
-   d’enregistrements actuels du domaine, comme ceux de son site Web et de son courriel.
-   Choisissez-la ensuite.
+   transfert**, créez d’abord la zone correspondante sur la page **Zones DNS** et copiez-y les
+   enregistrements de service du domaine, comme ceux de son site Web, de son courriel et de ses
+   vérifications. Sautez les enregistrements `SOA` et `NS` du nom de la zone, que ZCP gère.
+   Choisissez ensuite la zone. ZCP vérifie la zone avant de modifier les serveurs de noms. Si le
+   domaine utilise DNSSEC, retirez d’abord ses enregistrements DS et attendez, comme dans
+   [Faire pointer le domaine vers la zone](/fr/public-cloud/dns/overview#faire-pointer-le-domaine-vers-la-zone).
 6. Sélectionnez **Confirmer le transfert**.
 
 L’état passe de **Transfert en attente du titulaire** à **Transfert en attente du registre**, puis à
@@ -88,8 +91,9 @@ Connectez un domaine qui reste chez un autre registraire quand vous voulez que Z
 2. Prouvez que le domaine vous appartient pendant que son fournisseur DNS actuel le sert encore.
    Voyez
    [Prouver que le domaine vous appartient](/fr/public-cloud/dns/overview#prouver-que-le-domaine-vous-appartient).
-3. Ajoutez à la zone les jeux d’enregistrements actuels du domaine, comme ceux de son site Web et de
-   son courriel.
+3. Copiez dans la zone les enregistrements de service du domaine, comme ceux de son site Web, de son
+   courriel et de ses vérifications. Sautez les enregistrements `SOA` et `NS` du nom de la zone, que
+   ZCP gère.
 4. Ouvrez l’onglet **Connexion externe**, puis sélectionnez **Connecter un domaine externe**.
 5. Entrez le nom de domaine et choisissez sa **Zone DNS**.
 6. Sélectionnez **Connecter le domaine**.

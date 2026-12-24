@@ -50,10 +50,11 @@ tableau **Jeux d’enregistrements**.
 3. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 Pour changer le nom ou le type, ajoutez un nouveau jeu, puis supprimez l’ancien. Le `CNAME` fait
-exception, car il ne peut partager son nom avec aucun autre jeu. Pour remplacer un jeu `A` par un
-`CNAME`, ou un `CNAME` par un jeu `A`, supprimez d’abord l’ancien jeu. Sinon, la console affiche
-**Cet enregistrement entre en conflit avec un autre, comme un CNAME à côté d’autres
-enregistrements.**
+exception quand le nouveau jeu garde l’ancien nom, car un `CNAME` ne peut partager son nom avec
+aucun autre jeu. Un `CNAME` n’est pas permis sur le nom de la zone, donc cette exception ne s’y
+applique jamais. Pour remplacer un jeu `A` par un `CNAME` du même nom, ou l’inverse, supprimez
+d’abord tous les jeux de ce nom, comme ses jeux `A` et `AAAA`. Sinon, la console affiche **Cet
+enregistrement entre en conflit avec un autre, comme un CNAME à côté d’autres enregistrements.**
 
 Si une autre personne a enregistré le jeu pendant que vous le modifiiez, la console affiche ses
 valeurs actuelles. Refaites votre modification.
@@ -138,7 +139,9 @@ deux valeurs SPF.
 - `CNAME` et `NS` ne peuvent pas être définis sur le nom de la zone elle-même.
 - Un nom générique ne peut pas contenir de jeu `NS`.
 - Le nom et le type d’un jeu d’enregistrements ne peuvent pas changer. Ajoutez un nouveau jeu, puis
-  supprimez l’ancien. Si un `CNAME` est en cause, supprimez d’abord les anciens jeux de ce nom.
+  supprimez l’ancien. Si un `CNAME` prend le nom d’un autre jeu, ou lui cède le sien, supprimez
+  d’abord les anciens jeux de ce nom. Cela ne s’applique jamais au nom de la zone, où un `CNAME`
+  n’est pas permis.
 - La console n’ajoute pas de jeux d’enregistrements `DS` ni `PTR`.
 - Une zone contient jusqu’à 5 000 jeux d’enregistrements, sauf si ZSoftly a fixé une autre limite
   pour le compte.

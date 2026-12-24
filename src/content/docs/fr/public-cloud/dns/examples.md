@@ -99,8 +99,9 @@ Déplacez le site Web configuré dans [Héberger un site Web](#héberger-un-site
 vous modifiez seulement le jeu `A` de `@`.
 
 Si un jeu `AAAA` de `@` contient l’adresse IPv6 de l’ancien serveur, faites aussi les étapes 1 à 3
-sur ce jeu, avec la nouvelle adresse IPv6. Si le nouveau serveur n’a pas d’adresse IPv6, supprimez
-le jeu le jour du déplacement.
+sur ce jeu, avec la nouvelle adresse IPv6. Si le nouveau serveur n’a pas d’adresse IPv6, réduisez le
+TTL du jeu la veille du déplacement, comme à l’étape 1, puis supprimez le jeu le jour du
+déplacement.
 
 1. La veille du déplacement, sélectionnez **Modifier** sur le jeu `A` de `@`. Réglez le **TTL
    (secondes)** à `300` et sélectionnez **Enregistrer le jeu d’enregistrements**.

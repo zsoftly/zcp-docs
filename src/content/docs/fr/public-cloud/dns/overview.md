@@ -115,7 +115,8 @@ Pour votre propre domaine :
 Si le domaine utilise DNSSEC chez son fournisseur actuel, retirez d’abord ses enregistrements DS
 chez le registraire. Attendez que le TTL des anciens enregistrements DS soit écoulé avant de changer
 les serveurs de noms, sinon les résolveurs qui valident rejettent les réponses de la zone. Activez
-DNSSEC dans ZCP après le changement.
+DNSSEC dans ZCP après le changement, puis attendez que le TTL des anciens serveurs de noms soit
+écoulé avant de publier les nouveaux enregistrements DS chez le registraire.
 
 :::
 
@@ -149,8 +150,9 @@ propriétaire peut l’activer ou le désactiver.
    signer la zone et affiche chaque **Enregistrement DS** à publier.
 2. Pour votre propre domaine, copiez les enregistrements DS et publiez-les chez votre registraire.
    Pour un de vos sous-domaines, comme `shop.example.ca`, publiez-les plutôt chez le fournisseur DNS
-   qui héberge la zone parente. La console n’ajoute pas de jeux d’enregistrements `DS`. Pour un
-   sous-domaine ZSoftly, ZSoftly gère la zone parente et vous sautez cette étape.
+   qui héberge la zone parente. La chaîne de confiance n’existe que si la zone parente est aussi
+   signée. La console n’ajoute pas de jeux d’enregistrements `DS`. Pour un sous-domaine ZSoftly,
+   ZSoftly gère la zone parente et vous sautez cette étape.
 3. Ouvrez la zone de nouveau plus tard. La section **DNSSEC** indique si votre registraire publie
    les enregistrements DS : **Votre registraire publie ces enregistrements DS.** signifie que les
    résolveurs peuvent valider la zone.

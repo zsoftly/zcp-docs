@@ -95,7 +95,8 @@ Move the website you set up in [Host a Website](#host-a-website) from `203.0.113
 only the `A` set at `@`.
 
 If an `AAAA` set at `@` holds the old server's IPv6 address, do steps 1 to 3 on that set too, with
-the new IPv6 address. If the new server has no IPv6 address, delete the set on the day of the move.
+the new IPv6 address. If the new server has no IPv6 address, lower the set's TTL a day before the
+move as in step 1, then delete the set on the day of the move.
 
 1. A day before the move, select **Edit** on the `A` set at `@`. Set the **TTL (seconds)** to `300`,
    and select **Save record set**.
