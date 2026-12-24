@@ -34,8 +34,10 @@ trafic qui entre. Pour autoriser un port :
    est redirigé vers le port 80, autorisez le port 80. Entrez les sources autorisées dans **Liste de
    CIDR**.
 4. Cliquez sur **Ajouter la règle**.
-5. Si le niveau utilise une autre liste, choisissez le niveau et cette liste sous **Appliquer une
-   liste à un niveau**, puis cliquez sur **Appliquer la liste**.
+5. Si le niveau utilise une autre liste, ajoutez d'abord à cette liste toutes les règles dont le
+   niveau a encore besoin, comme ses règles HTTP et HTTPS actuelles. Appliquer une liste remplace la
+   liste actuelle du niveau. Choisissez ensuite le niveau et cette liste sous **Appliquer une liste
+   à un niveau**, puis cliquez sur **Appliquer la liste**.
 
 **Réseau → Sécurité réseau → Listes de contrôle d'accès réseau** affiche les listes ACL de tous vos
 VPC.
