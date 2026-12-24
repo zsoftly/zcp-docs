@@ -11,7 +11,9 @@ from site-to-site VPN. It runs on the default public IP of an isolated network o
 1. Open **Networking**, then **Public access**, then **Public IPs**. Click the network's default
    public IP.
 2. Select the **VPN** tab.
-3. Keep **Also open the firewall for the VPN** selected, unless you manage the rules yourself.
+3. On an isolated network, keep **Also open the firewall for the VPN** selected, unless you manage
+   the rules yourself. In a VPC, the option has no effect: remote access VPN uses the VPC's default
+   public IP, and the router opens the VPN ports itself.
 4. Click **Review VPN**. The console chooses a **Client address range** that does not overlap your
    network.
 5. Click **Enable this VPN**.
