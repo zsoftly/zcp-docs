@@ -153,7 +153,7 @@ domaine est détenu par Cloudflare Registrar, déléguez plutôt un **sous-domai
 DNS de Cloudflare, ajoutez deux enregistrements `NS` pour le sous-domaine, par exemple sous le nom
 `dev`. Faites-les pointer vers `ns1.zsoftly.ca` et `ns2.zsoftly.ca`. Créez ensuite la zone
 `dev.example.com` dans ZCP. Voir
-l'[exception Cloudflare](/fr/public-cloud/dns/domains#exception-cloudflare).
+l'[exception Cloudflare](/fr/public-cloud/dns/domains).
 
 :::
 
