@@ -26,7 +26,7 @@ registries, or other internet hosts until you add rules.
 2. Under **Add egress rule**, click a preset (**HTTPS (tcp 443)**, **HTTP (tcp 80)**, or **DNS
    (udp 53)**), or choose the **Protocol**: tcp, udp, or icmp.
 3. For tcp or udp, enter the **Start port** and, for a range, the **End port**.
-4. Enter the **Destination CIDR**. The default is `0.0.0.0/0`, which means any destination.
+4. Enter the **Destination CIDR**. The default is `0.0.0.0/0`, which means any IPv4 destination.
 5. Click **Add egress rule**.
 
 The rule applies to all instances in the network's own CIDR. You do not enter a source.
@@ -35,6 +35,13 @@ The rule applies to all instances in the network's own CIDR. You do not enter a 
 
 Click **Delete rule**, then **Confirm delete**. The add form does not offer an all-protocols option.
 If you delete the all-outbound rule, add separate tcp, udp, and icmp rules.
+
+:::caution
+
+Separate tcp, udp, and icmp rules do not replace the all-outbound rule. If you delete it, the
+network blocks other IP protocols, such as ESP and GRE, which some VPN clients use.
+
+:::
 
 :::caution
 

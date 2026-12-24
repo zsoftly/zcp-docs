@@ -23,10 +23,13 @@ are removed with it, then confirm.
 
 Open **Networking**, then **Public access**, then **Public IPs**, and click the VPC address.
 
-- **Port forwarding**: choose the **VPC tier**, the **Instance**, the **Protocol**, the **Public
-  port**, and the **Private port**. Click **Add port forwarding**.
+- **Port forwarding**: choose a public **VPC tier**, the **Instance**, the **Protocol**, the
+  **Public port**, and the **Private port**. Click **Add port forwarding**. A private tier has
+  outbound access only.
 - **Static NAT**: choose the **VPC tier**, the **Instance**, and the **Guest IP**. Click **Review
-  static NAT**, then **Enable static NAT**. A default public IP does not support static NAT.
+  static NAT**, then **Enable static NAT**. A default public IP does not support static NAT. Delete
+  the address's port forwarding and load balancer rules first. If the tier's ACL list allows all
+  inbound traffic, the console warns you, because every port of the instance would be reachable.
 
 VPC addresses have no firewall rules. The tier's
 [network ACL](/public-cloud/networking/vpc/network-acls) must allow the private port.
