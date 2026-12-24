@@ -144,7 +144,7 @@ servers with the two ZSoftly values from Step 3. The exact menu differs per regi
 Registrar holds your domain, delegate a **subdomain** instead. In the Cloudflare DNS app, add two
 `NS` records for the subdomain (for example, name `dev`). Point them to `ns1.zsoftly.ca` and
 `ns2.zsoftly.ca`. Then create the zone in ZCP as `dev.example.com`. See the
-[Cloudflare exception](/public-cloud/dns/domains#cloudflare-exception).
+[Cloudflare exception](/public-cloud/dns/domains).
 
 :::
 
