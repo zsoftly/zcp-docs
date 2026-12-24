@@ -10,6 +10,10 @@ Utilisez un réseau isolé pour un seul réseau avec un accès Internet sortant.
 lorsqu'une charge de travail a besoin de plusieurs sous-réseaux, de listes d'accès ou d'un VPN de
 site à site.
 
+Le réseautage fait partie de **ZSoftly Canal 47**, le nom de produit de nos services de réseautage.
+La console et ces guides gardent les noms descriptifs des services, comme Réseautage et VPC. Voir
+[Noms de produits](/fr/public-cloud/getting-started/product-names).
+
 Dans la console, ouvrez la section **Réseau** du menu. Elle contient **Réseaux**, **Accès public**,
 **Sécurité réseau**, **Équilibreurs de charge** et **VPN**. Le sélecteur de région de l'en-tête
 définit la région des nouveaux réseaux et VPC.
