@@ -71,6 +71,15 @@ Sélectionnez la vidéo pour la lire ou choisissez **Télécharger** pour en gar
 l’expiration, Drive bloque l’accès même si la suppression est encore en attente. Les copies déjà
 téléchargées restent sur votre appareil.
 
+La mise à la corbeille bloque la lecture. Pour récupérer un enregistrement, vous devez le restaurer
+depuis la corbeille de Drive avant son expiration. Il n’y a ni historique des versions ni sauvegarde
+distincte. Après l’expiration, la suppression définitive ou le vidage de la corbeille, la
+récupération est impossible.
+
+Dans **Console d’administration > Calendrier et Meet**, les administrateurs peuvent réduire la durée
+de conservation des nouveaux enregistrements. La limite du site reste en vigueur. Ce réglage
+n’active ni l’enregistrement, ni la transcription, ni l’IA.
+
 ## Modifier l’affichage
 
 Ouvrez le menu des autres options dans la barre d’outils, puis sélectionnez **Modifier
@@ -110,3 +119,22 @@ l’organisateur d’arrêter l’enregistrement.
   actif et appartient à une salle dont vous êtes propriétaire.
 - Si un lien ne s’ouvre pas, collez le lien complet dans **Saisissez un code ou un lien de réunion**
   ou demandez un nouveau lien à l’organisateur.
+
+## Réessayer le transfert d’un enregistrement de discussion audio
+
+Si vous avez connecté votre compte à Workspace, le résumé affiche **Traitement de l’enregistrement**
+jusqu’à ce que Drive confirme le fichier. Le lien vers Drive apparaît ensuite. Sans connexion à
+Workspace, l’enregistrement reste dans Chat.
+
+Si le transfert dépasse le délai prévu, Workspace affiche **Échec du transfert vers Drive**. Chat
+conserve l’original. Revenez dans Workspace ou actualisez la page, puis sélectionnez **Réessayer** à
+côté du nom du fichier. Seule la personne qui a lancé l’enregistrement peut réessayer. Les autres
+transferts peuvent continuer.
+
+### Conservation en cas d’échec du transfert
+
+Si votre organisation définit une durée de conservation, la bannière indique quand Chat supprimera
+l’original. Sélectionnez **Réessayer** pour reprendre le transfert. **Confirmer avoir lu** indique
+que vous avez vu la date de suppression. Chat peut supprimer la copie seulement après cette date, si
+votre compte est connecté et si le transfert est toujours en échec. Par défaut, les transferts
+échoués n’expirent pas automatiquement.

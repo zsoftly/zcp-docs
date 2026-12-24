@@ -65,6 +65,14 @@ not grant playback access.
 Select the video to play it or use **Download** to save a local copy. After expiry, Drive blocks
 access even if cleanup is still pending. Expiry cannot remove a copy you already downloaded.
 
+Moving a recording to Trash blocks playback. You can recover the recording only by restoring it from
+Drive Trash before it expires. There is no version history or separate backup. Expiry, **Delete
+forever** and emptying Trash are final.
+
+In **Admin Console > Calendar and Meet**, administrators can shorten the retention period for new
+recordings. The site limit always applies. Changing retention does not enable recording,
+transcription or AI.
+
 ## Change the Layout
 
 Open the more-options menu in the toolbar and select **Change layout**.
@@ -102,3 +110,21 @@ the recording.
   and belongs to a room you own.
 - If a meeting link does not open, paste the complete link into **Enter a meeting code or link** or
   ask the organizer for a new link.
+
+## Retry a Huddle Recording Transfer
+
+A connected recorder’s summary shows **Processing recording** until Drive confirms the file. When
+the transfer finishes, the summary links to Drive. If the recorder has no Workspace connection, the
+recording stays in Chat.
+
+If the transfer reaches the queue time limit, Workspace marks it **Failed** and keeps the original
+in Chat. Return to Workspace or reload it and select **Retry** beside the file name. Only the
+recorder can retry. Other recordings can continue while this one waits.
+
+### Failed Transfer Retention
+
+If your organisation sets a recording retention period, the failure banner shows when Chat will
+delete the original. Choose **Retry** to resume the transfer. **Acknowledge** confirms you saw the
+deletion date. Chat can remove the copy only after that date, while your account is connected and
+the transfer is still marked **Failed**. The default policy has no automatic expiry for failed
+transfers.

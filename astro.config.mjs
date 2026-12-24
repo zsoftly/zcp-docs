@@ -1179,6 +1179,16 @@ export default defineConfig({
                       slug: 'software/workspace/users/mail-calendar-and-documents',
                     },
                     {
+                      label: 'ZSoftly Mail on Its Own',
+                      slug: 'software/workspace/users/zsoftly-mail-on-its-own',
+                      translations: { 'fr-CA': 'ZSoftly Mail seul' },
+                    },
+                    {
+                      label: 'ZSoftly Calendar on Its Own',
+                      slug: 'software/workspace/users/zsoftly-calendar-on-its-own',
+                      translations: { 'fr-CA': 'ZSoftly Calendar seul' },
+                    },
+                    {
                       label: 'Move Your Calendar and Contacts From Zoho to Workspace',
                       slug: 'software/workspace/users/move-from-zoho',
                     },
@@ -1207,6 +1217,11 @@ export default defineConfig({
                       label: 'Calendar Sharing',
                       slug: 'software/workspace/admins/calendar-sharing',
                       translations: { 'fr-CA': 'Partage de calendrier' },
+                    },
+                    {
+                      label: 'Meeting Recording, Transcription and AI',
+                      slug: 'software/workspace/admins/meeting-capture',
+                      translations: { 'fr-CA': 'Enregistrement, transcription et IA des réunions' },
                     },
                   ],
                 },

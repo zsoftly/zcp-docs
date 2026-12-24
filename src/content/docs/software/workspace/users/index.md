@@ -7,7 +7,7 @@ description:
   navigation, how tabs and split view work, and the keyboard shortcuts.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-22
 ---
 
 ## What Workspace Is
@@ -112,9 +112,6 @@ top, opens the same page in the full Workspace again.
 - With the focus on the app in the sidebar, press **Ctrl+Shift+Enter** (⌘⇧Enter).
 - To always open apps this way from the sidebar, turn on **Open apps in their own tab** in your
   account menu. It is off by default.
-
-Mail and Calendar opened this way are ZSoftly Mail and ZSoftly Calendar, each with its own top bar,
-and you can install them as apps: see ZSoftly Mail on its own and ZSoftly Calendar on its own.
 
 Ctrl-click (⌘-click) and middle-click still open the app in a new Workspace tab, and Shift+Enter
 still opens it to the side. Apps open on their own are never added to your Workspace tabs, Recent or
