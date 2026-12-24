@@ -101,10 +101,11 @@ For your own domain:
 
 :::caution
 
-If the domain uses DNSSEC at its current provider, remove its DS records at the registrar first.
-Wait for the old DS records' TTL to pass before you change the name servers, or validating resolvers
-reject the zone's answers. Turn on DNSSEC in ZCP after the change, then wait for the old name
-servers' TTL to pass before you publish the new DS records at the registrar.
+If the domain uses DNSSEC at its current provider, remove its DS records at the registrar first, or
+in the parent zone at its DNS provider for a subdomain. Wait for the old DS records' TTL to pass
+before you change the name servers, or validating resolvers reject the zone's answers. Turn on
+DNSSEC in ZCP after the change, then wait for the old name servers' TTL to pass before you publish
+the new DS records at the registrar, or in the parent zone for a subdomain.
 
 :::
 

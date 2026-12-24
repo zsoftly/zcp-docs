@@ -113,10 +113,11 @@ Pour votre propre domaine :
 :::caution
 
 Si le domaine utilise DNSSEC chez son fournisseur actuel, retirez d’abord ses enregistrements DS
-chez le registraire. Attendez que le TTL des anciens enregistrements DS soit écoulé avant de changer
-les serveurs de noms, sinon les résolveurs qui valident rejettent les réponses de la zone. Activez
-DNSSEC dans ZCP après le changement, puis attendez que le TTL des anciens serveurs de noms soit
-écoulé avant de publier les nouveaux enregistrements DS chez le registraire.
+chez le registraire, ou dans la zone parente chez son fournisseur DNS pour un sous-domaine. Attendez
+que le TTL des anciens enregistrements DS soit écoulé avant de changer les serveurs de noms, sinon
+les résolveurs qui valident rejettent les réponses de la zone. Activez DNSSEC dans ZCP après le
+changement, puis attendez que le TTL des anciens serveurs de noms soit écoulé avant de publier les
+nouveaux enregistrements DS chez le registraire, ou dans la zone parente pour un sous-domaine.
 
 :::
 

@@ -49,12 +49,13 @@ tableau **Jeux d’enregistrements**.
    changer.
 3. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
-Pour changer le nom ou le type, ajoutez un nouveau jeu, puis supprimez l’ancien. Le `CNAME` fait
-exception quand le nouveau jeu garde l’ancien nom, car un `CNAME` ne peut partager son nom avec
-aucun autre jeu. Un `CNAME` n’est pas permis sur le nom de la zone, donc cette exception ne s’y
-applique jamais. Pour remplacer un jeu `A` par un `CNAME` du même nom, ou l’inverse, supprimez
-d’abord tous les jeux de ce nom, comme ses jeux `A` et `AAAA`. Sinon, la console affiche **Cet
-enregistrement entre en conflit avec un autre, comme un CNAME à côté d’autres enregistrements.**
+Pour changer le nom ou le type, ajoutez un nouveau jeu, puis supprimez l’ancien. Vérifiez d’abord le
+nouveau nom : s’il a déjà un `CNAME`, la console refuse le nouveau jeu. Le `CNAME` fait exception
+quand le nouveau jeu garde l’ancien nom, car un `CNAME` ne peut partager son nom avec aucun autre
+jeu. Un `CNAME` n’est pas permis sur le nom de la zone, donc cette exception ne s’y applique jamais.
+Pour remplacer un jeu `A` par un `CNAME` du même nom, ou l’inverse, supprimez d’abord tous les jeux
+de ce nom, comme ses jeux `A` et `AAAA`. Sinon, la console affiche **Cet enregistrement entre en
+conflit avec un autre, comme un CNAME à côté d’autres enregistrements.**
 
 Si une autre personne a enregistré le jeu pendant que vous le modifiiez, la console affiche ses
 valeurs actuelles. Refaites votre modification.

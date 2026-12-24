@@ -100,13 +100,16 @@ vous modifiez seulement le jeu `A` de `@`.
 
 Si un jeu `AAAA` de `@` contient l’adresse IPv6 de l’ancien serveur, faites aussi les étapes 1 à 3
 sur ce jeu, avec la nouvelle adresse IPv6. Si le nouveau serveur n’a pas d’adresse IPv6, réduisez le
-TTL du jeu la veille du déplacement, comme à l’étape 1, puis supprimez le jeu le jour du
-déplacement.
+TTL du jeu la veille du déplacement, comme à l’étape 1. Supprimez le jeu le jour du déplacement, une
+fois au moins l’ancien TTL écoulé. Les résolveurs peuvent encore donner l’ancienne adresse pendant
+le TTL réduit après la suppression.
 
-1. La veille du déplacement, sélectionnez **Modifier** sur le jeu `A` de `@`. Réglez le **TTL
-   (secondes)** à `300` et sélectionnez **Enregistrer le jeu d’enregistrements**.
-2. Le jour du déplacement, sélectionnez de nouveau **Modifier** sur le jeu. Remplacez la valeur par
-   `203.0.113.20` et sélectionnez **Enregistrer le jeu d’enregistrements**.
+1. La veille du déplacement, sélectionnez **Modifier** sur le jeu `A` de `@`. Si le **TTL
+   (secondes)** dépasse `300`, réglez-le à `300` et sélectionnez **Enregistrer le jeu
+   d’enregistrements**.
+2. Le jour du déplacement, une fois au moins l’ancien TTL écoulé depuis l’étape 1, sélectionnez de
+   nouveau **Modifier** sur le jeu. Remplacez la valeur par `203.0.113.20` et sélectionnez
+   **Enregistrer le jeu d’enregistrements**.
 3. Une fois la nouvelle adresse fonctionnelle, remettez le TTL à `3600`.
 
 ```bash

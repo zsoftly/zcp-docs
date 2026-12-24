@@ -45,12 +45,13 @@ The console shows **The record set was saved.** The new set appears in the **Rec
 2. Change the **TTL (seconds)** or the **Values**. The name and the type of a set cannot change.
 3. Select **Save record set**.
 
-To change the name or the type, add a new record set, then delete the old one. A `CNAME` is the
-exception when the new set keeps the old name, because a `CNAME` cannot share a name with another
-set. A `CNAME` is not allowed at the zone name, so this never applies there. To replace an `A` set
-with a `CNAME` of the same name, or the reverse, first delete every set of that name, such as both
-its `A` and `AAAA` sets. Otherwise the console shows **This record conflicts with another one, such
-as a CNAME next to other records.**
+To change the name or the type, add a new record set, then delete the old one. Check the new name
+first: if it already has a `CNAME`, the console rejects the new set. A `CNAME` is the exception when
+the new set keeps the old name, because a `CNAME` cannot share a name with another set. A `CNAME` is
+not allowed at the zone name, so this never applies there. To replace an `A` set with a `CNAME` of
+the same name, or the reverse, first delete every set of that name, such as both its `A` and `AAAA`
+sets. Otherwise the console shows **This record conflicts with another one, such as a CNAME next to
+other records.**
 
 If someone changed the set while you edited it, the console shows its current values. Make your
 change again.

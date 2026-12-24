@@ -96,12 +96,13 @@ only the `A` set at `@`.
 
 If an `AAAA` set at `@` holds the old server's IPv6 address, do steps 1 to 3 on that set too, with
 the new IPv6 address. If the new server has no IPv6 address, lower the set's TTL a day before the
-move as in step 1, then delete the set on the day of the move.
+move as in step 1. Delete the set on the day of the move, once at least the old TTL has passed.
+Resolvers can still return the old address for up to the lowered TTL after you delete it.
 
-1. A day before the move, select **Edit** on the `A` set at `@`. Set the **TTL (seconds)** to `300`,
-   and select **Save record set**.
-2. On the day of the move, select **Edit** on the set again. Replace the value with `203.0.113.20`,
-   and select **Save record set**.
+1. A day before the move, select **Edit** on the `A` set at `@`. If the **TTL (seconds)** is higher
+   than `300`, set it to `300`, and select **Save record set**.
+2. On the day of the move, once at least the old TTL has passed since step 1, select **Edit** on the
+   set again. Replace the value with `203.0.113.20`, and select **Save record set**.
 3. Once the new address works, set the TTL back to `3600`.
 
 ```bash

@@ -73,9 +73,12 @@ détails que vous avez confirmés la première fois.
    des serveurs de noms personnalisés**. Si la console offre **Passer au DNS ZSoftly après le
    transfert**, créez d’abord la zone correspondante sur la page **Zones DNS** et copiez-y les
    enregistrements de service du domaine, comme ceux de son site Web, de son courriel et de ses
-   vérifications. Sautez les enregistrements `SOA` et `NS` du nom de la zone, que ZCP gère.
-   Choisissez ensuite la zone. ZCP vérifie la zone avant de modifier les serveurs de noms. Si le
-   domaine utilise DNSSEC, retirez d’abord ses enregistrements DS et attendez, comme dans
+   vérifications. Sautez les enregistrements `SOA` et `NS` du nom de la zone, que ZCP gère. Copiez
+   toutefois tout jeu `NS` qui délègue un sous-domaine, comme `dev`. Une zone ZCP ne peut pas
+   contenir de jeux `DS` : un sous-domaine signé délégué de cette façon perd sa chaîne DNSSEC.
+   Désactivez DNSSEC pour ce sous-domaine chez son fournisseur DNS avant le changement. Choisissez
+   ensuite la zone. ZCP vérifie la zone avant de modifier les serveurs de noms. Si le domaine
+   utilise DNSSEC, retirez d’abord ses enregistrements DS et attendez, comme dans
    [Faire pointer le domaine vers la zone](/fr/public-cloud/dns/overview#faire-pointer-le-domaine-vers-la-zone).
 6. Sélectionnez **Confirmer le transfert**.
 
@@ -93,7 +96,9 @@ Connectez un domaine qui reste chez un autre registraire quand vous voulez que Z
    [Prouver que le domaine vous appartient](/fr/public-cloud/dns/overview#prouver-que-le-domaine-vous-appartient).
 3. Copiez dans la zone les enregistrements de service du domaine, comme ceux de son site Web, de son
    courriel et de ses vérifications. Sautez les enregistrements `SOA` et `NS` du nom de la zone, que
-   ZCP gère.
+   ZCP gère. Copiez toutefois tout jeu `NS` qui délègue un sous-domaine, comme `dev`. Une zone ZCP
+   ne peut pas contenir de jeux `DS` : un sous-domaine signé délégué de cette façon perd sa chaîne
+   DNSSEC. Désactivez DNSSEC pour ce sous-domaine chez son fournisseur DNS avant le changement.
 4. Ouvrez l’onglet **Connexion externe**, puis sélectionnez **Connecter un domaine externe**.
 5. Entrez le nom de domaine et choisissez sa **Zone DNS**.
 6. Sélectionnez **Connecter le domaine**.
