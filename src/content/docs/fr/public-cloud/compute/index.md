@@ -8,8 +8,7 @@ et les charges de travail qui exigent des ressources dédiées. Lancez une insta
 système d'exploitation et son type, puis connectez-vous par SSH, par RDP ou par la console dans le
 navigateur.
 
-Le calcul fait partie de **ZSoftly Orbit 62**, le nom de produit de nos services de calcul. La
-console et ces guides gardent les noms descriptifs des services, comme Calcul et Instances. Voir
+ZSoftly Compute fait partie de la famille de calcul Orbit 62. Voir
 [Noms de produits](/fr/public-cloud/getting-started/product-names).
 
 ## Où trouver le calcul

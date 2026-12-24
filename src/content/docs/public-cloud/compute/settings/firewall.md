@@ -32,8 +32,10 @@ in. To allow a port:
    enter the private port. For example, if public port 8080 forwards to port 80, allow port 80.
    Enter the allowed sources in **CIDR list**.
 4. Click **Add rule**.
-5. If the tier uses another list, choose the tier and this list under **Apply a list to a tier**,
-   then click **Apply list**.
+5. If the tier uses another list, first add to the list from step 2 every rule the tier still needs,
+   such as its current HTTP and HTTPS rules. Applying a list replaces the tier's current list. Then
+   choose the tier and the list from step 2 under **Apply a list to a tier**, then click **Apply
+   list**.
 
 **Networking → Network security → Network ACLs** lists the ACL lists of all your VPCs.
 
