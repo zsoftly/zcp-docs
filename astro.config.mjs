@@ -26,6 +26,7 @@ const frSidebarLabels = {
   Introduction: 'Introduction',
   'Move to the New Console': 'Passer à la nouvelle console',
   'Account Signup': 'Création de compte',
+  'Container Registry': 'Registre de conteneurs',
   'Profile Setup': 'Configuration du profil',
   Regions: 'Régions',
   Projects: 'Projets',
@@ -495,6 +496,11 @@ export default defineConfig({
                 { label: 'kubectl Access', slug: 'public-cloud/kubernetes/kubectl-access' },
                 { label: 'Dashboard Access', slug: 'public-cloud/kubernetes/dashboard-access' },
               ],
+            },
+            {
+              label: 'Container Registry',
+              collapsed: true,
+              items: [{ label: 'Container Registry', slug: 'public-cloud/registry' }],
             },
             {
               label: 'DNS',
