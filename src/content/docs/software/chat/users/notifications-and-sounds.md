@@ -31,12 +31,13 @@ come through.
 
 ![Settings, Display with Message sound, Sound volume, Mention sound, Ringtone and Ringtone volume.](/images/software/chat/img/users/notifications-and-sounds-1.png)
 
-In **Settings**, **Display**:
+In **Settings → Display**, choose from 15 message sounds and five ringtones. Choose **None** to mute
+an event. Channels and thread replies follow your direct message sound until you choose a different
+one. Select **All messages** to hear them. Mentions have their own sound.
 
-- **Message sound**: Ding, Knock knock, Pop, Chime, Ping or None, with a volume, and **Play a sound
-  for** direct messages and mentions, all messages, or never.
-- **Mention sound**.
-- **Ringtone** for huddle calls: Classic, Soft or None, with a volume.
+Incoming calls and huddle invitations share a ringtone by default. You can choose a different
+invitation sound or change the ringing you hear while calling someone. Use the play button to
+preview a sound.
 
 Chat plays no sound for the conversation in front of you, while you are in a huddle, or on Do not
 disturb. If your browser blocks sound, Chat says so and offers **Turn on sounds**.

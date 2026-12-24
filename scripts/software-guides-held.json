@@ -1,0 +1,5 @@
+{
+  "ticket": "CORP-707",
+  "about": "English guides merged in their source but not released to production yet. The sync leaves them and their French twins out, and links to them keep their text without a link. Remove an entry in the resync that follows the feature's production release.",
+  "held": []
+}

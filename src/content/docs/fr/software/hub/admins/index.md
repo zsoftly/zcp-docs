@@ -7,7 +7,7 @@ description:
   l’entreprise et les clés d’API du personnel.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-19
 ---
 
 ## Liste des applications
@@ -48,3 +48,14 @@ n’envoie aucun courriel.
 Dans **Staff API keys**, les gestionnaires du système voient le nom de chaque personne et de sa clé,
 l’état de la clé et sa dernière utilisation. Chaque clé appartient à une seule personne. Pour la
 désactiver, révoquez-la.
+
+## Journal des requêtes d’API
+
+Le Hub écrit une ligne JSON sur la sortie standard pour chaque requête sous `/api/`. Pour désactiver
+le journal, réglez `api_request_attribution` à `false` dans le fichier `site_config.json` du site.
+La valeur par défaut est `true`.
+
+Chaque ligne contient les champs `event` (`api_request`), `ts` (UTC), `site`, `user`, `auth_type`,
+`method`, `path`, `status` (code HTTP), `ip` (adresse du client) et `request_id`. Le Hub omet la
+chaîne de requête, les en-têtes d’autorisation, les témoins et le corps de la requête. En cas
+d’échec, chaque processus émet un seul avertissement sur la sortie d’erreur standard.

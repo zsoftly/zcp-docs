@@ -54,6 +54,8 @@ const frRootsOf = (product) =>
   [path.posix.join(product.dir, FR_FOLDER), product.frDir].filter(Boolean);
 /** English guides that have no French twin yet. Each one gets an "English only" marker page. */
 export const FR_GAPS_FILE = 'scripts/software-guides-fr-gaps.json';
+/** Guides merged in their source but not yet released: the sync leaves them and their twins out. */
+export const HELD_FILE = 'scripts/software-guides-held.json';
 const ROUTE_ROOT = '/software';
 const IMAGE_ROUTE = '/images/software';
 const ICON_ROUTE = '/icons/software';
@@ -590,7 +592,10 @@ const slugOf = (file) => path.posix.basename(file, '.md').replace(/^\d+-/, '');
 const numberOf = (file) => Number(/^(\d+)-/.exec(path.posix.basename(file))?.[1] ?? 0);
 
 /** Read every guide of every product. Returns products with their guides placed on the site. */
-export async function collect(sourceDirs, { products = PRODUCTS, log = console.log } = {}) {
+export async function collect(
+  sourceDirs,
+  { products = PRODUCTS, log = console.log, held = new Set(), usedHeld = new Set() } = {}
+) {
   const result = [];
   for (const product of products) {
     const sourceDir = sourceDirs[product.source];
@@ -603,6 +608,12 @@ export async function collect(sourceDirs, { products = PRODUCTS, log = console.l
     for (const rel of files) {
       // Checked before reading: an excluded file or a translation need not pass the English checks.
       if (isExcludedFile(rel) || isTranslation(rel)) {
+        excluded.add(rel);
+        continue;
+      }
+      const heldKey = `${SOURCES[product.source].repo}:${product.dir}/${rel}`;
+      if (held.has(heldKey)) {
+        usedHeld.add(heldKey);
         excluded.add(rel);
         continue;
       }
@@ -1335,6 +1346,15 @@ async function readIfExists(file) {
   }
 }
 
+/** The source guides held back until their release, from HELD_FILE. A missing file lists none. */
+async function readHeld(root) {
+  const text = await readIfExists(path.join(root, HELD_FILE));
+  if (!text) return new Set();
+  const { held } = JSON.parse(text.toString('utf8'));
+  if (!Array.isArray(held)) throw new Error(`${HELD_FILE}: expected a "held" list`);
+  return new Set(held);
+}
+
 /** The source paths allowed to lack a French twin, from FR_GAPS_FILE. A missing file lists none. */
 async function readFrGaps(root) {
   const text = await readIfExists(path.join(root, FR_GAPS_FILE));
@@ -1347,7 +1367,12 @@ async function readFrGaps(root) {
 export async function run({ check = false, root = REPO_ROOT, sourceDirs, log = console.log } = {}) {
   const format = makeFormatter(root);
   const icons = new Set(await walk(path.join(root, ICON_DIR)));
-  const products = await collect(sourceDirs, { log });
+  const held = await readHeld(root);
+  const usedHeld = new Set();
+  const products = await collect(sourceDirs, { log, held, usedHeld });
+  for (const gone of [...held].filter((key) => !usedHeld.has(key)).sort()) {
+    log(`[WARN] ${gone} is gone from its source: remove it from ${HELD_FILE}`);
+  }
   const notes = await collectReleaseNotes(sourceDirs);
   const frGaps = await readFrGaps(root);
   const usedGaps = new Set();
