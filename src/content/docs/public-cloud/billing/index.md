@@ -26,7 +26,9 @@ Every new account starts on the Free Plan. You don't choose a billing option at 
 
 To use services beyond the Free Plan, choose **Activate paid plan** in the console and save a card
 through **Stripe**. ZCP verifies the card without charging it. Free Plan credit you have left pays
-your invoices until the 180 days end, then expires.
+your ZCP service invoices until the 180 days end, then expires. It does not pay for domains and
+other third-party products. See
+[What Account Credit Does Not Pay For](#what-account-credit-does-not-pay-for).
 
 If you are on a paid plan, ZCP measures your usage and invoices you for it. ZCP applies your account
 credit to your invoices first.

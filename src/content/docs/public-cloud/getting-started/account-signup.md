@@ -94,8 +94,10 @@ invoices and buy account credit by bank transfer or wire.
 
 To move beyond the Free Plan, choose **Activate paid plan** in the console and save a card through
 **Stripe**. ZCP verifies the card without charging it, then moves your account to a paid plan. Free
-Plan credit you have left pays your invoices until the 180 days end, then expires. For invoices and
-payments after that, see [Billing](/public-cloud/billing).
+Plan credit you have left pays your ZCP service invoices until the 180 days end, then expires. It
+does not pay for domains and other third-party products. See
+[What Account Credit Does Not Pay For](/public-cloud/billing#what-account-credit-does-not-pay-for).
+For invoices and payments after that, see [Billing](/public-cloud/billing).
 
 ### Final Steps
 
