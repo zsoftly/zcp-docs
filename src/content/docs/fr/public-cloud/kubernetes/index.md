@@ -1,30 +1,54 @@
 ---
 title: Kubernetes
-description: Créez et exploitez des clusters Kubernetes dans ZCP.
+description: Créez et exploitez des grappes Kubernetes gérées dans ZCP.
 ---
 
-ZCP Kubernetes fournit des clusters gérés pour les applications conteneurisées. Créez un cluster,
-choisissez sa configuration de nœuds et son réseau, puis utilisez `kubectl` ou le tableau de bord
-pour déployer et exploiter vos charges de travail.
+Le service Kubernetes géré de ZCP exécute des grappes Kubernetes standard pour les applications
+conteneurisées. ZSoftly Cloud construit le réseau et les nœuds, garde la grappe en marche et
+remplace les nœuds perdus. Vous déployez et exploitez vos charges de travail avec `kubectl` et Helm.
 
-## Planifier Votre Cluster
+## Ce que comprend une nouvelle grappe
 
-Avant de créer un cluster, choisissez le projet, la région, le plan de nœud, le réseau et la clé
-d’accès qui conviennent à la charge de travail. Tenez compte de la capacité requise par les pods
-d’application et de la façon dont la charge de travail doit évoluer.
+Une nouvelle grappe comprend CoreDNS, kube-proxy et le plugiciel réseau Calico. Vous ne pouvez pas
+choisir un autre plugiciel réseau.
 
-Consultez [Créer un cluster](/fr/public-cloud/kubernetes/create-cluster) pour le flux du portail.
+Une nouvelle grappe ne comprend pas les composants ci-dessous. Pour utiliser les fonctions qui
+dépendent de l'un d'eux, installez d'abord un composant qui le fournit :
 
-## Exploiter Votre Cluster
+- **Pilote de stockage** : les PersistentVolumeClaims ne provisionnent pas de volumes.
+- **Contrôleur infonuagique** : les services de type `LoadBalancer` n'obtiennent pas d'adresse.
+- **metrics-server** : `kubectl top` et la mise à l'échelle automatique horizontale des pods (HPA)
+  selon le processeur ou la mémoire ne fonctionnent pas. Vous pouvez installer
+  [metrics-server](https://github.com/kubernetes-sigs/metrics-server) vous-même.
+- **Tableau de bord Kubernetes** : consultez
+  [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access#tableau-de-bord-kubernetes) pour
+  l'installer.
 
-La vue d’ensemble du cluster affiche son état, la configuration des nœuds, les ressources totales et
-les actions de gestion. Téléchargez le fichier `kubeconfig` pour vous connecter avec `kubectl`.
-Utilisez le tableau de bord lorsque vous avez besoin d’une vue des ressources du cluster dans le
-navigateur.
+## Planifier votre grappe
 
-## Étapes Suivantes
+Avant de créer une grappe, choisissez :
 
-- [Créer un cluster](/fr/public-cloud/kubernetes/create-cluster)
-- [Consulter les détails du cluster](/fr/public-cloud/kubernetes/cluster-overview)
+- la région, dans l'en-tête de la page
+- la version de Kubernetes, parmi les versions offertes dans cette région
+- le nombre de nœuds du plan de contrôle (1, ou 3 pour la haute disponibilité) et leur forfait
+- le nombre de nœuds de travail et leur forfait
+- une paire de clés SSH facultative pour accéder aux nœuds
+
+Tenez compte de la capacité requise par les pods de vos applications. Vous pourrez modifier le
+nombre de nœuds de travail plus tard. Un compte peut avoir jusqu'à 10 grappes.
+
+Consultez [Créer une grappe](/fr/public-cloud/kubernetes/create-cluster) pour les étapes dans la
+console.
+
+## Exploiter votre grappe
+
+Allez à **Conteneurs → Kubernetes → Grappes** et sélectionnez le nom d'une grappe pour ouvrir sa
+page. La page affiche l'état et les détails de la grappe. Vous pouvez y mettre les nœuds de travail
+à l'échelle, télécharger le fichier `kubeconfig` pour vous connecter avec `kubectl` et supprimer la
+grappe.
+
+## Étapes suivantes
+
+- [Créer une grappe](/fr/public-cloud/kubernetes/create-cluster)
+- [Consulter les détails de la grappe](/fr/public-cloud/kubernetes/cluster-overview)
 - [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access)
-- [Ouvrir le tableau de bord](/fr/public-cloud/kubernetes/dashboard-access)
