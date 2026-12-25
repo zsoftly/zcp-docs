@@ -8,6 +8,9 @@ Every compute plan has a short, structured ID such as `ca2c.l` or `cam2c.2xl`. O
 pattern you can read a plan's processor, family, region, storage tier, and size straight from its
 name. No lookup table required.
 
+In the console, the **Instance type** list shows the plan code with each plan. Storage tier codes
+such as `b2.g1` are not shown there. The console lists root disk tiers by name.
+
 Since October 11, 2026, plans cover CPU and memory only. The root disk is billed separately per GB.
 See [Instance Types](/public-cloud/compute/instance-types).
 

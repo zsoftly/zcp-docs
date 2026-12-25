@@ -46,7 +46,7 @@ non-profit foundation. It gives you a stable enterprise base with no subscriptio
 
 The default user is **`almalinux`**, with `sudo` for administration. Sign in over
 [SSH](/public-cloud/compute/connect-ssh/) with the key you attached at create time, or with the
-portal-generated password.
+password that the console shows once after the instance is created.
 
 ```bash
 ssh almalinux@<your-instance-ip>
@@ -54,11 +54,13 @@ ssh almalinux@<your-instance-ip>
 
 ## Deploy an AlmaLinux instance
 
-1. Go to **Compute → Create Instance** (see
+1. Choose the region in the page header.
+2. Go to **Compute → Virtual machines → Instances** and click **Create instance** (see
    [Create Instance](/public-cloud/compute/create-instance/)).
-2. Choose the **AlmaLinux** image.
-3. Pick a region and a [plan](/public-cloud/compute/instance-types/), and attach an SSH key.
-4. Attach to a network and create the instance.
+3. Under **Application and OS images**, choose the **AlmaLinux** image.
+4. Choose an [instance type](/public-cloud/compute/instance-types/), an SSH key, a network, and a
+   root disk tier.
+5. Click **Launch instance**.
 
 ## Recommended first steps
 

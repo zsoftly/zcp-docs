@@ -3,71 +3,67 @@ title: Cluster Overview
 sidebar_position: 2
 ---
 
-## Kubernetes Cluster Overview
+## Open a Cluster
 
-The Cluster Overview page provides a summary and management options for your Kubernetes cluster.
+1. Go to **Containers → Kubernetes → Clusters**. The list shows each cluster with its **Engine**,
+   **State**, **Version**, **Zone** and **Nodes**.
+2. Select a cluster name. The cluster's page opens.
 
-### Action Buttons
+Every member of the account can see the clusters and their pages.
 
-- **Upgrade Kubernetes Version**: update to a newer release. Upgrades move one minor version at a
-  time. A patch upgrade within the same minor version is also available.
-- **Refresh**: reload latest cluster data
-- **Download Config**: download the `kubeconfig` file for `kubectl`
-- **Power Off**: gracefully shut down the cluster
-- **Delete**: permanently delete the cluster and all resources
+## Cluster State
 
-![Cluster Overview action buttons: upgrade, refresh, download config, power off, and delete](../../../../assets/kubernetes/cluster-overview-action-buttons.webp)
+The state at the top of the page is one of **Creating**, **Running**, **Scaling**, **Needs
+attention**, **Failed** or **Deleting**. A short reason appears under the state when there is one.
+The page updates by itself during creation, scaling and deletion.
 
-### Cluster Overview
+## Cluster Details
 
-- **Total CPU**, **Total RAM**
-- **Control Nodes** / **Worker Nodes**
-- **Network**, **Status**
+- **Engine**: Managed Kubernetes.
+- **Region**: where the cluster runs.
+- **Kubernetes version**: the version you chose when you created the cluster.
+- **Control plane** and **Workers**: the number of nodes, how many are ready, and the plan. For
+  example, `3 nodes, 3 ready · <plan>`.
+- **API endpoint**: the address `kubectl` connects to.
+- **Created**: the cluster's creation date.
+- **ID**: the cluster's ID. Copy it with the copy button, for example to send it to support.
 
-![Cluster Overview summary: total CPU and RAM, control and worker nodes, network, and status](../../../../assets/kubernetes/cluster-overview-cluster-overview.webp)
+## Kubernetes Version
 
-### Cluster Information
+You choose the Kubernetes version when you create the cluster. To move to a newer version, create a
+new cluster on that version and move your workloads to it.
 
-- Project Name, Created At, IP Address, API Endpoint, Cloud, Username, Location
-- Kubernetes Version, Auto Scaling (min/max node count if enabled)
-- All-Time Consumption, Network, SSH Key
+## Scale Workers
 
-![Cluster Information panel: project, endpoints, Kubernetes version, autoscaling, and consumption](../../../../assets/kubernetes/cluster-overview-cluster-information.webp)
+Only the workers scale. The control plane keeps the size you chose when you created the cluster.
 
-### Node Config
+1. Under **Scale workers**, enter the new **Worker count**, from 1 to the maximum the account
+   allows.
+2. Click **Scale workers**.
 
-- Current Plan, CPU per node, Memory per node, Storage per node
+The cluster shows **Scaling** until the new workers are ready. You can scale while the cluster is
+**Running**, **Scaling** or **Needs attention**. While the account is suspended, you can only remove
+workers.
 
-## Upgrade Your Cluster
+## Download the kubeconfig
 
-Use **Upgrade Kubernetes Version** in the portal. Upgrade one minor version at a time. Patch
-upgrades within the same minor line are also available.
+Under **Kubeconfig**, click **Download kubeconfig**. See
+[kubectl Access](/public-cloud/kubernetes/kubectl-access) for the steps and how to use the file.
 
-Before each upgrade:
+## Delete a Cluster
 
-1. Validate the target version in a test cluster that mirrors your live workload.
-2. Confirm you have tested backups and a restore plan. Do not assume an in-place rollback is
-   available.
-3. Check operators, ingress controllers, storage add-ons, and workload dependencies for
-   target-version compatibility. Review deprecated APIs and confirm PodDisruptionBudget headroom.
-4. Inspect the cluster with read-only commands:
+Deleting a cluster removes its nodes, its network and its public address. You cannot undo it.
 
-   ```bash
-   kubectl version
-   kubectl get nodes
-   kubectl get deployments --all-namespaces
-   kubectl get statefulsets --all-namespaces
-   kubectl get pdb --all-namespaces
-   ```
+1. Under **Delete**, click **Delete cluster**. The **Delete Kubernetes cluster** review shows the
+   version and the number of nodes.
+2. Type the cluster name to confirm.
+3. Click **Delete this cluster**, or **Keep the cluster** to cancel.
 
-Click **Upgrade Kubernetes Version**, select the next supported version, and monitor the cluster
-health after the upgrade completes. Repeat the preflight checks after every step in a multi-minor
-upgrade. Plan for workload disruption during maintenance.
+The cluster shows **Deleting** until ZSoftly Cloud has removed it.
 
-See the Kubernetes documentation for
-[version-skew guidance](https://kubernetes.io/releases/version-skew-policy/) and
-[PodDisruptionBudgets](https://kubernetes.io/docs/tasks/run-application/configure-pdb/).
+## Who Can Change a Cluster
+
+Only the account owner can scale or delete a cluster, or download its kubeconfig.
 
 See also: [Create Cluster](/public-cloud/kubernetes/create-cluster),
-[kubectl Access](/public-cloud/kubernetes/kubectl-access),
-[Dashboard Access](/public-cloud/kubernetes/dashboard-access)
+[kubectl Access](/public-cloud/kubernetes/kubectl-access)

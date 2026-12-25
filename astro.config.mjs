@@ -26,7 +26,9 @@ const frSidebarLabels = {
   Introduction: 'Introduction',
   'Move to the New Console': 'Passer à la nouvelle console',
   'Account Signup': 'Création de compte',
+  'Container Registry': 'Registre de conteneurs',
   'Profile Setup': 'Configuration du profil',
+  'Product Names': 'Noms de produits',
   Regions: 'Régions',
   Projects: 'Projets',
   Overview: "Vue d'ensemble",
@@ -38,6 +40,7 @@ const frSidebarLabels = {
   'Create Instance': 'Créer une instance',
   'Instance Overview': "Vue d'ensemble de l'instance",
   'Plan Names': 'Noms des plans',
+  'Templates and ISOs': 'Modèles et ISO',
   'Instance Types': "Types d'instances",
   'Connect via SSH': 'Connexion par SSH',
   'Connect via RDP': 'Connexion par RDP',
@@ -169,6 +172,9 @@ export default defineConfig({
   redirects: {
     '/public-cloud/compute/windows-11': '/public-cloud/operating-systems/windows-11',
     '/public-cloud/compute/windows-server': '/public-cloud/operating-systems/windows-server',
+    '/public-cloud/kubernetes/dashboard-access': '/v1/public-cloud/kubernetes/dashboard-access/',
+    '/fr/public-cloud/kubernetes/dashboard-access':
+      '/fr/v1/public-cloud/kubernetes/dashboard-access/',
   },
   // Screenshots in src/assets are already optimized .webp exported at display
   // size, so skip Sharp's build-time re-encoding — it produced near-identical
@@ -333,6 +339,7 @@ export default defineConfig({
                 { label: 'Account Signup', slug: 'public-cloud/getting-started/account-signup' },
                 { label: 'Profile Setup', slug: 'public-cloud/getting-started/profile-setup' },
                 { label: 'Regions', slug: 'public-cloud/getting-started/regions' },
+                { label: 'Product Names', slug: 'public-cloud/getting-started/product-names' },
                 { label: 'Quickstart', slug: 'public-cloud/getting-started/quickstart' },
               ],
             },
@@ -354,6 +361,10 @@ export default defineConfig({
                 { label: 'Overview', slug: 'public-cloud/compute' },
                 { label: 'Create Instance', slug: 'public-cloud/compute/create-instance' },
                 { label: 'Instance Overview', slug: 'public-cloud/compute/instance-overview' },
+                {
+                  label: 'Templates and ISOs',
+                  slug: 'public-cloud/compute/templates-and-isos',
+                },
                 { label: 'Plan Names', slug: 'public-cloud/compute/plan-names' },
                 { label: 'Instance Types', slug: 'public-cloud/compute/instance-types' },
                 { label: 'Connect via SSH', slug: 'public-cloud/compute/connect-ssh' },
@@ -493,8 +504,12 @@ export default defineConfig({
                 { label: 'Create Cluster', slug: 'public-cloud/kubernetes/create-cluster' },
                 { label: 'Cluster Overview', slug: 'public-cloud/kubernetes/cluster-overview' },
                 { label: 'kubectl Access', slug: 'public-cloud/kubernetes/kubectl-access' },
-                { label: 'Dashboard Access', slug: 'public-cloud/kubernetes/dashboard-access' },
               ],
+            },
+            {
+              label: 'Container Registry',
+              collapsed: true,
+              items: [{ label: 'Container Registry', slug: 'public-cloud/registry' }],
             },
             {
               label: 'DNS',

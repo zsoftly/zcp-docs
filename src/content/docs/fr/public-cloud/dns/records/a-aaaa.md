@@ -1,64 +1,62 @@
 ---
 title: Enregistrements A et AAAA
 description:
-  Faites pointer un nom d'hôte vers une adresse IPv4 (A) ou IPv6 (AAAA) sur ZCP DNS, avec des
-  exemples pour la console, la CLI et l'API, ainsi que des commandes de vérification.
+  Faites pointer un nom vers une adresse IPv4 avec un jeu d’enregistrements A, ou vers une adresse
+  IPv6 avec un jeu d’enregistrements AAAA, dans une zone DNS de ZCP.
 ---
 
-Un enregistrement `A` associe un nom à une adresse **IPv4**. Un enregistrement `AAAA` associe un nom
-à une adresse **IPv6**. Utilisez ces enregistrements pour faire pointer un nom vers votre serveur.
+Un jeu d’enregistrements `A` fait pointer un nom vers une ou plusieurs adresses **IPv4**. Un jeu
+d’enregistrements `AAAA` fait pointer un nom vers une ou plusieurs adresses **IPv6**.
 
 ## Champs
 
-| Champ   | Exemple        | Remarques                                    |
-| ------- | -------------- | -------------------------------------------- |
-| Nom     | `@` ou `www`   | Relatif à la zone. `@` représente le sommet. |
-| Type    | `A` / `AAAA`   |                                              |
-| Contenu | `203.0.113.10` | Une adresse IPv4 (`A`) ou IPv6 (`AAAA`)      |
-| TTL     | `14400`        | En secondes. Valeur par défaut de 4 heures.  |
+| Champ          | Exemple                          | Remarques                                   |
+| -------------- | -------------------------------- | ------------------------------------------- |
+| Nom            | `@` ou `www`                     | `@` est le nom de la zone lui-même.         |
+| Type           | `A` ou `AAAA`                    |                                             |
+| TTL (secondes) | `3600`                           | De 60 à 86400.                              |
+| Valeurs        | `203.0.113.10` ou `2001:db8::10` | Une adresse par ligne, jusqu’à 100 par jeu. |
 
-## Créer
+## Ajouter un jeu A ou AAAA
 
-Console (affichage sous forme de fichier de zone) :
+1. Ouvrez la zone depuis la page **Zones DNS**.
+2. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
+3. Entrez le **Nom**, par exemple `www`.
+4. Choisissez le **Type** : `A` pour IPv4 ou `AAAA` pour IPv6.
+5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
+6. Entrez les **Valeurs** : une adresse par ligne, par exemple `203.0.113.10`.
+7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
-```text
-@   A     203.0.113.10        14400
-www A     203.0.113.10        14400
-ipv6 AAAA 2001:db8::10        14400
-```
+Pour faire pointer le nom de la zone et `www` vers un même serveur en une étape, utilisez le modèle
+d’enregistrements **Website**. Il ajoute un jeu `A`, un jeu `AAAA` facultatif et un `CNAME` qui fait
+de `www` un alias du nom de la zone. Voyez
+[Modèles d’enregistrements](/fr/public-cloud/dns/records#modèles-denregistrements).
 
-CLI :
+## Exemple
 
-```bash
-zcp dns record-create --domain examplecom --name @    --type A    --content 203.0.113.10
-zcp dns record-create --domain examplecom --name www  --type A    --content 203.0.113.10
-zcp dns record-create --domain examplecom --name ipv6 --type AAAA --content 2001:db8::10
-```
-
-API : envoyez une requête `POST` avec
-`{ "name": "www", "type": "A", "content": "203.0.113.10", "ttl": 14400 }`. Voir
-[Gérer le DNS avec l'API](/fr/public-cloud/dns/api/#ajouter-un-enregistrement).
+| Nom    | Type   | TTL (secondes) | Valeurs                          |
+| ------ | ------ | -------------- | -------------------------------- |
+| `@`    | `A`    | `3600`         | `203.0.113.10`                   |
+| `www`  | `A`    | `3600`         | `203.0.113.10`<br>`203.0.113.11` |
+| `ipv6` | `AAAA` | `3600`         | `2001:db8::10`                   |
 
 ## Vérifier
 
 ```bash
-dig A    www.example.com  +short   # 203.0.113.10
-dig AAAA ipv6.example.com +short   # 2001:db8::10
+dig +short A www.example.ca
+dig +short AAAA ipv6.example.ca
 ```
 
-## Remarques
+## Règles
 
-- **Sommet et adresse IP.** Faites pointer le sommet (`@`) vers une adresse IP fixe avec un
-  enregistrement `A` ou `AAAA`. N'utilisez pas de `CNAME` au sommet. Voir
-  [CNAME](/fr/public-cloud/dns/records/cname).
-- **Plusieurs adresses par nom.** Un nom peut contenir plusieurs enregistrements `A` et plusieurs
-  enregistrements `AAAA`. La création d'un deuxième enregistrement `A` sous le même nom l'ajoute à
-  l'ensemble, ce qui permet de publier des enregistrements `A` en tourniquet. La même règle
-  s'applique à `AAAA`. Voir
+- Une valeur `A` est une adresse IPv4. Une valeur `AAAA` est une adresse IPv6.
+- Regroupez les adresses d’un même nom dans un seul jeu. Pour ajouter une adresse, sélectionnez
+  **Modifier** sur le jeu et ajoutez une ligne. Voyez
   [Plusieurs valeurs par nom et par type](/fr/public-cloud/dns/records#plusieurs-valeurs-par-nom-et-par-type).
-- **Double pile.** Publiez un enregistrement `A` et un enregistrement `AAAA` pour un même nom afin
-  de servir les clients IPv4 et IPv6. Les types diffèrent, donc les deux enregistrements coexistent.
+- Publiez un jeu `A` et un jeu `AAAA` sous le même nom pour servir les clients IPv4 et IPv6.
+- Faites pointer le nom de la zone lui-même vers une adresse avec `A` ou `AAAA`. Un `CNAME` n’y est
+  pas permis.
 
-Voir aussi : [CNAME](/fr/public-cloud/dns/records/cname),
+Voir aussi : [CNAME](/fr/public-cloud/dns/records/cname),
 [Exemples pratiques](/fr/public-cloud/dns/examples),
-[Types d'enregistrements](/fr/public-cloud/dns/records)
+[Enregistrements DNS](/fr/public-cloud/dns/records)

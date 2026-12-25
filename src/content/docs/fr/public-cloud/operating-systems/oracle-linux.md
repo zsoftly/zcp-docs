@@ -17,7 +17,7 @@ Pour savoir comment toutes les images ZCP se comportent au premier démarrage, c
 
 ## Versions disponibles
 
-Oracle Linux suit la Lifetime Support Policy d'Oracle : environ 10 ans de support Premier par
+Oracle Linux suit la Lifetime Support Policy d'Oracle : environ 10 ans de support Premier par
 version majeure, suivis du support étendu (Extended Support), puis du support de maintien indéfini
 (Sustaining Support).
 
@@ -32,30 +32,30 @@ Les dates de support sont fixées par Oracle. Confirmez dans la
 
 Oracle Linux est une distribution gratuite et compatible RHEL d'Oracle, avec un **Unbreakable
 Enterprise Kernel (UEK)** optionnel et haute performance ainsi qu'une correction sans temps d'arrêt
-**Ksplice** intégrée :
+**Ksplice** intégrée :
 
-- **Oracle Database et intergiciels** : le SE natif et entièrement pris en charge pour Oracle
+- **Oracle Database et intergiciels** : le SE natif et entièrement pris en charge pour Oracle
   Database, WebLogic et la suite Oracle E-Business Suite.
-- **Serveurs d'entreprise compatibles RHEL** : exécutez sans modification des logiciels de la
+- **Serveurs d'entreprise compatibles RHEL** : exécutez sans modification des logiciels de la
   famille RHEL, en choisissant le Red Hat Compatible Kernel ou l'UEK pour les fonctionnalités et les
   performances d'un noyau plus récent.
-- **Correction sans temps d'arrêt** : Ksplice applique les mises à jour du noyau et de l'espace
+- **Correction sans temps d'arrêt** : Ksplice applique les mises à jour du noyau et de l'espace
   utilisateur critique sans redémarrage, idéal pour les services à haute disponibilité.
-- **Hébergement web et de bases de données** : Nginx, Apache, MySQL (celui d'Oracle), PostgreSQL et
+- **Hébergement web et de bases de données** : Nginx, Apache, MySQL (celui d'Oracle), PostgreSQL et
   MariaDB sur une base durable.
-- **Conteneurs et cloud natif** : Podman, Docker et Kubernetes (y compris les services de conteneurs
+- **Conteneurs et cloud natif** : Podman, Docker et Kubernetes (y compris les services de conteneurs
   d'Oracle) sur un SE hôte pris en charge.
-- **Migrations** : une cible simple pour quitter CentOS ou d'autres distributions de la famille
+- **Migrations** : une cible simple pour quitter CentOS ou d'autres distributions de la famille
   RHEL, avec le script de conversion gratuit `centos2ol` d'Oracle.
-- **Charges de travail d'entreprise et réglementées** : cycle de vie prévisible ainsi que
+- **Charges de travail d'entreprise et réglementées** : cycle de vie prévisible ainsi que
   durcissement CIS/STIG pour les environnements sensibles à la conformité.
 
 ## Utilisateur de connexion par défaut
 
 L'utilisateur par défaut est **`cloud-user`**, avec `sudo` pour l'administration. Connectez-vous en
 [SSH](/fr/public-cloud/compute/connect-ssh/) avec la clé que vous avez attachée à la création, ou
-avec le mot de passe généré par le portail. Confirmez l'utilisateur exact affiché pour l'image dans
-le portail.
+avec le mot de passe que la console affiche une seule fois après la création de l'instance.
+Confirmez l'utilisateur exact à la page de l'instance.
 
 ```bash
 ssh cloud-user@<your-instance-ip>
@@ -63,16 +63,17 @@ ssh cloud-user@<your-instance-ip>
 
 ## Déployer une instance Oracle Linux
 
-1. Allez dans **Compute → Create Instance** (voir
-   [Créer une instance](/fr/public-cloud/compute/create-instance/)).
-2. Choisissez l'image **Oracle Linux**.
-3. Sélectionnez une région et un [forfait](/fr/public-cloud/compute/instance-types/), et attachez
-   une clé SSH.
-4. Attachez-la à un réseau et créez l'instance.
+1. Choisissez la région dans l'en-tête de la page.
+2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
+   (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
+3. Sous **Images d’applications et de systèmes**, choisissez l'image **Oracle Linux**.
+4. Choisissez un [type d'instance](/fr/public-cloud/compute/instance-types/), une clé SSH, un réseau
+   et un niveau de disque racine.
+5. Cliquez sur **Lancer l’instance**.
 
 ## Premières étapes recommandées
 
-- Mettez à jour les paquets : `sudo dnf upgrade -y`.
+- Mettez à jour les paquets : `sudo dnf upgrade -y`.
 - Confirmez l'accès par clé SSH, puis restreignez l'accès avec une
   [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/).
 
@@ -85,5 +86,5 @@ ssh cloud-user@<your-instance-ip>
 - Les **instantanés et sauvegardes** fonctionnent lorsque l'agent invité est installé. Voir
   [Instantanés de VM](/fr/public-cloud/backups-snapshots/vm-snapshots/) et
   [Sauvegardes](/fr/public-cloud/backups-snapshots/backups/).
-- Autres options compatibles RHEL : [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/)
+- Autres options compatibles RHEL : [Rocky Linux](/fr/public-cloud/operating-systems/rocky-linux/)
   et [AlmaLinux](/fr/public-cloud/operating-systems/alma-linux/).

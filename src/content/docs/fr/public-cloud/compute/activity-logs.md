@@ -3,9 +3,10 @@ title: Journaux d'activité
 sidebar_position: 7
 ---
 
-Le journal d'activité d'une instance VM fournit un registre détaillé des actions et événements liés
-à l'instance. Il est utile pour la surveillance et l'analyse de performance.
+L'onglet **Activité** d'une instance liste ce qui s'y est passé, du plus récent au plus ancien.
 
-- Pour afficher les journaux d'activité, ouvrez l'onglet **Journaux d'activité** sur la page de
-  l'instance.
-- Suivez les événements comme la création, l'arrêt, la suppression ou le redémarrage d'une VM.
+1. Allez à **Calcul → Machines virtuelles → Instances** et ouvrez l'instance.
+2. Sélectionnez l'onglet **Activité**.
+
+Chaque entrée indique l'**Action**, le **Résultat**, la personne sous **Effectuée par**, le moment
+sous **Quand** et les **Détails**.
