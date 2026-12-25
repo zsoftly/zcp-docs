@@ -1,127 +1,477 @@
 ---
-title: Read DNS with the API
+title: Manage DNS with the API
 description:
-  Read DNS zones, record sets, DNSSEC and reverse DNS with a personal API token on the ZSoftly Cloud
-  API.
+  List DNS zones, read records, and add or remove records over the ZSoftly Cloud Platform API.
 ---
 
-Use a personal API token to read your DNS zones, record sets, DNSSEC state and reverse DNS. To
-change DNS, sign in to the console. See [Authentication](/public-cloud/api/authentication/) to
-create a token with the **DNS and reverse DNS** read permission.
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Before You Start
+Manage DNS records over the REST API. Every request uses the base URL
+`https://api.zcp.zsoftly.ca/api` and sends a Bearer token in the `Authorization` header. See
+[Authentication](/public-cloud/api/authentication) to create a token.
 
-Set `ZCP_API` to the API address, `https://cloud.zsoftly.ca/api`, without a trailing slash. Keep the
-token in `ZCP_TOKEN` and the account ID from `GET /v1/accounts` in `ZCP_ACCOUNT`.
+:::note
 
-DNS routes start with `/v1/accounts/{id}/dns`, and reverse DNS routes with
-`/v1/accounts/{id}/reverse-dns`. Every response uses this wrapper: `{"data": ..., "meta": {}}`.
+Create the zone first in the [portal](/public-cloud/dns/domains) or with the CLI (`zcp dns create`),
+then manage its records with the calls below. Each zone has a **slug** used by every record call.
+Read the slug from `zcp dns list` or the list call below.
+
+:::
 
 ## List Your Zones
 
-```bash
-curl -sS -H "Authorization: Bearer $ZCP_TOKEN" "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/dns/zones"
-```
-
-Response, `200 OK`, shortened:
-
-```json
-{
-  "data": {
-    "zones": [
-      {
-        "id": "3c9a7e52-1f4b-4d8e-a6c1-9b2f0d7e5a14",
-        "name": "example.ca",
-        "class": "custom",
-        "state": "active",
-        "dnssec": { "state": "enabled" },
-        "delegated": true
-      }
-    ]
-  },
-  "meta": {}
-}
-```
-
-- `id` is the zone ID, used in the zone routes below.
-- `class` is `custom` for your own domain, or `platform` for a ZSoftly subdomain.
-- `delegated` is `true` or `false` after a delegation check, and `null` before one.
-
-To read one zone, send `GET /v1/accounts/{id}/dns/zones/{zoneId}`.
-
-## Read a Zone's Record Sets
+<Tabs syncKey="lang">
+<TabItem label="cURL">
 
 ```bash
-curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
-  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/dns/zones/$ZONE_ID/records"
+curl -s "https://api.zcp.zsoftly.ca/api/dns/domains" \
+  -H "Authorization: Bearer your-token" \
+  -H "Accept: application/json" | jq '.data'
 ```
 
-Response, `200 OK`, shortened:
+</TabItem>
+<TabItem label="Python">
+
+```python
+import requests
+
+BASE = "https://api.zcp.zsoftly.ca/api"
+TOKEN = "your-token"
+
+resp = requests.get(
+    f"{BASE}/dns/domains",
+    headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"},
+)
+for zone in resp.json()["data"]:
+    print(zone["slug"], zone["name"], zone["status"])
+```
+
+</TabItem>
+<TabItem label="JavaScript">
+
+```js
+const BASE = 'https://api.zcp.zsoftly.ca/api';
+const TOKEN = 'your-token';
+
+const res = await fetch(`${BASE}/dns/domains`, {
+  headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/json' },
+});
+const { data } = await res.json();
+for (const zone of data) {
+  console.log(zone.slug, zone.name, zone.status);
+}
+```
+
+</TabItem>
+<TabItem label="Go">
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+)
+
+func main() {
+	const base = "https://api.zcp.zsoftly.ca/api"
+	const token = "your-token"
+
+	req, _ := http.NewRequest("GET", base+"/dns/domains", nil)
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	var env struct {
+		Data []struct {
+			Slug   string `json:"slug"`
+			Name   string `json:"name"`
+			Status bool   `json:"status"`
+		} `json:"data"`
+	}
+	json.NewDecoder(resp.Body).Decode(&env)
+	for _, zone := range env.Data {
+		fmt.Println(zone.Slug, zone.Name, zone.Status)
+	}
+}
+```
+
+</TabItem>
+</Tabs>
+
+Response:
 
 ```json
 {
-  "data": {
-    "recordSets": [
-      {
-        "name": "www.example.ca",
-        "type": "A",
-        "ttl": 3600,
-        "values": ["203.0.113.10"],
-        "etag": "51be0c8e44d27a93"
-      }
-    ]
+  "status": "Success",
+  "message": "OK",
+  "total": 1,
+  "data": [{ "name": "example.com", "slug": "examplecom", "status": true }]
+}
+```
+
+## Show a Zone and Its Records
+
+Pass the zone slug. The response lists every record, including the `SOA` and `NS` records ZCP adds
+for you.
+
+<Tabs syncKey="lang">
+<TabItem label="cURL">
+
+```bash
+curl -s "https://api.zcp.zsoftly.ca/api/dns/domains/examplecom" \
+  -H "Authorization: Bearer your-token" \
+  -H "Accept: application/json" | jq '.data.records'
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import requests
+
+BASE = "https://api.zcp.zsoftly.ca/api"
+TOKEN = "your-token"
+
+resp = requests.get(
+    f"{BASE}/dns/domains/examplecom",
+    headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"},
+)
+for rec in resp.json()["data"]["records"]:
+    print(rec["name"], rec["type"], rec["contents"], rec["ttl"])
+```
+
+</TabItem>
+<TabItem label="JavaScript">
+
+```js
+const BASE = 'https://api.zcp.zsoftly.ca/api';
+const TOKEN = 'your-token';
+
+const res = await fetch(`${BASE}/dns/domains/examplecom`, {
+  headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/json' },
+});
+const { data } = await res.json();
+for (const rec of data.records) {
+  console.log(rec.name, rec.type, rec.contents, rec.ttl);
+}
+```
+
+</TabItem>
+<TabItem label="Go">
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+)
+
+func main() {
+	const base = "https://api.zcp.zsoftly.ca/api"
+	const token = "your-token"
+
+	req, _ := http.NewRequest("GET", base+"/dns/domains/examplecom", nil)
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	var env struct {
+		Data struct {
+			Records []struct {
+				Name     string   `json:"name"`
+				Type     string   `json:"type"`
+				Contents []string `json:"contents"`
+				TTL      int      `json:"ttl"`
+			} `json:"records"`
+		} `json:"data"`
+	}
+	json.NewDecoder(resp.Body).Decode(&env)
+	for _, rec := range env.Data.Records {
+		fmt.Println(rec.Name, rec.Type, rec.Contents, rec.TTL)
+	}
+}
+```
+
+</TabItem>
+</Tabs>
+
+The API groups records by name and type and returns the values under `contents`. A name and type
+hold several values, so `contents` carries one entry per value. See
+[Several values per name and type](/public-cloud/dns/records#several-values-per-name-and-type).
+
+```json
+{
+  "name": "www.example.com.",
+  "type": "A",
+  "ttl": 14400,
+  "contents": ["203.0.113.10"]
+}
+```
+
+## Add a Record
+
+`POST` to the zone's `records` path. The `name` field is **relative** to the zone. Send `www`, not
+`www.example.com`. Use `@` for the zone root.
+
+:::note
+
+Supported types are `A`, `AAAA`, `CNAME`, `MX`, `TXT`, `NS`, `SRV`, and `LOC`. A `POST` to a name
+and type with existing values adds the new value to the set. Send a `TXT` value with or without
+double quotes.
+
+:::
+
+<Tabs syncKey="lang">
+<TabItem label="cURL">
+
+```bash
+curl -s -X POST "https://api.zcp.zsoftly.ca/api/dns/domains/examplecom/records" \
+  -H "Authorization: Bearer your-token" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{ "name": "www", "type": "A", "content": "203.0.113.10", "ttl": 14400 }'
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import requests
+
+BASE = "https://api.zcp.zsoftly.ca/api"
+TOKEN = "your-token"
+
+record = {"name": "www", "type": "A", "content": "203.0.113.10", "ttl": 14400}
+
+resp = requests.post(
+    f"{BASE}/dns/domains/examplecom/records",
+    headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"},
+    json=record,
+)
+print(resp.json()["message"])
+```
+
+</TabItem>
+<TabItem label="JavaScript">
+
+```js
+const BASE = 'https://api.zcp.zsoftly.ca/api';
+const TOKEN = 'your-token';
+
+const res = await fetch(`${BASE}/dns/domains/examplecom/records`, {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${TOKEN}`,
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
   },
-  "meta": {}
+  body: JSON.stringify({ name: 'www', type: 'A', content: '203.0.113.10', ttl: 14400 }),
+});
+console.log((await res.json()).message);
+```
+
+</TabItem>
+<TabItem label="Go">
+
+```go
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"net/http"
+)
+
+func main() {
+	const base = "https://api.zcp.zsoftly.ca/api"
+	const token = "your-token"
+
+	body := []byte(`{"name":"www","type":"A","content":"203.0.113.10","ttl":14400}`)
+
+	req, _ := http.NewRequest("POST", base+"/dns/domains/examplecom/records", bytes.NewReader(body))
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	var env struct {
+		Message string `json:"message"`
+	}
+	json.NewDecoder(resp.Body).Decode(&env)
+	fmt.Println(env.Message)
 }
 ```
 
-- `name` is the full name, without the final dot. Host names inside `values` end with a dot.
-- Sets are sorted by name, then type. The `SOA` set is always in the list.
-- `managed: true` marks a set the platform manages, such as the `SOA` set and the zone's own `NS`
-  set.
-- `etag` changes whenever the set changes.
+</TabItem>
+</Tabs>
 
-## Other Reads
-
-- `GET /v1/accounts/{id}/dns/configuration`: the name servers to delegate to, the record types, the
-  TTL limits and the account limits.
-- `GET /v1/accounts/{id}/dns/zones/{zoneId}/dnssec`: the DNSSEC state and the DS records to publish.
-- `GET /v1/accounts/{id}/dns/zones/{zoneId}/export`: the zone file, as `text/dns`.
-- `GET /v1/accounts/{id}/dns/templates`: the record templates.
-- `GET /v1/accounts/{id}/reverse-dns`: the account's public addresses and their reverse DNS names.
-
-## What a Token Cannot Do
-
-A token cannot create, change or delete zones, record sets, DNSSEC or reverse DNS. Any attempted
-change returns `403`:
+Response:
 
 ```json
-{
-  "error": {
-    "code": "token_not_permitted",
-    "message": "this route does not accept an api token"
-  }
+{ "status": "Success", "message": "Domain record created successfully." }
+```
+
+There is no update endpoint. To change a record, delete it and create it again with the new value.
+
+### MX Records
+
+An `MX` record needs a **`priority`** field alongside `content`. Send the mail server in `content`
+and the preference number in `priority`.
+
+```bash
+curl -s -X POST "https://api.zcp.zsoftly.ca/api/dns/domains/examplecom/records" \
+  -H "Authorization: Bearer your-token" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{ "name": "@", "type": "MX", "content": "mail.example.com.", "priority": 10, "ttl": 3600 }'
+```
+
+The record then resolves as `10 mail.example.com.`. Omitting `priority` on an `MX` record fails.
+
+## Delete a Record
+
+`DELETE` the zone's `records` path with `name`, `type`, and `content` query parameters. Here `name`
+is the **fully qualified** record name with a trailing dot. `content` must match one record value
+exactly and must be URL encoded.
+
+Each request deletes one value, not the whole record set. Repeat the request for every value you
+want to remove. For `MX`, include the priority and target together in `content`, for example
+`0 mail.example.ca.`. For `TXT` and `CAA`, include the DNS quotes in `content`, then URL encode the
+complete value. For example, use `"v=spf1 -all"` for `TXT` and `0 issue "letsencrypt.org"` for
+`CAA`.
+
+Use `zcp dns record-delete` when you want the CLI to read the existing values and issue one delete
+request for each one.
+
+<Tabs syncKey="lang">
+<TabItem label="cURL">
+
+```bash
+curl -s -X DELETE --get \
+  "https://api.zcp.zsoftly.ca/api/dns/domains/examplecom/records" \
+  --data-urlencode "name=www.example.com." \
+  --data-urlencode "type=A" \
+  --data-urlencode "content=203.0.113.10" \
+  -H "Authorization: Bearer your-token" \
+  -H "Accept: application/json"
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import requests
+
+BASE = "https://api.zcp.zsoftly.ca/api"
+TOKEN = "your-token"
+
+resp = requests.delete(
+    f"{BASE}/dns/domains/examplecom/records",
+    headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"},
+    params={"name": "www.example.com.", "type": "A", "content": "203.0.113.10"},
+)
+print(resp.json()["message"])
+```
+
+</TabItem>
+<TabItem label="JavaScript">
+
+```js
+const BASE = 'https://api.zcp.zsoftly.ca/api';
+const TOKEN = 'your-token';
+
+const url = new URL(`${BASE}/dns/domains/examplecom/records`);
+url.search = new URLSearchParams({
+  name: 'www.example.com.',
+  type: 'A',
+  content: '203.0.113.10',
+}).toString();
+
+const res = await fetch(url, {
+  method: 'DELETE',
+  headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/json' },
+});
+console.log((await res.json()).message);
+```
+
+</TabItem>
+<TabItem label="Go">
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/url"
+)
+
+func main() {
+	const base = "https://api.zcp.zsoftly.ca/api"
+	const token = "your-token"
+
+	q := url.Values{
+		"name":    {"www.example.com."},
+		"type":    {"A"},
+		"content": {"203.0.113.10"},
+	}
+	endpoint := base + "/dns/domains/examplecom/records?" + q.Encode()
+
+	req, _ := http.NewRequest("DELETE", endpoint, nil)
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Accept", "application/json")
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	var env struct {
+		Message string `json:"message"`
+	}
+	json.NewDecoder(resp.Body).Decode(&env)
+	fmt.Println(env.Message)
 }
 ```
 
-Make DNS changes in the console. See [Domains](/public-cloud/dns/domains/).
+</TabItem>
+</Tabs>
 
-## Errors
+Response:
 
-Except for `401`, DNS errors have the shape `{"error": {"code": "<code>", "message": "<message>"}}`.
-Read the `code`: it is stable, and the message can change.
+```json
+{ "status": "Success", "message": "Domain record deleted successfully." }
+```
 
-- `401` with `{"error": "unauthorized"}`: the token is missing, wrong, expired or revoked.
-- `403` `token_not_permitted`: the request is not a `GET`.
-- `404` `account_not_found`: the account does not exist, or you are not a member.
-- `404` `zone_not_found`: the zone is not in this account.
-- `409` `zone_not_active`: the zone is pending, being created or being deleted.
-- `503` `dns_unavailable`: DNS cannot be reached right now. Retry later.
+## Full API Reference
 
-## Limits
+The complete interactive reference is the Swagger UI:
+[Open the Cloud Platform API](https://api.zcp.zsoftly.ca/api/docs/nimbo).
 
-- 50 zones per account and 5,000 record sets per zone, unless ZSoftly has set different limits for
-  your account. `GET /v1/accounts/{id}/dns/configuration` returns your current limits.
-
-See also: [Authentication](/public-cloud/api/authentication/),
-[API Reference](/public-cloud/api/reference/)
+See also: [DNS Overview](/public-cloud/dns/overview), [Domains](/public-cloud/dns/domains),
+[DNS Records](/public-cloud/dns/records), [Worked examples](/public-cloud/dns/examples),
+[Manage DNS with the CLI](/public-cloud/dns/cli),
+[Troubleshooting](/public-cloud/dns/troubleshooting),
+[API Quickstart](/public-cloud/api/quickstart/)

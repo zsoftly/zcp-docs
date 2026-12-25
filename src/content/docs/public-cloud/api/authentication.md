@@ -3,103 +3,61 @@ title: Authentication
 sidebar_position: 1
 ---
 
-The ZSoftly Cloud API takes a personal API token as a bearer token. You create the token in the
-console, under **My Profile**. A token is read-only and covers one account.
+## API Authentication
 
-## Before You Start
+The ZSoftly Public Cloud API uses Bearer token authentication.
 
-- A ZSoftly Cloud account that you own or belong to. A token reads only an account its owner belongs
-  to.
-- A second sign-in factor. To create a token, you must have used it in the last 15 minutes.
+**Base URL:** `https://api.zcp.zsoftly.ca/api`
 
-## Create a Token
+:::note
 
-A person creates the token in the console. A token cannot create another token.
+Requests target endpoints under `/api` (for example `/api/regions`). The base path itself
+(`https://api.zcp.zsoftly.ca/api`) has no route and returns an error if opened directly.
 
-1. Sign in to the console at `https://cloud.zsoftly.ca`.
-2. Open **My Profile**, then **API tokens**.
-3. Under **Create a token**, enter a **Token name** and choose one **Account**.
-4. Under **Select read permissions**, choose only what your tool needs to read:
-   - **Account and activation**: the account list and the account's approval status.
-   - **Billing and usage**: billing status, invoices, payment methods and usage.
-   - **Members and invitations**: the account's members and open invitations.
-   - **Domains**, **DNS and reverse DNS** and **Certificates**: those services, read only.
-5. Under **Expires after**, choose a lifetime. A token lasts at most 365 days.
-6. Select **Create token**. If the console asks, select **Sign in again**, sign in with your second
-   factor and confirm.
-7. Under **Copy your token now**, select **Copy** and save the token in your secret store. The
-   console shows it only once.
-8. Select **I have saved it**.
+:::
 
-Each active token needs a unique name within the account. Use a different token for each tool. A
-token never gains access to an account you join later.
+### Get an API Token
 
-A token looks like this. The 32 characters after `zcp_pat_` are the token ID, which is safe to show.
-The rest is the secret.
+Generate a Bearer token from the portal under **Profile → API Tokens**. This is the same token used
+by the [`zcp` CLI](/public-cloud/cli/quickstart).
 
-```text
-zcp_pat_0f3a6c2e9b8d4f1a7c5e3b2d1f0a9e8c_<43 characters>
-```
+### Authenticate Requests
 
-## Send the Token
-
-Set `ZCP_API` to the API address, `https://cloud.zsoftly.ca/api`, without a trailing slash. Keep the
-token in `ZCP_TOKEN`. Every route starts with `/v1`.
-
-Send the token in the `Authorization` header:
+Send the token in the `Authorization` header on every request:
 
 ```bash
-curl -sS -H "Authorization: Bearer $ZCP_TOKEN" "$ZCP_API/v1/accounts"
+curl -H "Authorization: Bearer <your-token>" \
+  -H "Accept: application/json" \
+  https://api.zcp.zsoftly.ca/api/regions
 ```
 
-A missing, wrong, expired or revoked token gets `401` with `{"error": "unauthorized"}`. If 20 token
-checks fail within one minute, your IP address is blocked until one minute after the first failure.
-Fix the token before you retry.
+A valid token returns `200` with a JSON envelope. A missing or invalid token returns an error
+envelope with a `401`/`403` status.
 
-## What a Token Can Do
+### Response Envelope
 
-With a token, you send only `GET` requests, and only to these routes. `{id}` is an account ID from
-`GET /v1/accounts`.
+Every endpoint returns a common envelope:
 
-| Read permission         | Routes                                                                                                                                           |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Account and activation  | `/v1/accounts`, `/v1/accounts/{id}/activation`                                                                                                   |
-| Billing and usage       | `/v1/accounts/{id}/billing/status`, `/v1/accounts/{id}/billing/invoices`, `/v1/accounts/{id}/billing/payment-methods`, `/v1/accounts/{id}/usage` |
-| Members and invitations | `/v1/accounts/{id}/members`, `/v1/accounts/{id}/invitations`                                                                                     |
-| Domains                 | `/v1/accounts/{id}/domains` and the routes under it                                                                                              |
-| DNS and reverse DNS     | `/v1/accounts/{id}/dns`, `/v1/accounts/{id}/reverse-dns` and the routes under them                                                               |
-| Certificates            | `/v1/accounts/{id}/certificates` and the routes under it, never a private key                                                                    |
+```json
+{
+  "status": "Success",
+  "message": "Request processed successfully.",
+  "timezone": "2026-05-31T00:00:00Z",
+  "data": {}
+}
+```
 
-Each route still checks your role in the account. To read billing and usage, you must be an owner or
-a billing administrator. To read members and invitations, you must be an owner of an organization.
-If your role does not allow the read, you get `404`, as if the account did not exist.
+| Field      | Description                                  |
+| ---------- | -------------------------------------------- |
+| `status`   | `Success` or `Error`                         |
+| `message`  | Human-readable result message                |
+| `timezone` | Server timestamp                             |
+| `data`     | The response payload (an object or an array) |
 
-## What a Token Cannot Do
+### Token Lifetime
 
-A token cannot create, change or delete anything. You get `403` with the code `token_not_permitted`
-for any method other than `GET` and for any route not listed above. This includes the token routes
-themselves, instances, orders, containers, secrets and managed databases. To make a change, sign in
-to the console.
-
-## Revoke or Replace a Token
-
-- **Revoke:** open **My Profile**, then **API tokens**, select **Revoke token** and confirm. Tools
-  that use it stop working on their next request. Revoking cannot be undone.
-- **Replace:** create a new token under a new name, update your tool, then revoke the old token.
-- **Expiry:** the token stops working when it expires. **API tokens** shows when each token
-  **Expires** and when it was **Last used**.
-- **Owner leaves:** a token stops working soon after its owner's sign-in is disabled. When the owner
-  leaves an account, the token no longer reads that account.
-
-## Keep Tokens Secret
-
-Anyone who holds a token can read what it allows until it expires or you revoke it.
-
-- Keep it in an environment variable or a secret store.
-- Never put it in source code, a repository, instance user data, a log, a ticket or a chat.
-- If it may have leaked, revoke it at once.
-
-Tokens and API reads are free.
+Tokens issued from the portal stay valid until you revoke them under **Profile → API Tokens**.
+Revoke and regenerate a token if it is ever exposed.
 
 See also: [API Quickstart](/public-cloud/api/quickstart/),
-[API Reference](/public-cloud/api/reference/)
+[API Reference](/public-cloud/api/reference)
