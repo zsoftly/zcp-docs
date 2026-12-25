@@ -2,62 +2,67 @@
 title: Load Balancer
 ---
 
-A Load Balancer distributes incoming traffic across multiple servers to ensure high availability,
-reliability, and improved performance.
+A network load balancer spreads traffic that arrives on a public port across several instances. You
+create it on a public IP address of an isolated network or a VPC.
 
-### Create a Load Balancer
+Open **Networking**, then **Load balancers**, then **Network load balancers** to see the load
+balancers in the current region. **Create on a public IP** opens the address list.
 
-- From the left-hand menu, click **Load Balancer**.
-- Click the **+** icon.
+:::caution
 
-![Create a load balancer](../../../../assets/load-balancer/load-balancer-create-a-load-balancer.webp)
+The new console does not offer health checks, internal load balancers, or changing the algorithm of
+an existing load balancer yet.
 
-### Steps
+:::
 
-1. **Project**: assign to a project.
-2. **Location**: select the data center.
-3. **Network**: select the network where the load balancer will operate.
-4. **IP**: choose an **Existing IP** or **Acquire New IP** (creates a default isolated IP in the
-   selected zone).
-5. **Forwarding Rules**:
-   - **Rule Name**, **Protocol** (TCP, UDP, HTTP, HTTPS), port range
-   - **Algorithm**: Source IP, Round Robin, or Least Connections
-   - **Sticky Sessions**: LB Cookie, App Cookie, Source-Based, or None
-   - Select **VM instances** to handle traffic
-6. **Name**: alphanumeric, dashes, and periods only.
-7. **Create**:
-   - Billing cycles: Hourly, Monthly, or Yearly.
-   - One package per zone
-   - Click **Create Load Balancer**
+## Create a Load Balancer
 
-![Load balancer creation steps](../../../../assets/load-balancer/load-balancer-steps.webp)
+1. Open **Networking**, then **Public access**, then **Public IPs**. Click the address. For a VPC,
+   you can also open the VPC and select the **Public IPs** tab. To get another address, see
+   [Acquire a Public IP](/public-cloud/networking/public-network/public-ips#acquire-a-public-ip).
+2. Select the **Load balancing** tab. An address with static NAT cannot also take load balancer
+   rules.
+3. Under **Add load balancer rule**, enter a **Name**.
+4. Choose the **Algorithm**: **Round robin**, **Least connections**, or **Source address**.
+5. Choose the **Protocol**: tcp or udp. HTTPS/TLS rules are not available yet.
+6. Enter the **Public port** and the **Private port**.
+7. On an isolated network, keep **Also open the firewall for this port** selected to allow traffic
+   from the internet. In a VPC, choose the **Tier** whose instances receive the traffic. It must be
+   a public tier, because a private tier has outbound access only. The tier's
+   [network ACL](/public-cloud/networking/vpc/network-acls) does not limit who reaches a load
+   balancer: the rule opens its public port to the internet.
+8. Click **Review load balancer rule**, then **Create this rule**.
 
-### Attach Additional VMs
+![The Load balancing tab shows the Add load balancer rule form with the Name, Algorithm, Protocol, Public port, and Private port fields.](../../../../assets/load-balancer/new-console/04-public-ip-load-balancing.webp)
 
-You can select multiple VMs on the same network while creating the load balancer. To add more
-backend instances afterwards, open the Load Balancer and click **Add New Policies**.
+## Add Instances
 
-### Manage with Terraform
+1. In the rule table, click **Manage instances**.
+2. Under **Add an instance**, choose an instance on the same network.
+3. Click **Review instance**, then **Add this instance**.
 
-Provider v1.0.0 exposes `data.zcp_load_balancer` with its rule IDs, so an existing load balancer can
-supply a rule to `zcp_load_balancer_attachment`:
+To remove one, click **Remove instance**, then **Confirm remove**. The instance itself is not
+changed.
 
-```hcl
-data "zcp_load_balancer" "existing" {
-  slug = var.load_balancer_slug
-}
+## Session Stickiness
 
-resource "zcp_load_balancer_attachment" "web" {
-  load_balancer   = data.zcp_load_balancer.existing.id
-  rule            = data.zcp_load_balancer.existing.rules[0].id
-  virtual_machine = zcp_instance.web.id
-  cloud_provider  = zcp_instance.web.cloud_provider
-  region          = zcp_instance.web.region
-}
-```
+Below the instance list, choose a **Method** and a **Name**, then click **Turn on stickiness**.
 
-The API rejects deletion of the only active `zcp_load_balancer_rule` on a load balancer. Keep at
-least one rule when you manage rules independently.
+- **Cookie-based**: for HTTP web traffic.
+- **Source-based (client IP address)**: for any protocol.
 
-See also: [Public Networks](/public-cloud/networking/public-network/create/),
-[VPC](/public-cloud/networking/vpc/create-vpc/)
+To remove it, click **Turn off stickiness**, then **Confirm turn off**. Some accounts do not offer
+stickiness.
+
+## Delete a Load Balancer
+
+Click **Delete rule**, then **Confirm delete**.
+
+:::caution
+
+The new console does not offer Terraform management of load balancers yet.
+
+:::
+
+See also: [Create Isolated Network](/public-cloud/networking/public-network/create),
+[Public IPs](/public-cloud/networking/public-network/public-ips)
