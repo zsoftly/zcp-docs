@@ -9,7 +9,7 @@ import rehypeMermaid from 'rehype-mermaid';
 import aiReadableContent from './src/integrations/ai-readable-content.mjs';
 import remarkExplicitHeadingIds from './src/plugins/remark-explicit-heading-ids.mjs';
 import remarkMermaid from './src/plugins/remark-mermaid.mjs';
-import { currentTutorialCatalog, tutorialCategories } from './src/data/tutorials.ts';
+import { tutorialCatalog, tutorialCategories } from './src/data/tutorials.ts';
 
 /** @type {Record<string, string>} */
 const frSidebarLabels = {
@@ -169,44 +169,6 @@ export default defineConfig({
   redirects: {
     '/public-cloud/compute/windows-11': '/public-cloud/operating-systems/windows-11',
     '/public-cloud/compute/windows-server': '/public-cloud/operating-systems/windows-server',
-    // Tutorials that need the legacy CLI, Terraform provider or portal API stay in V1 only.
-    // Each current URL goes to the same tutorial's V1 page, in the same language.
-    '/tutorials/backup-vaultwarden-restic-object-storage':
-      '/v1/tutorials/backup-vaultwarden-restic-object-storage/',
-    '/fr/tutorials/backup-vaultwarden-restic-object-storage':
-      '/fr/v1/tutorials/backup-vaultwarden-restic-object-storage/',
-    '/tutorials/build-private-network-headscale': '/v1/tutorials/build-private-network-headscale/',
-    '/fr/tutorials/build-private-network-headscale':
-      '/fr/v1/tutorials/build-private-network-headscale/',
-    '/tutorials/connect-desktops-to-storage': '/v1/tutorials/connect-desktops-to-storage/',
-    '/fr/tutorials/connect-desktops-to-storage': '/fr/v1/tutorials/connect-desktops-to-storage/',
-    '/tutorials/deploy-openclaw-marketplace-cli': '/v1/tutorials/deploy-openclaw-marketplace-cli/',
-    '/fr/tutorials/deploy-openclaw-marketplace-cli':
-      '/fr/v1/tutorials/deploy-openclaw-marketplace-cli/',
-    '/tutorials/deploy-private-shared-storage': '/v1/tutorials/deploy-private-shared-storage/',
-    '/fr/tutorials/deploy-private-shared-storage':
-      '/fr/v1/tutorials/deploy-private-shared-storage/',
-    '/tutorials/deploy-ubuntu-employee-desktops': '/v1/tutorials/deploy-ubuntu-employee-desktops/',
-    '/fr/tutorials/deploy-ubuntu-employee-desktops':
-      '/fr/v1/tutorials/deploy-ubuntu-employee-desktops/',
-    '/tutorials/deploy-vps-dokploy-cli': '/v1/tutorials/deploy-vps-dokploy-cli/',
-    '/fr/tutorials/deploy-vps-dokploy-cli': '/fr/v1/tutorials/deploy-vps-dokploy-cli/',
-    '/tutorials/encrypt-object-storage': '/v1/tutorials/encrypt-object-storage/',
-    '/fr/tutorials/encrypt-object-storage': '/fr/v1/tutorials/encrypt-object-storage/',
-    '/tutorials/encrypt-object-storage-defaults': '/v1/tutorials/encrypt-object-storage-defaults/',
-    '/fr/tutorials/encrypt-object-storage-defaults':
-      '/fr/v1/tutorials/encrypt-object-storage-defaults/',
-    '/tutorials/encrypt-object-storage-verify-cleanup':
-      '/v1/tutorials/encrypt-object-storage-verify-cleanup/',
-    '/fr/tutorials/encrypt-object-storage-verify-cleanup':
-      '/fr/v1/tutorials/encrypt-object-storage-verify-cleanup/',
-    '/tutorials/host-dns-on-zcp-cli': '/v1/tutorials/host-dns-on-zcp-cli/',
-    '/fr/tutorials/host-dns-on-zcp-cli': '/fr/v1/tutorials/host-dns-on-zcp-cli/',
-    '/tutorials/manage-dns-zone-as-a-file': '/v1/tutorials/manage-dns-zone-as-a-file/',
-    '/fr/tutorials/manage-dns-zone-as-a-file': '/fr/v1/tutorials/manage-dns-zone-as-a-file/',
-    '/tutorials/manage-infrastructure-terraform': '/v1/tutorials/manage-infrastructure-terraform/',
-    '/fr/tutorials/manage-infrastructure-terraform':
-      '/fr/v1/tutorials/manage-infrastructure-terraform/',
   },
   // Screenshots in src/assets are already optimized .webp exported at display
   // size, so skip Sharp's build-time re-encoding — it produced near-identical
@@ -310,26 +272,23 @@ export default defineConfig({
 
         // ── Tutorials ──────────────────────────────────────────
         // Grouped by category from src/data/tutorials.ts, the same list the overview page uses.
-        // V1-only tutorials are left out; V1 keeps its own sidebar in src/content/versions/v1.json.
         {
           label: 'Tutorials',
           collapsed: false,
           items: [
             { label: 'Overview', slug: 'tutorials' },
-            ...tutorialCategories
-              .map((category) => ({
-                label: category.label.en,
-                translations: { 'fr-CA': category.label.fr },
-                collapsed: true,
-                items: currentTutorialCatalog
-                  .filter((tutorial) => tutorial.category === category.id)
-                  .map((tutorial) => ({
-                    label: tutorial.sidebarLabel.en,
-                    translations: { 'fr-CA': tutorial.sidebarLabel.fr },
-                    slug: `tutorials/${tutorial.slug}`,
-                  })),
-              }))
-              .filter((category) => category.items.length > 0),
+            ...tutorialCategories.map((category) => ({
+              label: category.label.en,
+              translations: { 'fr-CA': category.label.fr },
+              collapsed: true,
+              items: tutorialCatalog
+                .filter((tutorial) => tutorial.category === category.id)
+                .map((tutorial) => ({
+                  label: tutorial.sidebarLabel.en,
+                  translations: { 'fr-CA': tutorial.sidebarLabel.fr },
+                  slug: `tutorials/${tutorial.slug}`,
+                })),
+            })),
           ],
         },
 

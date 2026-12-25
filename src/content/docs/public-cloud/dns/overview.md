@@ -60,7 +60,7 @@ yet.
 - **CLI**: [Manage DNS with the CLI](/public-cloud/dns/cli).
 - **API**: [Manage DNS with the API](/public-cloud/dns/api/).
 - **Infrastructure as code**: the `zcp_dns_record` resource in the
-  [Terraform / OpenTofu provider](/public-cloud/api/terraform-opentofu/).
+  [Terraform / OpenTofu provider](/tutorials/manage-infrastructure-terraform/).
 
 DNS commands are account-level. They do not need a region or project, unlike most other resources.
 The one exception is creating a domain, which takes a project.

@@ -5,11 +5,8 @@ sidebar_position: 3
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Le stockage d’objets ZSoftly est compatible S3. Connectez-vous avec le point de terminaison S3
-régional, votre clé d’accès, votre clé secrète et le nom littéral du compartiment. L’accès S3 direct
-n’exige pas d’enregistrement du compartiment dans le plan de contrôle ZCP. Gérez le chiffrement avec
-l’API S3 ou des outils en ligne de commande compatibles. L’interface du portail n’offre aucun
-réglage de chiffrement.
+Le stockage objet ZSoftly est compatible S3. Tout outil ou SDK prenant en charge S3 fonctionne avec
+celui-ci.
 
 **Points de terminaison :**
 
@@ -41,9 +38,11 @@ compartiment se trouve à Ottawa.
 
 ### Trouver le nom de votre compartiment
 
-Utilisez le nom S3 littéral du compartiment. Les compartiments créés par le plan de contrôle ZCP
-reçoivent un suffixe numérique : un compartiment demandé sous le nom `my-bucket` devient par exemple
-`my-bucket-001024`. Pour ces compartiments, trouvez le nom complet avec le CLI ZCP :
+Avant d'écrire une URL de point de terminaison, confirmez le véritable nom du compartiment. La
+plateforme ajoute un suffixe numérique au nom demandé lors de la création. Un compartiment demandé
+sous le nom `my-bucket` existe sous un nom du type `my-bucket-001024`. C'est cette valeur suffixée
+que l'API S3 reconnaît. Utiliser le nom que vous avez saisi renvoie `NoSuchBucket` même si le
+compartiment existe.
 
 ```bash
 zcp object-storage bucket list <storage-slug> --region os-yul --project <project-slug>
@@ -54,26 +53,23 @@ SLUG                NAME                OBJECTS  SIZE (GB)  STATUS
 my-bucket-001024    my-bucket-001024    0                   Inactive
 ```
 
-Utilisez le nom obtenu à la place de `my-bucket` ci-dessous. Pour un compartiment créé directement
-avec S3, utilisez son nom S3 sans le chercher dans ZCP. Un compartiment du plan de contrôle qui
-affiche `Inactive` avec zéro objet est normal tant que rien n’y a été écrit.
+Utilisez cette valeur partout ci-dessous à la place de `my-bucket`. Un compartiment affichant
+`Inactive` avec zéro objet est normal tant que rien n'y a été écrit.
 
 :::note
 
-Les sous-commandes de compartiment du CLI sont réparties en deux groupes. Celles qui passent par le
-point de terminaison S3 (`object …`, `bucket versioning`, `bucket policy`, `bucket lifecycle`,
+Les sous-commandes de compartiment de la CLI sont réparties en deux groupes. Celles qui passent par
+la passerelle S3 (`object …`, `bucket versioning`, `bucket policy`, `bucket lifecycle`,
 `bucket cors`, `bucket tag`, `bucket empty`) prennent le **nom** du compartiment, même si leur aide
-indique `<bucket-slug>`. `bucket encryption` et `bucket delete` résolvent le slug du compartiment
-dans le plan de contrôle. Les commandes publiées du CLI ZCP exigent toujours les métadonnées de
-l’instance dans le plan de contrôle et la recherche des clés. Utilisez AWS CLI ou un SDK S3 pour un
-accès direct au point de terminaison sans ces enregistrements.
+indique `<bucket-slug>`. Seule `bucket delete`, qui passe par le plan de contrôle, prend le slug. En
+pratique, le nom et le slug sont généralement la même chaîne suffixée.
 
 :::
 
 ### Se connecter et lister les compartiments
 
 Configurez votre client avec le point de terminaison régional et vos clés d'accès, puis listez vos
-compartiments. Choisissez votre langage :
+compartiments. Choisissez votre langage :
 
 <Tabs>
 <TabItem label="AWS CLI">
@@ -266,74 +262,32 @@ foreach ($s3->listBuckets()["Buckets"] as $bucket) {
 
 :::tip
 
-Activez toujours l'adressage path-style : `forcePathStyle` (JS/TS), `UsePathStyle` (Go),
+Activez toujours l'adressage path-style : `forcePathStyle` (JS/TS), `UsePathStyle` (Go),
 `ForcePathStyle` (C#), `pathStyleAccessEnabled` (Java), `force_path_style` (Ruby) ou
 `use_path_style_endpoint` (PHP). Le stockage objet ZSoftly l'exige. Le style virtual-hosted n'est
 pas pris en charge.
 
 :::
 
-### Chiffrement côté serveur facultatif
+:::danger
 
-:::caution
+N'activez pas le chiffrement par défaut des compartiments (SSE-S3). La passerelle de stockage ne
+dispose pas encore de backend de clés de chiffrement, et un compartiment configuré avec le
+chiffrement par défaut rejette **tous** les téléversements suivants avec `InvalidArgument` jusqu'au
+retrait du paramètre. Cela vaut pour `PutBucketEncryption` depuis n'importe quel SDK ainsi que pour
+`aws s3api put-bucket-encryption`.
 
-Le chiffrement côté serveur avec SSE-S3 ou SSE-KMS n’est pas encore disponible dans la nouvelle
-console. Ne définissez pas de chiffrement par défaut sur un compartiment.
-
-:::
-
-Dans l’ancienne CMP, le SSE-S3 (`AES256`) et le SSE-KMS géré par le service (`aws:kms`) étaient
-offerts pour les compartiments nouveaux et existants. Le chiffrement est facultatif. Définir ou
-retirer un chiffrement par défaut sur un compartiment ne change que les écritures suivantes. Les
-objets et les versions existants restent inchangés.
-
-Privilégiez un chiffrement par défaut sur le compartiment pour que les téléversements héritent du
-chiffrement demandé. Avec les identifiants AWS CLI configurés plus haut, définissez le SSE-S3 et
-relisez le réglage :
+Retirez le paramètre sur un compartiment déjà touché :
 
 ```bash
-aws s3api put-bucket-encryption \
-  --endpoint-url https://objects.yul.zcp.zsoftly.ca \
-  --bucket my-bucket \
-  --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"}}]}'
-
-aws s3api get-bucket-encryption \
-  --endpoint-url https://objects.yul.zcp.zsoftly.ca --bucket my-bucket
+zcp object-storage bucket encryption status <storage-slug> <bucket-name>
+zcp object-storage bucket encryption disable <storage-slug> <bucket-name>
 ```
 
-Pour le SSE-KMS, utilisez un identifiant de clé géré par le service et fourni par ZSoftly :
-
-```bash
-aws s3api put-bucket-encryption \
-  --endpoint-url https://objects.yul.zcp.zsoftly.ca \
-  --bucket my-bucket \
-  --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"aws:kms","KMSMasterKeyID":"<service-managed-key-id>"}}]}'
-```
-
-La clé d’accès et la clé secrète authentifient les requêtes S3. L’identifiant de clé KMS choisit une
-clé de chiffrement gérée par le service. Les autorisations S3 habituelles s’appliquent aux deux
-modes.
-
-Pour une instance du plan de contrôle, le jeton porteur du compte autorise les requêtes au plan de
-contrôle. La paire de clés S3 autorise les requêtes sur les objets.
-
-Activez un chiffrement SSE-S3 par défaut sur le compartiment avant le premier téléversement chiffré.
-Un `AES256` explicite par objet peut échouer à la première utilisation.
-
-Pour un téléversement individuel, `aws s3api put-object` accepte `--server-side-encryption AES256`,
-ou `--server-side-encryption aws:kms --ssekms-key-id <service-managed-key-id>`. Voir la
-[référence de la configuration du chiffrement](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-encryption.html)
-et la
-[référence du téléversement](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html)
-d’AWS CLI (en anglais).
-
-:::caution
-
-Une copie en une seule requête sans réglage de chiffrement n’hérite pas du chiffrement par défaut du
-compartiment de destination. Le service refuse les copies en une seule requête avec des en-têtes de
-chiffrement ou une source chiffrée. Utilisez une copie multipartie, ou téléchargez puis téléversez
-de nouveau, pour les copies chiffrées. Définissez le chiffrement au lancement d’un téléversement ou
-d’une copie multipartie.
+Pour chiffrer vos données, utilisez le [SSE-C](#chiffrement-avec-clé-fournie-par-le-client-sse-c) ou
+chiffrez côté client avant le téléversement. Voir
+[Sauvegarder Vaultwarden vers le stockage objet avec restic](/fr/tutorials/backup-vaultwarden-restic-object-storage/)
+pour un exemple complet.
 
 :::
 
@@ -342,7 +296,7 @@ d’une copie multipartie.
 Le SSE-C est disponible avec l'API S3 sur les points de terminaison HTTPS de YUL et de YOW. Vous
 fournissez une clé AES-256 à chaque requête. ZSoftly ne conserve pas votre clé.
 
-Générez une clé et téléversez un objet :
+Générez une clé et téléversez un objet :
 
 ```bash
 (umask 077 && openssl rand -out sse-c.key 32)
@@ -353,7 +307,7 @@ aws s3api put-object \
   --sse-customer-algorithm AES256 --sse-customer-key fileb://sse-c.key
 ```
 
-Fournissez la même clé pour télécharger l'objet :
+Fournissez la même clé pour télécharger l'objet :
 
 ```bash
 aws s3api get-object \
@@ -375,7 +329,7 @@ peut pas la récupérer.
 ### Opérations courantes
 
 Une fois votre client (ou AWS CLI) configuré, toutes les opérations S3 standard fonctionnent. Avec
-AWS CLI :
+AWS CLI :
 
 ```bash
 # Create a bucket
@@ -397,7 +351,7 @@ aws s3 rm s3://my-bucket/file.txt --endpoint-url https://objects.yul.zcp.zsoftly
 ### s3cmd
 
 [s3cmd](https://s3tools.org/s3cmd) est un client en ligne de commande autonome pour le stockage
-compatible S3. Installez-le, puis créez `~/.s3cfg` :
+compatible S3. Installez-le, puis créez `~/.s3cfg` :
 
 ```ini
 [default]
@@ -408,7 +362,7 @@ host_bucket = objects.yul.zcp.zsoftly.ca
 use_https = True
 ```
 
-Ce fichier contient votre clé secrète. Limitez donc ses autorisations :
+Ce fichier contient votre clé secrète. Limitez donc ses autorisations :
 
 ```bash
 chmod 600 ~/.s3cfg
@@ -418,7 +372,7 @@ Définir `host_bucket` sur la même valeur que `host_base`, sans espace réserv�
 force l'adressage path-style requis par le service. Pour un compartiment à Ottawa, utilisez
 `objects.yow.zcp.zsoftly.ca`.
 
-Exécutez les commandes courantes :
+Exécutez les commandes courantes :
 
 ```bash
 s3cmd ls                                    # list your buckets
@@ -429,5 +383,5 @@ s3cmd sync ./local-dir/ s3://my-bucket/dir/  # sync a folder
 s3cmd rm s3://my-bucket/file.txt             # delete an object
 ```
 
-Voir aussi : [Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys),
+Voir aussi : [Clés d'accès](/fr/public-cloud/storage/object-storage/access-keys),
 [Créer un compartiment](/fr/public-cloud/storage/object-storage/create-bucket)

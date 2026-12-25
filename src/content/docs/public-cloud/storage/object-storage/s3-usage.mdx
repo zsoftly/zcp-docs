@@ -58,7 +58,7 @@ objects is normal until something is written to it.
 
 :::note
 
-The CLI's own bucket subcommands are split. Commands that go through the S3 endpoint (`object …`,
+The CLI's own bucket subcommands are split. Commands that go through the S3 gateway (`object …`,
 `bucket versioning`, `bucket policy`, `bucket lifecycle`, `bucket cors`, `bucket tag`,
 `bucket empty`) take the bucket **name**, even though their help text labels the argument
 `<bucket-slug>`. `bucket encryption` and `bucket delete` resolve the control-plane bucket slug.
@@ -271,15 +271,8 @@ Always enable path-style addressing: `forcePathStyle` (JS/TS), `UsePathStyle` (G
 
 ### Optional Server-Side Encryption
 
-:::caution
-
-Server-side encryption with SSE-S3 or SSE-KMS is not available yet in the new console. Do not set a
-bucket encryption default.
-
-:::
-
-On the legacy CMP, SSE-S3 (`AES256`) and service-managed SSE-KMS (`aws:kms`) were offered for new
-and existing buckets. Encryption is opt-in. Setting or removing a bucket default changes subsequent
+SSE-S3 (`AES256`) and service-managed SSE-KMS (`aws:kms`) are available in YUL and YOW for new and
+existing buckets. Encryption is opt-in. Setting or removing a bucket default changes subsequent
 writes only. Existing objects and versions remain unchanged.
 
 Prefer a bucket default so uploads inherit the requested encryption. With your AWS CLI credentials
@@ -307,8 +300,10 @@ aws s3api put-bucket-encryption \
 The access key and secret key authenticate S3 requests. The KMS key ID selects a service-managed
 encryption key. Standard S3 permissions apply to both modes.
 
-For a control-plane store, the account bearer token authorizes control-plane requests. The S3 key
-pair authorizes object requests.
+For a control-plane store, the [CLI tutorial](/tutorials/encrypt-object-storage/) covers active S3
+credentials, both bucket defaults, metadata checks, matching downloads, and cleanup with ZCP CLI
+v1.3.0. The account bearer token authorizes control-plane requests. The S3 key pair authorizes
+object requests.
 
 Enable an SSE-S3 bucket default before the first encrypted upload. Explicit per-object `AES256` can
 fail on first use.

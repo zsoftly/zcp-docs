@@ -3,13 +3,10 @@
  * The Tutorials overview: every tutorial in src/data/tutorials.ts, grouped by category, with
  * category filters and a grid or list view. Titles and descriptions come from each tutorial's
  * frontmatter in the page's language, falling back to English where a page is not translated.
- * On a V1 page (/v1/ or /fr/v1/) it lists every tutorial and links to the V1 copies; elsewhere it
- * lists the current tutorials only.
  * Without JavaScript every category shows in the grid and the toolbar stays hidden. The component stores the chosen view in localStorage and keeps the chosen category in the URL (?category=ai).
  */
 import { getEntry } from 'astro:content';
 import {
-  currentTutorialCatalog,
   defaultTutorialIcon,
   tutorialCatalog,
   tutorialCategories,
@@ -23,9 +20,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const isV1 = /^\/(fr\/)?v1\//.test(Astro.url.pathname);
-const version = isV1 ? 'v1/' : '';
-const catalog = isV1 ? tutorialCatalog : currentTutorialCatalog;
 const prefix = lang === 'fr' ? '/fr' : '';
 
 const t = {
@@ -39,25 +33,22 @@ const t = {
 };
 
 const toolLabels: Record<TutorialTool, { en: string; fr: string }> = {
-  console: { en: 'Console', fr: 'Console' },
   cli: { en: 'CLI', fr: 'CLI' },
   terraform: { en: 'Terraform', fr: 'Terraform' },
   marketplace: { en: 'Marketplace', fr: 'Marketplace' },
 };
 
 const entries = await Promise.all(
-  catalog.map(async (tutorial) => {
-    const id = `${version}tutorials/${tutorial.slug}`;
+  tutorialCatalog.map(async (tutorial) => {
     const entry =
-      (lang === 'fr' ? await getEntry('docs', `fr/${id}`) : undefined) ??
-      (await getEntry('docs', id));
-    if (!entry) throw new Error(`[ERROR] TutorialCatalog: tutorial ${id} not found`);
+      (lang === 'fr' ? await getEntry('docs', `fr/tutorials/${tutorial.slug}`) : undefined) ??
+      (await getEntry('docs', `tutorials/${tutorial.slug}`));
+    if (!entry) throw new Error(`[ERROR] TutorialCatalog: tutorial ${tutorial.slug} not found`);
     return {
       ...tutorial,
-      tools: (isV1 && tutorial.v1Tools) || tutorial.tools,
       title: entry.data.title,
       description: entry.data.description ?? '',
-      href: `${prefix}/${id}/`,
+      href: `${prefix}/tutorials/${tutorial.slug}/`,
       icon: tutorialIcons[tutorial.slug] ?? defaultTutorialIcon,
     };
   })
