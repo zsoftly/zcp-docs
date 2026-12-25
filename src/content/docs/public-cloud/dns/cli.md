@@ -156,7 +156,7 @@ with either format when a script needs the resulting full zone.
 :::note
 
 Create `MX` records in the [portal](/public-cloud/dns/records) or with the
-[API](/public-cloud/dns/api/#mx-records) too.
+[API](/v1/public-cloud/dns/api/#mx-records) too.
 
 :::
 
