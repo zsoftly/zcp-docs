@@ -300,11 +300,6 @@ aws s3api put-bucket-encryption \
 The access key and secret key authenticate S3 requests. The KMS key ID selects a service-managed
 encryption key. Standard S3 permissions apply to both modes.
 
-For a control-plane store, the [CLI tutorial](/tutorials/encrypt-object-storage/) covers active S3
-credentials, both bucket defaults, metadata checks, matching downloads, and cleanup with ZCP CLI
-v1.3.0. The account bearer token authorizes control-plane requests. The S3 key pair authorizes
-object requests.
-
 Enable an SSE-S3 bucket default before the first encrypted upload. Explicit per-object `AES256` can
 fail on first use.
 
