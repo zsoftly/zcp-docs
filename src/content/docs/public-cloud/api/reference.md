@@ -6,13 +6,7 @@ sidebar_position: 3
 The ZSoftly Cloud API is a JSON API over HTTPS. Set `ZCP_API` to the API address,
 `https://cloud.zsoftly.ca/api`, without a trailing slash. Every route starts with `$ZCP_API/v1`.
 
-## Specification
-
-ZSoftly does not publish an OpenAPI file for this API. The routes a token can read are described on
-this page and the pages linked from it.
-
-The specification describes the routes the console uses, with their parameters and responses. A
-personal API token reads only the routes listed in
+A personal API token reads only the routes listed in
 [What a Token Can Do](/public-cloud/api/authentication/#what-a-token-can-do).
 
 ## How Routes Are Organized
@@ -48,7 +42,7 @@ not know.
 
 ## Pagination
 
-Long lists return one page at a time. The specification shows how each route paginates:
+Long lists return one page at a time:
 
 - Usage takes `limit` and `cursor`. Send the `nextCursor` from one response as the `cursor` in the
   next request. `nextCursor` is `null` on the last page.

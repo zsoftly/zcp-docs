@@ -7,14 +7,8 @@ L’API de ZSoftly Cloud est une API JSON sur HTTPS. Attribuez à `ZCP_API` l’
 (`https://cloud.zsoftly.ca/api`), sans barre oblique finale. Toutes les routes commencent par
 `$ZCP_API/v1`.
 
-## Spécification
-
-ZSoftly ne publie pas de fichier OpenAPI pour cette API. Les routes qu’un jeton peut lire sont
-décrites sur cette page et dans les pages qui y sont liées.
-
-La spécification décrit les routes qu’utilise la console, avec leurs paramètres et leurs réponses.
-Un jeton d’API personnel lit seulement les routes listées dans la section « Ce qu’un jeton peut
-faire » de la page [Authentification](/fr/public-cloud/api/authentication/).
+Un jeton d’API personnel lit seulement les routes listées dans la section « Ce qu’un jeton peut
+faire » de la page [Authentification](/fr/public-cloud/api/authentication/).
 
 ## Organisation des routes
 
@@ -49,8 +43,7 @@ La version figure dans le chemin : `/v1`. De nouveaux champs peuvent apparaîtr
 
 ## Pagination
 
-Les listes qui peuvent être longues renvoient une page à la fois. La spécification précise le mode
-de pagination de chaque route :
+Les listes qui peuvent être longues renvoient une page à la fois :
 
 - L’utilisation accepte `limit` et `cursor`. Passez le `nextCursor` d’une réponse dans le paramètre
   `cursor` de la requête suivante. `nextCursor` vaut `null` à la dernière page.
