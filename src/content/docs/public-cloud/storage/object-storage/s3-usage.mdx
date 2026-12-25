@@ -271,15 +271,8 @@ Always enable path-style addressing: `forcePathStyle` (JS/TS), `UsePathStyle` (G
 
 ### Optional Server-Side Encryption
 
-:::caution
-
-Server-side encryption with SSE-S3 or SSE-KMS is not available yet in the new console. Do not set a
-bucket encryption default.
-
-:::
-
-On the legacy CMP, SSE-S3 (`AES256`) and service-managed SSE-KMS (`aws:kms`) were offered for new
-and existing buckets. Encryption is opt-in. Setting or removing a bucket default changes subsequent
+SSE-S3 (`AES256`) and service-managed SSE-KMS (`aws:kms`) are available in YUL and YOW for new and
+existing buckets. Encryption is opt-in. Setting or removing a bucket default changes subsequent
 writes only. Existing objects and versions remain unchanged.
 
 Prefer a bucket default so uploads inherit the requested encryption. With your AWS CLI credentials

@@ -275,17 +275,10 @@ pas pris en charge.
 
 ### Chiffrement côté serveur facultatif
 
-:::caution
-
-Le chiffrement côté serveur avec SSE-S3 ou SSE-KMS n’est pas encore disponible dans la nouvelle
-console. Ne définissez pas de chiffrement par défaut sur un compartiment.
-
-:::
-
-Dans l’ancienne CMP, le SSE-S3 (`AES256`) et le SSE-KMS géré par le service (`aws:kms`) étaient
-offerts pour les compartiments nouveaux et existants. Le chiffrement est facultatif. Définir ou
-retirer un chiffrement par défaut sur un compartiment ne change que les écritures suivantes. Les
-objets et les versions existants restent inchangés.
+Le SSE-S3 (`AES256`) et le SSE-KMS géré par le service (`aws:kms`) sont offerts à YUL et à YOW pour
+les compartiments nouveaux et existants. Le chiffrement est facultatif. Définir ou retirer un
+chiffrement par défaut sur un compartiment ne change que les écritures suivantes. Les objets et les
+versions existants restent inchangés.
 
 Privilégiez un chiffrement par défaut sur le compartiment pour que les téléversements héritent du
 chiffrement demandé. Avec les identifiants AWS CLI configurés plus haut, définissez le SSE-S3 et
