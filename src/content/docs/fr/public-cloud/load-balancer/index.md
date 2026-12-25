@@ -29,7 +29,10 @@ internes ni la modification de l'algorithme d'un équilibreur existant.
 5. Choisissez le **Protocole** : tcp ou udp. Les règles HTTPS/TLS ne sont pas encore offertes.
 6. Saisissez le **Port public** et le **Port privé**.
 7. Sur un réseau isolé, laissez la case **Ouvrir aussi le pare-feu pour ce port** cochée pour
-   autoriser le trafic d'Internet. Dans un VPC, c'est la liste ACL du niveau qui contrôle ce trafic.
+   autoriser le trafic d'Internet. Dans un VPC, choisissez le **Niveau** dont les instances
+   reçoivent le trafic. Ce doit être un niveau public, car un niveau privé n'a qu'un accès sortant.
+   L'[ACL réseau](/fr/public-cloud/networking/vpc/network-acls) du niveau ne limite pas qui joint un
+   équilibreur de charge : la règle ouvre son port public à Internet.
 8. Cliquez sur **Vérifier la règle d'équilibrage**, puis sur **Créer cette règle**.
 
 ![L’onglet Répartition de charge affiche le formulaire Ajouter une règle de répartition de charge, avec l’algorithme, le protocole et les ports.](../../../../../assets/load-balancer/new-console/fr/04-public-ip-load-balancing.webp)
@@ -61,13 +64,6 @@ Cliquez sur **Supprimer la règle**, puis sur **Confirmer la suppression**.
 :::caution
 
 La nouvelle console n'offre pas encore la gestion des équilibreurs de charge avec Terraform.
-
-:::
-
-:::note
-
-Ce guide ne couvre pas encore les équilibreurs de charge dans un VPC. Communiquez avec le
-[soutien](/fr/troubleshooting#joindre-le-soutien) avant d'en configurer un.
 
 :::
 

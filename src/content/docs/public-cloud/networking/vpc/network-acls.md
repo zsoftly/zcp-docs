@@ -25,6 +25,14 @@ You cannot change or delete these two lists.
 A new list has no rules. A tier that uses a list with no inbound rules blocks all inbound traffic.
 Outbound traffic stays open until you add an egress rule.
 
+:::caution
+
+An ACL list does not limit a load balancer. A load balancer rule on a VPC address opens its public
+port to the internet, whatever the tier's list allows. To close the port, delete the rule. See
+[Load Balancer](/public-cloud/load-balancer). Static NAT and port forwarding follow the list.
+
+:::
+
 ## Add Rules
 
 1. In the list table, click **Show rules** for your list.

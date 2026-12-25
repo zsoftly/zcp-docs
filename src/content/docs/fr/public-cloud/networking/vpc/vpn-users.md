@@ -12,7 +12,9 @@ réseau isolé ou d'un VPC.
 1. Ouvrez **Réseau**, puis **Accès public**, puis **IP publiques**. Cliquez sur l'IP publique par
    défaut du réseau.
 2. Sélectionnez l'onglet **VPN**.
-3. Laissez **Ouvrir aussi le pare-feu pour le VPN** cochée, sauf si vous gérez vous-même les règles.
+3. Sur un réseau isolé, laissez **Ouvrir aussi le pare-feu pour le VPN** cochée, sauf si vous gérez
+   vous-même les règles. Dans un VPC, l'option n'a aucun effet : le VPN d'accès à distance utilise
+   l'IP publique par défaut du VPC, et le routeur ouvre lui-même les ports du VPN.
 4. Cliquez sur **Vérifier le VPN**. La console choisit une **Plage d’adresses des clients** qui ne
    chevauche pas votre réseau.
 5. Cliquez sur **Activer ce VPN**.

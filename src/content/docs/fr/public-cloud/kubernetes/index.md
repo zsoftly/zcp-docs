@@ -7,8 +7,8 @@ Le service Kubernetes géré de ZCP exécute des grappes Kubernetes standard pou
 conteneurisées. ZSoftly Cloud construit le réseau et les nœuds, garde la grappe en marche et
 remplace les nœuds perdus. Vous déployez et exploitez vos charges de travail avec `kubectl` et Helm.
 
-<<<<<<< HEAD ZSoftly Managed Clusters est le nom de produit de ce service, dans la famille de
-conteneurs Bloc 67. Voir [Noms de produits](/fr/public-cloud/getting-started/product-names).
+ZSoftly Managed Clusters est le nom de produit de ce service, dans la famille de conteneurs Bloc 67.
+Voir [Noms de produits](/fr/public-cloud/getting-started/product-names).
 
 ## Ce que comprend une nouvelle grappe
 
@@ -30,31 +30,6 @@ dépendent de l'un d'eux, installez d'abord un composant qui le fournit :
 ## Planifier votre grappe
 
 Avant de créer une grappe, choisissez :
-
-=======
-
-## Ce que comprend une nouvelle grappe
-
-Une nouvelle grappe comprend CoreDNS, kube-proxy et le plugiciel réseau Calico. Vous ne pouvez pas
-choisir un autre plugiciel réseau.
-
-Une nouvelle grappe ne comprend pas les composants ci-dessous. Pour utiliser les fonctions qui
-dépendent de l'un d'eux, installez d'abord un composant qui le fournit :
-
-- **Pilote de stockage** : les PersistentVolumeClaims ne provisionnent pas de volumes.
-- **Contrôleur infonuagique** : les services de type `LoadBalancer` n'obtiennent pas d'adresse.
-- **metrics-server** : `kubectl top` et la mise à l'échelle automatique horizontale des pods (HPA)
-  selon le processeur ou la mémoire ne fonctionnent pas. Vous pouvez installer
-  [metrics-server](https://github.com/kubernetes-sigs/metrics-server) vous-même.
-- **Tableau de bord Kubernetes** : consultez
-  [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access#tableau-de-bord-kubernetes) pour
-  l'installer.
-
-## Planifier votre grappe
-
-Avant de créer une grappe, choisissez :
-
-> > > > > > > origin/main
 
 - la région, dans l'en-tête de la page
 - la version de Kubernetes, parmi les versions offertes dans cette région

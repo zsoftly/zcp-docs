@@ -25,6 +25,15 @@ Vous ne pouvez ni modifier ni supprimer ces deux listes.
 Une nouvelle liste n'a aucune règle. Un niveau qui utilise une liste sans règle entrante bloque tout
 le trafic entrant. Le trafic sortant reste ouvert jusqu'à ce que vous ajoutiez une règle de sortie.
 
+:::caution
+
+Une liste ACL ne limite pas un équilibreur de charge. Une règle de répartition de charge sur une
+adresse de VPC ouvre son port public à Internet, quelle que soit la liste du niveau. Pour fermer le
+port, supprimez la règle. Voir [Équilibreur de charge](/fr/public-cloud/load-balancer). La NAT
+statique et la redirection de ports suivent la liste.
+
+:::
+
 ## Ajouter des règles
 
 1. Dans le tableau des listes, cliquez sur **Afficher les règles** pour votre liste.

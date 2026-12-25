@@ -30,7 +30,7 @@ n'ajoutez pas de règles.
    (tcp 80)** ou **DNS (udp 53)**), ou choisissez le **Protocole** : tcp, udp ou icmp.
 3. Pour tcp ou udp, saisissez le **Port de début** et, pour une plage, le **Port de fin**.
 4. Saisissez le **CIDR de destination**. La valeur par défaut, `0.0.0.0/0`, désigne toute
-   destination.
+   destination IPv4.
 5. Cliquez sur **Ajouter la règle de sortie**.
 
 La règle s'applique à toutes les instances du CIDR du réseau. Vous ne saisissez aucune source.
@@ -40,6 +40,14 @@ La règle s'applique à toutes les instances du CIDR du réseau. Vous ne saisiss
 Cliquez sur **Supprimer la règle**, puis sur **Confirmer la suppression**. Le formulaire d'ajout ne
 propose pas d'option pour tous les protocoles. Si vous supprimez la règle qui autorise tout le
 trafic sortant, ajoutez des règles tcp, udp et icmp distinctes.
+
+:::caution
+
+Des règles tcp, udp et icmp distinctes ne remplacent pas la règle qui autorise tout le trafic
+sortant. Si vous la supprimez, le réseau bloque les autres protocoles IP, comme ESP et GRE, utilisés
+par certains clients VPN.
+
+:::
 
 :::caution
 
