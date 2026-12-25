@@ -123,7 +123,7 @@ export const defaultTutorialIcon: IconShape[] = [
  * itself states a time. Multi-part tutorials list their first page only.
  */
 export type TutorialCategoryId = 'servers' | 'ai' | 'network' | 'storage' | 'workplace';
-export type TutorialTool = 'cli' | 'terraform' | 'marketplace';
+export type TutorialTool = 'console' | 'cli' | 'terraform' | 'marketplace';
 
 export interface TutorialCategory {
   id: TutorialCategoryId;
@@ -137,6 +137,13 @@ export interface TutorialEntry {
   /** Short label for the sidebar, in both languages. */
   sidebarLabel: { en: string; fr: string };
   tools: TutorialTool[];
+  /** Tools of the V1 copy, where they differ from the current page. */
+  v1Tools?: TutorialTool[];
+  /**
+   * The tutorial needs the legacy CLI, Terraform provider or portal API, which do not work with the
+   * new console. It stays in V1 only, and its current URL redirects to the V1 page.
+   */
+  v1Only?: boolean;
   minutes?: number;
 }
 
@@ -187,6 +194,7 @@ export const tutorialCatalog: TutorialEntry[] = [
   {
     slug: 'deploy-vps-dokploy-cli',
     category: 'servers',
+    v1Only: true,
     sidebarLabel: {
       en: 'Deploy a VPS with Dokploy (CLI)',
       fr: 'Déployer un VPS avec Dokploy (CLI)',
@@ -197,6 +205,7 @@ export const tutorialCatalog: TutorialEntry[] = [
   {
     slug: 'manage-infrastructure-terraform',
     category: 'servers',
+    v1Only: true,
     sidebarLabel: {
       en: 'Manage ZCP with Terraform / OpenTofu',
       fr: 'Gérer ZCP avec Terraform / OpenTofu',
@@ -208,17 +217,20 @@ export const tutorialCatalog: TutorialEntry[] = [
     slug: 'ollama-chat-and-inference',
     category: 'ai',
     sidebarLabel: { en: 'Ollama Chat and Inference', fr: 'Ollama : chat et inférence' },
-    tools: ['cli', 'marketplace'],
+    tools: ['console', 'marketplace'],
+    v1Tools: ['cli', 'marketplace'],
   },
   {
     slug: 'open-webui-with-ollama',
     category: 'ai',
     sidebarLabel: { en: 'Open WebUI With Ollama', fr: 'Open WebUI avec Ollama' },
-    tools: ['cli'],
+    tools: ['console'],
+    v1Tools: ['cli'],
   },
   {
     slug: 'deploy-openclaw-marketplace-cli',
     category: 'ai',
+    v1Only: true,
     sidebarLabel: {
       en: 'Deploy OpenClaw (Marketplace, CLI)',
       fr: 'Déployer OpenClaw (Marketplace, CLI)',
@@ -230,11 +242,13 @@ export const tutorialCatalog: TutorialEntry[] = [
     slug: 'paperclip-on-zcp',
     category: 'ai',
     sidebarLabel: { en: 'Deploy Paperclip', fr: 'Déployer Paperclip' },
-    tools: ['cli'],
+    tools: ['console', 'marketplace'],
+    v1Tools: ['cli'],
   },
   {
     slug: 'build-private-network-headscale',
     category: 'network',
+    v1Only: true,
     sidebarLabel: { en: 'Build a Private Network (CLI)', fr: 'Créer un réseau privé (CLI)' },
     tools: ['cli', 'marketplace'],
     minutes: 30,
@@ -242,6 +256,7 @@ export const tutorialCatalog: TutorialEntry[] = [
   {
     slug: 'host-dns-on-zcp-cli',
     category: 'network',
+    v1Only: true,
     sidebarLabel: { en: 'Host DNS on ZCP (CLI)', fr: 'Héberger le DNS sur ZCP (CLI)' },
     tools: ['cli'],
     minutes: 20,
@@ -249,6 +264,7 @@ export const tutorialCatalog: TutorialEntry[] = [
   {
     slug: 'manage-dns-zone-as-a-file',
     category: 'network',
+    v1Only: true,
     sidebarLabel: { en: 'Manage a Zone as a File', fr: 'Gérer une zone sous forme de fichier' },
     tools: ['cli'],
     minutes: 20,
@@ -258,19 +274,22 @@ export const tutorialCatalog: TutorialEntry[] = [
     category: 'network',
     sidebarLabel: {
       en: 'Configure Email Authentication DNS',
-      fr: 'Configurer le DNS d’authentification des e-mails',
+      fr: 'Configurer le DNS d’authentification des courriels',
     },
-    tools: ['cli', 'terraform'],
+    tools: ['console'],
+    v1Tools: ['cli', 'terraform'],
   },
   {
     slug: 'encrypt-object-storage',
     category: 'storage',
+    v1Only: true,
     sidebarLabel: { en: 'Encrypt Object Storage (CLI)', fr: 'Chiffrer le stockage objet (CLI)' },
     tools: ['cli'],
   },
   {
     slug: 'deploy-private-shared-storage',
     category: 'storage',
+    v1Only: true,
     sidebarLabel: { en: 'Deploy Private Storage (CLI)', fr: 'Déployer un stockage privé (CLI)' },
     tools: ['cli'],
     minutes: 20,
@@ -278,6 +297,7 @@ export const tutorialCatalog: TutorialEntry[] = [
   {
     slug: 'backup-vaultwarden-restic-object-storage',
     category: 'storage',
+    v1Only: true,
     sidebarLabel: {
       en: 'Vaultwarden Backups with restic',
       fr: 'Sauvegardes Vaultwarden avec restic',
@@ -288,6 +308,7 @@ export const tutorialCatalog: TutorialEntry[] = [
   {
     slug: 'deploy-ubuntu-employee-desktops',
     category: 'workplace',
+    v1Only: true,
     sidebarLabel: {
       en: 'Deploy Employee Desktops (CLI)',
       fr: 'Déployer des postes de travail (CLI)',
@@ -298,6 +319,7 @@ export const tutorialCatalog: TutorialEntry[] = [
   {
     slug: 'connect-desktops-to-storage',
     category: 'workplace',
+    v1Only: true,
     sidebarLabel: {
       en: 'Connect Desktops to Storage (CLI)',
       fr: 'Connecter les postes au stockage (CLI)',
@@ -306,3 +328,8 @@ export const tutorialCatalog: TutorialEntry[] = [
     minutes: 10,
   },
 ];
+
+/** The tutorials of the current docs (V2). V1 lists every entry of `tutorialCatalog`. */
+export const currentTutorialCatalog: TutorialEntry[] = tutorialCatalog.filter(
+  (tutorial) => !tutorial.v1Only
+);

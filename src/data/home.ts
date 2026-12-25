@@ -151,13 +151,13 @@ export const homeGetStarted: HomeLink[] = [
 
 export const homeSpotlight: HomeSpotlight[] = [
   {
-    slug: 'backup-vaultwarden-restic-object-storage',
-    tag: { en: 'New tutorial', fr: 'Nouveau tutoriel' },
+    slug: 'configure-email-authentication-dns',
+    tag: { en: 'Tutorial', fr: 'Tutoriel' },
     image: '/images/home/security-identity.svg',
   },
   {
-    slug: 'deploy-vps-dokploy-cli',
-    tag: { en: 'Popular tutorial', fr: 'Tutoriel populaire' },
+    slug: 'ollama-chat-and-inference',
+    tag: { en: 'Tutorial', fr: 'Tutoriel' },
     image: '/images/home/devops-cicd-automation.svg',
   },
 ];
@@ -328,8 +328,8 @@ export const homeTools: HomeTool[] = [
       en: 'zsoftly/zcp on the Terraform and OpenTofu registries.',
       fr: 'zsoftly/zcp dans les registres Terraform et OpenTofu.',
     },
-    // English only for now, so the French page links to the English tutorial.
-    path: '/tutorials/manage-infrastructure-terraform/',
+    // English only for now, so the French page links to the English guide.
+    path: '/public-cloud/api/terraform-opentofu/',
   },
   {
     glyph: '{ }',
