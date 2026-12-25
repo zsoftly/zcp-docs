@@ -7,6 +7,9 @@ Compute provides virtual machines for applications, development environments, an
 need dedicated resources. Launch an instance, choose its operating system and instance type, then
 connect through SSH, RDP, or the browser console.
 
+ZSoftly Compute is part of the Orbit 62 compute family. See
+[Product Names](/public-cloud/getting-started/product-names).
+
 ## Where to Find Compute
 
 The console menu has a **Compute** section:

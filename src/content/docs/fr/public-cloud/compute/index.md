@@ -8,6 +8,9 @@ et les charges de travail qui exigent des ressources dédiées. Lancez une insta
 système d'exploitation et son type, puis connectez-vous par SSH, par RDP ou par la console dans le
 navigateur.
 
+ZSoftly Compute fait partie de la famille de calcul Orbit 62. Voir
+[Noms de produits](/fr/public-cloud/getting-started/product-names).
+
 ## Où trouver le calcul
 
 Le menu de la console comporte une section **Calcul** :

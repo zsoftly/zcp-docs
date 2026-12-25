@@ -10,6 +10,10 @@ Utilisez un réseau isolé pour un seul réseau avec un accès Internet sortant.
 lorsqu'une charge de travail a besoin de plusieurs sous-réseaux, de listes d'accès ou d'un VPN de
 site à site.
 
+Ces services font partie de la famille de réseau Canal 47, avec ZSoftly Virtual Private Cloud (VPC),
+ZSoftly Load Balancer et ZSoftly VPN. Voir
+[Noms de produits](/fr/public-cloud/getting-started/product-names).
+
 Dans la console, ouvrez la section **Réseau** du menu. Elle contient **Réseaux**, **Accès public**,
 **Sécurité réseau**, **Équilibreurs de charge** et **VPN**. Le sélecteur de région de l'en-tête
 définit la région des nouveaux réseaux et VPC.

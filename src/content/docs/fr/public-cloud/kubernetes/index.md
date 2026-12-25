@@ -7,6 +7,9 @@ Le service Kubernetes géré de ZCP exécute des grappes Kubernetes standard pou
 conteneurisées. ZSoftly Cloud construit le réseau et les nœuds, garde la grappe en marche et
 remplace les nœuds perdus. Vous déployez et exploitez vos charges de travail avec `kubectl` et Helm.
 
+ZSoftly Managed Clusters est le nom de produit de ce service, dans la famille de conteneurs Bloc 67.
+Voir [Noms de produits](/fr/public-cloud/getting-started/product-names).
+
 ## Ce que comprend une nouvelle grappe
 
 Une nouvelle grappe comprend CoreDNS, kube-proxy et le plugiciel réseau Calico. Vous ne pouvez pas

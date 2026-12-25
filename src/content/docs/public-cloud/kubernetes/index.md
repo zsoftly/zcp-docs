@@ -7,6 +7,9 @@ ZCP Managed Kubernetes runs standard Kubernetes clusters for containerized appli
 Cloud builds the network and the nodes, keeps the cluster running and replaces lost nodes. You
 deploy and operate your workloads with `kubectl` and Helm.
 
+ZSoftly Managed Clusters is the product name for this service, part of the Bloc 67 containers
+family. See [Product Names](/public-cloud/getting-started/product-names).
+
 ## What a New Cluster Includes
 
 A new cluster includes CoreDNS, kube-proxy and the Calico network plugin. You cannot choose another

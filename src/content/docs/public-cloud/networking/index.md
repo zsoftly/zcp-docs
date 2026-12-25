@@ -8,6 +8,10 @@ Networking connects your ZCP workloads to the internet, to each other, and to ex
 an isolated network for a single network with outbound internet access. Use a VPC when a workload
 needs several subnets, access lists, or a site-to-site VPN.
 
+These services belong to the Canal 47 networking family, with ZSoftly Virtual Private Cloud (VPC),
+ZSoftly Load Balancer and ZSoftly VPN. See
+[Product Names](/public-cloud/getting-started/product-names).
+
 In the console, open the **Networking** section of the menu. It contains **Networks**, **Public
 access**, **Network security**, **Load balancers**, and **VPN**. The region switcher in the header
 sets the region for new networks and VPCs.
