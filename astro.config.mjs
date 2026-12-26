@@ -131,6 +131,7 @@ const frSidebarLabels = {
   Billing: 'Facturation',
   Troubleshooting: 'Dépannage',
   'Detach/Delete Blocked by Snapshot': 'Détachement/suppression bloqués par un instantané',
+  'Detach Blocked by a VM Snapshot': 'Détachement bloqué par un instantané de VM',
   // BEGIN GENERATED software-fr-labels (scripts/sync-software-guides.mjs). Do not edit by hand.
   Admins: 'Administrateurs',
   Agents: 'Agents',
@@ -1303,7 +1304,7 @@ export default defineConfig({
           items: [
             { label: 'Overview', slug: 'troubleshooting' },
             {
-              label: 'Detach/Delete Blocked by Snapshot',
+              label: 'Detach Blocked by a VM Snapshot',
               slug: 'troubleshooting/detach-blocked-by-snapshot',
             },
           ],
