@@ -40,7 +40,7 @@ stockage objet est sélectionné automatiquement ; vous choisissez seulement une
 | **Stat d'objet** (HEAD : taille, type, ETag, métadonnées)       |    —    |    ✅     |      ✅      |
 | **Type de contenu et métadonnées au téléversement**             |    —    |    ✅     |      ✅      |
 | **Étiquettes de compartiment et d'objet**                       |    —    |    ✅     |      ✅      |
-| **Chiffrement par défaut (SSE-S3)**                             |    —    |    —²     |      —²      |
+| **Chiffrement par défaut (SSE-S3 / SSE-KMS)**                   |    —    |    ✅²    |      ✅      |
 | **Chiffrement avec clé fournie par le client (SSE-C)**          |    —    |     —     |      ✅      |
 | **Politique de compartiment brute** (get/set/delete)            |    —    |    ✅     |      ✅      |
 | **Règles de cycle de vie / d'expiration**                       |    —    |    ✅     |      ✅      |
@@ -49,14 +49,13 @@ stockage objet est sélectionné automatiquement ; vous choisissez seulement une
 | **Vider un compartiment / purger toutes les versions**          |    —    |    ✅     |      ✅      |
 
 ¹ Le verrou d'objet ne peut être activé qu'à la création d'un compartiment. Le portail le prend en
-charge dès aujourd'hui ; la prise en charge dans le CLI est prévue (voir la note en fin de page). ²
-Le chiffrement par défaut n'est **pas encore pris en charge sur cette plateforme**, quelle que soit
-l'interface. Voir
-[Le chiffrement par défaut n'est pas disponible](#le-chiffrement-par-défaut-nest-pas-disponible)
-ci-dessous.
-
+charge dès aujourd'hui ; la prise en charge dans le CLI est prévue (voir la note en fin de page).
 Vous pouvez aussi l'activer directement contre le point de terminaison S3 avec un SDK lors de la
 création du compartiment.
+
+² Les commandes de chiffrement publiées du CLI ZCP exigent l’enregistrement du compartiment dans le
+plan de contrôle. Les requêtes directes avec AWS CLI ou un SDK S3 ne l’exigent pas. Voir
+[Chiffrement côté serveur facultatif](#chiffrement-côté-serveur-facultatif).
 
 Tout ce qui est marqué **CLI / API S3 seulement** est aussi accessible via n'importe quel SDK
 compatible S3 — voir [Utilisation de l'API S3](/fr/v1/public-cloud/storage/object-storage/s3-usage/)
@@ -66,7 +65,7 @@ pour des exemples par langage.
 
 `<storage>` est l'identifiant (slug) de l'instance de stockage objet et `<key>` la clé d'un objet.
 `<bucket>` désigne le **nom** du compartiment pour toutes les commandes qui atteignent la passerelle
-S3, et son slug uniquement pour `bucket delete`. Affichez les deux avec
+S3, et son slug uniquement pour `bucket delete` et `bucket encryption`. Affichez les deux avec
 `zcp object-storage bucket list <storage>`. La plateforme ajoute un suffixe numérique à la création,
 donc aucun des deux n'est le nom que vous avez saisi. Voir
 [Utilisation de l'API S3](/fr/v1/public-cloud/storage/object-storage/s3-usage/). Ajoutez `-o json`
@@ -135,7 +134,9 @@ zcp object-storage bucket tag set    <storage> <bucket> --tag env=prod --tag tea
 zcp object-storage bucket tag get    <storage> <bucket>
 zcp object-storage bucket tag delete <storage> <bucket>
 
-# Chiffrement par défaut (SSE-S3) - « enable » est refusé, voir l'avertissement ci-dessous
+# Chiffrement par défaut (l’argument du compartiment est le slug du plan de contrôle)
+zcp object-storage bucket encryption enable  <storage> <bucket> --sse AES256
+zcp object-storage bucket encryption enable  <storage> <bucket> --sse aws:kms --sse-kms-key-id <service-managed-key-id>
 zcp object-storage bucket encryption status  <storage> <bucket>
 zcp object-storage bucket encryption disable <storage> <bucket>
 
@@ -201,31 +202,28 @@ zcp object-storage object restore  <storage> <bucket> <key>                # res
 unique à quelqu'un sans partager d'identifiants ni rendre tout le compartiment public — le lien
 fonctionne jusqu'à son expiration (max 7 jours), même sur un compartiment privé. :::
 
-## Le chiffrement par défaut n'est pas disponible
+## Chiffrement côté serveur facultatif
 
-La passerelle de stockage ne dispose pas encore de backend de clés de chiffrement, donc le
-chiffrement par défaut des compartiments (SSE-S3) ne fonctionne dans aucune interface. L'activer
-fait échouer tous les téléversements suivants vers ce compartiment avec `InvalidArgument` jusqu'au
-retrait du paramètre, ce qui explique le refus pur et simple de `zcp` :
+Le SSE-S3 et le SSE-KMS géré par le service sont offerts en option à YUL et à YOW pour les
+compartiments nouveaux et existants. Privilégiez un chiffrement par défaut sur le compartiment pour
+les téléversements suivants. Modifier ou retirer un chiffrement par défaut ne change pas les objets
+et les versions existants.
 
-```bash
-zcp object-storage bucket encryption enable <storage> <bucket>
-```
+Avec le CLI v1.3.0, définissez un chiffrement par défaut sur le compartiment, téléversez sans
+réglage de chiffrement propre à l’objet, puis vérifiez les métadonnées et la correspondance des
+téléchargements. Le SSE-S3 et le SSE-KMS géré par le service prennent tous deux en charge ce
+processus. Suivez [Chiffrer le stockage d’objets avec le CLI](/v1/tutorials/encrypt-object-storage/)
+(en anglais) pour les identifiants, les commandes et le nettoyage. Définissez `ZCP_S3_ACCESS_KEY` et
+`ZCP_S3_SECRET_KEY` avec une paire de clés active pour l’instance choisie. Le jeton porteur du
+compte autorise les requêtes au plan de contrôle.
 
-```
-Error: bucket encryption enable is not supported on this platform yet: the object storage
-gateway has no encryption key backend, and enabling default SSE-S3 makes every upload to the
-bucket fail with InvalidArgument until it is disabled again.
-```
-
-L'API S3 accepte `PutBucketEncryption` sans ce garde-fou. Un SDK ou
-`aws s3api put-bucket-encryption` cassera donc le compartiment sans avertissement. Ne l'activez pas.
-Si un compartiment est déjà touché, inspectez et retirez le paramètre :
-
-```bash
-zcp object-storage bucket encryption status  <storage> <bucket>
-zcp object-storage bucket encryption disable <storage> <bucket>
-```
+Les commandes publiées du CLI ZCP résolvent toujours l’instance et le compartiment par le plan de
+contrôle. Le CLI n’offre pas de mode de point de terminaison direct. Pour un accès S3 direct,
+utilisez AWS CLI ou un SDK S3 avec votre point de terminaison, votre clé d’accès, votre clé secrète
+et le nom du compartiment. Voir
+[Chiffrement côté serveur facultatif](/fr/v1/public-cloud/storage/object-storage/s3-usage/#chiffrement-côté-serveur-facultatif)
+pour des exemples avec AWS CLI et les limites des copies et des téléversements multiparties. Aucune
+étape dans le portail n’est nécessaire.
 
 Le SSE-C est disponible avec l'API S3. Voir
 [Chiffrement avec clé fournie par le client](/fr/v1/public-cloud/storage/object-storage/s3-usage/#chiffrement-avec-clé-fournie-par-le-client-sse-c).

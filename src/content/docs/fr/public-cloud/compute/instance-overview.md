@@ -1,75 +1,93 @@
 ---
-title: Vue d'ensemble des instances
+title: Vue d'ensemble de l'instance
 sidebar_position: 2
 ---
 
-La page de vue d'ensemble d'une instance fournit un résumé détaillé de votre VM et des options de
-gestion disponibles. Elle affiche l'état de l'instance, son emplacement, son système d'exploitation,
-ses métriques de performance et les actions rapides.
+La page d'une instance présente l'état, les adresses, l'utilisation des ressources et la protection
+d'une machine virtuelle, avec ses actions.
 
-Ouvrez **Virtual Machines → Instances** dans le portail pour voir toutes vos VM, chacune avec son
-état, sa région, son projet, son système d'exploitation et son IP. Sélectionnez une instance pour
-ouvrir sa vue d'ensemble.
+## La liste des instances
 
-![Liste des instances du portail ZCP montrant l'état, la région, le projet, l'OS et l'IP de chaque VM](../../../../../assets/compute/instances-list.webp)
+Allez à **Calcul → Machines virtuelles → Instances**. Le haut de la page compte les instances de la
+région courante : **Total des instances**, **En marche**, **Arrêtées** et **En échec**. Le tableau
+liste les instances. Vous pouvez chercher, filtrer par état, réseau et image, et trier.
 
-## Boutons d'action
+Chaque ligne offre **Accéder** et un menu des autres actions. Pour agir sur plusieurs instances,
+sélectionnez-les et utilisez **Démarrer**, **Arrêter** ou **Redémarrer**. La console demande une
+confirmation.
 
-Ces actions sont disponibles depuis le menu à trois points ou la page de vue d'ensemble :
+Cliquez sur le nom d'une instance pour ouvrir sa page.
 
-- **Refresh** : actualise l'état de l'instance et les renseignements de la page.
-- **Accès à la console** : ouvre une console pour interagir directement avec la VM.
-- **VM Instantanés de volume** : affiche les instantanés existants ou permet d'en créer un.
-- **Power Off** : arrête la machine virtuelle.
-- **Reboot** : redémarre l'instance.
-- **Attach ISO for VM** : monte un fichier ISO sur la VM.
-- **Delete** : supprime définitivement l'instance.
+![La page Machines virtuelles affiche les compteurs d’instances, la recherche et les filtres, et une instance en marche avec son bouton Accéder.](../../../../../assets/compute/new-console/fr/04-instance-list.webp)
 
-![Boutons d'action de l'instance](../../../../../assets/compute/instance-overview-action-buttons.webp)
+## En-tête et actions
 
-## Informations sur l'instance
+L'en-tête présente le nom, l'état, le forfait, l'image et la région.
 
-- **Nom de l'instance**
-- **Créée le**
-- **État** (running/stopped)
+- **Accéder** : ouvre la console dans le navigateur. L'instance doit être en marche.
+- **Démarrer** ou **Arrêter**.
+- **Actions** : **Redémarrer**, **Redimensionner**, **Renommer**, **Réinitialiser le mot de passe**
+  (seulement pour les images qui acceptent les mots de passe), **Réinstaller**, **Attacher l’ISO**
+  ou **Éjecter l’ISO**, **Créer un instantané**, **Créer une sauvegarde** et **Supprimer**.
 
-![Panneau d'informations sur l'instance](../../../../../assets/compute/instance-overview-instance-information.webp)
+Une action impossible pour le moment est désactivée et en indique la raison.
 
-## Détails de l'instance
+## Onglets
 
-- **Emplacement**
-- **Système d'exploitation**
-- **Coût** (total)
+| Onglet         | Contenu                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| Aperçu         | Ressources, informations sur l'instance, connexion, utilisation, protection                  |
+| Réseau         | Interfaces réseau, IP secondaires, noms et adresses                                          |
+| Stockage       | Disques attachés avec leur type, leur taille et leur état                                    |
+| Sauvegardes    | Sauvegardes de cette instance                                                                |
+| Instantanés    | Instantanés de VM de cette instance                                                          |
+| Affinité       | Groupes d'affinité de cette instance                                                         |
+| Paramètres     | Redimensionnement, ISO, nom, haute disponibilité, données, réinstallation, réinitialisations |
+| Planifications | Démarrage, arrêt et redémarrage programmés                                                   |
+| Activité       | Historique des actions                                                                       |
+| Métriques      | Utilisation sur 1 heure, 6 heures, 24 heures ou 7 jours                                      |
 
-![Panneau des détails de l'instance](../../../../../assets/compute/instance-overview-instance-details.webp)
+![L’onglet Aperçu affiche Informations sur l’instance, Informations de connexion, Utilisation des ressources, Protection et Facturation et utilisation.](../../../../../assets/compute/new-console/fr/05-instance-overview.webp)
 
-## Spécifications des ressources
+L'onglet **Paramètres** affiche les étiquettes de l'instance. La console ne permet pas encore d'en
+ajouter ni d'en modifier.
 
-- **Label**
-- **CPU** (vCPU)
-- **RAM**
-- **Taille du disque**
-- **IP publique**
-- **IP privée**
-- **Réseau**
-- **Nom d'utilisateur**
-- **Mot de passe**
-- **Groupe d'affinité**
-- **Tag** (ajout avec Ajouter Tag → Key + Value → Soumettre)
+## Haute disponibilité
 
-![Panneau des spécifications des ressources](../../../../../assets/compute/instance-overview-resource-specifications.webp)
+Sous **Paramètres → Haute disponibilité**, cochez **Redémarrer cette instance sur un autre hôte si
+son hôte tombe en panne**, puis cliquez sur **Enregistrer la haute disponibilité**. La modification
+n'est acceptée que si le type d'instance offre la haute disponibilité.
 
-## Utilisation des ressources
+![L’onglet Paramètres affiche les panneaux de gestion de l’instance, dont ISO, Réinstaller à partir d’une image, Réinitialiser le mot de passe et Étiquettes.](../../../../../assets/compute/new-console/fr/13-instance-settings.webp)
 
-- **Taille du disque** : utilisation de la capacité
-- **Trafic réseau** : métriques sur une période donnée, par défaut les dernières 24 heures
-- **Utilisation du CPU** : pourcentage d'utilisation
-- **Utilisation de la RAM** : consommation de mémoire
+## Détruire une instance
 
-![Mesures d'utilisation des ressources](../../../../../assets/compute/instance-overview-resource-usage.webp)
+1. Ouvrez l'instance, cliquez sur **Actions**, puis sur **Supprimer**. Le panneau **Détruire
+   l’instance** s'ouvre.
+2. Choisissez une **Raison de la destruction**. L'option **Autre** exige aussi de remplir
+   **Précisez**.
+3. Choisissez le **Moment de la destruction** : **Immédiatement** ou **À la fin de la période de
+   facturation**.
+4. Vérifiez les volumes de données. Ils sont conservés, sauf si vous les cochez. Cochez chaque
+   volume de données à supprimer avec l'instance.
+5. Avec **Immédiatement**, vous pouvez aussi cocher un réseau isolé pour le supprimer.
+6. Tapez le nom de l'instance pour confirmer.
+7. Cliquez sur **Détruire cette instance** ou sur **Planifier la destruction**.
+
+:::danger
+
+Une instance détruite et son disque racine ne peuvent pas être récupérés. Un volume conservé
+continue d'être facturé au tarif du stockage.
+
+:::
+
+Pour annuler une destruction planifiée, cliquez sur **Annuler la destruction planifiée** à la page
+de l'instance. La facturation se poursuit jusqu'à la suppression de l'instance. Un administrateur de
+la facturation ne peut pas détruire d'instances.
 
 ## Voir aussi
 
 - [Créer une instance](/fr/public-cloud/compute/create-instance)
+- [Gestion de l'alimentation](/fr/public-cloud/compute/power-management)
 - [Accès à la console](/fr/public-cloud/compute/console-access)
 - [Journaux d'activité](/fr/public-cloud/compute/activity-logs)

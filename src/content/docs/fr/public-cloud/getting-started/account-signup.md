@@ -10,213 +10,133 @@ facturation et vérifier votre compte.
 
 :::tip[Commencer à bâtir gratuitement]
 
-Les nouveaux comptes admissibles reçoivent **100 $ CA de crédit promotionnel de lancement** à
-l'inscription, valide pendant **30 jours**. Après avoir dépensé **200 $ CA sur des plans de calcul
-admissibles**, vous pouvez demander **200 $ CA de crédit promotionnel de lancement supplémentaire**,
-valide pendant **60 jours**, pour un total de crédit promotionnel de lancement pouvant atteindre
-**300 $ CA**.
+Avec le forfait gratuit, les nouveaux comptes admissibles reçoivent **150 $ CA de crédit** à
+l'inscription. Ils reçoivent **150 $ CA** de plus une fois la vérification d'identité renforcée
+réussie. Les deux crédits partagent une même période de validité de **180 jours** à compter de
+l'inscription. Consultez [Crédit du forfait gratuit](#crédit-du-forfait-gratuit).
 
 :::
 
-### Structure des comptes et des projets
+### Comptes et organisations
 
-**Une adresse courriel, un compte.** Chaque adresse courriel correspond à un seul compte ZCP. Vous
-ne pouvez pas créer un deuxième compte avec une adresse déjà utilisée.
+Vous vous connectez une seule fois, puis vous choisissez sur la page **Comptes** le compte à
+utiliser. Chaque compte a ses propres ressources, ses propres accès et sa propre facturation.
 
-**Utilisez les projets pour isoler les environnements.** La plupart des équipes n'ont besoin que
-d'un seul compte. Créez des **Projets** distincts pour `dev`, `stg` et `prd`. Chaque projet possède
-ses propres ressources, quotas et membres. Les ressources de projets différents ne partagent pas les
-réseaux ni le stockage. Consultez [Projets](/fr/public-cloud/projects) pour en savoir plus.
+- Un **compte personnel** n'appartient qu'à vous. Vous pouvez créer un autre compte personnel à
+  partir de la page **Comptes**.
+- Un compte d'**organisation** est partagé avec une équipe. Chaque membre a un rôle, et ce rôle
+  détermine ce qu'il peut faire. Pour rejoindre une organisation à laquelle vous êtes invité, ouvrez
+  **Organisations** et collez le jeton d'invitation sous **Accepter l’invitation**.
 
-**Utilisez des comptes distincts pour une isolation stricte.** Certaines organisations exigent une
-séparation complète entre des environnements ou des unités d'affaires : facturation distincte, IAM
-distinct et aucune ressource partagée. Créez un compte par périmètre. Comme chaque compte exige une
-adresse courriel unique, utilisez l'adressage avec signe plus si votre fournisseur le prend en
-charge :
-
-| Compte   | Courriel                |
-| -------- | ----------------------- |
-| Compte 1 | `company+1@example.com` |
-| Compte 2 | `company+2@example.com` |
-| Compte 3 | `company+3@example.com` |
-
-Les trois adresses livrent les messages dans la même boîte de réception. Chacune correspond à un
-compte ZCP entièrement indépendant, avec sa propre facturation et son propre IAM.
+Si des environnements ou des unités d'affaires exigent une facturation distincte et aucune ressource
+partagée, utilisez des comptes distincts.
 
 ### Créer le compte
 
-- Allez à la page d'inscription :
-  [cloud.zcp.zsoftly.ca/register](https://cloud.zcp.zsoftly.ca/register).
-- Entrez votre nom, votre adresse courriel, votre numéro de téléphone et un mot de passe, puis
-  acceptez les **Terms and Conditions**. Vous pouvez aussi vous inscrire avec **GitHub** ou
-  **Google**.
-- Cliquez sur **Create Account** pour passer à l'étape suivante.
-
-![Page d'inscription ZCP avec le formulaire de création de compte](../../../../../assets/account-signup/register-create-account.webp)
+1. Ouvrez la nouvelle console à [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et sélectionnez **Créer
+   un compte**.
+2. Choisissez comment créer votre compte. Sélectionnez une des options **Continuer avec** offertes
+   sur la page, ou sélectionnez **Continuer avec une adresse courriel**.
+3. Si vous continuez avec une adresse courriel, suivez les trois étapes :
+   - **Compte** : entrez votre **Adresse courriel**, votre **Prénom** et votre **Nom**, puis
+     sélectionnez **Continuer**.
+   - **Mot de passe** : choisissez un mot de passe qui respecte les **Exigences du mot de passe**
+     affichées sur la page, confirmez-le, puis sélectionnez **Continuer**.
+   - **Vérification** : vérifiez vos renseignements. Pour corriger un renseignement, sélectionnez
+     **Modifier**. Quand tout est exact, sélectionnez **Créer un compte**.
 
 ### Vérifier votre courriel
 
-- Consultez votre boîte de réception pour trouver le courriel de vérification de ZSoftly Public
-  Cloud contenant un mot de passe à usage unique (OTP).
-- Entrez l'**OTP** dans le champ prévu sur le site.
-- Cliquez sur **Verify** pour confirmer et passer à la configuration de la facturation.
+La console envoie un lien de vérification à votre adresse courriel. Ouvrez-le pour vérifier votre
+adresse courriel et activer votre compte. Si le message n'arrive pas, utilisez le lien qui permet de
+le renvoyer, sur la page **Vérifiez votre adresse courriel**.
 
-![Courriel de vérification contenant le mot de passe à usage unique OTP](../../../../../assets/account-signup/verify-email-otp.webp)
+### Configurer la facturation
 
-Une fois la vérification terminée, ZSoftly Public Cloud envoie un courriel de bienvenue confirmant
-que votre compte est prêt.
+Après la vérification de votre courriel, votre compte commence avec le forfait gratuit et le crédit
+décrit dans [Crédit du forfait gratuit](#crédit-du-forfait-gratuit). Vous ne choisissez pas d'option
+de facturation à l'inscription, et ZCP ne vous débite rien.
 
-![Courriel de bienvenue confirmant que le compte est prêt](../../../../../assets/account-signup/welcome-email.webp)
+### Crédit du forfait gratuit
 
-### Configurer le mode de facturation
+Les nouveaux comptes admissibles reçoivent automatiquement **150 $ CA de crédit** à l'inscription.
+Une fois la vérification d'identité renforcée réussie, ZCP ajoute **150 $ CA**. Les deux crédits
+partagent une même période de validité de **180 jours** à compter de la date d'inscription. Aucune
+dépense minimale n'est exigée. Vous n'avez pas à demander ces crédits. Chaque titulaire de compte
+reçoit le crédit du forfait gratuit une seule fois.
 
-- Après la vérification du compte, vous serez invité à configurer vos renseignements de facturation.
-- Choisissez un type de compte :
-  - **Individual** : pour un usage personnel. Si vous choisissez le Postpayé, votre seuil de
-    facturation initial est de **100 CAD**. Entrez des renseignements comme votre adresse.
-  - **Company** : pour une organisation. Si vous choisissez le Postpayé, votre seuil de facturation
-    initial est de **300 CAD**. Fournissez des renseignements comme le nom de l'entreprise, le site
-    Web et l'adresse.
+ZCP suspend l'utilisation facturable lorsque le crédit est épuisé ou à l'échéance des 180 jours. Si
+votre premier crédit est épuisé avant la vérification, réussissez celle-ci avant la fin des 180
+jours pour obtenir le second crédit et rétablir l'accès. La date de fin ne change pas, et après
+cette date, aucun des deux crédits ne peut être utilisé. Le forfait gratuit ne débite pas
+automatiquement votre moyen de paiement. L'utilisation payante commence seulement lorsque vous
+choisissez un forfait payant. ZCP vérifie alors votre carte sans la débiter.
 
-- Si vous avez un coupon, appliquez-le au paiement pour recevoir un rabais ou une offre
-  promotionnelle.
+Le crédit du forfait gratuit est distinct du crédit de compte acheté.
 
-### Crédit promotionnel de lancement
+#### Comptes ouverts avant le forfait gratuit
 
-Les nouveaux comptes admissibles reçoivent automatiquement **100 $ CA de crédit promotionnel de
-lancement** à l'inscription, valide pendant **30 jours**. Le crédit promotionnel de lancement est
-distinct de votre option de facturation, du crédit à votre compte et du seuil de facturation
-postpayée.
-
-Après avoir dépensé **200 $ CA sur des plans de calcul admissibles**, vous pouvez demander **200 $
-CA de crédit promotionnel de lancement supplémentaire**. Faites la demande depuis l'adresse courriel
-de votre compte au moyen de notre
-[page de contact](https://zsoftly.ca/contact?source=docs&topic=billing), en indiquant votre **numéro
-de compte** et la mention **"$200 Credit Request"**. Nous appliquerons directement ce crédit
-promotionnel de lancement supplémentaire à votre compte. Il est valide pendant **60 jours**, pour un
-total de crédit promotionnel de lancement pouvant atteindre **300 $ CA**.
-
-Le crédit promotionnel de lancement supplémentaire de **200 $ CA** s'applique aux plans de calcul
-admissibles allant de Small à XLarge. L'offre est disponible jusqu'au **31 décembre 2026**.
+Si vous avez ouvert votre compte avant le lancement du forfait gratuit, vous conservez vos
+conditions de crédit promotionnel de lancement. Vous avez reçu un crédit de **100 $ CA** à
+l'inscription, valide pendant **30 jours**. Après avoir dépensé **200 $ CA sur des plans de calcul
+admissibles**, vous pouvez demander un crédit supplémentaire de **200 $ CA**, valide pendant **60
+jours**. Le total peut atteindre **300 $ CA**. Faites la demande depuis l'adresse courriel de votre
+compte au moyen de notre [page de contact](https://zsoftly.ca/contact?source=docs&topic=billing).
+Indiquez votre **numéro de compte** et la mention **« $200 Credit Request »**. Ce crédit
+supplémentaire s'applique aux plans de calcul admissibles, de Small à XLarge. Demandez-le au plus
+tard le **31 décembre 2026**.
 
 ### Modes de paiement
 
-ZSoftly Public Cloud accepte :
+ZSoftly Public Cloud accepte :
 
-- **Carte** : Visa, Mastercard et American Express, traitées de façon sécurisée par **Stripe**.
-- **PayPal** : paiement depuis votre solde PayPal ou un compte lié.
-- **Bank Transfer / Wire** : pour les paiements manuels, communiquez avec notre
-  [équipe des ventes](https://zsoftly.ca/contact?source=docs&topic=billing). Elle organisera le
-  transfert et appliquera les fonds à votre compte sous forme de crédit à votre compte.
+- **Carte** : Visa, Mastercard et American Express, traitées de façon sécurisée par **Stripe**.
+- **Virement bancaire** : consultez
+  [Payer d'avance par virement bancaire](/fr/public-cloud/billing#payer-davance-par-virement-bancaire).
 
-Les paiements par carte et PayPal sont en libre-service dans le portail. Les virements bancaires
-sont organisés avec l'équipe des ventes.
+Votre carte sert à activer un forfait payant et à acheter des domaines et d'autres produits de
+tiers. Vous payez les factures et achetez du crédit de compte par virement bancaire.
 
-### Choisir un plan de paiement
+### Passer à un forfait payant
 
-#### Prépayé
-
-- Le mode prépayé exige du crédit à votre compte avant de provisionner un nouveau service. Votre
-  utilisation réduit ce crédit et vous ne pouvez pas créer un nouveau service sans crédit suffisant.
-- Pour activer le mode prépayé, ajoutez du crédit à votre compte. Un paiement minimal de **1,00 $
-  CA** sert à vérifier et à valider votre compte. ZCP ajoute ce paiement au crédit de votre compte
-  et vous pouvez utiliser le montant complet.
-- Une utilisation active ou un renouvellement peut tout de même rendre le crédit à votre compte
-  négatif. Votre prochain ajout de crédit règle le solde négatif avant d'ajouter du crédit
-  utilisable.
-- Payez avec **Stripe** ou **PayPal**, puis cliquez sur **Proceed** pour terminer un ajout de
-  crédit. Pour payer par virement bancaire, communiquez avec
-  [l'équipe des ventes](https://zsoftly.ca/contact?source=docs&topic=billing).
-- Choisissez le mode prépayé pour un cycle de facturation trimestriel ou plus long.
-
-#### Postpayé
-
-- Le mode postpayé vous permet d'utiliser des services avant de payer les factures. Il s'applique
-  aux cycles de service horaires et mensuels.
-- Pour activer le mode postpayé, enregistrez une carte de crédit dans Stripe. Le mode postpayé
-  accepte uniquement cette carte enregistrée dans Stripe. PayPal, les virements bancaires, les
-  télévirements et les paiements manuels ne sont pas acceptés pour le mode postpayé.
-- Votre seuil de facturation postpayée initial est de **100 CAD** pour un compte personnel et de
-  **300 CAD** pour un compte d'organisation. Lorsque votre utilisation atteint ce seuil, ZCP génère
-  une facture et prélève automatiquement votre carte enregistrée. Un nouveau cycle de seuil commence
-  ensuite.
-
-Choisissez Prépayé ou Postpayé pendant l'inscription. Après la création de votre compte, il reste
-dans ce mode de facturation pendant toute sa durée de vie.
-
-![Choix d'un plan de paiement avec les options Prépayé et Postpayé](../../../../../assets/account-signup/payment-plan.webp)
-
-![Paiement Stripe de 1,00 $ CA pour un ajout de crédit de compte prépayé](../../../../../assets/account-signup/billing-stripe-checkout.webp)
-
-L'étape d'inscription postpayée affiche l'option Postpayé et Stripe comme seul mode de paiement.
-Enregistrez votre carte de crédit dans Stripe pour continuer.
-
-<div class="postpaid-signup-screenshot">
-  <img
-    class="postpaid-signup-screenshot__light"
-    src="/assets/account-signup/postpaid-signup-light.webp"
-    alt="Option Postpayé sélectionnée pendant l'inscription, avec Stripe comme seul mode de paiement et un bouton pour enregistrer une carte"
-    width="1600"
-    height="944"
-    loading="lazy"
-    decoding="async"
-  />
-  <img
-    class="postpaid-signup-screenshot__dark"
-    src="/assets/account-signup/postpaid-signup-dark.webp"
-    alt="Option Postpayé sélectionnée pendant l'inscription en mode sombre, avec Stripe comme seul mode de paiement et un bouton pour enregistrer une carte"
-    width="1600"
-    height="963"
-    loading="lazy"
-    decoding="async"
-  />
-</div>
+Pour aller au-delà du forfait gratuit, choisissez **Activer le forfait payant** dans la console et
+enregistrez une carte au moyen de **Stripe**. ZCP vérifie la carte sans la débiter, puis fait passer
+votre compte à un forfait payant. Le crédit du forfait gratuit qui vous reste paie vos factures de
+services ZCP jusqu'à la fin des 180 jours, puis expire. Il ne paie pas les domaines ni les autres
+produits de tiers. Consultez
+[Ce que le crédit de compte ne paie pas](/fr/public-cloud/billing#ce-que-le-crédit-de-compte-ne-paie-pas).
+Pour les factures et les paiements par la suite, consultez [Facturation](/fr/public-cloud/billing).
 
 ### Dernières étapes
 
-- Passez attentivement en revue les **Terms & Conditions** de la plateforme.
-- Acceptez les conditions pour terminer l'inscription.
-
-- **Utilisateurs prépayés** : l'état de votre compte s'affichera comme actif, avec l'option de
-  facturation Prépayé.
-
-- **Utilisateurs postpayés** : après la vérification, votre compte s'affichera comme actif, avec
-  l'option de facturation Postpayé.
+Si la console vous demande d'accepter les conditions, lisez-les et acceptez-les pour terminer votre
+inscription.
 
 ### Limites de ressources de départ
 
-Les nouveaux comptes commencent avec 4 vCPU, 8 Go de mémoire, 2 instances et 2 adresses IP
-publiques. Ces limites empêchent l'abus du crédit promotionnel et suffisent à la plupart des
-premiers projets. Elles restent en place jusqu'à votre premier paiement accepté. Pour en demander
-davantage après ce paiement, consultez
-[Limites du compte](/fr/public-cloud/getting-started/profile-setup#limites-du-compte).
+Chaque nouveau compte commence avec 4 vCPU, 8 Go de mémoire, 2 instances et 2 adresses IP publiques.
+Ces limites préviennent les abus et suffisent à la plupart des premiers projets. Activer un forfait
+payant, faire vérifier votre identité ou ajouter une carte ne les modifie pas. Elles restent en
+place jusqu'à votre premier paiement accepté. Après ce paiement, ouvrez **Limites du compte** dans
+la console et sélectionnez **Demander une hausse**. Notre équipe examine chaque demande. **Limites
+du compte** affiche aussi vos limites et votre utilisation actuelles.
 
-### Se connecter au portail
+### Se connecter à la console
 
-Une fois votre compte actif, connectez-vous à
-[cloud.zcp.zsoftly.ca/login](https://cloud.zcp.zsoftly.ca/login). Saisissez votre **courriel** et
-votre **mot de passe** (ou utilisez **GitHub** ou **Google**), réussissez la vérification, puis
-cliquez sur **Sign in**.
-
-![Page de connexion du portail ZCP avec les champs courriel et mot de passe](../../../../../assets/account-signup/portal-login.webp)
+Une fois votre compte actif, ouvrez [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et connectez-vous
+avec votre adresse courriel et votre mot de passe, ou avec l'option utilisée pour créer votre
+compte. Si la connexion demande une deuxième étape, effectuez-la. Une fois connecté, choisissez sur
+la page **Comptes** le compte à utiliser.
 
 #### Réinitialiser votre mot de passe
 
-Si vous oubliez votre mot de passe, cliquez sur **Forgot Password?** sur la page de connexion (ou
-allez à [cloud.zcp.zsoftly.ca/forgot-password](https://cloud.zcp.zsoftly.ca/forgot-password)).
-Saisissez le courriel de votre compte et cliquez sur **Send Reset Link**. Vous recevrez les
-instructions de réinitialisation par courriel.
-
-![Page de mot de passe oublié du portail ZCP avec le champ courriel et le bouton Send Reset Link](../../../../../assets/account-signup/portal-forgot-password.webp)
+Si vous oubliez votre mot de passe, utilisez le lien de récupération du mot de passe sur la page de
+connexion. Entrez l'adresse courriel de votre compte, puis sélectionnez **Envoyer le lien de
+réinitialisation**. Ouvrez le lien reçu par courriel pour choisir un nouveau mot de passe.
 
 #### Se déconnecter
 
-Pour mettre fin à votre session, utilisez le menu du compte et sélectionnez la déconnexion. Le
-portail confirme que vous êtes déconnecté, et vous pouvez vous reconnecter à tout moment.
+Pour mettre fin à votre session, sélectionnez **Se déconnecter** dans la console.
 
-![Page de confirmation de déconnexion du portail ZCP](../../../../../assets/account-signup/portal-logout.webp)
-
-La configuration d'un compte ZSoftly Public Cloud est un processus simple : inscrivez-vous, vérifiez
-votre courriel, configurez la facturation et choisissez le plan de paiement qui correspond à vos
-besoins. Une fois ces étapes terminées, vous aurez accès au tableau de bord ZSoftly Public Cloud et
-à ses fonctionnalités pour gérer vos ressources efficacement.
+Inscrivez-vous et vérifiez votre courriel. Votre compte commence alors avec le forfait gratuit, et
+vous gérez vos ressources dans la console.
