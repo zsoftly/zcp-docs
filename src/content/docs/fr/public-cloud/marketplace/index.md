@@ -1,12 +1,48 @@
 ---
-title: Marketplace
+title: Marché
 tableOfContents: false
 ---
 
-Les images de la Marketplace ZCP sont des modèles de machine virtuelle préconfigurés qui se
-déploient en quelques minutes depuis la console ZCP. La plupart des images Linux sont fournies sur
-**Ubuntu 24.04 LTS** avec un service de premier démarrage qui termine la configuration
-automatiquement. OPNsense est l'exception basée sur FreeBSD et se configure depuis sa console.
+Les images du Marché ZCP sont des images de machine virtuelle préconfigurées que vous déployez
+depuis la console ZCP. La plupart des images Linux sont fournies sur **Ubuntu 24.04 LTS** avec un
+service de premier démarrage qui termine la configuration automatiquement. OPNsense fait exception :
+il repose sur FreeBSD et vous le configurez depuis sa console.
+
+## Déployer une application
+
+Votre compte doit être approuvé avant que vous puissiez déployer.
+
+1. Connectez-vous à la console sur [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et choisissez votre
+   compte.
+2. Dans la barre latérale, sélectionnez **Marché**.
+3. Trouvez l'application avec **Rechercher dans le Marché** ou une catégorie, puis ouvrez sa fiche.
+4. Dans l'encadré **Déployer**, vérifiez la formule, puis sélectionnez **Déployer** suivi du nom de
+   l'application.
+5. La page **Lancer une instance** s'ouvre. Si la région actuelle offre l'image de l'application, la
+   page la sélectionne déjà sous **Images d’applications et de systèmes**.
+6. Entrez un **Nom**. Choisissez un **Type d’instance**, une **Paire de clés (connexion)**, les
+   **Paramètres réseau** et le disque racine sous **Configurer le stockage**.
+7. Si une section **Configuration de l’application** s'affiche, remplissez ses champs. Remplissez
+   tous les champs marqués d'un astérisque.
+8. Vérifiez le **Résumé**, puis sélectionnez **Lancer l’instance**.
+
+Si vous parcourez le Marché sans être connecté, sélectionnez **Se connecter pour déployer** sur la
+fiche. Connectez-vous et choisissez un compte. La console rouvre alors la fiche avec votre formule
+sélectionnée.
+
+## Après le déploiement
+
+La page affiche la tâche de déploiement pendant que la console crée l'instance. Le premier démarrage
+à partir d'une image peut prendre plusieurs minutes. Gardez la page ouverte. Une fois la tâche
+terminée, la console ouvre la page de l'instance.
+
+Connectez-vous à la VM et suivez le guide de l'application déployée pour trouver ses identifiants de
+connexion. La plupart des images écrivent les identifiants dans un fichier lisible uniquement par
+root sur la VM. Certaines applications vous demandent de créer le premier compte administrateur dans
+leur interface web.
+
+Conservez les identifiants dans un gestionnaire de mots de passe et changez les mots de passe
+initiaux après la connexion.
 
 <div class="mp-stats">
   <div class="mp-stat">
@@ -408,7 +444,7 @@ automatiquement. OPNsense est l'exception basée sur FreeBSD et se configure dep
     </div>
     <div>
       <p class="service-name">Rancher</p>
-      <p class="service-desc">Gérez des clusters Kubernetes depuis une console web unique.</p>
+      <p class="service-desc">Gérez des grappes Kubernetes depuis une console web unique.</p>
     </div>
   </a>
 

@@ -18,14 +18,15 @@ deploy.
 
 ## Environment variables
 
-You can optionally set these when deploying PostgreSQL from the marketplace. Leave any field blank
-to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable            | Description                                |
-| ------------------- | ------------------------------------------ |
-| `POSTGRES_PASSWORD` | Password for the postgres superuser        |
-| `POSTGRES_DB`       | Name of the application database to create |
-| `POSTGRES_USER`     | Application database username              |
+| Variable        | Description                                |
+| --------------- | ------------------------------------------ |
+| `POSTGRES_DB`   | Name of the application database to create |
+| `POSTGRES_USER` | Application database username              |
+
+Do not put passwords in deploy-time values. The image generates the `postgres` superuser password on
+first boot. Read it with `sudo cat /etc/postgresql/postgres-password.txt`.
 
 ## Getting started
 

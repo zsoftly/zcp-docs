@@ -15,13 +15,14 @@ Everything runs on your own infrastructure.
 
 ## Environment variables
 
-You can optionally set these when deploying GitLab from the marketplace. Leave any field blank to
-have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable               | Description                                  |
-| ---------------------- | -------------------------------------------- |
-| `GITLAB_ROOT_PASSWORD` | Initial password for the GitLab root account |
-| `GITLAB_EXTERNAL_URL`  | External URL GitLab is served from           |
+| Variable              | Description                        |
+| --------------------- | ---------------------------------- |
+| `GITLAB_EXTERNAL_URL` | External URL GitLab is served from |
+
+Do not put passwords in deploy-time values. The image generates the initial `root` password on first
+boot. Read it with `sudo cat /etc/gitlab/initial_root_password`.
 
 ## Getting started
 
@@ -79,7 +80,8 @@ Change your password immediately after first login.
 If GitLab will be served at a domain name, provide the URL at deploy time using cloud-init userdata.
 Without it, GitLab defaults to `http://<hostname>`.
 
-Add this to your VM's userdata at deploy time:
+If the create flow has no **Application setup** section, add this to **First-boot user data
+(optional)** under **Advanced details** when you deploy:
 
 ```yaml
 #cloud-config

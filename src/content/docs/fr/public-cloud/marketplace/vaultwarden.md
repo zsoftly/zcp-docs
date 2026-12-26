@@ -31,13 +31,15 @@ Vaultwarden consomme peu de ressources.
 
 ## Variables d'environnement
 
-Vous pouvez les définir au déploiement de Vaultwarden depuis la Marketplace. Laissez `ADMIN_TOKEN`
-vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
 | Variable             | Description                                                                             |
 | -------------------- | --------------------------------------------------------------------------------------- |
 | `VAULTWARDEN_DOMAIN` | URL publique complète utilisée par les clients, par exemple `https://vault.example.com` |
-| `ADMIN_TOKEN`        | Jeton du panneau `/admin`                                                               |
+
+N'indiquez pas le jeton d'administration dans les valeurs de déploiement. L'image le génère au
+premier démarrage. Lisez-le avec `sudo cat /root/.credentials/vaultwarden.txt`.
 
 ## Démarrage
 
@@ -50,7 +52,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration au premier démarrage
 
 Au premier démarrage, un script génère un certificat TLS autosigné et le jeton administrateur, puis
-démarre le conteneur avec Docker Compose. Cela prend moins d'une minute. Suivez la progression:
+démarre le conteneur avec Docker Compose. Cela prend moins d'une minute. Suivez la progression :
 
 ```bash
 journalctl -u vaultwarden-first-boot.service -f
@@ -61,7 +63,7 @@ Le message de connexion (MOTD) confirme quand Vaultwarden est prêt.
 ### 3. Récupérer le jeton administrateur
 
 Le jeton administrateur sert à se connecter au panneau `/admin`. Il est écrit dans un fichier
-réservé à root:
+réservé à root :
 
 ```bash
 sudo cat /root/.credentials/vaultwarden.txt
@@ -69,7 +71,7 @@ sudo cat /root/.credentials/vaultwarden.txt
 
 ### 4. Ouvrir le coffre web
 
-Ouvrez un navigateur et allez à:
+Ouvrez un navigateur et allez à :
 
 ```text
 https://<your-vm-ip>:8000
@@ -101,7 +103,7 @@ cd /data/vaultwarden && docker compose restart
 cd /data/vaultwarden && docker compose logs -f
 ```
 
-Configuration d'environnement: `/data/vaultwarden/vaultwarden.env`. La base du coffre et le
+Configuration d'environnement : `/data/vaultwarden/vaultwarden.env`. La base du coffre et le
 certificat sont stockés sous `/data/vaultwarden/data`.
 
 ## Sécurité
@@ -116,7 +118,7 @@ Traitez le jeton administrateur comme un mot de passe root.
 compris le schéma et le port ou chemin éventuel (par exemple `https://vault.example.com` ou
 `https://<ip-publique>:8000`), dans `/data/vaultwarden/vaultwarden.env`, remplacez le certificat
 autosigné par un certificat de confiance (ou placez Vaultwarden derrière un proxy inverse comme
-Caddy qui termine TLS), puis redémarrez la pile:
+Caddy qui termine TLS), puis redémarrez la pile :
 
 ```bash
 cd /data/vaultwarden && docker compose restart

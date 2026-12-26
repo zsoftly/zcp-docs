@@ -36,8 +36,9 @@ disponibilité, provisionnez d'autres instances depuis ce modèle et joignez-les
 
 ## Variables d'environnement
 
-Vous pouvez définir ces variables au déploiement d'OpenBao depuis la Marketplace. Laissez-les vides
-pour utiliser l'adresse de la machine virtuelle et recevoir les secrets générés en clair.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs. Laissez-les vides pour utiliser l'adresse de la machine virtuelle et recevoir
+les secrets générés en clair.
 
 | Variable                     | Description                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------------- |
@@ -70,7 +71,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendez la configuration au premier démarrage
 
 Au premier démarrage, un script génère un certificat TLS pour cette VM, démarre OpenBao,
-l'initialise avec 5 parts de clé et un seuil de 3, puis le descelle. Suivez la progression:
+l'initialise avec 5 parts de clé et un seuil de 3, puis le descelle. Suivez la progression :
 
 ```bash
 journalctl -u openbao-first-boot.service -f
@@ -78,7 +79,7 @@ journalctl -u openbao-first-boot.service -f
 
 ### 3. Récupérez les clés de descellement et le jeton racine
 
-Ils sont écrits dans un fichier réservé à root:
+Ils sont écrits dans un fichier réservé à root :
 
 ```bash
 sudo cat /etc/openbao/credentials.txt
@@ -125,13 +126,13 @@ Le port 8200 n'est ouvert qu'après que le service a répondu à un contrôle de
 activé et autorise ce port ainsi que SSH (port 22).
 
 OpenBao se rescelle à chaque redémarrage du service. Descellez-le de nouveau avec trois de vos
-parts:
+parts :
 
 ```bash
 bao operator unseal
 ```
 
-**Pour restreindre l'accès à une adresse IP précise:**
+**Pour restreindre l'accès à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 8200/tcp

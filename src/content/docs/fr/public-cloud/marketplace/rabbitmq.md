@@ -16,14 +16,15 @@ HTTP pour surveiller les files d'attente, les échanges et les connexions.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Si vous laissez
-`RABBITMQ_ADMIN_USER` vide, sa valeur par défaut est `admin`. Laissez `RABBITMQ_ADMIN_PASSWORD` vide
-pour générer un mot de passe sécurisé.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur. Si vous laissez `RABBITMQ_ADMIN_USER` vide, sa valeur par défaut est `admin`.
 
-| Variable                  | Description                                                                                                                                                                                                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RABBITMQ_ADMIN_USER`     | Nom d'utilisateur administrateur. La valeur par défaut est `admin` lorsqu'il est omis. Ne peut pas être `guest` ; au premier démarrage, l'image supprime l'utilisateur `guest` par défaut et crée cet administrateur afin qu'un administrateur configuré et utilisable reste disponible |
-| `RABBITMQ_ADMIN_PASSWORD` | Mot de passe de l'administrateur RabbitMQ. Généré de manière sécurisée lorsqu'il est omis                                                                                                                                                                                               |
+| Variable              | Description                                                                                                                                                                                                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RABBITMQ_ADMIN_USER` | Nom d'utilisateur administrateur. La valeur par défaut est `admin` lorsqu'il est omis. Ne peut pas être `guest`; au premier démarrage, l'image supprime l'utilisateur `guest` par défaut et crée cet administrateur afin qu'un administrateur configuré et utilisable reste disponible |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/rabbitmq/credentials.txt`.
 
 ## Démarrage
 
@@ -37,14 +38,14 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script de configuration active le plugin de gestion, crée l'administrateur,
 applique les autorisations de l'hôte virtuel et supprime l'utilisateur `guest` par défaut. Suivez la
-progression :
+progression :
 
 ```bash
 sudo journalctl -u rabbitmq-first-boot.service -f
 ```
 
 Le message de connexion (MOTD) confirme que RabbitMQ est prêt. Vous pouvez également vérifier
-directement le broker :
+directement le broker :
 
 ```bash
 systemctl status rabbitmq-server
@@ -54,27 +55,27 @@ sudo rabbitmq-diagnostics ping
 ### 3. Récupérer les identifiants de l'administrateur
 
 Les identifiants et les informations de connexion générés sont stockés dans un fichier réservé à
-l'utilisateur racine :
+l'utilisateur racine :
 
 ```bash
 sudo cat /etc/rabbitmq/credentials.txt
 ```
 
-| Champ             | Valeur                                                                                  |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| Nom d'utilisateur | Valeur de `RABBITMQ_ADMIN_USER`, ou `admin` lorsqu'il est omis                          |
-| Mot de passe      | Valeur de `RABBITMQ_ADMIN_PASSWORD`, ou générée de manière sécurisée lorsqu'il est omis |
-| Hôte virtuel      | `/`                                                                                     |
+| Champ             | Valeur                                                            |
+| ----------------- | ----------------------------------------------------------------- |
+| Nom d'utilisateur | Valeur de `RABBITMQ_ADMIN_USER`, ou `admin` lorsqu'il est omis    |
+| Mot de passe      | Généré au premier démarrage, dans `/etc/rabbitmq/credentials.txt` |
+| Hôte virtuel      | `/`                                                               |
 
 ### 4. Accéder à RabbitMQ
 
-Les applications se connectent au point de terminaison AMQP à :
+Les applications se connectent au point de terminaison AMQP à :
 
 ```text
 <your-vm-ip>:5672
 ```
 
-L'interface de gestion est accessible à :
+L'interface de gestion est accessible à :
 
 ```text
 http://<your-vm-ip>:15672
@@ -106,14 +107,14 @@ RabbitMQ utilise le port 5672 pour AMQP et le port 15672 pour l'interface de ges
 et n'autorise par défaut que SSH (port 22). Les deux ports RabbitMQ restent bloqués jusqu'à ce que
 vous autorisiez des sources de confiance.
 
-**Pour autoriser l'accès depuis une adresse IP précise :**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 5672
 sudo ufw allow from <trusted-ip> to any port 15672
 ```
 
-**Pour accéder à l'interface de gestion sans ouvrir son port, utilisez un tunnel SSH :**
+**Pour accéder à l'interface de gestion sans ouvrir son port, utilisez un tunnel SSH :**
 
 ```bash
 # Run this on your local machine

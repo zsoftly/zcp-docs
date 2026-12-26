@@ -34,21 +34,30 @@ configuration, and collaboration state can grow over time.
 
 ## Environment variables
 
-If deployment variable fields are available in your launch flow, use them there. Otherwise, provide
-the same values through user data that writes `/etc/zmi/deploy.env`, or configure them after first
-boot. Leave password fields blank to have secure random values generated where supported.
+If the create flow shows an **Application setup** section, enter these values there. Otherwise, open
+**Advanced details** and add a script to **First-boot user data (optional)**. The script must write
+`/etc/zmi/deploy.env`. You can also configure the values after first boot.
 
 | Variable                       | Description                                                     |
 | ------------------------------ | --------------------------------------------------------------- |
 | `ICEWARP_PUBLIC_HOSTNAME`      | Public hostname for WebClient/Admin, such as `mail.example.com` |
 | `ICEWARP_DOMAIN`               | Primary mail domain, such as `example.com`                      |
 | `ICEWARP_ADMIN_USER`           | Initial IceWarp admin username. Defaults to `admin`             |
-| `ICEWARP_ADMIN_PASS`           | Initial IceWarp admin password                                  |
-| `ICEWARP_ADMIN_PASSWORD`       | Compatibility alias for `ICEWARP_ADMIN_PASS`                    |
 | `ICEWARP_LICENSE`              | IceWarp license key, or blank if using the trial flow           |
 | `ICEWARP_GENERATE_LETSENCRYPT` | `0` or `1`; enable only after DNS points to the VM              |
 | `ICEWARP_USE_HTTPS`            | `0` or `1`; enables HTTPS after DNS and TLS are configured      |
-| `MARIADB_ROOT_PASSWORD`        | Internal MariaDB root password                                  |
+
+Do not put passwords in deploy-time values. The image generates the administrator and internal
+MariaDB passwords on first boot. Read the administrator credentials with
+`sudo cat /etc/icewarp/credentials.txt`.
+
+:::caution
+
+Deploy-time values, including `ICEWARP_LICENSE`, are stored on the platform and can be read from
+inside the VM. Leave `ICEWARP_LICENSE` blank to use the trial flow when you can. Enter a license key
+only if trial activation is unavailable.
+
+:::
 
 ## Getting started
 

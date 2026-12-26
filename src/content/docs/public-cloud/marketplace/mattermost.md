@@ -17,14 +17,15 @@ port 8065.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set these values there.
 
 | Variable                     | Description                    |
 | ---------------------------- | ------------------------------ |
 | `DOMAIN`                     | Public domain for Mattermost   |
-| `POSTGRES_PASSWORD`          | PostgreSQL password            |
 | `MM_SERVICESETTINGS_SITEURL` | Public site URL for Mattermost |
+
+Do not put passwords in deploy-time values. The image generates the PostgreSQL password on first
+boot. Read it with `sudo cat /opt/mattermost/.env`.
 
 ## Getting started
 

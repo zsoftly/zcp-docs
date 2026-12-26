@@ -17,15 +17,16 @@ Both 8.4 and 9.7 are current LTS lines, and 9.7 is the forward path off 8.4.
 
 ## Environment variables
 
-You can optionally set these when deploying MySQL from the marketplace. Leave any field blank to
-have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable              | Description                                |
-| --------------------- | ------------------------------------------ |
-| `MYSQL_ROOT_PASSWORD` | Database root password                     |
-| `MYSQL_DATABASE`      | Name of the application database to create |
-| `MYSQL_USER`          | Application database username              |
-| `MYSQL_PASSWORD`      | Application database user password         |
+| Variable         | Description                                |
+| ---------------- | ------------------------------------------ |
+| `MYSQL_DATABASE` | Name of the application database to create |
+| `MYSQL_USER`     | Application database username              |
+
+Do not put passwords in deploy-time values. The image generates the root password on first boot.
+Read it with `sudo cat /etc/mysql/mysql-root-password.txt`. If you set `MYSQL_USER`, sign in as
+`root` and set a password for that user.
 
 ## Getting started
 
@@ -60,12 +61,6 @@ This file contains the root password. It is only readable by root.
 ROOT_PASS=$(sudo cat /etc/mysql/mysql-root-password.txt)
 mysql -u root -p"$ROOT_PASS"
 ```
-
-## Deployment email
-
-![Example MySQL deployment email showing the virtual machine name, deployment date, and application variable placeholders](../../../../assets/marketplace/mysql-deployment-email.webp)
-
-_The `additions` entries are placeholders. Use the credentials from your own deployment._
 
 ## Managing MySQL
 

@@ -16,12 +16,10 @@ de version. L'interface web fonctionne sur le port 8081.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable               | Description                       |
-| ---------------------- | --------------------------------- |
-| `NEXUS_ADMIN_PASSWORD` | Mot de passe administrateur Nexus |
+L'image génère le mot de passe administrateur au premier démarrage. Lisez-le avec
+`sudo cat /etc/nexus/credentials.txt`.
 
 ## Démarrage
 
@@ -34,13 +32,13 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Nexus démarre depuis son image Docker préinstallée et génère un mot de passe administrateur initial
-unique. L'initialisation peut prendre plusieurs minutes. Suivez la progression avec :
+unique. L'initialisation peut prendre plusieurs minutes. Suivez la progression avec :
 
 ```bash
 sudo journalctl -u nexus-first-boot.service -f
 ```
 
-Vérifiez ensuite le conteneur :
+Vérifiez ensuite le conteneur :
 
 ```bash
 cd /opt/nexus && docker compose ps
@@ -48,13 +46,13 @@ cd /opt/nexus && docker compose ps
 
 ### 3. Accéder à l'interface Nexus
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:8081
 ```
 
-Consultez les informations de connexion générées :
+Consultez les informations de connexion générées :
 
 ```bash
 sudo cat /etc/nexus/credentials.txt
@@ -95,16 +93,16 @@ cd /opt/nexus && docker compose logs -f
 Le port 8081 est ouvert sur l'interface réseau de la VM. UFW est activé et autorise Nexus
 (port 8081) et SSH (port 22).
 
-**Pour limiter l'interface et l'API des dépôts à une adresse IP précise :**
+**Pour limiter l'interface et l'API des dépôts à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 8081/tcp
 sudo ufw allow from <trusted-ip> to any port 8081
 ```
 
-**Pour accéder à Nexus sans laisser le port 8081 ouvert, utilisez un tunnel SSH :**
+**Pour accéder à Nexus sans laisser le port 8081 ouvert, utilisez un tunnel SSH :**
 
-Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
+Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
 
 ```bash
 sudo ufw delete allow 8081/tcp

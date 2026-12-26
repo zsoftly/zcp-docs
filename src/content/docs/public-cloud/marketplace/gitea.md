@@ -16,14 +16,15 @@ you install and register. The web UI runs on port 3000 and Git over SSH on port 
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable               | Description          |
-| ---------------------- | -------------------- |
-| `GITEA_DOMAIN`         | Public Gitea domain  |
-| `GITEA_ADMIN_USER`     | Gitea admin username |
-| `GITEA_ADMIN_PASSWORD` | Gitea admin password |
+| Variable           | Description          |
+| ------------------ | -------------------- |
+| `GITEA_DOMAIN`     | Public Gitea domain  |
+| `GITEA_ADMIN_USER` | Gitea admin username |
+
+Do not put passwords in deploy-time values. The image generates the administrator password on first
+boot. Read it with `sudo cat /etc/gitea/credentials.txt`.
 
 ## Getting started
 

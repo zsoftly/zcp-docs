@@ -15,13 +15,15 @@ de requêtes riches, d'une mise à l'échelle horizontale ou de schémas qui év
 
 ## Variables d'environnement
 
-Vous pouvez les définir facultativement lors du déploiement de MongoDB depuis la marketplace.
-Laissez un champ vide pour qu'une valeur aléatoire sécurisée soit générée automatiquement.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
-| Variable                     | Description                                  |
-| ---------------------------- | -------------------------------------------- |
-| `MONGO_INITDB_ROOT_USERNAME` | Nom d'utilisateur racine MongoDB             |
-| `MONGO_INITDB_ROOT_PASSWORD` | Mot de passe de l'utilisateur racine MongoDB |
+| Variable                     | Description                      |
+| ---------------------------- | -------------------------------- |
+| `MONGO_INITDB_ROOT_USERNAME` | Nom d'utilisateur racine MongoDB |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe root
+au premier démarrage. Lisez-le avec `sudo cat /etc/mongodb/credentials.txt`.
 
 ## Démarrage
 
@@ -35,10 +37,10 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script de configuration s'exécute automatiquement. Il crée le
 superutilisateur défini par `MONGO_INITDB_ROOT_USERNAME`, dont la valeur par défaut est `admin`,
-avec le mot de passe configuré ou généré, puis active l'authentification. Cette opération prend
-moins de 60 secondes.
+avec le mot de passe généré, puis active l'authentification. Cette opération prend moins de 60
+secondes.
 
-Suivez la progression :
+Suivez la progression :
 
 ```bash
 journalctl -u mongodb-first-boot.service -f
@@ -65,7 +67,7 @@ MONGO_USER=$(sudo awk '/^Username:/{print $NF}' /etc/mongodb/credentials.txt)
 mongosh -u "$MONGO_USER" --authenticationDatabase admin
 ```
 
-Sortie attendue :
+Sortie attendue :
 
 ```text
 test>
@@ -84,20 +86,20 @@ sudo systemctl restart mongod
 sudo journalctl -u mongod -f
 ```
 
-Fichier de configuration : `/etc/mongod.conf`
+Fichier de configuration : `/etc/mongod.conf`
 
 ## Sécurité
 
 Le port 27017 n'est **pas** ouvert vers l'extérieur par défaut. UFW est activé et n'autorise que SSH
 (port 22).
 
-**Pour autoriser l'accès depuis une adresse IP précise :**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 27017
 ```
 
-**Pour vous connecter sans ouvrir le pare-feu, ce qui est recommandé, utilisez un tunnel SSH :**
+**Pour vous connecter sans ouvrir le pare-feu, ce qui est recommandé, utilisez un tunnel SSH :**
 
 ```bash
 # Run this on your local machine

@@ -27,19 +27,21 @@ over SSH on port 2222, which leaves the VM's own SSH daemon on port 22.
 | RAM      | 1 GB    | 2 GB        |
 | Storage  | 20 GB   | 40 GB       |
 
-The storage figure is your root disk size. Choose it on the **OS Disk Offering** step when you
-create the instance. You pay for it per GB, separate from the plan.
+The storage figure is your root disk size. Choose its tier and size under **Configure storage** when
+you create the instance. You pay for it per GB, separate from the plan.
 
 ## Environment variables
 
-These values are optional during marketplace deployment. Leave a password field blank to have a
-secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set `FORGEJO_DOMAIN` there. This
+value is optional.
 
-| Variable                 | Description                                                 |
-| ------------------------ | ----------------------------------------------------------- |
-| `FORGEJO_ADMIN_PASSWORD` | Password for the initial `zadmin` account                   |
-| `FORGEJO_DB_PASSWORD`    | Password for the `forgejo` PostgreSQL user                  |
-| `FORGEJO_DOMAIN`         | Public hostname used in clone URLs, defaults to the VM's IP |
+| Variable         | Description                                                 |
+| ---------------- | ----------------------------------------------------------- |
+| `FORGEJO_DOMAIN` | Public hostname used in clone URLs, defaults to the VM's IP |
+
+Do not put passwords in deploy-time values. The image generates the administrator and database
+passwords on first boot. Read the administrator credentials with
+`sudo cat /etc/forgejo/credentials.txt`.
 
 ## Getting started
 

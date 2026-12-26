@@ -19,14 +19,16 @@ web fonctionne sur le port 3000.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
 | Variable  | Description                          |
 | --------- | ------------------------------------ |
 | `DB_USER` | Nom d'utilisateur PostgreSQL         |
-| `DB_PASS` | Mot de passe PostgreSQL              |
 | `DB_NAME` | Nom de la base de données PostgreSQL |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+PostgreSQL au premier démarrage. Lisez-le avec `sudo cat /etc/wikijs/credentials.txt`.
 
 ## Démarrage
 
@@ -39,14 +41,14 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Au premier démarrage, un script de configuration génère le mot de passe de la base de données et
-lance Wiki.js et PostgreSQL avec Docker Compose. Suivez la progression :
+lance Wiki.js et PostgreSQL avec Docker Compose. Suivez la progression :
 
 ```bash
 sudo journalctl -u wikijs-first-boot.service -f
 ```
 
 Le message de connexion (MOTD) confirme que Wiki.js est prêt. Vous pouvez également vérifier les
-deux conteneurs :
+deux conteneurs :
 
 ```bash
 cd /opt/wikijs && docker compose ps
@@ -54,7 +56,7 @@ cd /opt/wikijs && docker compose ps
 
 ### 3. Accéder à l'interface Wiki.js
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:3000
@@ -92,14 +94,14 @@ cd /opt/wikijs && docker compose logs -f
 Wiki.js utilise le port 3000. UFW est activé et autorise par défaut SSH (port 22) ainsi que le
 port 3000. Le conteneur PostgreSQL n'est accessible que sur le réseau Docker interne.
 
-**Pour limiter Wiki.js à une adresse IP précise :**
+**Pour limiter Wiki.js à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 3000/tcp
 sudo ufw allow from <trusted-ip> to any port 3000
 ```
 
-**Pour accéder à l'interface sans laisser le port 3000 ouvert, utilisez un tunnel SSH :**
+**Pour accéder à l'interface sans laisser le port 3000 ouvert, utilisez un tunnel SSH :**
 
 ```bash
 # Run this on your local machine

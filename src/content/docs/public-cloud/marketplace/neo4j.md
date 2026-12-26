@@ -16,12 +16,10 @@ The HTTP browser runs on port 7474 and the Bolt protocol on port 7687.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+This image takes no deploy-time variables.
 
-| Variable         | Description    |
-| ---------------- | -------------- |
-| `NEO4J_PASSWORD` | Neo4j password |
+The image generates the initial password on first boot. Read it with
+`sudo cat /root/.credentials/neo4j.txt`. Neo4j asks you to change it on first sign-in.
 
 ## Getting started
 

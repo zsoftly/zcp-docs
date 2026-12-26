@@ -15,13 +15,14 @@ APIs. You can run it with a single Docker command.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable            | Description                |
-| ------------------- | -------------------------- |
-| `NC_ADMIN_EMAIL`    | NocoDB admin email address |
-| `NC_ADMIN_PASSWORD` | NocoDB admin password      |
+| Variable         | Description                |
+| ---------------- | -------------------------- |
+| `NC_ADMIN_EMAIL` | NocoDB admin email address |
+
+Do not put passwords in deploy-time values. Create the first super-admin account and its password in
+the browser after first boot.
 
 ## Getting started
 

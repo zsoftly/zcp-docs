@@ -15,13 +15,14 @@ of the standard registry API. The web UI runs on ports 80 and 443.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable                | Description                |
-| ----------------------- | -------------------------- |
-| `HARBOR_HOSTNAME`       | Public hostname for Harbor |
-| `HARBOR_ADMIN_PASSWORD` | Harbor admin password      |
+| Variable          | Description                |
+| ----------------- | -------------------------- |
+| `HARBOR_HOSTNAME` | Public hostname for Harbor |
+
+Do not put passwords in deploy-time values. The image generates the administrator password on first
+boot. Read it with `sudo cat /root/.credentials/harbor.txt`.
 
 ## Getting started
 

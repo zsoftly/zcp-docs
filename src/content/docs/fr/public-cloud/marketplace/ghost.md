@@ -34,13 +34,15 @@ virtuelle.
 
 ## Variables d'environnement
 
-Vous pouvez les définir au déploiement de Ghost depuis la Marketplace. Laissez `GHOST_DB_PASSWORD`
-vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
-| Variable            | Description                                                  |
-| ------------------- | ------------------------------------------------------------ |
-| `GHOST_URL`         | URL complète du site, par exemple `https://blog.example.com` |
-| `GHOST_DB_PASSWORD` | Mot de passe de l'utilisateur MySQL `ghost`                  |
+| Variable    | Description                                                  |
+| ----------- | ------------------------------------------------------------ |
+| `GHOST_URL` | URL complète du site, par exemple `https://blog.example.com` |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe de la
+base de données au premier démarrage. Lisez-le avec `sudo cat /etc/ghost/credentials.txt`.
 
 Si `GHOST_URL` n'est pas définie, la machine virtuelle sert une page temporaire et laisse Ghost non
 configuré jusqu'à ce que vous fournissiez un domaine.
@@ -57,7 +59,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script crée la base MySQL, configure Ghost pour votre `GHOST_URL`, écrit
 l'hôte virtuel nginx et démarre le site comme service systemd. Cela prend 1 à 2 minutes. Suivez la
-progression:
+progression :
 
 ```bash
 journalctl -u ghost-first-boot.service -f
@@ -67,13 +69,13 @@ Le message de connexion (MOTD) confirme quand Ghost est prêt.
 
 ### 3. Terminer la configuration administrateur
 
-Ouvrez l'administration dans un navigateur et créez le premier compte administrateur:
+Ouvrez l'administration dans un navigateur et créez le premier compte administrateur :
 
 ```text
 https://your-domain.com/ghost
 ```
 
-Les identifiants de base de données générés sont écrits dans un fichier réservé à root:
+Les identifiants de base de données générés sont écrits dans un fichier réservé à root :
 
 ```bash
 sudo cat /etc/ghost/credentials.txt
@@ -83,7 +85,7 @@ sudo cat /etc/ghost/credentials.txt
 
 TLS n'est pas configuré automatiquement, car le DNS de votre domaine doit d'abord pointer vers la
 machine virtuelle. Une fois la résolution DNS active, provisionnez un certificat Let's Encrypt
-gratuit:
+gratuit :
 
 ```bash
 cd /var/www/ghost
@@ -93,7 +95,7 @@ ghost setup ssl
 ## Gérer Ghost
 
 Ghost s'exécute comme service systemd par site nommé `ghost_<hostname>` (par exemple
-`ghost_blog-example-com`). Gérez-le depuis le répertoire d'installation:
+`ghost_blog-example-com`). Gérez-le depuis le répertoire d'installation :
 
 ```bash
 # Afficher l'instance en cours et son nom de service
@@ -105,7 +107,7 @@ ghost stop
 ghost start
 ```
 
-Répertoire d'installation: `/var/www/ghost`. Le contenu (thèmes, images et données) se trouve sous
+Répertoire d'installation : `/var/www/ghost`. Le contenu (thèmes, images et données) se trouve sous
 `/var/www/ghost/content`.
 
 ## Sécurité

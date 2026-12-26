@@ -41,8 +41,8 @@ Ollama's default.
 ## Recommended plans by region
 
 Plan names and storage tiers differ by region. The general-purpose plans below give each model
-enough RAM. Plans cover CPU and memory only, so choose a root disk to hold the model files on the
-**OS Disk Offering** step. The disk sizes in the table above are starting sizes. See
+enough RAM. Plans cover CPU and memory only. Under **Configure storage**, choose a root disk that
+can hold the model files. The disk sizes in the table above are starting sizes. See
 [Instance Types](/public-cloud/compute/instance-types/) and the
 [pricing page](https://zsoftly.ca/pricing) for current specs and prices.
 

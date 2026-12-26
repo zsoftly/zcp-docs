@@ -15,12 +15,10 @@ queues.
 
 ## Environment variables
 
-You can optionally set these when deploying Valkey from the marketplace. Leave any field blank to
-have a secure random value generated automatically.
+This image takes no deploy-time variables.
 
-| Variable          | Description                            |
-| ----------------- | -------------------------------------- |
-| `VALKEY_PASSWORD` | Password required to connect to Valkey |
+The image generates the Valkey password on first boot. Read it with
+`sudo cat /etc/valkey/credentials.txt`.
 
 ## Getting started
 

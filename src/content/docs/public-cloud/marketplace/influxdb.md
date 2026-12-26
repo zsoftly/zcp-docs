@@ -15,15 +15,16 @@ data pipelines.
 
 ## Environment variables
 
-You can optionally set these when deploying InfluxDB from the marketplace. Leave any field blank to
-have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
 | Variable                        | Description               |
 | ------------------------------- | ------------------------- |
 | `DOCKER_INFLUXDB_INIT_USERNAME` | Initial admin username    |
-| `DOCKER_INFLUXDB_INIT_PASSWORD` | Initial admin password    |
 | `DOCKER_INFLUXDB_INIT_ORG`      | Initial organisation name |
 | `DOCKER_INFLUXDB_INIT_BUCKET`   | Initial bucket name       |
+
+Do not put passwords in deploy-time values. The image generates the admin password on first boot.
+Read it with `sudo cat /etc/influxdb/credentials.txt`.
 
 ## Getting started
 

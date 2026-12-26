@@ -2,11 +2,11 @@
 title: Rancher
 ---
 
-Rancher est une plateforme open source destinée au déploiement et à la gestion de clusters
-Kubernetes à grande échelle. Elle fournit une console web unique pour provisionner, importer,
-surveiller et exploiter des clusters dans les nuages, les centres de données et la périphérie, avec
-une authentification, un RBAC et des catalogues d'applications centralisés. Ce guide exécute le
-serveur Rancher officiel à nœud unique dans Docker.
+Rancher est une plateforme open source destinée au déploiement et à la gestion de grappes Kubernetes
+à grande échelle. Elle fournit une console web unique pour provisionner, importer, surveiller et
+exploiter des grappes dans les nuages, les centres de données et la périphérie, avec une
+authentification, un RBAC et des catalogues d'applications centralisés. Ce guide exécute le serveur
+Rancher officiel à nœud unique dans Docker.
 
 ## Logiciels inclus
 
@@ -18,13 +18,15 @@ serveur Rancher officiel à nœud unique dans Docker.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
-| Variable             | Description                        |
-| -------------------- | ---------------------------------- |
-| `RANCHER_HOSTNAME`   | Nom d'hôte public de Rancher       |
-| `BOOTSTRAP_PASSWORD` | Mot de passe d'amorçage de Rancher |
+| Variable           | Description                  |
+| ------------------ | ---------------------------- |
+| `RANCHER_HOSTNAME` | Nom d'hôte public de Rancher |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+d'amorçage au premier démarrage. Lisez-le avec `sudo cat /etc/rancher/credentials.txt`.
 
 ## Démarrage
 
@@ -38,14 +40,14 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script de configuration prépare le stockage persistant, lance Rancher avec
 Docker Compose, importe les images système K3s mises en cache et attend l'API et le tableau de bord.
-Cette opération peut prendre plusieurs minutes. Suivez la progression :
+Cette opération peut prendre plusieurs minutes. Suivez la progression :
 
 ```bash
 sudo journalctl -u rancher-first-boot.service -f
 ```
 
 Le message de connexion (MOTD) confirme que Rancher est prêt. Vous pouvez également vérifier
-directement le conteneur :
+directement le conteneur :
 
 ```bash
 cd /opt/rancher && docker compose ps
@@ -54,28 +56,28 @@ cd /opt/rancher && docker compose ps
 ### 3. Récupérer les identifiants d'amorçage
 
 Le mot de passe d'amorçage et les informations de configuration générés sont stockés dans un fichier
-réservé à l'utilisateur racine :
+réservé à l'utilisateur racine :
 
 ```bash
 sudo cat /etc/rancher/credentials.txt
 ```
 
-| Champ             | Valeur                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| Nom d'utilisateur | `admin`                                                                              |
-| Mot de passe      | Valeur de `BOOTSTRAP_PASSWORD`, ou générée de manière sécurisée au premier démarrage |
+| Champ             | Valeur                                                           |
+| ----------------- | ---------------------------------------------------------------- |
+| Nom d'utilisateur | `admin`                                                          |
+| Mot de passe      | Généré au premier démarrage, dans `/etc/rancher/credentials.txt` |
 
 ### 4. Accéder à l'interface Rancher
 
 Ouvrez un navigateur et accédez à votre URL Rancher. Si vous avez défini `RANCHER_HOSTNAME` lors du
 déploiement, utilisez-le et vérifiez d'abord qu'un enregistrement DNS pour ce nom d'hôte se résout
-vers la VM :
+vers la VM :
 
 ```text
 https://<RANCHER_HOSTNAME>
 ```
 
-Si vous n'avez pas défini `RANCHER_HOSTNAME`, accédez directement à la VM par son adresse IP :
+Si vous n'avez pas défini `RANCHER_HOSTNAME`, accédez directement à la VM par son adresse IP :
 
 ```text
 https://<your-vm-ip>
@@ -116,7 +118,7 @@ reste sur le système de fichiers racine.
 Rancher utilise le port 80 pour HTTP et le port 443 pour HTTPS. UFW est activé et autorise par
 défaut SSH (port 22) ainsi que les ports 80 et 443.
 
-**Pour limiter l'accès web à une adresse IP précise :**
+**Pour limiter l'accès web à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 80/tcp
@@ -124,7 +126,7 @@ sudo ufw delete allow 443/tcp
 sudo ufw allow from <trusted-ip> to any port 443
 ```
 
-**Pour accéder à Rancher par un tunnel SSH :**
+**Pour accéder à Rancher par un tunnel SSH :**
 
 ```bash
 # Run this on your local machine
@@ -140,8 +142,8 @@ Rancher recommande une installation Kubernetes hautement disponible pour la prod
 
 :::caution
 
-Modifiez le mot de passe d'amorçage lors de votre première connexion. Rancher contrôle les clusters
-Kubernetes connectés, limitez donc son interface aux réseaux d'administrateurs de confiance.
+Modifiez le mot de passe d'amorçage lors de votre première connexion. Rancher contrôle les grappes
+Kubernetes connectées, limitez donc son interface aux réseaux d'administrateurs de confiance.
 
 :::
 

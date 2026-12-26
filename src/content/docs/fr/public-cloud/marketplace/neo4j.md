@@ -17,12 +17,10 @@ Le navigateur HTTP fonctionne sur le port 7474 et le protocole Bolt sur le port 
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable         | Description        |
-| ---------------- | ------------------ |
-| `NEO4J_PASSWORD` | Mot de passe Neo4j |
+L'image génère le mot de passe initial au premier démarrage. Lisez-le avec
+`sudo cat /root/.credentials/neo4j.txt`. Neo4j vous demande de le changer à la première connexion.
 
 ## Démarrage
 
@@ -35,13 +33,13 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Neo4j génère un mot de passe initial unique, configure son adresse annoncée et démarre le service
-systemd natif. Cette opération prend environ deux à trois minutes. Suivez la progression avec :
+systemd natif. Cette opération prend environ deux à trois minutes. Suivez la progression avec :
 
 ```bash
 sudo journalctl -u neo4j-first-boot.service -f
 ```
 
-Vérifiez ensuite le service :
+Vérifiez ensuite le service :
 
 ```bash
 systemctl status neo4j
@@ -49,13 +47,13 @@ systemctl status neo4j
 
 ### 3. Accéder au navigateur Neo4j
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:7474
 ```
 
-Consultez les informations de connexion générées :
+Consultez les informations de connexion générées :
 
 ```bash
 sudo cat /root/.credentials/neo4j.txt
@@ -94,7 +92,7 @@ sudo journalctl -u neo4j -f
 Les ports 7474 et 7687 sont ouverts sur l'interface réseau de la VM. UFW est activé et autorise le
 navigateur (port 7474), Bolt (port 7687) et SSH (port 22).
 
-**Pour limiter les deux points de terminaison à une adresse IP précise :**
+**Pour limiter les deux points de terminaison à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 7474/tcp
@@ -103,9 +101,9 @@ sudo ufw allow from <trusted-ip> to any port 7474
 sudo ufw allow from <trusted-ip> to any port 7687
 ```
 
-**Pour accéder à Neo4j sans laisser ces ports ouverts, utilisez un tunnel SSH :**
+**Pour accéder à Neo4j sans laisser ces ports ouverts, utilisez un tunnel SSH :**
 
-Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
+Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
 
 ```bash
 sudo ufw delete allow 7474/tcp

@@ -15,15 +15,17 @@ la surveillance d'infrastructure et les pipelines de données IoT.
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement d'InfluxDB depuis la marketplace. Laissez un
-champ vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
 | Variable                        | Description                              |
 | ------------------------------- | ---------------------------------------- |
 | `DOCKER_INFLUXDB_INIT_USERNAME` | Nom d'utilisateur administrateur initial |
-| `DOCKER_INFLUXDB_INIT_PASSWORD` | Mot de passe administrateur initial      |
 | `DOCKER_INFLUXDB_INIT_ORG`      | Nom de l'organisation initiale           |
 | `DOCKER_INFLUXDB_INIT_BUCKET`   | Nom du bucket initial                    |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/influxdb/credentials.txt`.
 
 ## Bien démarrer
 
@@ -35,15 +37,15 @@ ssh ubuntu@<your-vm-ip>
 
 ### 2. Attendez la configuration au premier démarrage
 
-Au premier démarrage, un script de configuration s'exécute automatiquement. Il:
+Au premier démarrage, un script de configuration s'exécute automatiquement. Il :
 
 - démarre InfluxDB et attend qu'il soit prêt;
-- exécute la configuration initiale avec un mot de passe administrateur et un jeton API générés
+- exécute la configuration initiale avec un mot de passe administrateur et un jeton d’API générés
   aléatoirement;
 - crée l'organisation par défaut (`zsoftly`) et le bucket par défaut (`default`);
 - enregistre tous les identifiants dans `/etc/influxdb/credentials.txt`.
 
-Cela prend moins de 60 secondes. Suivez la progression:
+Cela prend moins de 60 secondes. Suivez la progression :
 
 ```bash
 journalctl -u influxdb-first-boot.service -f
@@ -56,11 +58,11 @@ sudo cat /etc/influxdb/credentials.txt
 ```
 
 Ce fichier contient le nom d'utilisateur administrateur, le mot de passe, l'organisation, le bucket
-par défaut et le jeton API. Il est lisible uniquement par `root`.
+par défaut et le jeton d’API. Il est lisible uniquement par `root`.
 
 ### 4. Accédez à l'interface InfluxDB
 
-Ouvrez un navigateur et accédez à:
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:8086
@@ -71,7 +73,7 @@ d'identifiants.
 
 ### 5. Connectez-vous avec la CLI
 
-La CLI `influx` est préinstallée. Configurez-la avec les identifiants du fichier:
+La CLI `influx` est préinstallée. Configurez-la avec les identifiants du fichier :
 
 ```bash
 TOKEN=$(sudo awk '/^Token:/{print $NF}' /etc/influxdb/credentials.txt)
@@ -83,7 +85,7 @@ influx config create \
   --active
 ```
 
-Vérifiez la connexion:
+Vérifiez la connexion :
 
 ```bash
 influx ping
@@ -102,20 +104,20 @@ sudo systemctl restart influxdb
 sudo journalctl -u influxdb -f
 ```
 
-Fichier de configuration: `/etc/influxdb/config.toml`
+Fichier de configuration : `/etc/influxdb/config.toml`
 
 ## Sécurité
 
 Le port 8086 est accessible sur l'interface réseau de la VM. UFW est activé et n'autorise que SSH
 (port 22) par défaut.
 
-**Pour autoriser l'accès navigateur ou API depuis une adresse IP précise:**
+**Pour autoriser l'accès navigateur ou API depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 8086
 ```
 
-**Pour accéder à l'interface sans ouvrir le pare-feu, utilisez un tunnel SSH:**
+**Pour accéder à l'interface sans ouvrir le pare-feu, utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local
@@ -127,8 +129,8 @@ http://localhost:8086
 
 :::caution
 
-Le jeton API administrateur accorde un accès complet à toutes les données. Conservez-le en lieu sûr
-et créez des jetons à portée limitée pour chaque application.
+Le jeton d’API administrateur accorde un accès complet à toutes les données. Conservez-le en lieu
+sûr et créez des jetons à portée limitée pour chaque application.
 
 :::
 

@@ -25,34 +25,24 @@ The image uses the pinned container image `nousresearch/hermes-agent:v2026.8.3`.
 | RAM      | 2 GB    | 4 GB        |
 | Storage  | 20 GB   | 40 GB       |
 
-The storage figure is your root disk size. Choose it on the **OS Disk Offering** step when you
-create the instance. You pay for it per GB, separate from the plan.
+The storage figure is your root disk size. Choose its tier and size under **Configure storage** when
+you create the instance. You pay for it per GB, separate from the plan.
 
 HermesAgent uses external model providers by default. If you plan to run local models on the same
 VM, size the instance separately for those model workloads.
 
 ## Environment variables
 
-If deployment variable fields are available in your launch flow, use them there. Otherwise, provide
-the same values through user data that writes `/etc/zmi/deploy.env`, or configure them after first
-boot. Secrets are read from `/etc/zmi/deploy.env` and copied into a root-only runtime environment
-file.
+If the create flow shows an **Application setup** section, enter this value there. Otherwise, open
+**Advanced details** and add a script to **First-boot user data (optional)**. The script must write
+`/etc/zmi/deploy.env`. You can also configure the value after first boot.
 
 | Variable                  | Description                                     |
 | ------------------------- | ----------------------------------------------- |
-| `OPENROUTER_API_KEY`      | OpenRouter provider API key                     |
-| `FIREWORKS_API_KEY`       | Fireworks provider API key                      |
-| `GOOGLE_API_KEY`          | Google/Gemini provider API key                  |
-| `GEMINI_API_KEY`          | Gemini provider API key alias                   |
-| `VULTR_API_KEY`           | Vultr inference/API key                         |
-| `EXA_API_KEY`             | Exa search tool key                             |
-| `FIRECRAWL_API_KEY`       | Firecrawl tool key                              |
-| `FAL_KEY`                 | fal.ai tool key                                 |
-| `SLACK_BOT_TOKEN`         | Slack bot integration token                     |
-| `SLACK_APP_TOKEN`         | Slack Socket Mode token                         |
-| `TELEGRAM_BOT_TOKEN`      | Telegram bot token                              |
-| `API_SERVER_KEY`          | Gateway API key when gateway access is enabled  |
 | `GATEWAY_ALLOW_ALL_USERS` | Allows gateway access for QA or trusted testing |
+
+Do not put API keys or tokens in deploy-time values. After first boot, add provider and integration
+keys and tokens to `/opt/hermesagent/.env`. Only root can read this file. Then restart HermesAgent.
 
 ## Getting started
 
