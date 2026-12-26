@@ -3,23 +3,35 @@ title: Change OS
 sidebar_position: 4
 ---
 
-## Change Operating System
+## Reinstall From an Image
 
-This setting reinstalls or switches the operating system running on your VM. Choose from Linux
-distributions or Windows images. Windows Server (2025 and 2022) and Windows 11 Pro are all
-available.
+Reinstalling replaces the instance's root disk with a fresh copy of an image. Data disks stay
+attached. You can choose the current image or another one.
 
-:::caution
+:::danger
 
-Changing the OS will erase all existing data and configurations on the VM. Back up critical data
-before proceeding. Delete snapshots and backups before changing the OS.
+Everything on the root disk is lost and cannot be recovered. Back up your data first.
 
 :::
 
-- Go to **VM Settings** → **Change OS**.
-- From **Templates**, select the OS and version.
-- Click **Change OS**.
+Before you start:
 
-![Change operating system settings](../../../../../assets/compute/settings/change-os-change-operating-system.webp)
+- The instance must be running or stopped.
+- Delete its VM snapshots. The platform refuses a reinstall while they exist.
+- Only an account owner or member can reinstall.
+
+Steps:
+
+1. Open the instance, click **Actions**, then **Reinstall**. This opens the **Settings** tab.
+2. Under **Reinstall from an image**, choose the **Image**.
+3. Click **Review reinstall**.
+4. Check the **Current image** and **New image**.
+5. Type the instance name, then click **Reinstall this instance**.
+
+A reinstall does not show a new password. If the image uses one, stop the instance, use **Reset
+password**, copy the new password, then start the instance.
+
+Some images need an order first. Order them from the Store or the Marketplace and deploy a new
+instance.
 
 See also: [Create Instance](/public-cloud/compute/create-instance)

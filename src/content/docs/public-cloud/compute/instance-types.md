@@ -14,25 +14,26 @@ which is the source of truth.
 ## Compute and storage are sold separately
 
 Since October 11, 2026, every plan covers CPU and memory only. The root disk is a separate block
-storage volume that you size and pay for per GB. The review step shows compute, network, public IP,
-and block storage root as separate lines.
+storage volume that you size and pay for per GB. The **Summary** on the launch page shows the
+compute and root disk prices as separate lines.
 
 Prices on this page were checked on 2026-10-11. The [pricing page](https://zsoftly.ca/pricing) is
-the source of truth, and `zcp plan vm` and `zcp plan storage` show current prices.
+the source of truth. The console shows current prices when you launch an instance.
 
-Plan names carry a `c` before the size. `ca2c.m` gives you 2 vCPU and 4 GB of memory in YUL, with a
-root disk on `b2.g1` (shared replicated NVMe). It costs $24.80 per month. The earlier bundled plan
-`ca2.m` was $36 per month with an 80 GB disk. See [Plan Names](/public-cloud/compute/plan-names).
+Plan names carry a `c` before the size. `ca2c.m` gives you 2 vCPU and 4 GB of memory in YUL for
+$24.80 per month, without a root disk. Its root disk defaults to `b2.g1` (shared replicated NVMe).
+You pay for the disk separately. The earlier bundled plan `ca2.m` was $36 per month with an 80 GB
+disk. See [Plan Names](/public-cloud/compute/plan-names).
 
 Existing servers keep their plan and their price. Resizing an existing server's plan does not change
 its root disk.
 
 ## Root disk
 
-You choose the root disk on the **OS Disk Offering** step when you create the instance.
+You choose the root disk in the **Configure storage** section when you launch the instance.
 
-- The disk is billed per GB per month on the tier you pick. The step lists tiers such as `b2.g1`
-  (YUL, shared replicated NVMe) and `b1.g1` (YOW, shared replicated NVMe).
+- The disk is billed per GB per month on the tier you pick. The **Root disk tier** list shows each
+  tier by name with its price. The tier codes below identify the tiers on this page.
 - The minimum size is the size of the template. You cannot choose less.
 - Grow the disk at any time. You cannot shrink it.
 
@@ -58,7 +59,7 @@ same total as before. A larger or smaller disk changes only the storage line.
 
 ## Recommended sizes
 
-The catalogue tags these plans Recommended. The create page does not show the tag yet.
+The catalogue tags these plans Recommended. The launch page does not show the tag yet.
 
 | Category         | YOW (`b1.g1`, `b1.g3`) | YUL (`b2.g1`, `b2.g2`) |
 | ---------------- | ---------------------- | ---------------------- |
@@ -81,10 +82,9 @@ already created from a custom plan keep running on it.
 
 ## Storage tiers
 
-Each series has a default storage tier, shown below, and the default varies by region (see
-[Regions](/public-cloud/getting-started/regions)). The tier is the one the series is intended for,
-not the only option. On the **OS Disk Offering** step you can choose any tier the console lists as
-orderable for your region.
+Each series has a default storage tier. The table below shows it with the regions where it applies.
+The tier is the one the series is intended for, not the only option. In **Configure storage** you
+can choose any tier the console lists for your region.
 
 | Default tier                     | Regions | Series                                    |
 | -------------------------------- | ------- | ----------------------------------------- |
@@ -98,7 +98,7 @@ orderable for your region.
 
 Sizes run `xs`, `s`, `m`, `l`, `xl`, `2xl`, `4xl`, `6xl`, smallest to largest. Not every series
 offers every size. The [pricing page](https://zsoftly.ca/pricing) lists the exact vCPU and RAM for
-each size, and the portal shows the current options when you create an instance.
+each size, and the console shows the current options when you launch an instance.
 
 ## See also
 

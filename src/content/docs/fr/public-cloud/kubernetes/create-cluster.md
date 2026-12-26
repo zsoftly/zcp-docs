@@ -1,81 +1,79 @@
 ---
-title: Créer un cluster Kubernetes
+title: Créer une grappe Kubernetes
 sidebar_position: 1
 ---
 
-Kubernetes géré sur ZSoftly Public Cloud vous donne un cluster Kubernetes standard et en amont, sans
-avoir à exploiter vous-même le plan de contrôle. Provisionnez-le depuis le portail, mettez-le à
-l'échelle à la demande, et connectez-vous avec les outils `kubectl` et Helm que votre équipe utilise
-déjà. Aucune distribution dérivée, aucun opérateur propriétaire : ce que vous créez ici fonctionne
-partout.
+Kubernetes géré sur ZSoftly Public Cloud vous donne une grappe Kubernetes standard, telle que
+publiée par le projet, sans avoir à exploiter vous-même le plan de contrôle. ZSoftly Cloud construit
+le réseau et les nœuds, garde la grappe en marche et remplace les nœuds perdus. Connectez-vous avec
+les outils `kubectl` et Helm que votre équipe utilise déjà.
 
 ## Versions prises en charge
 
-ZCP prend en charge Kubernetes **1.34**, **1.35**, **1.36** et **1.37**. Les nouveaux clusters
-peuvent choisir **1.37.0**, **1.36.4** (la version par défaut), **1.35.8** ou **1.34.11**. Un
-cluster créé avec une version corrective plus ancienne, comme 1.36.1, 1.35.1 ou 1.34.3, conserve
-cette version jusqu'à ce que vous le mettiez à niveau.
-
-Mettez à niveau un cluster en cours d'exécution une version mineure à la fois, ou appliquez un
-correctif au sein de la même version mineure. Faites-le en place depuis la
-[Vue d'ensemble du cluster](/fr/public-cloud/kubernetes/cluster-overview). Faites correspondre votre
-client `kubectl` à la version mineure du cluster. Voir
+La console affiche les versions de Kubernetes offertes dans la région actuelle lorsque vous créez
+une grappe. Une grappe garde la version que vous avez choisie et ne peut pas être mise à niveau sur
+place. Pour passer à une version plus récente, créez une nouvelle grappe et déplacez-y vos charges
+de travail. ZCP annonce la fin de vie de chaque version dans un avis de cycle de vie. Utilisez un
+client `kubectl` de la même version mineure que la grappe. Voir
 [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access).
 
-| Élément        | Prise en charge                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------- |
-| Kubernetes     | 1.34, 1.35, 1.36, 1.37 (version par défaut pour les nouveaux clusters : 1.36.4)             |
-| Distribution   | Kubernetes standard en amont, sans fork                                                     |
-| Mises à niveau | En place, une version mineure à la fois, ou un correctif au sein de la même version mineure |
+| Élément      | Prise en charge                                                  |
+| ------------ | ---------------------------------------------------------------- |
+| Kubernetes   | Versions affichées dans la console lorsque vous créez une grappe |
+| Distribution | Kubernetes standard en amont, sans fork                          |
 
 ## Ce que vous obtenez
 
-- **Plan de contrôle géré** — ZSoftly exploite et maintient le plan de contrôle. Vous vous
-  concentrez sur vos applications.
-- **Haute disponibilité (facultative)** — ajoutez des noeuds de contrôle pour un plan de contrôle
-  redondant.
-- **Mise à l'échelle automatique** — définissez un nombre minimal et maximal de noeuds de travail.
-  Le cluster s'adapte à la demande.
-- **Plans de noeuds** — choisissez un plan fixe (CPU, mémoire et stockage définis) ou un plan
-  personnalisé (votre propre dimensionnement et nombre de noeuds).
-- **Volumes persistants** — stockage bloc provisionné dynamiquement via le pilote CSI du cluster.
-- **Répartiteurs de charge** — exposez un `Service` de type `LoadBalancer` et accédez-y sur une
-  adresse publique.
-- **Outils standard** — fonctionne avec `kubectl`, Helm et le tableau de bord Kubernetes.
-  Téléchargez un `kubeconfig` depuis le portail.
-- **Mises à niveau de version en place** et **accès SSH** facultatif aux noeuds.
+- **Plan de contrôle géré** : ZSoftly Cloud exploite le plan de contrôle. Choisissez 1 nœud du plan
+  de contrôle, ou 3 pour la haute disponibilité.
+- **Des nœuds de travail ajustables** : choisissez le nombre de nœuds de travail à la création de la
+  grappe, puis changez-le avec **Mettre à l’échelle** sur la page de la grappe.
+- **Des forfaits avec leurs prix** : chaque forfait de nœud affiche son prix, et le formulaire
+  additionne les nœuds et leurs disques racines avant la création de la grappe.
+- **Outils standard** : votre grappe fonctionne avec `kubectl` et Helm. Téléchargez le `kubeconfig`
+  de la grappe depuis sa page dans la console.
+- **Accès SSH facultatif** aux nœuds avec une paire de clés SSH.
 
-## Créer un cluster
+Consultez [Ce que comprend une nouvelle grappe](/fr/public-cloud/kubernetes/) pour les composants
+inclus dans une nouvelle grappe et ceux que vous installez vous-même.
 
-- Dans le menu de gauche, cliquez sur **Kubernetes**.
-- Cliquez sur **Créer un cluster** ou sur l'icône **+**.
+## Créer une grappe
 
-![Page Kubernetes avec le bouton Créer un cluster (+)](../../../../../assets/kubernetes/create-cluster-create-a-cluster.webp)
+Seul le propriétaire du compte peut créer une grappe. Tous les membres du compte voient les grappes.
 
-### Étapes
+1. Choisissez la région dans l'en-tête de la page. La grappe est créée dans cette région.
+2. Allez à **Conteneurs → Kubernetes → Grappes**.
+3. Cliquez sur **Créer la grappe**. La page **Créer une grappe Kubernetes** s'ouvre.
+4. Dans **Nom de la grappe**, entrez de 1 à 40 lettres minuscules, chiffres ou traits d'union.
+   Commencez et finissez par une lettre ou un chiffre. Par exemple, `web-cluster-1`.
+5. Choisissez une **Version de Kubernetes**. La liste n'affiche que les versions offertes dans la
+   région. Si la région n'en offre aucune, la page l'indique. Changez de région dans l'en-tête.
+6. Dans **Nœuds du plan de contrôle**, choisissez **1 nœud**, ou **3 nœuds (haute disponibilité)**.
+7. Choisissez le **Forfait de contrôle** des nœuds du plan de contrôle. Chaque forfait affiche son
+   prix.
+8. Dans **Nœuds de travail**, entrez le nombre de nœuds, de 1 au maximum indiqué par le formulaire.
+9. Choisissez le **Forfait de travail** des nœuds de travail.
+10. Facultatif : dans **Paire de clés SSH (facultative)**, choisissez une paire de clés pour vous
+    connecter aux nœuds, ou laissez **Aucune paire de clés SSH**.
+11. Vérifiez le résumé des prix. Il présente les nœuds du plan de contrôle, les nœuds de travail et
+    leurs disques racines, avec le niveau de stockage et la taille.
+12. Cliquez sur **Créer la grappe**.
 
-1. **Emplacement** : sélectionnez le centre de données.
-2. **Projet** : assignez le cluster à un projet.
-3. **Réseau** : sélectionnez un réseau privé existant ou créez-en un nouveau.
-4. **Capacité du cluster** :
-   - Sélectionnez un **plan de noeud** prédéfini (CPU, mémoire et stockage fixes)
-   - Ou utilisez un **plan personnalisé** (CPU, mémoire, stockage et nombre de noeuds)
-5. **Paramètres avancés** (facultatif) :
-   - Activez la **haute disponibilité** pour la redondance
-   - Ajoutez des **noeuds de contrôle** pour une stabilité accrue
-   - Ajoutez une **clé SSH** pour l'accès aux noeuds
-6. **Nom du cluster** : fournissez un nom unique.
-7. **Créer** :
-   - Cycles de facturation : horaire, mensuel ou annuel.
-   - Cliquez sur **Créer un cluster**
+La console revient à la liste des grappes, où la nouvelle grappe affiche **Création**. La page se
+met à jour pendant que ZSoftly Cloud construit la grappe. La grappe affiche **En marche** quand elle
+est prête.
 
-![Formulaire de création de cluster Kubernetes : emplacement, projet, réseau, capacité, paramètres avancés, nom et facturation](../../../../../assets/kubernetes/create-cluster-steps.webp)
+Le formulaire n'offre aucun choix de cycle de facturation. ZCP facture l'utilisation de la grappe
+chaque mois, à terme échu : chaque facture couvre l'utilisation du mois précédent.
+
+Si **Créer la grappe** reste désactivé, le formulaire indique pourquoi. Il indique, par exemple, que
+le compte a atteint sa limite de grappes. Pour en créer une autre, supprimez une grappe dont vous
+n'avez plus besoin. La suppression retire définitivement la grappe, ses nœuds et son réseau, et elle
+est irréversible.
 
 ## Après la création
 
-- [Connexion avec kubectl](/fr/public-cloud/kubernetes/kubectl-access) — téléchargez votre
+- [Connexion avec kubectl](/fr/public-cloud/kubernetes/kubectl-access) : téléchargez votre
   `kubeconfig` et exécutez vos premières commandes.
-- [Vue d'ensemble du cluster](/fr/public-cloud/kubernetes/cluster-overview) — mettez à l'échelle,
-  mettez à niveau et gérez le cluster.
-- [Accès au tableau de bord](/fr/public-cloud/kubernetes/dashboard-access) — utilisez le tableau de
-  bord Web.
+- [Vue d'ensemble de la grappe](/fr/public-cloud/kubernetes/cluster-overview) : mettez la grappe à
+  l'échelle et gérez-la.

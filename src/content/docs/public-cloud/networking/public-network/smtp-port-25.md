@@ -26,6 +26,10 @@ Send outgoing mail through an authenticated SMTP relay or transactional email pr
 or 465 instead of port 25. Both ports are open by default. A relay also handles delivery retries,
 bounce management, and sender reputation.
 
+Your network must also allow this traffic. Check its
+[egress rules](/public-cloud/networking/public-network/egress-rules), or the
+[network ACL](/public-cloud/networking/vpc/network-acls) of a VPC tier.
+
 ## Request port 25 to be opened
 
 We review port 25 requests from verified customers who operate a production mail server. Each
@@ -48,7 +52,8 @@ Include the following in your request:
 :::note
 
 We set the PTR record for each approved IP. Most receiving mail servers expect a valid PTR record
-that resolves to your sending domain.
+that resolves to your sending domain. To change it later, see
+[reverse DNS](/public-cloud/networking/public-network/public-ips#set-reverse-dns).
 
 :::
 

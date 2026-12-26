@@ -1,0 +1,2778 @@
+{
+  "sidebar": [
+    {
+      "label": "Changelog",
+      "slug": "changelog",
+      "translations": {
+        "fr-CA": "Journal des modifications"
+      }
+    },
+    {
+      "label": "Community",
+      "collapsed": false,
+      "items": [
+        {
+          "label": "Join the ZCP Community",
+          "slug": "community",
+          "translations": {
+            "fr-CA": "Rejoindre la communauté ZCP"
+          }
+        }
+      ],
+      "translations": {
+        "fr-CA": "Communauté"
+      }
+    },
+    {
+      "label": "Tutorials",
+      "collapsed": false,
+      "items": [
+        {
+          "label": "Overview",
+          "slug": "tutorials",
+          "translations": {
+            "fr-CA": "Vue d'ensemble"
+          }
+        },
+        {
+          "label": "Servers and automation",
+          "translations": {
+            "fr-CA": "Serveurs et automatisation"
+          },
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Deploy a VPS with Dokploy (CLI)",
+              "translations": {
+                "fr-CA": "Déployer un VPS avec Dokploy (CLI)"
+              },
+              "slug": "tutorials/deploy-vps-dokploy-cli"
+            },
+            {
+              "label": "Manage ZCP with Terraform / OpenTofu",
+              "translations": {
+                "fr-CA": "Gérer ZCP avec Terraform / OpenTofu"
+              },
+              "slug": "tutorials/manage-infrastructure-terraform"
+            }
+          ]
+        },
+        {
+          "label": "AI and agents",
+          "translations": {
+            "fr-CA": "IA et agents"
+          },
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Ollama Chat and Inference",
+              "translations": {
+                "fr-CA": "Ollama : chat et inférence"
+              },
+              "slug": "tutorials/ollama-chat-and-inference"
+            },
+            {
+              "label": "Open WebUI With Ollama",
+              "translations": {
+                "fr-CA": "Open WebUI avec Ollama"
+              },
+              "slug": "tutorials/open-webui-with-ollama"
+            },
+            {
+              "label": "Deploy OpenClaw (Marketplace, CLI)",
+              "translations": {
+                "fr-CA": "Déployer OpenClaw (Marketplace, CLI)"
+              },
+              "slug": "tutorials/deploy-openclaw-marketplace-cli"
+            },
+            {
+              "label": "Deploy Paperclip",
+              "translations": {
+                "fr-CA": "Déployer Paperclip"
+              },
+              "slug": "tutorials/paperclip-on-zcp"
+            }
+          ]
+        },
+        {
+          "label": "Networking and DNS",
+          "translations": {
+            "fr-CA": "Réseautage et DNS"
+          },
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Build a Private Network (CLI)",
+              "translations": {
+                "fr-CA": "Créer un réseau privé (CLI)"
+              },
+              "slug": "tutorials/build-private-network-headscale"
+            },
+            {
+              "label": "Host DNS on ZCP (CLI)",
+              "translations": {
+                "fr-CA": "Héberger le DNS sur ZCP (CLI)"
+              },
+              "slug": "tutorials/host-dns-on-zcp-cli"
+            },
+            {
+              "label": "Manage a Zone as a File",
+              "translations": {
+                "fr-CA": "Gérer une zone sous forme de fichier"
+              },
+              "slug": "tutorials/manage-dns-zone-as-a-file"
+            },
+            {
+              "label": "Configure Email Authentication DNS",
+              "translations": {
+                "fr-CA": "Configurer le DNS d’authentification des e-mails"
+              },
+              "slug": "tutorials/configure-email-authentication-dns"
+            }
+          ]
+        },
+        {
+          "label": "Storage and backup",
+          "translations": {
+            "fr-CA": "Stockage et sauvegarde"
+          },
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Encrypt Object Storage (CLI)",
+              "translations": {
+                "fr-CA": "Chiffrer le stockage objet (CLI)"
+              },
+              "slug": "tutorials/encrypt-object-storage"
+            },
+            {
+              "label": "Deploy Private Storage (CLI)",
+              "translations": {
+                "fr-CA": "Déployer un stockage privé (CLI)"
+              },
+              "slug": "tutorials/deploy-private-shared-storage"
+            },
+            {
+              "label": "Vaultwarden Backups with restic",
+              "translations": {
+                "fr-CA": "Sauvegardes Vaultwarden avec restic"
+              },
+              "slug": "tutorials/backup-vaultwarden-restic-object-storage"
+            }
+          ]
+        },
+        {
+          "label": "Private workplace",
+          "translations": {
+            "fr-CA": "Espace de travail privé"
+          },
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Deploy Employee Desktops (CLI)",
+              "translations": {
+                "fr-CA": "Déployer des postes de travail (CLI)"
+              },
+              "slug": "tutorials/deploy-ubuntu-employee-desktops"
+            },
+            {
+              "label": "Connect Desktops to Storage (CLI)",
+              "translations": {
+                "fr-CA": "Connecter les postes au stockage (CLI)"
+              },
+              "slug": "tutorials/connect-desktops-to-storage"
+            }
+          ]
+        }
+      ],
+      "translations": {
+        "fr-CA": "Tutoriels"
+      }
+    },
+    {
+      "label": "CLI",
+      "collapsed": true,
+      "items": [
+        {
+          "label": "Installation",
+          "slug": "public-cloud/cli/installation",
+          "translations": {
+            "fr-CA": "Installation"
+          }
+        },
+        {
+          "label": "Quickstart",
+          "slug": "public-cloud/cli/quickstart",
+          "translations": {
+            "fr-CA": "Démarrage rapide"
+          }
+        },
+        {
+          "label": "Configuration",
+          "slug": "public-cloud/cli/configuration",
+          "translations": {
+            "fr-CA": "Configuration"
+          }
+        },
+        {
+          "label": "Reference",
+          "slug": "public-cloud/cli/reference",
+          "translations": {
+            "fr-CA": "Référence"
+          }
+        }
+      ]
+    },
+    {
+      "label": "API",
+      "collapsed": true,
+      "items": [
+        {
+          "label": "Authentication",
+          "slug": "public-cloud/api/authentication",
+          "translations": {
+            "fr-CA": "Authentification"
+          }
+        },
+        {
+          "label": "Quickstart",
+          "slug": "public-cloud/api/quickstart",
+          "translations": {
+            "fr-CA": "Démarrage rapide"
+          }
+        },
+        {
+          "label": "Terraform & OpenTofu",
+          "slug": "public-cloud/api/terraform-opentofu"
+        },
+        {
+          "label": "Reference",
+          "slug": "public-cloud/api/reference",
+          "translations": {
+            "fr-CA": "Référence"
+          }
+        }
+      ]
+    },
+    {
+      "label": "ZCP",
+      "collapsed": false,
+      "items": [
+        {
+          "label": "Getting Started",
+          "collapsed": false,
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "public-cloud/getting-started/introduction",
+              "translations": {
+                "fr-CA": "Introduction"
+              }
+            },
+            {
+              "label": "Move to the New Console",
+              "slug": "public-cloud/getting-started/new-console",
+              "translations": {
+                "fr-CA": "Passer à la nouvelle console"
+              }
+            },
+            {
+              "label": "Account Signup",
+              "slug": "public-cloud/getting-started/account-signup",
+              "translations": {
+                "fr-CA": "Création de compte"
+              }
+            },
+            {
+              "label": "Profile Setup",
+              "slug": "public-cloud/getting-started/profile-setup",
+              "translations": {
+                "fr-CA": "Configuration du profil"
+              }
+            },
+            {
+              "label": "Regions",
+              "slug": "public-cloud/getting-started/regions",
+              "translations": {
+                "fr-CA": "Régions"
+              }
+            },
+            {
+              "label": "Quickstart",
+              "slug": "public-cloud/getting-started/quickstart",
+              "translations": {
+                "fr-CA": "Démarrage rapide"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Premiers pas"
+          }
+        },
+        {
+          "label": "Projects",
+          "slug": "public-cloud/projects",
+          "translations": {
+            "fr-CA": "Projets"
+          }
+        },
+        {
+          "label": "IAM",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/iam/overview",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Users",
+              "slug": "public-cloud/iam/users",
+              "translations": {
+                "fr-CA": "Utilisateurs"
+              }
+            },
+            {
+              "label": "Roles & Permissions",
+              "slug": "public-cloud/iam/roles",
+              "translations": {
+                "fr-CA": "Rôles et autorisations"
+              }
+            },
+            {
+              "label": "Account Security",
+              "slug": "public-cloud/iam/security",
+              "translations": {
+                "fr-CA": "Sécurité du compte"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Compute",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/compute",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Create Instance",
+              "slug": "public-cloud/compute/create-instance",
+              "translations": {
+                "fr-CA": "Créer une instance"
+              }
+            },
+            {
+              "label": "Instance Overview",
+              "slug": "public-cloud/compute/instance-overview",
+              "translations": {
+                "fr-CA": "Vue d'ensemble de l'instance"
+              }
+            },
+            {
+              "label": "Plan Names",
+              "slug": "public-cloud/compute/plan-names",
+              "translations": {
+                "fr-CA": "Noms des plans"
+              }
+            },
+            {
+              "label": "Instance Types",
+              "slug": "public-cloud/compute/instance-types",
+              "translations": {
+                "fr-CA": "Types d'instances"
+              }
+            },
+            {
+              "label": "Connect via SSH",
+              "slug": "public-cloud/compute/connect-ssh",
+              "translations": {
+                "fr-CA": "Connexion par SSH"
+              }
+            },
+            {
+              "label": "Connect via RDP",
+              "slug": "public-cloud/compute/connect-rdp",
+              "translations": {
+                "fr-CA": "Connexion par RDP"
+              }
+            },
+            {
+              "label": "Console Access",
+              "slug": "public-cloud/compute/console-access",
+              "translations": {
+                "fr-CA": "Accès console"
+              }
+            },
+            {
+              "label": "Power Management",
+              "slug": "public-cloud/compute/power-management",
+              "translations": {
+                "fr-CA": "Gestion de l'alimentation"
+              }
+            },
+            {
+              "label": "Activity Logs",
+              "slug": "public-cloud/compute/activity-logs",
+              "translations": {
+                "fr-CA": "Journaux d'activité"
+              }
+            },
+            {
+              "label": "Instance Settings",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Block Storage",
+                  "slug": "public-cloud/compute/settings/block-storage",
+                  "translations": {
+                    "fr-CA": "Stockage bloc"
+                  }
+                },
+                {
+                  "label": "Resize Plan",
+                  "slug": "public-cloud/compute/settings/resize-plan",
+                  "translations": {
+                    "fr-CA": "Redimensionner le plan"
+                  }
+                },
+                {
+                  "label": "Change OS",
+                  "slug": "public-cloud/compute/settings/change-os",
+                  "translations": {
+                    "fr-CA": "Changer le système"
+                  }
+                },
+                {
+                  "label": "Firewall",
+                  "slug": "public-cloud/compute/settings/firewall",
+                  "translations": {
+                    "fr-CA": "Pare-feu"
+                  }
+                },
+                {
+                  "label": "Networks",
+                  "slug": "public-cloud/compute/settings/networks",
+                  "translations": {
+                    "fr-CA": "Réseaux"
+                  }
+                },
+                {
+                  "label": "Port Forwarding",
+                  "slug": "public-cloud/compute/settings/port-forwarding",
+                  "translations": {
+                    "fr-CA": "Redirection de ports"
+                  }
+                },
+                {
+                  "label": "Startup Scripts",
+                  "slug": "public-cloud/compute/settings/startup-scripts",
+                  "translations": {
+                    "fr-CA": "Scripts de démarrage"
+                  }
+                },
+                {
+                  "label": "SSH Keys",
+                  "slug": "public-cloud/compute/settings/ssh-keys",
+                  "translations": {
+                    "fr-CA": "Clés SSH"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Paramètres de l'instance"
+              }
+            },
+            {
+              "label": "Load Balancer",
+              "slug": "public-cloud/load-balancer",
+              "translations": {
+                "fr-CA": "Répartiteur de charge"
+              }
+            },
+            {
+              "label": "Affinity Groups",
+              "slug": "public-cloud/affinity-groups",
+              "translations": {
+                "fr-CA": "Groupes d'affinité"
+              }
+            },
+            {
+              "label": "Auto Scaling",
+              "slug": "public-cloud/auto-scaling",
+              "translations": {
+                "fr-CA": "Mise à l'échelle automatique"
+              }
+            },
+            {
+              "label": "VM Snapshots",
+              "slug": "public-cloud/backups-snapshots/vm-snapshots",
+              "translations": {
+                "fr-CA": "Instantanés de VM"
+              }
+            },
+            {
+              "label": "Backups",
+              "slug": "public-cloud/backups-snapshots/backups",
+              "translations": {
+                "fr-CA": "Sauvegardes"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Calcul"
+          }
+        },
+        {
+          "label": "Operating System Images",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/operating-systems",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Ubuntu",
+              "slug": "public-cloud/operating-systems/ubuntu"
+            },
+            {
+              "label": "Debian",
+              "slug": "public-cloud/operating-systems/debian",
+              "translations": {
+                "fr-CA": "Debian"
+              }
+            },
+            {
+              "label": "Rocky Linux",
+              "slug": "public-cloud/operating-systems/rocky-linux"
+            },
+            {
+              "label": "AlmaLinux",
+              "slug": "public-cloud/operating-systems/alma-linux"
+            },
+            {
+              "label": "Oracle Linux",
+              "slug": "public-cloud/operating-systems/oracle-linux"
+            },
+            {
+              "label": "Windows 11 Pro",
+              "slug": "public-cloud/operating-systems/windows-11"
+            },
+            {
+              "label": "Windows Server",
+              "slug": "public-cloud/operating-systems/windows-server"
+            }
+          ],
+          "translations": {
+            "fr-CA": "Images des systèmes d’exploitation"
+          }
+        },
+        {
+          "label": "Networking",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/networking",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Public Network",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Create",
+                  "slug": "public-cloud/networking/public-network/create",
+                  "translations": {
+                    "fr-CA": "Créer"
+                  }
+                },
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/networking/public-network/overview",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Public IPs",
+                  "slug": "public-cloud/networking/public-network/public-ips",
+                  "translations": {
+                    "fr-CA": "IP publiques"
+                  }
+                },
+                {
+                  "label": "Egress Rules",
+                  "slug": "public-cloud/networking/public-network/egress-rules",
+                  "translations": {
+                    "fr-CA": "Règles de sortie"
+                  }
+                },
+                {
+                  "label": "SMTP Port 25",
+                  "slug": "public-cloud/networking/public-network/smtp-port-25",
+                  "translations": {
+                    "fr-CA": "Port SMTP 25"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Réseau public"
+              }
+            },
+            {
+              "label": "VPC",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Create VPC",
+                  "slug": "public-cloud/networking/vpc/create-vpc",
+                  "translations": {
+                    "fr-CA": "Créer un VPC"
+                  }
+                },
+                {
+                  "label": "Add Subnet",
+                  "slug": "public-cloud/networking/vpc/add-subnet",
+                  "translations": {
+                    "fr-CA": "Ajouter un sous-réseau"
+                  }
+                },
+                {
+                  "label": "Network ACLs",
+                  "slug": "public-cloud/networking/vpc/network-acls",
+                  "translations": {
+                    "fr-CA": "ACL réseau"
+                  }
+                },
+                {
+                  "label": "Public IPs",
+                  "slug": "public-cloud/networking/vpc/public-ips",
+                  "translations": {
+                    "fr-CA": "IP publiques"
+                  }
+                },
+                {
+                  "label": "VPN Gateway",
+                  "slug": "public-cloud/networking/vpc/site-vpn",
+                  "translations": {
+                    "fr-CA": "Passerelle VPN"
+                  }
+                },
+                {
+                  "label": "VPN Users",
+                  "slug": "public-cloud/networking/vpc/vpn-users",
+                  "translations": {
+                    "fr-CA": "Utilisateurs VPN"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "VPC"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Réseautage"
+          }
+        },
+        {
+          "label": "Storage",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/storage",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Block Storage",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Create Volume",
+                  "slug": "public-cloud/storage/block-storage/create-volume",
+                  "translations": {
+                    "fr-CA": "Créer un volume"
+                  }
+                },
+                {
+                  "label": "Storage Types and Resilience",
+                  "slug": "public-cloud/storage/block-storage/storage-types",
+                  "translations": {
+                    "fr-CA": "Types de stockage et résilience"
+                  }
+                },
+                {
+                  "label": "Volume Snapshots",
+                  "slug": "public-cloud/storage/block-storage/snapshots",
+                  "translations": {
+                    "fr-CA": "Instantanés de volume"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Stockage bloc"
+              }
+            },
+            {
+              "label": "Object Storage",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Create Bucket",
+                  "slug": "public-cloud/storage/object-storage/create-bucket",
+                  "translations": {
+                    "fr-CA": "Créer un compartiment"
+                  }
+                },
+                {
+                  "label": "Access Keys",
+                  "slug": "public-cloud/storage/object-storage/access-keys",
+                  "translations": {
+                    "fr-CA": "Clés d'accès"
+                  }
+                },
+                {
+                  "label": "S3 API Usage",
+                  "slug": "public-cloud/storage/object-storage/s3-usage",
+                  "translations": {
+                    "fr-CA": "Utilisation de l'API S3"
+                  }
+                },
+                {
+                  "label": "CLI & Advanced Features",
+                  "slug": "public-cloud/storage/object-storage/cli",
+                  "translations": {
+                    "fr-CA": "CLI et fonctionnalités avancées"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Stockage objet"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Stockage"
+          }
+        },
+        {
+          "label": "Kubernetes",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/kubernetes",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Create Cluster",
+              "slug": "public-cloud/kubernetes/create-cluster",
+              "translations": {
+                "fr-CA": "Créer un cluster"
+              }
+            },
+            {
+              "label": "Cluster Overview",
+              "slug": "public-cloud/kubernetes/cluster-overview",
+              "translations": {
+                "fr-CA": "Vue d'ensemble du cluster"
+              }
+            },
+            {
+              "label": "kubectl Access",
+              "slug": "public-cloud/kubernetes/kubectl-access",
+              "translations": {
+                "fr-CA": "Accès kubectl"
+              }
+            },
+            {
+              "label": "Dashboard Access",
+              "slug": "public-cloud/kubernetes/dashboard-access",
+              "translations": {
+                "fr-CA": "Accès au tableau de bord"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Kubernetes"
+          }
+        },
+        {
+          "label": "DNS",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/dns/overview",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Domains",
+              "slug": "public-cloud/dns/domains",
+              "translations": {
+                "fr-CA": "Domaines"
+              }
+            },
+            {
+              "label": "Records",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/dns/records",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "A and AAAA",
+                  "slug": "public-cloud/dns/records/a-aaaa",
+                  "translations": {
+                    "fr-CA": "A et AAAA"
+                  }
+                },
+                {
+                  "label": "CNAME",
+                  "slug": "public-cloud/dns/records/cname"
+                },
+                {
+                  "label": "MX",
+                  "slug": "public-cloud/dns/records/mx"
+                },
+                {
+                  "label": "TXT",
+                  "slug": "public-cloud/dns/records/txt"
+                },
+                {
+                  "label": "CAA",
+                  "slug": "public-cloud/dns/records/caa"
+                },
+                {
+                  "label": "NS",
+                  "slug": "public-cloud/dns/records/ns"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Enregistrements"
+              }
+            },
+            {
+              "label": "CLI",
+              "slug": "public-cloud/dns/cli"
+            },
+            {
+              "label": "API",
+              "slug": "public-cloud/dns/api"
+            },
+            {
+              "label": "Examples",
+              "slug": "public-cloud/dns/examples",
+              "translations": {
+                "fr-CA": "Exemples"
+              }
+            },
+            {
+              "label": "Troubleshooting",
+              "slug": "public-cloud/dns/troubleshooting",
+              "translations": {
+                "fr-CA": "Dépannage"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "DNS"
+          }
+        },
+        {
+          "label": "Marketplace",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "public-cloud/marketplace",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Databases",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/databases",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "MongoDB 8.0",
+                  "slug": "public-cloud/marketplace/mongodb"
+                },
+                {
+                  "label": "MariaDB 11.8",
+                  "slug": "public-cloud/marketplace/mariadb"
+                },
+                {
+                  "label": "MySQL",
+                  "slug": "public-cloud/marketplace/mysql"
+                },
+                {
+                  "label": "PostgreSQL",
+                  "slug": "public-cloud/marketplace/postgresql"
+                },
+                {
+                  "label": "Valkey 9.1",
+                  "slug": "public-cloud/marketplace/valkey"
+                },
+                {
+                  "label": "Elasticsearch 9",
+                  "slug": "public-cloud/marketplace/elasticsearch"
+                },
+                {
+                  "label": "InfluxDB 2",
+                  "slug": "public-cloud/marketplace/influxdb"
+                },
+                {
+                  "label": "Supabase",
+                  "slug": "public-cloud/marketplace/supabase"
+                },
+                {
+                  "label": "Qdrant",
+                  "slug": "public-cloud/marketplace/qdrant"
+                },
+                {
+                  "label": "NocoDB",
+                  "slug": "public-cloud/marketplace/nocodb"
+                },
+                {
+                  "label": "SeaweedFS",
+                  "slug": "public-cloud/marketplace/seaweedfs"
+                },
+                {
+                  "label": "Neo4j",
+                  "slug": "public-cloud/marketplace/neo4j"
+                },
+                {
+                  "label": "ClickHouse",
+                  "slug": "public-cloud/marketplace/clickhouse"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Bases de données"
+              }
+            },
+            {
+              "label": "Web Stacks",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/web-stacks",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "WordPress",
+                  "slug": "public-cloud/marketplace/wordpress"
+                },
+                {
+                  "label": "LAMP Stack",
+                  "slug": "public-cloud/marketplace/lamp"
+                },
+                {
+                  "label": "LEMP Stack",
+                  "slug": "public-cloud/marketplace/lemp"
+                },
+                {
+                  "label": "Nginx Proxy Manager",
+                  "slug": "public-cloud/marketplace/nginx-proxy-manager"
+                },
+                {
+                  "label": "Nginx",
+                  "slug": "public-cloud/marketplace/nginx"
+                },
+                {
+                  "label": "HAProxy",
+                  "slug": "public-cloud/marketplace/haproxy"
+                },
+                {
+                  "label": "Apache Tomcat",
+                  "slug": "public-cloud/marketplace/apache-tomcat"
+                },
+                {
+                  "label": "Drupal",
+                  "slug": "public-cloud/marketplace/drupal"
+                },
+                {
+                  "label": "Ghost",
+                  "slug": "public-cloud/marketplace/ghost"
+                },
+                {
+                  "label": "Wiki.js",
+                  "slug": "public-cloud/marketplace/wikijs"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Piles Web"
+              }
+            },
+            {
+              "label": "Monitoring & Automation",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/monitoring-automation",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Grafana",
+                  "slug": "public-cloud/marketplace/grafana"
+                },
+                {
+                  "label": "n8n",
+                  "slug": "public-cloud/marketplace/n8n"
+                },
+                {
+                  "label": "Prometheus",
+                  "slug": "public-cloud/marketplace/prometheus"
+                },
+                {
+                  "label": "Zabbix",
+                  "slug": "public-cloud/marketplace/zabbix"
+                },
+                {
+                  "label": "Uptime Kuma",
+                  "slug": "public-cloud/marketplace/uptime-kuma"
+                },
+                {
+                  "label": "Beszel",
+                  "slug": "public-cloud/marketplace/beszel"
+                },
+                {
+                  "label": "Gatus",
+                  "slug": "public-cloud/marketplace/gatus"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Surveillance et automatisation"
+              }
+            },
+            {
+              "label": "Developer Tools",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/developer-tools",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Docker",
+                  "slug": "public-cloud/marketplace/docker"
+                },
+                {
+                  "label": "Node.js 24",
+                  "slug": "public-cloud/marketplace/nodejs"
+                },
+                {
+                  "label": "OpenClaw",
+                  "slug": "public-cloud/marketplace/openclaw"
+                },
+                {
+                  "label": "Portainer",
+                  "slug": "public-cloud/marketplace/portainer"
+                },
+                {
+                  "label": "Coolify",
+                  "slug": "public-cloud/marketplace/coolify"
+                },
+                {
+                  "label": "Rancher",
+                  "slug": "public-cloud/marketplace/rancher"
+                },
+                {
+                  "label": "K3s",
+                  "slug": "public-cloud/marketplace/k3s"
+                },
+                {
+                  "label": "RabbitMQ",
+                  "slug": "public-cloud/marketplace/rabbitmq"
+                },
+                {
+                  "label": "Apache Kafka",
+                  "slug": "public-cloud/marketplace/apache-kafka"
+                },
+                {
+                  "label": "Directus",
+                  "slug": "public-cloud/marketplace/directus"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Outils de développement"
+              }
+            },
+            {
+              "label": "DevOps & Source Control",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/devops-source-control",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "GitLab CE 19.1",
+                  "slug": "public-cloud/marketplace/gitlab"
+                },
+                {
+                  "label": "Jenkins",
+                  "slug": "public-cloud/marketplace/jenkins"
+                },
+                {
+                  "label": "Forgejo",
+                  "slug": "public-cloud/marketplace/forgejo"
+                },
+                {
+                  "label": "Nexus",
+                  "slug": "public-cloud/marketplace/nexus"
+                },
+                {
+                  "label": "Artifactory",
+                  "slug": "public-cloud/marketplace/artifactory"
+                },
+                {
+                  "label": "Harbor",
+                  "slug": "public-cloud/marketplace/harbor"
+                },
+                {
+                  "label": "Gitea",
+                  "slug": "public-cloud/marketplace/gitea"
+                }
+              ],
+              "translations": {
+                "fr-CA": "DevOps et contrôle de source"
+              }
+            },
+            {
+              "label": "Networking & VPN",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/networking-vpn",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Tailscale",
+                  "slug": "public-cloud/marketplace/tailscale"
+                },
+                {
+                  "label": "NetBird",
+                  "slug": "public-cloud/marketplace/netbird"
+                },
+                {
+                  "label": "Headplane",
+                  "slug": "public-cloud/marketplace/headplane"
+                },
+                {
+                  "label": "OPNsense",
+                  "slug": "public-cloud/marketplace/opnsense"
+                },
+                {
+                  "label": "Technitium DNS Server",
+                  "slug": "public-cloud/marketplace/technitium-dns-server"
+                },
+                {
+                  "label": "WG-Easy",
+                  "slug": "public-cloud/marketplace/wg-easy"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Réseautage et VPN"
+              }
+            },
+            {
+              "label": "Control Panels",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/control-panels",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "cPanel",
+                  "slug": "public-cloud/marketplace/cpanel"
+                },
+                {
+                  "label": "Pterodactyl",
+                  "slug": "public-cloud/marketplace/pterodactyl"
+                },
+                {
+                  "label": "Pelican Panel",
+                  "slug": "public-cloud/marketplace/pelican-panel"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Panneaux de contrôle"
+              }
+            },
+            {
+              "label": "Security & Identity",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/security-identity",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Authentik",
+                  "slug": "public-cloud/marketplace/authentik"
+                },
+                {
+                  "label": "Keycloak",
+                  "slug": "public-cloud/marketplace/keycloak"
+                },
+                {
+                  "label": "OpenBao",
+                  "slug": "public-cloud/marketplace/openbao"
+                },
+                {
+                  "label": "Vaultwarden",
+                  "slug": "public-cloud/marketplace/vaultwarden"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Sécurité et identité"
+              }
+            },
+            {
+              "label": "E-commerce",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/e-commerce",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Bagisto",
+                  "slug": "public-cloud/marketplace/bagisto"
+                },
+                {
+                  "label": "Medusa",
+                  "slug": "public-cloud/marketplace/medusa"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Commerce électronique"
+              }
+            },
+            {
+              "label": "AI & Agents",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/ai-agents",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Dify",
+                  "slug": "public-cloud/marketplace/dify"
+                },
+                {
+                  "label": "Herdr",
+                  "slug": "public-cloud/marketplace/herdr"
+                },
+                {
+                  "label": "HermesAgent",
+                  "slug": "public-cloud/marketplace/hermesagent"
+                },
+                {
+                  "label": "Ollama",
+                  "slug": "public-cloud/marketplace/ollama"
+                },
+                {
+                  "label": "OpenHands Agent Canvas",
+                  "slug": "public-cloud/marketplace/openhands"
+                },
+                {
+                  "label": "Orca",
+                  "slug": "public-cloud/marketplace/orca"
+                }
+              ],
+              "translations": {
+                "fr-CA": "IA et agents"
+              }
+            },
+            {
+              "label": "Business Apps",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/business-apps",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "ERPNext",
+                  "slug": "public-cloud/marketplace/erpnext"
+                },
+                {
+                  "label": "IceWarp",
+                  "slug": "public-cloud/marketplace/icewarp"
+                },
+                {
+                  "label": "Mattermost",
+                  "slug": "public-cloud/marketplace/mattermost"
+                },
+                {
+                  "label": "Zammad",
+                  "slug": "public-cloud/marketplace/zammad"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Applications d'affaires"
+              }
+            },
+            {
+              "label": "Desktop Environments",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "public-cloud/marketplace/desktop-environments",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Ubuntu KDE Desktop",
+                  "slug": "public-cloud/marketplace/ubuntu-kde-desktop"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Environnements de bureau"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Marketplace"
+          }
+        },
+        {
+          "label": "Store",
+          "slug": "public-cloud/store",
+          "translations": {
+            "fr-CA": "Boutique"
+          }
+        }
+      ]
+    },
+    {
+      "label": "ZPCP",
+      "collapsed": true,
+      "items": [
+        {
+          "label": "Overview",
+          "slug": "private-cloud/overview",
+          "translations": {
+            "fr-CA": "Vue d'ensemble"
+          }
+        },
+        {
+          "label": "Platform Components",
+          "slug": "private-cloud/platform-components",
+          "translations": {
+            "fr-CA": "Composants de plateforme"
+          }
+        },
+        {
+          "label": "Getting Started",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "After Deployment",
+              "slug": "private-cloud/getting-started/after-deployment",
+              "translations": {
+                "fr-CA": "Après le déploiement"
+              }
+            },
+            {
+              "label": "Accessing CloudStack",
+              "slug": "private-cloud/getting-started/accessing-cloudstack",
+              "translations": {
+                "fr-CA": "Accéder à CloudStack"
+              }
+            },
+            {
+              "label": "VPN Access",
+              "slug": "private-cloud/getting-started/vpn-access",
+              "translations": {
+                "fr-CA": "Accès VPN"
+              }
+            },
+            {
+              "label": "Zone Setup",
+              "slug": "private-cloud/getting-started/zone-setup",
+              "translations": {
+                "fr-CA": "Configuration des zones"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Premiers pas"
+          }
+        },
+        {
+          "label": "Reference",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Apache CloudStack",
+              "slug": "private-cloud/reference/apache-cloudstack",
+              "translations": {
+                "fr-CA": "Apache CloudStack"
+              }
+            },
+            {
+              "label": "OpenStack",
+              "slug": "private-cloud/reference/openstack",
+              "translations": {
+                "fr-CA": "OpenStack"
+              }
+            },
+            {
+              "label": "Ceph Storage",
+              "slug": "private-cloud/reference/ceph-storage",
+              "translations": {
+                "fr-CA": "Stockage Ceph"
+              }
+            },
+            {
+              "label": "VPN Connectivity",
+              "slug": "private-cloud/reference/vpn-connectivity",
+              "translations": {
+                "fr-CA": "Connectivité VPN"
+              }
+            },
+            {
+              "label": "Identity & SSO",
+              "slug": "private-cloud/reference/identity-sso",
+              "translations": {
+                "fr-CA": "Identité et SSO"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Référence"
+          }
+        },
+        {
+          "label": "Support",
+          "slug": "private-cloud/reference/support",
+          "translations": {
+            "fr-CA": "Soutien"
+          }
+        }
+      ]
+    },
+    {
+      "label": "ZCS",
+      "collapsed": true,
+      "items": [
+        {
+          "label": "Overview",
+          "slug": "cloud-storage/overview",
+          "translations": {
+            "fr-CA": "Vue d'ensemble"
+          }
+        },
+        {
+          "label": "Getting Started",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Provisioning a Cluster",
+              "slug": "cloud-storage/getting-started/provisioning",
+              "translations": {
+                "fr-CA": "Provisionner un cluster"
+              }
+            },
+            {
+              "label": "Accessing Your Cluster",
+              "slug": "cloud-storage/getting-started/accessing-your-cluster",
+              "translations": {
+                "fr-CA": "Accéder à votre cluster"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Premiers pas"
+          }
+        },
+        {
+          "label": "Reference",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Object Storage (S3)",
+              "slug": "cloud-storage/reference/object-storage",
+              "translations": {
+                "fr-CA": "Stockage objet (S3)"
+              }
+            },
+            {
+              "label": "Block Storage (RBD)",
+              "slug": "cloud-storage/reference/block-storage",
+              "translations": {
+                "fr-CA": "Stockage bloc (RBD)"
+              }
+            },
+            {
+              "label": "File Storage (CephFS)",
+              "slug": "cloud-storage/reference/file-storage",
+              "translations": {
+                "fr-CA": "Stockage fichier (CephFS)"
+              }
+            },
+            {
+              "label": "Replication & DR",
+              "slug": "cloud-storage/reference/replication-dr",
+              "translations": {
+                "fr-CA": "Réplication et reprise après sinistre"
+              }
+            },
+            {
+              "label": "Performance & Tiering",
+              "slug": "cloud-storage/reference/performance-tiering",
+              "translations": {
+                "fr-CA": "Performance et hiérarchisation"
+              }
+            },
+            {
+              "label": "Ceph Versions",
+              "slug": "cloud-storage/reference/ceph-versions",
+              "translations": {
+                "fr-CA": "Versions de Ceph"
+              }
+            }
+          ],
+          "translations": {
+            "fr-CA": "Référence"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Software",
+      "collapsed": true,
+      "items": [
+        {
+          "label": "Overview",
+          "slug": "software",
+          "translations": {
+            "fr-CA": "Vue d'ensemble"
+          }
+        },
+        {
+          "label": "NorthStar",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "software/northstar",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/northstar/users",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Create an Issue",
+                  "slug": "software/northstar/users/create-an-issue",
+                  "translations": {
+                    "fr-CA": "Créer un ticket"
+                  }
+                },
+                {
+                  "label": "Projects and Boards",
+                  "slug": "software/northstar/users/projects-and-boards",
+                  "translations": {
+                    "fr-CA": "Projets et tableaux"
+                  }
+                },
+                {
+                  "label": "Project Overview",
+                  "slug": "software/northstar/users/project-overview",
+                  "translations": {
+                    "fr-CA": "Vue d’ensemble du projet"
+                  }
+                },
+                {
+                  "label": "Project Templates",
+                  "slug": "software/northstar/users/project-templates",
+                  "translations": {
+                    "fr-CA": "Modèles de projet"
+                  }
+                },
+                {
+                  "label": "Daily Standup and Scrum of Scrums",
+                  "slug": "software/northstar/users/coordination",
+                  "translations": {
+                    "fr-CA": "Mêlée quotidienne et mêlée des mêlées"
+                  }
+                },
+                {
+                  "label": "Views and Filters",
+                  "slug": "software/northstar/users/views-and-filters",
+                  "translations": {
+                    "fr-CA": "Vues et filtres"
+                  }
+                },
+                {
+                  "label": "Work on an Issue",
+                  "slug": "software/northstar/users/work-on-an-issue",
+                  "translations": {
+                    "fr-CA": "Travailler sur un ticket"
+                  }
+                },
+                {
+                  "label": "Backlog and Sprints",
+                  "slug": "software/northstar/users/backlog-and-sprints",
+                  "translations": {
+                    "fr-CA": "Carnet de travail et sprints"
+                  }
+                },
+                {
+                  "label": "Teams, Release Trains and Program Increments",
+                  "slug": "software/northstar/users/teams-trains-and-pis",
+                  "translations": {
+                    "fr-CA": "Équipes, trains de livraison et incréments de programme"
+                  }
+                },
+                {
+                  "label": "Roadmap and Epics",
+                  "slug": "software/northstar/users/roadmap-and-epics",
+                  "translations": {
+                    "fr-CA": "Feuille de route et épopées"
+                  }
+                },
+                {
+                  "label": "Releases",
+                  "slug": "software/northstar/users/releases",
+                  "translations": {
+                    "fr-CA": "Versions"
+                  }
+                },
+                {
+                  "label": "Recurring Tasks",
+                  "slug": "software/northstar/users/recurring-tasks",
+                  "translations": {
+                    "fr-CA": "Tâches récurrentes"
+                  }
+                },
+                {
+                  "label": "My Work and To Do",
+                  "slug": "software/northstar/users/my-work-and-to-do",
+                  "translations": {
+                    "fr-CA": "Mon travail et ma liste de tâches"
+                  }
+                },
+                {
+                  "label": "Dashboards and Reports",
+                  "slug": "software/northstar/users/dashboards-and-reports",
+                  "translations": {
+                    "fr-CA": "Tableaux de bord et rapports"
+                  }
+                },
+                {
+                  "label": "Retrospectives",
+                  "slug": "software/northstar/users/retrospectives",
+                  "translations": {
+                    "fr-CA": "Rétrospectives"
+                  }
+                },
+                {
+                  "label": "OKRs, Portfolio, Risks, Meetings, Documents and Timesheets",
+                  "slug": "software/northstar/users/leadership",
+                  "translations": {
+                    "fr-CA": "Objectifs, portefeuille, risques, réunions, documents et feuilles de temps"
+                  }
+                },
+                {
+                  "label": "Notifications",
+                  "slug": "software/northstar/users/notifications",
+                  "translations": {
+                    "fr-CA": "Notifications"
+                  }
+                },
+                {
+                  "label": "Roles and Permissions",
+                  "slug": "software/northstar/users/roles-and-permissions",
+                  "translations": {
+                    "fr-CA": "Rôles et autorisations"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Utilisateurs"
+              }
+            },
+            {
+              "label": "Admins",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/northstar/admins",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Board Roles",
+                  "slug": "software/northstar/admins/board-roles",
+                  "translations": {
+                    "fr-CA": "Rôles des tableaux"
+                  }
+                },
+                {
+                  "label": "Project Settings",
+                  "slug": "software/northstar/admins/project-settings",
+                  "translations": {
+                    "fr-CA": "Paramètres de projet"
+                  }
+                },
+                {
+                  "label": "Work Types",
+                  "slug": "software/northstar/admins/work-types",
+                  "translations": {
+                    "fr-CA": "Types de travail"
+                  }
+                },
+                {
+                  "label": "Release Settings",
+                  "slug": "software/northstar/admins/release-settings",
+                  "translations": {
+                    "fr-CA": "Paramètres de livraison"
+                  }
+                },
+                {
+                  "label": "GitHub Sync",
+                  "slug": "software/northstar/admins/github-sync",
+                  "translations": {
+                    "fr-CA": "Synchronisation avec GitHub"
+                  }
+                },
+                {
+                  "label": "Audit Log",
+                  "slug": "software/northstar/admins/audit-log",
+                  "translations": {
+                    "fr-CA": "Journal d’audit"
+                  }
+                },
+                {
+                  "label": "Configure Zxtra",
+                  "slug": "software/northstar/admins/zxtra",
+                  "translations": {
+                    "fr-CA": "Configurer Zxtra"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Administrateurs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "NorthStar ITSM",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "software/northstar-itsm",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/northstar-itsm/users",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Raise a Request",
+                  "slug": "software/northstar-itsm/users/raise-a-request"
+                },
+                {
+                  "label": "Track Your Requests",
+                  "slug": "software/northstar-itsm/users/track-your-requests"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Utilisateurs"
+              }
+            },
+            {
+              "label": "Agents",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/northstar-itsm/agents",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Work the Queue",
+                  "slug": "software/northstar-itsm/agents/work-the-queue"
+                },
+                {
+                  "label": "Work a Ticket",
+                  "slug": "software/northstar-itsm/agents/work-a-ticket"
+                },
+                {
+                  "label": "Service Requests and Response Times",
+                  "slug": "software/northstar-itsm/agents/service-requests-and-slas"
+                },
+                {
+                  "label": "Approve Requests",
+                  "slug": "software/northstar-itsm/agents/approve-requests"
+                },
+                {
+                  "label": "Change Management",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "label": "Overview",
+                      "slug": "software/northstar-itsm/agents/change",
+                      "translations": {
+                        "fr-CA": "Vue d'ensemble"
+                      }
+                    },
+                    {
+                      "label": "Change Risk and Approval",
+                      "slug": "software/northstar-itsm/agents/change/risk-and-approval"
+                    },
+                    {
+                      "label": "Change Calendar",
+                      "slug": "software/northstar-itsm/agents/change/change-calendar"
+                    }
+                  ]
+                },
+                {
+                  "label": "Channels",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "label": "Overview",
+                      "slug": "software/northstar-itsm/agents/channels",
+                      "translations": {
+                        "fr-CA": "Vue d'ensemble"
+                      }
+                    },
+                    {
+                      "label": "Requests by Email",
+                      "slug": "software/northstar-itsm/agents/channels/requests-by-email"
+                    }
+                  ]
+                },
+                {
+                  "label": "Incident Management",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "label": "Overview",
+                      "slug": "software/northstar-itsm/agents/incident",
+                      "translations": {
+                        "fr-CA": "Vue d'ensemble"
+                      }
+                    },
+                    {
+                      "label": "Severity",
+                      "slug": "software/northstar-itsm/agents/incident/severity"
+                    },
+                    {
+                      "label": "Major Incidents and Post-Incident Reviews",
+                      "slug": "software/northstar-itsm/agents/incident/major-incidents-and-reviews"
+                    },
+                    {
+                      "label": "Problems",
+                      "slug": "software/northstar-itsm/agents/incident/problems"
+                    }
+                  ]
+                },
+                {
+                  "label": "Knowledge Base",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "label": "Overview",
+                      "slug": "software/northstar-itsm/agents/knowledge",
+                      "translations": {
+                        "fr-CA": "Vue d'ensemble"
+                      }
+                    },
+                    {
+                      "label": "Find an Answer",
+                      "slug": "software/northstar-itsm/agents/knowledge/find-an-answer"
+                    },
+                    {
+                      "label": "Publish an Article",
+                      "slug": "software/northstar-itsm/agents/knowledge/publish-an-article"
+                    }
+                  ]
+                },
+                {
+                  "label": "On-Call",
+                  "collapsed": true,
+                  "items": [
+                    {
+                      "label": "Overview",
+                      "slug": "software/northstar-itsm/agents/oncall",
+                      "translations": {
+                        "fr-CA": "Vue d'ensemble"
+                      }
+                    },
+                    {
+                      "label": "See Who Is on Call",
+                      "slug": "software/northstar-itsm/agents/oncall/see-who-is-on-call"
+                    },
+                    {
+                      "label": "Pages and Escalation",
+                      "slug": "software/northstar-itsm/agents/oncall/pages-and-escalation"
+                    }
+                  ]
+                },
+                {
+                  "label": "Reports",
+                  "slug": "software/northstar-itsm/agents/reports"
+                },
+                {
+                  "label": "Services and Configuration Items",
+                  "slug": "software/northstar-itsm/agents/services"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Agents"
+              }
+            },
+            {
+              "label": "Admins",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/northstar-itsm/admins",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Modules",
+                  "slug": "software/northstar-itsm/admins/modules"
+                },
+                {
+                  "label": "Roles",
+                  "slug": "software/northstar-itsm/admins/roles"
+                },
+                {
+                  "label": "Request Types and Approvers",
+                  "slug": "software/northstar-itsm/admins/request-types-and-approvers"
+                },
+                {
+                  "label": "Request Statuses and Colours",
+                  "slug": "software/northstar-itsm/admins/request-statuses"
+                },
+                {
+                  "label": "Response-Time Alerts",
+                  "slug": "software/northstar-itsm/admins/response-time-alerts"
+                },
+                {
+                  "label": "Automation and Workflows",
+                  "slug": "software/northstar-itsm/admins/automation-and-workflows"
+                },
+                {
+                  "label": "Data Retention",
+                  "slug": "software/northstar-itsm/admins/data-retention"
+                },
+                {
+                  "label": "Conversation Intake",
+                  "slug": "software/northstar-itsm/admins/conversation-intake"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Administrateurs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "ZSoftly Chat",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "software/chat",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/chat/users",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Layout and Display",
+                  "slug": "software/chat/users/layout-and-display"
+                },
+                {
+                  "label": "Conversations",
+                  "slug": "software/chat/users/conversations"
+                },
+                {
+                  "label": "Reminders and Saved Messages",
+                  "slug": "software/chat/users/reminders-and-saved-messages"
+                },
+                {
+                  "label": "Mentions",
+                  "slug": "software/chat/users/mentions"
+                },
+                {
+                  "label": "GIFs and Stickers",
+                  "slug": "software/chat/users/gifs-and-stickers"
+                },
+                {
+                  "label": "Huddles",
+                  "slug": "software/chat/users/huddles"
+                },
+                {
+                  "label": "Meetings and Meeting Notes",
+                  "slug": "software/chat/users/meetings-and-meeting-notes"
+                },
+                {
+                  "label": "Notes",
+                  "slug": "software/chat/users/notes"
+                },
+                {
+                  "label": "Notifications and Sounds",
+                  "slug": "software/chat/users/notifications-and-sounds"
+                },
+                {
+                  "label": "Status, Availability and Remote Work",
+                  "slug": "software/chat/users/status-and-remote-work"
+                },
+                {
+                  "label": "Apps and / Commands",
+                  "slug": "software/chat/users/apps-and-commands"
+                },
+                {
+                  "label": "Install the App",
+                  "slug": "software/chat/users/install-the-app"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Utilisateurs"
+              }
+            },
+            {
+              "label": "Admins",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/chat/admins",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "User Groups and Broadcast Mentions",
+                  "slug": "software/chat/admins/user-groups-and-mentions"
+                },
+                {
+                  "label": "Apps and Alerts",
+                  "slug": "software/chat/admins/apps-and-alerts"
+                },
+                {
+                  "label": "GIFs and Stickers",
+                  "slug": "software/chat/admins/gifs-and-stickers"
+                },
+                {
+                  "label": "Status From Approved Leave",
+                  "slug": "software/chat/admins/status-from-leave"
+                },
+                {
+                  "label": "Read Receipts",
+                  "slug": "software/chat/admins/read-receipts"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Administrateurs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "ZSoftly Workspace",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "software/workspace",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/workspace/users",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Connect Your Hub Account",
+                  "slug": "software/workspace/users/connect-your-hub-account"
+                },
+                {
+                  "label": "The Inbox",
+                  "slug": "software/workspace/users/the-inbox"
+                },
+                {
+                  "label": "Search and Link Previews",
+                  "slug": "software/workspace/users/search-and-link-previews"
+                },
+                {
+                  "label": "ZSoftly Meet",
+                  "slug": "software/workspace/users/zsoftly-meet"
+                },
+                {
+                  "label": "Mail, Calendar and Documents",
+                  "slug": "software/workspace/users/mail-calendar-and-documents"
+                },
+                {
+                  "label": "Move Your Calendar and Contacts From Zoho to Workspace",
+                  "slug": "software/workspace/users/move-from-zoho"
+                },
+                {
+                  "label": "Your Settings",
+                  "slug": "software/workspace/users/settings"
+                },
+                {
+                  "label": "Calendar Sharing",
+                  "slug": "software/workspace/users/calendar-sharing",
+                  "translations": {
+                    "fr-CA": "Partage de calendrier"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Utilisateurs"
+              }
+            },
+            {
+              "label": "Admins",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/workspace/admins",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "The Workspace Admin Console",
+                  "slug": "software/workspace/admins/admin-console"
+                },
+                {
+                  "label": "Settings and Policies",
+                  "slug": "software/workspace/admins/settings-and-policies"
+                },
+                {
+                  "label": "Calendar Sharing",
+                  "slug": "software/workspace/admins/calendar-sharing",
+                  "translations": {
+                    "fr-CA": "Partage de calendrier"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Administrateurs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "ZSoftly CRM",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "software/crm",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/crm/users",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Work With Leads",
+                  "slug": "software/crm/users/work-with-leads"
+                },
+                {
+                  "label": "Work With Deals",
+                  "slug": "software/crm/users/work-with-deals"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Utilisateurs"
+              }
+            },
+            {
+              "label": "Admins",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/crm/admins",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Administrateurs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "ZSoftly Hub",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Overview",
+              "slug": "software/hub",
+              "translations": {
+                "fr-CA": "Vue d'ensemble"
+              }
+            },
+            {
+              "label": "Users",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/hub/users",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                },
+                {
+                  "label": "Your Inbox",
+                  "slug": "software/hub/users/your-inbox"
+                },
+                {
+                  "label": "Your Week and Time Off",
+                  "slug": "software/hub/users/your-week-and-time-off"
+                },
+                {
+                  "label": "Pay Calendar",
+                  "slug": "software/hub/users/pay-calendar"
+                },
+                {
+                  "label": "Company Figures",
+                  "slug": "software/hub/users/company-figures"
+                },
+                {
+                  "label": "My Settings",
+                  "slug": "software/hub/users/my-settings"
+                }
+              ],
+              "translations": {
+                "fr-CA": "Utilisateurs"
+              }
+            },
+            {
+              "label": "Admins",
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Overview",
+                  "slug": "software/hub/admins",
+                  "translations": {
+                    "fr-CA": "Vue d'ensemble"
+                  }
+                }
+              ],
+              "translations": {
+                "fr-CA": "Administrateurs"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Release Notes",
+          "collapsed": true,
+          "items": [
+            {
+              "label": "Hub v0.10.38",
+              "slug": "changelog/hub-v0-10-38"
+            },
+            {
+              "label": "Hub v0.10.35",
+              "slug": "changelog/hub-v0-10-35"
+            },
+            {
+              "label": "Hub v0.10.34",
+              "slug": "changelog/hub-v0-10-34"
+            },
+            {
+              "label": "Hub v0.10.31",
+              "slug": "changelog/hub-v0-10-31"
+            },
+            {
+              "label": "Hub v0.10.30",
+              "slug": "changelog/hub-v0-10-30"
+            },
+            {
+              "label": "Hub v0.10.25",
+              "slug": "changelog/hub-v0-10-25"
+            },
+            {
+              "label": "Hub v0.10.22",
+              "slug": "changelog/hub-v0-10-22"
+            },
+            {
+              "label": "Hub v0.10.19",
+              "slug": "changelog/hub-v0-10-19"
+            },
+            {
+              "label": "Hub v0.10.18",
+              "slug": "changelog/hub-v0-10-18"
+            }
+          ],
+          "translations": {
+            "fr-CA": "Notes de version"
+          }
+        }
+      ],
+      "translations": {
+        "fr-CA": "Logiciels"
+      }
+    },
+    {
+      "label": "Billing",
+      "items": [
+        {
+          "label": "Billing",
+          "slug": "public-cloud/billing",
+          "translations": {
+            "fr-CA": "Facturation"
+          }
+        }
+      ],
+      "translations": {
+        "fr-CA": "Facturation"
+      }
+    },
+    {
+      "label": "Troubleshooting",
+      "collapsed": true,
+      "items": [
+        {
+          "label": "Overview",
+          "slug": "troubleshooting",
+          "translations": {
+            "fr-CA": "Vue d'ensemble"
+          }
+        },
+        {
+          "label": "Detach/Delete Blocked by Snapshot",
+          "slug": "troubleshooting/detach-blocked-by-snapshot",
+          "translations": {
+            "fr-CA": "Détachement/suppression bloqués par un instantané"
+          }
+        }
+      ],
+      "translations": {
+        "fr-CA": "Dépannage"
+      }
+    }
+  ],
+  "excluded": [
+    "",
+    "changelog",
+    "changelog/hub-v0-10-18",
+    "changelog/hub-v0-10-19",
+    "changelog/hub-v0-10-22",
+    "changelog/hub-v0-10-25",
+    "changelog/hub-v0-10-30",
+    "changelog/hub-v0-10-31",
+    "changelog/hub-v0-10-34",
+    "changelog/hub-v0-10-35",
+    "changelog/hub-v0-10-38",
+    "changelog/q3-2026-platform-update",
+    "cloud-storage/getting-started/accessing-your-cluster",
+    "cloud-storage/getting-started/provisioning",
+    "cloud-storage/overview",
+    "cloud-storage/reference/block-storage",
+    "cloud-storage/reference/ceph-versions",
+    "cloud-storage/reference/file-storage",
+    "cloud-storage/reference/object-storage",
+    "cloud-storage/reference/performance-tiering",
+    "cloud-storage/reference/replication-dr",
+    "community",
+    "fr",
+    "fr/changelog",
+    "fr/changelog/hub-v0-10-18",
+    "fr/changelog/hub-v0-10-19",
+    "fr/changelog/hub-v0-10-22",
+    "fr/changelog/hub-v0-10-25",
+    "fr/changelog/hub-v0-10-30",
+    "fr/changelog/hub-v0-10-31",
+    "fr/changelog/hub-v0-10-34",
+    "fr/changelog/hub-v0-10-35",
+    "fr/changelog/hub-v0-10-38",
+    "fr/changelog/q3-2026-platform-update",
+    "fr/cloud-storage/getting-started/accessing-your-cluster",
+    "fr/cloud-storage/getting-started/provisioning",
+    "fr/cloud-storage/overview",
+    "fr/cloud-storage/reference/block-storage",
+    "fr/cloud-storage/reference/ceph-versions",
+    "fr/cloud-storage/reference/file-storage",
+    "fr/cloud-storage/reference/object-storage",
+    "fr/cloud-storage/reference/performance-tiering",
+    "fr/cloud-storage/reference/replication-dr",
+    "fr/community",
+    "fr/private-cloud/getting-started/accessing-cloudstack",
+    "fr/private-cloud/getting-started/after-deployment",
+    "fr/private-cloud/getting-started/vpn-access",
+    "fr/private-cloud/getting-started/zone-setup",
+    "fr/private-cloud/overview",
+    "fr/private-cloud/platform-components",
+    "fr/private-cloud/reference/apache-cloudstack",
+    "fr/private-cloud/reference/ceph-storage",
+    "fr/private-cloud/reference/identity-sso",
+    "fr/private-cloud/reference/openstack",
+    "fr/private-cloud/reference/support",
+    "fr/private-cloud/reference/vpn-connectivity",
+    "fr/software",
+    "fr/software/chat",
+    "fr/software/chat/admins",
+    "fr/software/chat/admins/apps-and-alerts",
+    "fr/software/chat/admins/gifs-and-stickers",
+    "fr/software/chat/admins/read-receipts",
+    "fr/software/chat/admins/status-from-leave",
+    "fr/software/chat/admins/user-groups-and-mentions",
+    "fr/software/chat/users",
+    "fr/software/chat/users/apps-and-commands",
+    "fr/software/chat/users/conversations",
+    "fr/software/chat/users/gifs-and-stickers",
+    "fr/software/chat/users/huddles",
+    "fr/software/chat/users/install-the-app",
+    "fr/software/chat/users/layout-and-display",
+    "fr/software/chat/users/meetings-and-meeting-notes",
+    "fr/software/chat/users/mentions",
+    "fr/software/chat/users/notes",
+    "fr/software/chat/users/notifications-and-sounds",
+    "fr/software/chat/users/reminders-and-saved-messages",
+    "fr/software/chat/users/status-and-remote-work",
+    "fr/software/crm",
+    "fr/software/crm/admins",
+    "fr/software/crm/users",
+    "fr/software/crm/users/work-with-deals",
+    "fr/software/crm/users/work-with-leads",
+    "fr/software/hub",
+    "fr/software/hub/admins",
+    "fr/software/hub/users",
+    "fr/software/hub/users/company-figures",
+    "fr/software/hub/users/my-settings",
+    "fr/software/hub/users/pay-calendar",
+    "fr/software/hub/users/your-inbox",
+    "fr/software/hub/users/your-week-and-time-off",
+    "fr/software/northstar",
+    "fr/software/northstar-itsm",
+    "fr/software/northstar-itsm/admins",
+    "fr/software/northstar-itsm/admins/automation-and-workflows",
+    "fr/software/northstar-itsm/admins/conversation-intake",
+    "fr/software/northstar-itsm/admins/data-retention",
+    "fr/software/northstar-itsm/admins/modules",
+    "fr/software/northstar-itsm/admins/request-statuses",
+    "fr/software/northstar-itsm/admins/request-types-and-approvers",
+    "fr/software/northstar-itsm/admins/response-time-alerts",
+    "fr/software/northstar-itsm/admins/roles",
+    "fr/software/northstar-itsm/agents",
+    "fr/software/northstar-itsm/agents/approve-requests",
+    "fr/software/northstar-itsm/agents/change",
+    "fr/software/northstar-itsm/agents/change/change-calendar",
+    "fr/software/northstar-itsm/agents/change/risk-and-approval",
+    "fr/software/northstar-itsm/agents/channels",
+    "fr/software/northstar-itsm/agents/channels/requests-by-email",
+    "fr/software/northstar-itsm/agents/incident",
+    "fr/software/northstar-itsm/agents/incident/major-incidents-and-reviews",
+    "fr/software/northstar-itsm/agents/incident/problems",
+    "fr/software/northstar-itsm/agents/incident/severity",
+    "fr/software/northstar-itsm/agents/knowledge",
+    "fr/software/northstar-itsm/agents/knowledge/find-an-answer",
+    "fr/software/northstar-itsm/agents/knowledge/publish-an-article",
+    "fr/software/northstar-itsm/agents/oncall",
+    "fr/software/northstar-itsm/agents/oncall/pages-and-escalation",
+    "fr/software/northstar-itsm/agents/oncall/see-who-is-on-call",
+    "fr/software/northstar-itsm/agents/reports",
+    "fr/software/northstar-itsm/agents/service-requests-and-slas",
+    "fr/software/northstar-itsm/agents/services",
+    "fr/software/northstar-itsm/agents/work-a-ticket",
+    "fr/software/northstar-itsm/agents/work-the-queue",
+    "fr/software/northstar-itsm/users",
+    "fr/software/northstar-itsm/users/raise-a-request",
+    "fr/software/northstar-itsm/users/track-your-requests",
+    "fr/software/northstar/admins",
+    "fr/software/northstar/admins/audit-log",
+    "fr/software/northstar/admins/board-roles",
+    "fr/software/northstar/admins/github-sync",
+    "fr/software/northstar/admins/project-settings",
+    "fr/software/northstar/admins/release-settings",
+    "fr/software/northstar/admins/work-types",
+    "fr/software/northstar/admins/zxtra",
+    "fr/software/northstar/users",
+    "fr/software/northstar/users/backlog-and-sprints",
+    "fr/software/northstar/users/coordination",
+    "fr/software/northstar/users/create-an-issue",
+    "fr/software/northstar/users/dashboards-and-reports",
+    "fr/software/northstar/users/leadership",
+    "fr/software/northstar/users/my-work-and-to-do",
+    "fr/software/northstar/users/notifications",
+    "fr/software/northstar/users/project-overview",
+    "fr/software/northstar/users/project-templates",
+    "fr/software/northstar/users/projects-and-boards",
+    "fr/software/northstar/users/recurring-tasks",
+    "fr/software/northstar/users/releases",
+    "fr/software/northstar/users/retrospectives",
+    "fr/software/northstar/users/roadmap-and-epics",
+    "fr/software/northstar/users/roles-and-permissions",
+    "fr/software/northstar/users/teams-trains-and-pis",
+    "fr/software/northstar/users/views-and-filters",
+    "fr/software/northstar/users/work-on-an-issue",
+    "fr/software/workspace",
+    "fr/software/workspace/admins",
+    "fr/software/workspace/admins/admin-console",
+    "fr/software/workspace/admins/calendar-sharing",
+    "fr/software/workspace/admins/settings-and-policies",
+    "fr/software/workspace/users",
+    "fr/software/workspace/users/calendar-sharing",
+    "fr/software/workspace/users/connect-your-hub-account",
+    "fr/software/workspace/users/mail-calendar-and-documents",
+    "fr/software/workspace/users/move-from-zoho",
+    "fr/software/workspace/users/search-and-link-previews",
+    "fr/software/workspace/users/settings",
+    "fr/software/workspace/users/the-inbox",
+    "fr/software/workspace/users/zsoftly-meet",
+    "private-cloud/getting-started/accessing-cloudstack",
+    "private-cloud/getting-started/after-deployment",
+    "private-cloud/getting-started/vpn-access",
+    "private-cloud/getting-started/zone-setup",
+    "private-cloud/overview",
+    "private-cloud/platform-components",
+    "private-cloud/reference/apache-cloudstack",
+    "private-cloud/reference/ceph-storage",
+    "private-cloud/reference/identity-sso",
+    "private-cloud/reference/openstack",
+    "private-cloud/reference/support",
+    "private-cloud/reference/vpn-connectivity",
+    "sitemap",
+    "software",
+    "software/chat",
+    "software/chat/admins",
+    "software/chat/admins/apps-and-alerts",
+    "software/chat/admins/gifs-and-stickers",
+    "software/chat/admins/read-receipts",
+    "software/chat/admins/status-from-leave",
+    "software/chat/admins/user-groups-and-mentions",
+    "software/chat/users",
+    "software/chat/users/apps-and-commands",
+    "software/chat/users/conversations",
+    "software/chat/users/gifs-and-stickers",
+    "software/chat/users/huddles",
+    "software/chat/users/install-the-app",
+    "software/chat/users/layout-and-display",
+    "software/chat/users/meetings-and-meeting-notes",
+    "software/chat/users/mentions",
+    "software/chat/users/notes",
+    "software/chat/users/notifications-and-sounds",
+    "software/chat/users/reminders-and-saved-messages",
+    "software/chat/users/status-and-remote-work",
+    "software/crm",
+    "software/crm/admins",
+    "software/crm/users",
+    "software/crm/users/work-with-deals",
+    "software/crm/users/work-with-leads",
+    "software/hub",
+    "software/hub/admins",
+    "software/hub/users",
+    "software/hub/users/company-figures",
+    "software/hub/users/my-settings",
+    "software/hub/users/pay-calendar",
+    "software/hub/users/your-inbox",
+    "software/hub/users/your-week-and-time-off",
+    "software/northstar",
+    "software/northstar-itsm",
+    "software/northstar-itsm/admins",
+    "software/northstar-itsm/admins/automation-and-workflows",
+    "software/northstar-itsm/admins/conversation-intake",
+    "software/northstar-itsm/admins/data-retention",
+    "software/northstar-itsm/admins/modules",
+    "software/northstar-itsm/admins/request-statuses",
+    "software/northstar-itsm/admins/request-types-and-approvers",
+    "software/northstar-itsm/admins/response-time-alerts",
+    "software/northstar-itsm/admins/roles",
+    "software/northstar-itsm/agents",
+    "software/northstar-itsm/agents/approve-requests",
+    "software/northstar-itsm/agents/change",
+    "software/northstar-itsm/agents/change/change-calendar",
+    "software/northstar-itsm/agents/change/risk-and-approval",
+    "software/northstar-itsm/agents/channels",
+    "software/northstar-itsm/agents/channels/requests-by-email",
+    "software/northstar-itsm/agents/incident",
+    "software/northstar-itsm/agents/incident/major-incidents-and-reviews",
+    "software/northstar-itsm/agents/incident/problems",
+    "software/northstar-itsm/agents/incident/severity",
+    "software/northstar-itsm/agents/knowledge",
+    "software/northstar-itsm/agents/knowledge/find-an-answer",
+    "software/northstar-itsm/agents/knowledge/publish-an-article",
+    "software/northstar-itsm/agents/oncall",
+    "software/northstar-itsm/agents/oncall/pages-and-escalation",
+    "software/northstar-itsm/agents/oncall/see-who-is-on-call",
+    "software/northstar-itsm/agents/reports",
+    "software/northstar-itsm/agents/service-requests-and-slas",
+    "software/northstar-itsm/agents/services",
+    "software/northstar-itsm/agents/work-a-ticket",
+    "software/northstar-itsm/agents/work-the-queue",
+    "software/northstar-itsm/users",
+    "software/northstar-itsm/users/raise-a-request",
+    "software/northstar-itsm/users/track-your-requests",
+    "software/northstar/admins",
+    "software/northstar/admins/audit-log",
+    "software/northstar/admins/board-roles",
+    "software/northstar/admins/github-sync",
+    "software/northstar/admins/project-settings",
+    "software/northstar/admins/release-settings",
+    "software/northstar/admins/work-types",
+    "software/northstar/admins/zxtra",
+    "software/northstar/users",
+    "software/northstar/users/backlog-and-sprints",
+    "software/northstar/users/coordination",
+    "software/northstar/users/create-an-issue",
+    "software/northstar/users/dashboards-and-reports",
+    "software/northstar/users/leadership",
+    "software/northstar/users/my-work-and-to-do",
+    "software/northstar/users/notifications",
+    "software/northstar/users/project-overview",
+    "software/northstar/users/project-templates",
+    "software/northstar/users/projects-and-boards",
+    "software/northstar/users/recurring-tasks",
+    "software/northstar/users/releases",
+    "software/northstar/users/retrospectives",
+    "software/northstar/users/roadmap-and-epics",
+    "software/northstar/users/roles-and-permissions",
+    "software/northstar/users/teams-trains-and-pis",
+    "software/northstar/users/views-and-filters",
+    "software/northstar/users/work-on-an-issue",
+    "software/workspace",
+    "software/workspace/admins",
+    "software/workspace/admins/admin-console",
+    "software/workspace/admins/calendar-sharing",
+    "software/workspace/admins/settings-and-policies",
+    "software/workspace/users",
+    "software/workspace/users/calendar-sharing",
+    "software/workspace/users/connect-your-hub-account",
+    "software/workspace/users/mail-calendar-and-documents",
+    "software/workspace/users/move-from-zoho",
+    "software/workspace/users/search-and-link-previews",
+    "software/workspace/users/settings",
+    "software/workspace/users/the-inbox",
+    "software/workspace/users/zsoftly-meet"
+  ]
+}

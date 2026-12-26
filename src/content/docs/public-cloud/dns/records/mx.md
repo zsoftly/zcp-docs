@@ -1,77 +1,60 @@
 ---
 title: MX Records
 description:
-  Route email to a mail server with an MX record on ZCP DNS. MX needs a priority, set in its own
-  field.
+  Route email for a domain to its mail servers with an MX record set in a ZCP DNS zone, with the
+  value format, priorities and mail provider templates.
 ---
 
-An `MX` record routes email for your domain to a mail server. Each `MX` record has a **priority** (a
-preference number) and a **mail server** hostname. Mail delivery tries the lowest priority number
-first.
+An `MX` record set tells other mail servers where to deliver email for a name. Each value is a
+priority and a mail server host name. Senders try the lowest priority first.
 
 ## Fields
 
-| Field    | Example             | Notes                                                    |
-| -------- | ------------------- | -------------------------------------------------------- |
-| Name     | `@`                 | Usually the apex, so mail addresses are `@your-domain`.  |
-| Type     | `MX`                |                                                          |
-| Priority | `10`                | 0 to 65535. ZCP prefers lower values. Required for `MX`. |
-| Content  | `mail.example.com.` | The mail server hostname. End it with a trailing dot.    |
-| TTL      | `3600`              | Seconds.                                                 |
+| Field         | Example              | Notes                                       |
+| ------------- | -------------------- | ------------------------------------------- |
+| Name          | `@`                  | `@` receives mail for the zone name itself. |
+| Type          | `MX`                 |                                             |
+| TTL (seconds) | `3600`               | From 60 to 86400.                           |
+| Values        | `10 mail.example.ca` | Priority and host, one server per line.     |
 
-:::caution
+## Add an MX Record Set
 
-`MX` records need a **priority**. Set it in its own field, not inside the mail server value. The API
-requires priority for `MX` and rejects it for every other type.
+1. Open the zone from the **DNS zones** page.
+2. Under **Record sets**, select **Add record set**.
+3. Enter the **Name**: `@` to receive mail for the zone name.
+4. Choose the **Type** `MX`.
+5. Enter the **TTL (seconds)**, or keep the default.
+6. Enter the **Values**, one per line: the priority, a space, and the mail server's host name, for
+   example `10 mail.example.ca`.
+7. Select **Save record set**.
 
-:::
+If you use a mail provider, the **Record templates** section has templates for common providers.
+They add the provider's `MX` values and, for most, its SPF value. See
+[Record Templates](/public-cloud/dns/records#record-templates).
 
-## Create
+## Example
 
-Console: choose type `MX`, set **Priority** and the mail server value in their own fields.
-
-```text
-@ MX 10 mail.example.com. 3600
-```
-
-CLI (`MX` requires `--priority`):
-
-```bash
-zcp dns record-create --domain examplecom --name @ --type MX \
-  --content mail.example.com. --priority 10 --ttl 3600
-```
-
-API (send `priority` as a separate field):
-
-```bash
-curl -s -X POST "https://api.zcp.zsoftly.ca/api/dns/domains/examplecom/records" \
-  -H "Authorization: Bearer your-token" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -d '{ "name": "@", "type": "MX", "content": "mail.example.com.", "priority": 10, "ttl": 3600 }'
-```
+| Name    | Type | TTL (seconds) | Values                                        |
+| ------- | ---- | ------------- | --------------------------------------------- |
+| `@`     | `MX` | `3600`        | `10 mail.example.ca`<br>`20 mail2.example.ca` |
+| `mail`  | `A`  | `3600`        | `203.0.113.25`                                |
+| `mail2` | `A`  | `3600`        | `203.0.113.26`                                |
 
 ## Verify
 
 ```bash
-dig MX example.com +short
-# 10 mail.example.com.
+dig +short MX example.ca
 ```
 
-## Several Mail Servers per Name
+## Rules
 
-A name and type hold several values. Creating a second `MX` record at `@` adds it to the set.
-Publish a primary and a backup mail server on the same name. Give each its own priority. A lower
-number is preferred. See
-[Several values per name and type](/public-cloud/dns/records#several-values-per-name-and-type).
+- The priority is a whole number from 0 to 65535. Senders try the lowest number first.
+- Several mail servers at one name live in one set. To add a server, select **Edit** on the set and
+  add a line.
+- The host is a host name, not an IP address. Give that host an `A` or `AAAA` record set.
+- The value `0 .` means the name receives no mail. It must be the only value of the set: remove the
+  other `MX` values first.
+- Add SPF, DKIM and DMARC as `TXT` record sets. See [TXT](/public-cloud/dns/records/txt).
 
-## Notes
-
-- **Priority is separate.** Do not put the number in the value (`10 mail.example.com.`). The
-  console, CLI, and API each take priority in its own field.
-- **The mail server needs an address.** The `MX` target must resolve to an `A` or `AAAA` record. It
-  cannot point at a `CNAME`.
-- **A `0` priority is valid** and is sent correctly.
-
-See also: [TXT records](/public-cloud/dns/records/txt) for SPF and DKIM,
-[Worked examples](/public-cloud/dns/examples), [Record types](/public-cloud/dns/records)
+See also: [TXT](/public-cloud/dns/records/txt), [Worked Examples](/public-cloud/dns/examples),
+[DNS Records](/public-cloud/dns/records)

@@ -1,0 +1,129 @@
+---
+title: Create Kubernetes Cluster
+sidebar_position: 1
+slug: v1/public-cloud/kubernetes/create-cluster
+---
+
+import { kubernetesLifecycles } from '../../../../../data/kubernetes-versions';
+
+Managed Kubernetes on ZSoftly Public Cloud gives you a standard, upstream Kubernetes cluster without
+operating the control plane yourself. Provision it from the portal, scale on demand, and connect
+with the `kubectl` and Helm workflows your team already uses. No forked distributions and no
+proprietary operators, so what you build here runs anywhere.
+
+## Supported versions
+
+The console lists the available Kubernetes versions when you create a cluster. A running cluster
+stays on its version until you upgrade it. ZCP announces any required upgrade in a lifecycle notice.
+
+Upgrade a running cluster one minor version at a time, or apply a patch within the same minor
+version. Do this in place from the [Cluster Overview](/v1/public-cloud/kubernetes/cluster-overview).
+Match your `kubectl` client to the cluster's minor version. See
+[kubectl Access](/v1/public-cloud/kubernetes/kubectl-access).
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Support</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Kubernetes</td>
+      <td>Listed in the console when you create a cluster</td>
+    </tr>
+
+    <tr>
+      <td>Distribution</td>
+      <td>Standard upstream Kubernetes, no forks</td>
+    </tr>
+
+    <tr>
+      <td>Upgrades</td>
+      <td>In-place, one minor version at a time, or a patch within the same minor</td>
+    </tr>
+
+  </tbody>
+</table>
+
+## Version Lifecycle
+
+The Kubernetes project supports recent minor releases for a limited period. In the final maintenance
+phase, it provides critical core-component, dependency, and security fixes. After end of life,
+upstream provides no further fixes for that minor line. ZCP availability does not extend that
+maintenance period. See the Kubernetes
+[patch release schedule](https://kubernetes.io/releases/patch-releases/).
+
+<table>
+  <thead>
+    <tr>
+      <th>Minor</th>
+      <th>Maintenance Mode Starts</th>
+      <th>Upstream End of Life</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {kubernetesLifecycles.map((lifecycle) => (
+          <tr>
+            <td>{lifecycle.minor}</td>
+            <td>{lifecycle.maintenanceDate}</td>
+            <td>{lifecycle.eolDate}</td>
+          </tr>
+        ))}
+  </tbody>
+</table>
+
+Find your cluster's minor line in the table above. Upgrade before the line reaches its upstream end
+of life. See the [Kubernetes release history](https://kubernetes.io/releases/) for older minor
+lines.
+
+## What you get
+
+- **Managed control plane**: ZSoftly runs and maintains the control plane. You focus on workloads.
+- **High availability (optional)**: add control nodes for a redundant control plane.
+- **Autoscaling**: set a minimum and maximum worker-node count and the cluster scales to demand.
+- **Node plans**: choose a fixed plan (set CPU, memory, and storage) or a custom plan (your own
+  sizing and node count).
+- **Persistent volumes**: dynamically provisioned block storage through the cluster's CSI driver.
+- **Load balancers**: expose a `Service` of type `LoadBalancer` and reach it on a public address.
+- **Standard tooling**: works with `kubectl`, Helm, and the Kubernetes dashboard. Download a
+  `kubeconfig` from the portal.
+- **In-place version upgrades** and optional **SSH access** to the nodes.
+
+## Create a cluster
+
+- From the left-hand menu, click **Kubernetes**.
+- Click **Create Cluster** or the **+** icon.
+
+![Kubernetes page with the Create Cluster (+) button](../../../../../assets/kubernetes/v1/create-cluster-create-a-cluster.webp)
+
+### Steps
+
+1. **Project**: assign to a project.
+2. **Location**: select the data center.
+3. **Select Version**: choose the Kubernetes version for the cluster.
+4. **Storage Type**: select the storage type for the cluster nodes.
+5. **Cluster Capacity**:
+   - Select a predefined **Node Plan** (fixed CPU/memory/storage)
+   - Or use a **Custom Plan** (specify CPU, memory, storage, and node count)
+6. **Advanced Settings** (optional):
+   - Enable **High Availability** for redundancy
+   - Add **Control Nodes** for additional stability
+   - Add an **SSH Key** for node access
+7. **Cluster Name**: provide a unique name.
+8. **Create**:
+   - Billing cycles: Hourly, Monthly, or Yearly.
+   - Click **Create Cluster**
+
+![Create Kubernetes Cluster form: project, location, capacity, advanced settings, name, and billing](../../../../../assets/kubernetes/v1/create-cluster-steps.webp)
+
+## After you create
+
+- [Connect with kubectl](/v1/public-cloud/kubernetes/kubectl-access): download your `kubeconfig` and
+  run your first commands.
+- [Cluster Overview](/v1/public-cloud/kubernetes/cluster-overview): scale, upgrade, and manage the
+  cluster.
+- [Dashboard Access](/v1/public-cloud/kubernetes/dashboard-access): use the web dashboard.
