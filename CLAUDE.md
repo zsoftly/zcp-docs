@@ -26,6 +26,31 @@ personally reviews, commits, and pushes all code. Make the file changes, validat
 
 Read-only git operations (`git status`, `git diff`, `git log`, `git show`) are fine.
 
+### Pull Request Review and Merge
+
+Agents open pull requests under the maintainer's account, so a code owner approval cannot come from
+the author. Follow these steps for every pull request:
+
+1. Start a full review in the GitHub UI: tick **Trigger review** in CodeRabbit's comment on the pull
+   request, or comment `@coderabbitai full review` if that comment is missing.
+2. Wait until CodeRabbit posts a completed review. A rate-limit or "processing" notice is not a
+   review. If the review cannot run or finish, stop and tell the maintainer.
+3. Evaluate every finding. Reply to each comment. Fix the legitimate findings. Resolve the threads.
+4. If the completed review reports no new legitimate findings, go to step 5. Otherwise, wait until
+   the fixes are pushed and the pull request shows the new head commit. Then request an incremental
+   review (**Trigger review** or `@coderabbitai review`) and repeat steps 2 to 4.
+5. Confirm that the last clean review covers the current head commit. If the head changed after that
+   review, review the new head first. After every required check passes, ask the maintainer, for
+   each pull request, whether to use an administrative merge or the standard code owner approval.
+6. An administrative merge needs the maintainer's explicit approval for that pull request. Approval
+   for one pull request never applies to another. Just before merging, recheck that the clean review
+   and the required checks apply to the current head. Pin the merge to that head:
+   `gh pr merge <number> --squash --match-head-commit <sha>` for a standard merge, with `--admin`
+   added only for an administrative merge the maintainer approved for that pull request. If the head
+   changed, request a review of the new head (**Trigger review** or `@coderabbitai review`), then
+   start again from step 2.
+7. Never disable branch protection or change repository permissions to merge.
+
 ### No AI Attribution
 
 Never add `Co-Authored-By: Claude …`, a "Generated with Claude Code" footer, or any other
