@@ -3,8 +3,8 @@ title: Types de stockage et résilience
 sidebar_position: 2
 ---
 
-Le stockage bloc du nuage public ZCP est offert en niveaux de stockage locaux à l'hôte et en niveaux
-partagés répliqués. Choisissez le niveau selon les besoins de performance, de reprise et la
+Le stockage en mode bloc du nuage public ZCP est offert en niveaux de stockage locaux à l'hôte et en
+niveaux partagés répliqués. Choisissez le niveau selon les besoins de performance, de reprise et la
 criticité de la charge de travail.
 
 ## Disponibilité
@@ -13,10 +13,12 @@ criticité de la charge de travail.
 - **YOW-1** est destiné au développement et aux tests. Ne l'utilisez pas comme cible de production
   pour cette offre de stockage.
 - La disponibilité et la possibilité de commander dépendent de la région et du plan sélectionnés.
-  Confirmez la sélection actuelle dans le portail ou auprès de ZSoftly avant le déploiement.
-- Les plans affichés dans le portail constituent la référence pour la disponibilité régionale
-  actuelle. Si un plan n'est pas indiqué comme pouvant être commandé, ne présumez pas qu'il est
-  disponible pour un déploiement en libre-service.
+  Confirmez la sélection actuelle dans la console ou auprès de ZSoftly avant le déploiement.
+- Les types de stockage affichés dans la console constituent la référence pour la disponibilité
+  régionale actuelle. Si un type n'y figure pas, ne présumez pas qu'il est disponible pour un
+  déploiement en libre-service.
+- Pour voir les types et les prix d'une région, choisissez la région dans l'en-tête de la console,
+  puis ouvrez **Stockage → Stockage en mode bloc → Types de stockage**.
 
 ## Tarification et commande
 
@@ -43,13 +45,32 @@ permet la reprise sur un autre hôte.
 
 ## Tailles et disques racine
 
-Les niveaux de disque racine locaux commencent à **40 Gio**. Les tailles fixes suivantes comprennent
-60, 80, 120, 160, 200, 320 et 400 Gio. Le dimensionnement personnalisé d'un volume de données a un
-minimum de 10 Gio lorsque le plan choisi prend en charge les volumes personnalisés.
+Vous choisissez la taille du disque racine pour chaque instance. La taille du modèle est le minimum.
+Pour un volume de données, le formulaire de création affiche la plage de tailles permise.
 
-Le stockage racine est inclus dans le plan VM choisi. Un volume de données séparé est utile si vous
-devez séparer les données applicatives du système d'exploitation, modifier la VM indépendamment des
-données ou appliquer un plan de sauvegarde distinct.
+Le stockage racine n'est plus inclus dans le forfait de VM. Depuis le 11 octobre 2026, le disque
+racine est un volume de stockage en mode bloc au niveau que vous choisissez sous **Configurer le
+stockage** au lancement. Il est facturé par Go par mois au tarif de ce niveau. La taille minimale
+est celle du modèle. Vous pouvez agrandir le disque en tout temps, mais pas le réduire. Consultez
+[Types d'instances](/fr/public-cloud/compute/instance-types). Les serveurs créés avant cette date
+conservent leur disque racine inclus et leur prix.
+
+Utilisez un volume de données pour séparer les données applicatives du système d'exploitation,
+modifier la VM sans toucher aux données ou sauvegarder les données selon leur propre plan.
+
+Les prix ont été vérifiés le 11 octobre 2026. La [page de tarification](https://zsoftly.ca/pricing)
+fait foi.
+
+| Niveau  | Région | Support               | Prix par Go par mois |
+| ------- | ------ | --------------------- | -------------------- |
+| `b1.g1` | YOW    | NVMe partagé répliqué | 0,14 $               |
+| `b1.g3` | YOW    | Disque dur partagé    | 0,03 $               |
+| `b2.g1` | YUL    | NVMe partagé répliqué | 0,14 $               |
+| `b2.g2` | YUL    | SSD partagé répliqué  | 0,09 $               |
+| `b2.l1` | YUL    | NVMe local            | 0,10 $               |
+| `b2.l2` | YUL    | SSD local             | 0,07 $               |
+
+Les prix sont en dollars canadiens.
 
 ## Sauvegarde et reprise
 
@@ -62,6 +83,6 @@ Choisissez le stockage partagé répliqué si la charge exige une résilience au
 une reprise sur un autre hôte. Choisissez le stockage local si les performances directes du disque
 ou un coût de stockage inférieur comptent davantage qu'une reprise inter-hôtes immédiate.
 
-Voir aussi : [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume),
+Voir aussi : [Créer un volume](/fr/public-cloud/storage/block-storage/create-volume),
 [Instantanés de volume](/fr/public-cloud/storage/block-storage/snapshots),
 [Sauvegardes](/fr/public-cloud/backups-snapshots/backups)

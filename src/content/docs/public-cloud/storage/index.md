@@ -10,7 +10,8 @@ data.
 ## Choose a Storage Type
 
 - **Block storage**: attach a volume to a virtual machine when an application needs a mounted disk.
-  Use it for filesystems, databases, and application data that run on an instance.
+  Use it for filesystems, databases, and application data that run on an instance. In the console,
+  open **Storage → Block storage → Volumes**.
 - **Object storage**: store data in buckets when an application accesses objects through an
   S3-compatible API. Use it for uploads, backups, media, and shared application data. You create
   buckets directly in the console and pay for what each one stores.
