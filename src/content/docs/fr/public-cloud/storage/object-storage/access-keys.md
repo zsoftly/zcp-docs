@@ -3,10 +3,12 @@ title: Clés d'accès
 sidebar_position: 2
 ---
 
-## Clés d'accès au stockage objet
+## Clés d'accès au stockage d’objets
 
-Votre instance de stockage objet possède des identifiants compatibles S3 qui permettent l'accès
-programmatique avec tout outil ou SDK compatible S3.
+Les clés d'accès S3 permettent à tout outil ou SDK compatible S3 d'accéder à vos compartiments. Les
+clés appartiennent à votre compte dans une région, et chaque clé donne accès à tous les
+compartiments du compte dans cette région. Seul le propriétaire du compte peut créer, remplacer ou
+supprimer des clés. Les autres membres voient les identifiants des clés.
 
 ### Points de terminaison S3
 
@@ -15,36 +17,51 @@ programmatique avec tout outil ou SDK compatible S3.
 | YUL (Montréal) | `https://objects.yul.zcp.zsoftly.ca` |
 | YOW (Ottawa)   | `https://objects.yow.zcp.zsoftly.ca` |
 
-Le point de terminaison de votre instance correspond à la région choisie lors de sa création.
+Utilisez le point de terminaison de la région où se trouve le compartiment. L'onglet **Accès** d'un
+compartiment affiche son **URL** complète, soit le point de terminaison suivi du nom du
+compartiment.
 
-### Créer et faire la rotation des clés d'accès
+### Créer une clé d'accès
 
-1. Dans la liste **Stockage objet**, trouvez votre instance.
-2. Cliquez sur l'icône **Identifiants** (icône de clé dans la rangée d'actions).
-3. Créez une clé d'accès et copiez son secret dans les cinq minutes.
-
-Utilisez le CLI pour lister les métadonnées des clés, créer une clé et révoquer une clé :
-
-Remplacez `<storage-slug>` par le slug de votre instance de stockage et `<key-id>` par l'identifiant
-de la clé.
-
-```bash
-zcp object-storage keys list <storage-slug>
-zcp object-storage keys create <storage-slug>
-zcp object-storage keys delete <storage-slug> <key-id> -y
-```
-
-Chaque espace de stockage prend en charge une ou deux clés actives. Pour faire la rotation d'une
-clé, créez une seconde clé, mettez à jour chaque application qui utilise l'ancienne clé, puis
-révoquez l'ancienne clé. Vous ne pouvez pas révoquer la dernière clé active.
+1. Choisissez votre région dans l'en-tête de la console.
+2. Dans le menu latéral, sous **Stockage**, ouvrez **Stockage objet (S3)**, puis **Clés d'accès**.
+3. Cliquez sur **Créer une clé d’accès**.
+4. Si la console vous demande de confirmer votre identité, cliquez sur **Se reconnecter**, utilisez
+   votre second facteur, puis réessayez. La création et le remplacement d'une clé exigent un second
+   facteur datant d'au plus 15 minutes.
+5. Copiez la **Clé d’accès** et la **Clé secrète**, puis cliquez sur **Terminé**.
 
 :::caution
 
-Le secret est disponible seulement cinq minutes après la création de la clé. Le CLI ne déchiffre ni
-ne récupère un ancien secret. Enregistrez-le de façon sécuritaire lorsque vous créez la clé.
+La console affiche la clé secrète une seule fois. Vous ne pouvez plus la relire. Si vous la perdez,
+remplacez la clé.
 
-Masquer un secret ne le révoque pas. La révocation désactive la clé dans le stockage objet et la
-marque comme révoquée dans le plan de contrôle.
+:::
+
+Une première clé peut déjà exister après la création de votre premier compartiment. Dans la liste,
+la mention **Utilisée par vos compartiments** désigne la clé qu'ils utilisent.
+
+### Remplacer ou supprimer une clé
+
+Un compte peut détenir un nombre limité de clés, cinq par défaut.
+
+- **Remplacer** : cliquez sur **Remplacer** sur la ligne de la clé, puis sur **Remplacer la clé**.
+  Une nouvelle clé prend sa place et l'ancienne cesse de fonctionner immédiatement. Vos
+  compartiments continuent de fonctionner.
+- **Supprimer** : cliquez sur **Supprimer** sur la ligne de la clé, puis sur **Supprimer la clé**.
+  La clé cesse de fonctionner immédiatement. Vous ne pouvez pas supprimer la seule clé du compte.
+  Remplacez-la plutôt.
+
+Pour faire la rotation d'une clé sans interruption, créez une seconde clé, mettez à jour chaque
+application qui utilise l'ancienne clé, puis supprimez l'ancienne clé.
+
+Si une clé affiche **Remplacement incomplet. Contactez le soutien.**, communiquez avec le soutien
+avant de modifier une clé.
+
+:::caution
+
+Le CLI `zcp` et le fournisseur Terraform cessent de fonctionner au moment du passage à la nouvelle
+console. Gérez les clés dans la console.
 
 :::
 
@@ -53,7 +70,7 @@ marque comme révoquée dans le plan de contrôle.
 `<ACCESS_KEY_ID>` représente votre clé d’accès et `<SECRET_ACCESS_KEY>` sa clé secrète. Remplacez
 ces valeurs dans les exemples ci-dessous.
 
-Configurez un profil nommé pour votre stockage objet ZSoftly :
+Configurez un profil nommé pour votre stockage d’objets ZSoftly :
 
 ```bash
 aws configure --profile zsoftly
@@ -63,7 +80,7 @@ aws configure --profile zsoftly
 # Default output format: json
 ```
 
-Passez ensuite le point de terminaison lors de l'exécution des commandes :
+Passez ensuite le point de terminaison lors de l'exécution des commandes :
 
 ```bash
 # YUL (Montreal)
@@ -83,16 +100,5 @@ export AWS_SECRET_ACCESS_KEY="<SECRET_ACCESS_KEY>"
 export AWS_ENDPOINT_URL="https://objects.yul.zcp.zsoftly.ca"
 ```
 
-Pour les commandes S3 directes avec `zcp`, enregistrez les nouveaux identifiants dans ces variables
-:
-
-```bash
-export ZCP_S3_ACCESS_KEY="<ACCESS_KEY_ID>"
-export ZCP_S3_SECRET_KEY="<SECRET_ACCESS_KEY>"
-```
-
-Le CLI vérifie que `ZCP_S3_ACCESS_KEY` est active pour l'espace de stockage sélectionné avant de se
-connecter.
-
-Voir aussi : [Créer un compartiment](/fr/public-cloud/storage/object-storage/create-bucket),
+Voir aussi : [Créer un compartiment](/fr/public-cloud/storage/object-storage/create-bucket),
 [Utilisation de S3](/fr/public-cloud/storage/object-storage/s3-usage/)

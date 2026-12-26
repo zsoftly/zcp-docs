@@ -1,69 +1,65 @@
 ---
 title: Enregistrements CAA
 description:
-  Limitez l'émission de certificats pour votre domaine aux autorités de certification choisies avec
-  un enregistrement CAA sur ZCP DNS.
+  Choisissez les autorités de certification qui peuvent émettre des certificats pour un domaine avec
+  un jeu d’enregistrements CAA dans une zone DNS de ZCP, avec le format des valeurs.
 ---
 
-Un enregistrement `CAA` énumère les autorités de certification autorisées à émettre des certificats
-pour votre domaine. Les autorités de certification vérifient cette politique avant l'émission.
+Un jeu d’enregistrements `CAA` énumère les autorités de certification qui peuvent émettre des
+certificats pour un nom. Une autorité de certification le vérifie avant d’émettre un certificat.
+Sans enregistrement `CAA`, toute autorité peut émettre un certificat.
 
 ## Champs
 
-| Champ   | Exemple                     | Remarques                                                             |
-| ------- | --------------------------- | --------------------------------------------------------------------- |
-| Nom     | `@`                         | Généralement le sommet. S'applique au domaine et à ses sous-domaines. |
-| Type    | `CAA`                       |                                                                       |
-| Contenu | `0 issue "letsencrypt.org"` | Indicateur, balise et valeur.                                         |
-| TTL     | `14400`                     | En secondes.                                                          |
+| Champ          | Exemple                    | Remarques                                          |
+| -------------- | -------------------------- | -------------------------------------------------- |
+| Nom            | `@`                        | `@` couvre le nom de la zone et ses sous-domaines. |
+| Type           | `CAA`                      |                                                    |
+| TTL (secondes) | `3600`                     | De 60 à 86400.                                     |
+| Valeurs        | `0 issue "ca.example.com"` | Indicateurs, étiquette et valeur entre guillemets. |
 
-La valeur comporte trois parties : un **indicateur** (généralement `0`), une **balise** (`issue`,
-`issuewild` ou `iodef`) et une **valeur** entre guillemets (le domaine de l'autorité, ou une URL de
-contact pour `iodef`).
+## Ajouter un jeu CAA
 
-## Créer
+1. Ouvrez la zone depuis la page **Zones DNS**.
+2. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
+3. Entrez le **Nom**, par exemple `@`.
+4. Choisissez le **Type** `CAA`.
+5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
+6. Entrez les **Valeurs**, une par ligne : les indicateurs, l’étiquette et la valeur entre
+   guillemets droits, par exemple `0 issue "ca.example.com"`.
+7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
-Console (affichage sous forme de fichier de zone) :
+Le modèle d’enregistrements **Let's Encrypt certificates only** ajoute les valeurs `issue` et
+`issuewild` de cette autorité. Voyez
+[Modèles d’enregistrements](/fr/public-cloud/dns/records#modèles-denregistrements).
 
-```text
-@ CAA 0 issue "letsencrypt.org"    14400
-```
+## Étiquettes
 
-CLI (protégez la valeur afin que les guillemets parviennent à l'enregistrement) :
+- `issue` : l’autorité peut émettre des certificats pour le nom.
+- `issuewild` : l’autorité peut émettre des certificats génériques pour le nom.
+- `iodef` : l’adresse où les autorités signalent une demande refusée, comme
+  `mailto:security@example.ca`.
 
-```bash
-zcp dns record-create --domain examplecom --name @ --type CAA --content '0 issue "letsencrypt.org"'
-```
+## Exemple
 
-API : envoyez une requête `POST` avec
-`{ "name": "@", "type": "CAA", "content": "0 issue \"letsencrypt.org\"", "ttl": 14400 }`.
+| Nom | Type  | TTL (secondes) | Valeurs                                                                                                |
+| --- | ----- | -------------- | ------------------------------------------------------------------------------------------------------ |
+| `@` | `CAA` | `3600`         | `0 issue "ca.example.com"`<br>`0 issuewild "ca.example.com"`<br>`0 iodef "mailto:security@example.ca"` |
 
 ## Vérifier
 
 ```bash
-dig CAA example.com +short
-# 0 issue "letsencrypt.org"
+dig +short CAA example.ca
 ```
 
-## Une seule valeur CAA par nom
+## Règles
 
-Un nom et un type contiennent une seule valeur. Le sommet contient donc un seul enregistrement
-`CAA`, et un deuxième enregistrement `CAA` sous `@` remplace le premier, sans avertissement. Vous ne
-pouvez pas énumérer une deuxième autorité de certification, ni publier une valeur `issue` et une
-valeur `iodef` sous le même nom. Voir
-[Limites connues](/fr/public-cloud/dns/records#limites-connues).
+- Les indicateurs sont un nombre de 0 à 255. Utilisez `0`.
+- L’étiquette est `issue`, `issuewild` ou `iodef`.
+- La valeur est du texte ASCII entre guillemets droits. Elle ne peut contenir ni autre guillemet ni
+  barre oblique inverse.
+- Avant d’ajouter des enregistrements `CAA`, énumérez chaque autorité qui émet des certificats pour
+  le domaine. Sinon, le prochain renouvellement de leurs certificats échouera.
 
-## Remarques
-
-- **`issue`** autorise une AC à émettre des certificats non génériques. **`issuewild`** couvre les
-  certificats génériques. **`iodef`** définit un contact pour les signalements de violation de
-  politique.
-- **Choisissez la seule valeur dont vous avez besoin.** Les autorités absentes doivent refuser
-  l'émission, donc une valeur `issue` pour une seule AC bloque toutes les autres. Ne publiez pas
-  d'enregistrement `CAA` si vos certificats proviennent de plusieurs autorités.
-- **Aucun enregistrement CAA signifie aucune restriction.** Sans enregistrement `CAA`, aucune
-  politique ne limite l'émission de certificats.
-
-Voir aussi : [Enregistrements TXT](/fr/public-cloud/dns/records/txt),
-[Exemples pratiques](/fr/public-cloud/dns/examples),
-[Types d'enregistrements](/fr/public-cloud/dns/records)
+Voir aussi : [TXT](/fr/public-cloud/dns/records/txt),
+[Enregistrements DNS](/fr/public-cloud/dns/records)

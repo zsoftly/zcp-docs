@@ -9,8 +9,8 @@
 set -euo pipefail
 
 # The commit the snapshot is generated from: main with the zcp-docs#209 legacy fixes, plus the
-# versioning code. It holds no snapshot, so building it makes the plugin generate one.
-SOURCE_SHA='283d71caa0a9d9be1899ea32b3e0b18bd4dc0995'
+# versioning code, plus the French encryption pages synced with English (ZCP-2046). It holds no snapshot, so building it makes the plugin generate one.
+SOURCE_SHA='4d3d1bc5eccea1534bb3bc56cd09c1253c1489ba'
 
 MODE="${1:-check}"
 REPO_ROOT="$(git rev-parse --show-toplevel)"

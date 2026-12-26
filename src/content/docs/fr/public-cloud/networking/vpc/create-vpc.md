@@ -3,57 +3,49 @@ title: Créer un VPC
 sidebar_position: 1
 ---
 
-## Créer un réseau VPC
+Un cloud privé virtuel (VPC) regroupe plusieurs sous-réseaux, appelés niveaux, derrière une
+passerelle réseau. Il offre des ACL réseau sur chaque niveau, des adresses IP publiques et des
+options de réseau privé.
 
-Un réseau **Cloud privé virtuel (VPC)** fournit un environnement isolé et sécurisé pour les
-ressources cloud. Il permet de contrôler le routage du trafic, l'adressage IP, les sous-réseaux et
-la sécurité dans un réseau privé.
+## Créer un VPC
 
-### Créer un VPC
+1. Choisissez la région dans le sélecteur de région de l'en-tête. Un VPC et ses ressources résident
+   dans une seule région.
+2. Ouvrez **Réseau**, puis **Réseaux**, puis **VPC**.
+3. Cliquez sur **Créer un VPC**.
+4. Saisissez un **Nom** d'au plus 255 caractères. La **Description** est facultative.
+5. Saisissez le **CIDR IPv4**. Utilisez un bloc privé de /8 à /28 qui commence à sa première
+   adresse, par exemple `10.0.0.0/16`.
+6. Choisissez le **Type de VPC**.
+7. Le **Domaine DNS** est facultatif. C'est le suffixe DNS que reçoivent les instances du VPC.
+8. Cliquez sur **Vérifier le VPC**, puis sur **Créer ce VPC**.
 
-- Dans le menu de gauche, cliquez sur **Réseaux** → onglet **VPC Réseau**.
-- Cliquez sur l'icône **+** pour ouvrir la page de création.
+![La page Créer un VPC affiche les champs Nom, Description, CIDR IPv4, Type de VPC, Domaine DNS et Région.](../../../../../../assets/networking/new-console/fr/12-vpc-create.webp)
 
-![Page « Your Networks » sur l'onglet VPC Network, avec le bouton d'ajout (+)](../../../../../../assets/networking/networks-list.webp)
-
-### Assigner à un projet et choisir un emplacement
-
-- Sous **Choose Project**, sélectionnez le projet auquel appartient le VPC.
-- Sous **Select Location**, choisissez la région du centre de données (par exemple `YUL-1` ou
-  `YOW-1`). Un VPC et ses ressources résident dans une seule région.
-
-![Formulaire de création de VPC : Choose Project et Select Location](../../../../../../assets/networking/create-vpc-project-location.webp)
-
-### Configuration réseau et nom
-
-- **Network Address** et **Network Size** : définissez l'adresse de base (par exemple `10.0.0.10`)
-  et la taille du sous-réseau (par exemple `/24`, 256 adresses IP utilisables) qui définissent la
-  plage d'IP du VPC.
-- **Network Name** et **Network Description** : donnez au VPC un nom unique et identifiable.
-
-![Formulaire de création de VPC : Network Address, Network Size, Network Name et Description](../../../../../../assets/networking/create-vpc-config.webp)
-
-### Créer
-
-- **Cycles de facturation pris en charge** : horaire, mensuel ou annuel.
-- Choisissez un **cycle de facturation**, passez en revue le **sommaire du prix**, puis cliquez sur
-  **Créer un VPC**. Une boîte de dialogue de confirmation affiche le détail du prix (sous-total,
-  taxe et montant net) avant de confirmer.
-
-![Boîte de dialogue de confirmation de création de VPC avec le détail du prix](../../../../../../assets/networking/create-vpc-confirm.webp)
-
-Une fois créé, l'onglet **Details** du VPC affiche son ID, sa région, son domaine réseau et son
-CIDR.
-
-![Page de détails du VPC affichant l'ID, la région, le domaine réseau et le CIDR](../../../../../../assets/networking/vpc-details.webp)
+La console ouvre le nouveau VPC quand il est prêt. Si vous avez atteint votre quota de VPC, le
+formulaire l'indique. Supprimez un VPC ou demandez une limite plus élevée.
 
 :::note
 
-Un VPC seul n'a aucun sous-réseau utilisable et ne peut pas encore héberger de VM. Ajoutez-y ensuite
-au moins un réseau (sous-réseau).
+Un nouveau VPC n'a aucun niveau et ne peut pas encore héberger d'instance. Ajoutez ensuite un
+niveau.
 
 :::
 
-Voir aussi : [Ajouter un sous-réseau](/fr/public-cloud/networking/vpc/add-subnet),
+## Ouvrir et gérer un VPC
+
+La page du VPC affiche **État**, **CIDR IPv4**, **Région**, **Type de VPC**, **Domaine DNS** et
+**ID**. Ses onglets sont **Niveaux**, **ACL réseau**, **IP publiques**, **Passerelles privées**,
+**VPN site à site** et **Instances**. Les passerelles privées ne sont pas encore offertes.
+
+![La page du VPC affiche ses renseignements et les boutons Renommer, Redémarrer et Supprimer le VPC.](../../../../../../assets/networking/new-console/fr/13-vpc-overview.webp)
+
+- **Renommer** : modifiez le nom et la description, puis cliquez sur **Enregistrer le nom**.
+- **Redémarrer** : applique de nouveau la configuration. Le trafic qui passe par la passerelle
+  s'arrête brièvement. Cliquez sur **Redémarrer ce VPC**.
+- **Supprimer le VPC** : supprimez d'abord tous les niveaux. La suppression d'un VPC libère ses IP
+  publiques et retire ses listes ACL. Cette action est irréversible.
+
+Voir aussi : [Ajouter un niveau](/fr/public-cloud/networking/vpc/add-subnet),
 [ACL réseau](/fr/public-cloud/networking/vpc/network-acls),
-[Passerelle VPN](/fr/public-cloud/networking/vpc/site-vpn)
+[VPN de site à site](/fr/public-cloud/networking/vpc/site-vpn)

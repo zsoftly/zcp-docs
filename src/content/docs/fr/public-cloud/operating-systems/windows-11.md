@@ -12,7 +12,7 @@ un mot de passe administrateur unique au premier démarrage pour une connexion i
 
 Windows 11 est sous licence **apportez votre propre licence (BYOL)**. L'image n'est pas activée, et
 vous fournissez votre propre licence Windows 11 valide. Consultez
-[Licences](#licences--apportez-votre-propre-licence-byol) ci-dessous.
+[Licences](#licences-apportez-votre-propre-licence-byol) ci-dessous.
 
 :::tip
 
@@ -35,7 +35,7 @@ vous fournissez votre propre licence Windows 11 valide. Consultez
 Comme le TPM et Secure Boot sont présents, des fonctionnalités telles que le chiffrement de lecteur
 BitLocker et Windows Hello sont disponibles une fois Windows activé.
 
-## Licences : apportez votre propre licence (BYOL)
+## Licences : apportez votre propre licence (BYOL)
 
 L'image Windows 11 Pro est fournie **sans licence**. ZCP n'inclut ni ne vend de licence client
 Windows avec l'instance. Vous devez fournir et activer la vôtre. Tant que vous n'avez pas activé,
@@ -55,19 +55,19 @@ sur une instance Windows pour la production.
 ### Activer après la première connexion
 
 Connectez-vous (consultez [Première connexion](#première-connexion)), puis activez avec la méthode
-qui correspond à votre licence :
+qui correspond à votre licence :
 
-- **Clé de produit Retail / OEM** : Paramètres → Système → Activation → Modifier la clé de produit,
-  ou depuis une session PowerShell avec élévation :
+- **Clé de produit Retail / OEM** : Paramètres → Système → Activation → Modifier la clé de produit,
+  ou depuis une session PowerShell avec élévation :
 
   ```powershell
   slmgr /ipk XXXXX-XXXXX-XXXXX-XXXXX-XXXXX
   slmgr /ato
   ```
 
-- **Licences en volume (MAK)** : entrez votre clé MAK de la même façon (`slmgr /ipk` puis
+- **Licences en volume (MAK)** : entrez votre clé MAK de la même façon (`slmgr /ipk` puis
   `slmgr /ato`).
-- **Licences en volume (KMS)** : pointez l'instance vers votre hôte KMS :
+- **Licences en volume (KMS)** : pointez l'instance vers votre hôte KMS :
 
   ```powershell
   slmgr /skms your-kms-host:1688
@@ -78,12 +78,13 @@ Confirmez l'activation avec `slmgr /xpr` ou dans Paramètres → Activation.
 
 ## Déployer une instance Windows 11 Pro
 
-1. Allez à **Compute → Create Instance** (consultez
-   [Créer une instance](/fr/public-cloud/compute/create-instance/)).
-2. Choisissez l'image **Windows 11 Pro**.
-3. Sélectionnez une région et un forfait. Windows 11 nécessite au moins **4 Go de RAM et 2 vCPU**.
-   **8 Go de RAM** sont recommandés pour un bureau réactif.
-4. Rattachez à un réseau et créez l'instance.
+1. Choisissez la région dans l'en-tête de la page.
+2. Allez à **Calcul → Machines virtuelles → Instances** et cliquez sur **Créer une instance**
+   (consultez [Créer une instance](/fr/public-cloud/compute/create-instance/)).
+3. Sous **Images d’applications et de systèmes**, choisissez l'image **Windows 11 Pro**.
+4. Choisissez un type d'instance. Windows 11 exige au moins **4 Go de RAM et 2 vCPU**. **8 Go de
+   RAM** sont recommandés pour un bureau réactif.
+5. Choisissez un réseau et un niveau de disque racine, puis cliquez sur **Lancer l’instance**.
 
 L'instance démarre directement jusqu'au bureau Windows. Il n'y a pas d'assistant de configuration ni
 d'invites de région/clavier.
@@ -98,17 +99,19 @@ travail, et non pour le minimum.
 
 ## Première connexion
 
-1. Ouvrez votre instance et récupérez son **mot de passe admin généré automatiquement** depuis le
-   portail (l'image définit un mot de passe unique par instance au premier démarrage).
+1. Après la création, la page de l'instance affiche le mot de passe généré une seule fois, dans un
+   panneau **Mot de passe de** l'instance. Copiez-le avant de cliquer sur **Fermer**.
 2. Connectez-vous avec **Remote Desktop (RDP)** à l'IP publique de l'instance. Consultez
-   [Se connecter avec RDP](/fr/public-cloud/compute/connect-rdp/), ou utilisez
-   [Accès console](/fr/public-cloud/compute/console-access/) depuis le portail.
+   [Se connecter avec RDP](/fr/public-cloud/compute/connect-rdp/), ou cliquez sur **Accéder** à la
+   page de l'instance pour utiliser la
+   [console dans le navigateur](/fr/public-cloud/compute/console-access/).
 3. Connectez-vous en tant que **`Administrator`** avec ce mot de passe.
 
 :::tip
 
-Régénérez le mot de passe admin depuis le portail à tout moment. Le nouveau mot de passe s'applique
-après le redémarrage suivant. Gardez RDP verrouillé avec une
+Si vous perdez le mot de passe, arrêtez l'instance, cliquez sur **Actions → Réinitialiser le mot de
+passe**, puis sur **Réinitialiser le mot de passe**. Copiez le nouveau mot de passe, puis démarrez
+l'instance. Gardez RDP verrouillé avec une
 [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) qui n'autorise le port 3389 que
 depuis vos propres IP.
 
@@ -117,7 +120,7 @@ depuis vos propres IP.
 ## Premières étapes recommandées
 
 - **Activez Windows** avec votre licence (consultez
-  [Licences](#licences--apportez-votre-propre-licence-byol)).
+  [Licences](#licences-apportez-votre-propre-licence-byol)).
 - Changez le mot de passe `Administrator` pour un mot de passe connu de vous seul.
 - Définissez le fuseau horaire et exécutez **Windows Update**.
 - Si vous stockez des données sensibles, activez **BitLocker** (le TPM 2.0 le sécurise
@@ -126,7 +129,7 @@ depuis vos propres IP.
 ## Documentation Microsoft
 
 Pour les fonctionnalités, l'administration et les détails de licence de Windows 11, consultez la
-documentation officielle de Microsoft :
+documentation officielle de Microsoft :
 
 - [Documentation Windows 11](https://learn.microsoft.com/en-us/windows/)
 - [Activer Windows](https://support.microsoft.com/en-us/windows/activate-windows-c39005d4-95ee-b91e-b399-2820fda32227)
