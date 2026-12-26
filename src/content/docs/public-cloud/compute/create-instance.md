@@ -3,178 +3,146 @@ title: Compute Instance
 sidebar_position: 1
 ---
 
-A **Compute Instance** is a virtual server in the cloud that functions similarly to a physical
-computer. It has its own CPU, memory, and storage, allowing you to install software, run
-applications, or host websites. Compute Instances are a fundamental component of ZSoftly Public
-Cloud, enabling you to launch and scale servers as needed.
+A **Compute Instance** is a virtual server in the cloud. It has its own CPU, memory, and storage, so
+you can install software, run applications, or host websites.
 
 ## Creating a Compute Instance
 
-- From the left-hand menu, click on the **Instances** tab.
-- To create an instance, click the **plus (+)** icon located on the right side of the page.
+1. Choose the region in the page header. The instance is created in that region.
+2. Go to **Compute → Virtual machines → Instances**.
+3. Click **Create instance**. The **Launch an instance** page opens.
 
-![Starting a new compute instance from the Instances tab](../../../../assets/compute/create-instance-creating-a-compute-instance.webp)
+The page has the sections below and a **Summary** that shows your choices and the price before
+anything is created.
 
-## Assign to a Project
+![The Launch an instance page shows Name and tags and the Quick Start tiles under Application and OS images.](../../../../assets/compute/new-console/01-create-instance-top.webp)
 
-Assign the server to one of your projects to organize resources.
+## Name and Tags
 
-![Assigning the server to a project](../../../../assets/compute/create-instance-assign-to-a-project.webp)
+In **Name**, enter 1 to 63 letters, digits, or hyphens. Start with a letter and end with a letter or
+digit. For example, `web-server-1`.
 
-## Choose a Location
+## Application and OS Images
 
-Select the data center location where your server will be physically hosted.
+1. Pick a **Quick Start** tile (**All images** or one operating system), or use **Search images** to
+   search by name, system, or version.
+2. Select an image. Images marked **Verified by ZSoftly** are published by ZSoftly. Images marked
+   **Your image** are your own templates.
 
-![Choosing a data center location](../../../../assets/compute/create-instance-choose-a-location.webp)
+The **Selected image** box shows the operating system, architecture, and default username.
 
-## Choose the Type of CPU Allocation
+![The Image list shows images marked Verified by ZSoftly and the Selected image box with Operating system, Architecture, and Default username.](../../../../assets/compute/new-console/08-os-image-list.webp)
 
-- **Shared CPU**: Affordable, with resources shared among users. Ideal for development, testing, and
-  low-performance workloads like small websites.
-- **Dedicated CPU**: Provides exclusive resources for consistent performance. Perfect for production
-  environments, high-traffic applications, and databases.
-- **High-Frequency Compute**: Offers high clock speeds for compute-intensive tasks like simulations,
-  financial modeling, and low-latency applications.
-- **Cloud GPU**: Delivers GPU acceleration for demanding tasks like machine learning, AI, video
-  rendering, and scientific simulations.
+The list contains the images ready in the current region. ISO images and data disk images cannot
+launch an instance. To add your own image, see
+[Templates and ISOs](/public-cloud/compute/templates-and-isos).
 
-![Choosing the type of CPU allocation](../../../../assets/compute/create-instance-choose-the-type-of-cpu-allocation.webp)
+The **Marketplace apps** tiles open the Marketplace, which has its own deployment steps.
 
-## Choose an Image
+## Instance Type
 
-Select an OS or application template. Import a custom ISO if needed.
+Choose an image first. Then choose an entry in **Instance type**. Each entry shows the plan code,
+name, size, and price. Click **Compare instance types** to search and compare them in a table, with
+monthly and hourly prices.
 
-**Supported Windows images:**
+![The Instance type section shows the selected plan with its monthly and hourly prices and the Compare instance types button.](../../../../assets/compute/new-console/02-create-instance-plan.webp)
 
-| Image               | Status    |
-| ------------------- | --------- |
-| Windows Server 2025 | Available |
-| Windows Server 2022 | Available |
-| Windows 11 Pro      | Available |
+Plans cover CPU and memory. The root disk is priced separately. See
+[Instance Types](/public-cloud/compute/instance-types) and
+[Plan Names](/public-cloud/compute/plan-names). Custom CPU and memory sizes are not offered.
 
-Browse the full catalogs: [OS Images](https://zsoftly.ca/marketplace/os-images) and
-[One-Click Apps](https://zsoftly.ca/marketplace/apps).
+## Key Pair (Login)
 
-![Choosing an operating system image](../../../../assets/compute/create-instance-choose-an-image.webp)
+In **SSH key**, choose a key pair, or keep **No SSH key**. To add one, click **Create a key pair**.
+See [SSH Keys](/public-cloud/compute/settings/ssh-keys).
 
-## Choose a Root Disk
+## Network Settings
 
-On the **OS Disk Offering** step, first pick the tier that fits your workload, for example `b2.g1`
-(shared replicated NVMe) for general use or `b2.g2` (shared replicated SSD) for a budget disk. Then
-enter the size. Plans cover CPU and memory only, so the root disk is billed separately per GB. The
-minimum is the template size. Grow the disk later. You cannot shrink it. See
-[Instance Types](/public-cloud/compute/instance-types#root-disk) for the per-GB rates.
+In **Network**, keep **Default network** or choose one of your networks.
 
-## Choose a Plan
+- The instance gets a private address on the network. To reach it from the internet, use one of the
+  network's public IPs. Set this up after launch.
+- Firewall rules belong to the network. Click **Open Public access** to manage them.
+- A network marked **Private network, no public IP** (L2) gives the instance no public IP and no
+  address from the cloud. Set the address inside the instance. A key pair and user data might not
+  reach the instance. Sign in through the browser console in that case.
 
-- **General Compute (GC)**: Balanced workloads with a mix of CPU, memory, storage, and bandwidth.
-  Ideal for general-purpose applications, web servers, and testing environments.
-- **Compute Optimized (CO)**: Prioritizes CPU performance for compute-intensive tasks like batch
-  processing, analytics, and high-speed processing workloads.
-- **Memory Optimized (RO)**: Tailored for applications requiring high memory capacity, such as
-  in-memory databases, big data processing, and real-time caching systems.
+## Configure Storage
 
-Plans cover CPU and memory only. You choose and pay for the root disk separately on the **OS Disk
-Offering** step. Custom plans are retired, so choose a fixed size. See
-[Instance Types](/public-cloud/compute/instance-types) for families and storage tiers, and the
-[pricing page](https://zsoftly.ca/pricing) for per-size specs and pricing.
+1. Choose the **Root disk tier**. The list shows each tier's name and price. The console preselects
+   a tier for some instance types. You can change it.
+2. If the tier has a custom size, enter **Root disk size (GiB)**. It starts at the image size. The
+   field shows the allowed range.
 
-![Choosing a plan](../../../../assets/compute/create-instance-choose-a-plan.webp)
+An instance type without a root disk of its own requires a tier. Add data volumes after launch on
+the [Volumes page](/public-cloud/storage/block-storage/create-volume).
 
-## Choose a Network
+![The Key pair (login), Network settings, and Configure storage sections show the SSH key, Network, Root disk tier, and Root disk size (GiB) fields.](../../../../assets/compute/new-console/03-create-instance-disk-network.webp)
 
-- **Public Network**: A simple, pre-configured network for external connectivity. Includes cloud
-  firewall protection, port forwarding, and remote access VPN.
-- **VPC Network**: A Virtual Private Cloud (VPC) offering complete control over traffic routing and
-  enhanced security. Supports VPN gateway, site-to-site VPN connections, and traffic segregation.
+## Advanced Details (Optional)
 
-:::note
+- **First-boot user data**: paste a cloud-init script of up to 24 KiB. The instance can read it, so
+  keep passwords and keys out of it.
 
-By default, a VPC is created with a random CIDR block and one network tier.
+You cannot choose the boot mode, boot type, or dynamic scaling. To add the instance to an
+[affinity group](/public-cloud/affinity-groups), stop it after launch, then add it from its
+**Affinity** tab.
+
+## Review and Launch
+
+1. Check the **Summary**. It shows one instance, its name, region, image, instance type, storage,
+   network, firewall, key pair, and the price estimate. The estimate covers the instance type and
+   root disk. Network, backup, data volume charges, and taxes are separate.
+2. Click **Launch instance**, or **Cancel** to leave.
+
+Keep the page open while the instance is created. The first start from an image can take several
+minutes. The instance page opens when it is done.
+
+:::caution
+
+If the image supports passwords, the instance page shows the generated password once, in a
+**Password for** panel. Copy it before you click **Dismiss**. The console does not keep it.
 
 :::
 
-![Choosing a network](../../../../assets/compute/create-instance-choose-a-network.webp)
+If the console says it could not confirm the deployment, do not launch again. Check **Instances**
+first.
 
-## Public IP
+## Connect to Your Instance
 
-Choose whether to enable a public IPv4 address. Enable it if the instance needs to be reachable
-directly from the internet. You can also assign one later from the
-[Public IPs](/public-cloud/networking/public-network/public-ips) page.
+On the instance page, the **Connection information** section shows the private IPv4, public IPv4,
+login user, and SSH command.
 
-## Affinity Groups
+To reach the instance over SSH (port 22) from the internet, it needs a public IP **and** a rule that
+allows the traffic. This is not opened automatically.
 
-Optionally place the instance in an affinity group to control how instances are distributed across
-physical hosts. See [Affinity Groups](/public-cloud/affinity-groups).
+**Isolated network**
 
-## Configure Server Settings
+- Use the network's **Default public IP**, listed under **Networking → Public access → Public IPs**.
+  To add another address, use **Acquire a public IP**: choose the network, click **Review acquire**,
+  then **Confirm acquire**. An address may be billed, and your address limits apply.
+- Add a [firewall](/public-cloud/compute/settings/firewall) rule for TCP **22** on the network's
+  public IP.
+- Add a [port forwarding](/public-cloud/compute/settings/port-forwarding) rule that maps public port
+  22 to port 22 on the instance.
 
-- In **Server Settings**, click **Add now** beside **Add SSH Key To Your Instance**. In the dialog,
-  either enter a key name and paste your public key, or select an existing key. For some OS images
-  (e.g., Arch Linux), an SSH key is required.
-- Add a startup script to automate actions during initialization.
+**VPC tier**
 
-![Configuring server settings](../../../../assets/compute/create-instance-configure-server-settings.webp)
-
-## Advanced Settings (Optional)
-
-- **Boot Mode**: Select Legacy or Secure boot.
-- **Boot Type**: Choose between UEFI or BIOS.
-- **Enable Dynamic Scaling**: Allows automatic resource scaling.
-
-![Advanced settings (optional)](../../../../assets/compute/create-instance-advanced-settings-optional.webp)
-
-## Server Hostname
-
-Provide a unique Server Name and valid Server Hostname.
-
-![Setting the server name and hostname](../../../../assets/compute/create-instance-server-hostname.webp)
-
-## Review and Deploy
-
-- Choose the desired **Billing Cycle**: Hourly, Monthly, or Yearly.
-- Verify all configuration details. The summary lists compute, network, public IP, and block storage
-  root as separate lines.
-- Click **Review & Deploy**.
-
-## Connect to your instance
-
-Once the instance is running, open **Instance Overview** to get its **IP address**, the **default
-username** (depends on the OS image: `ubuntu` for Ubuntu, `rocky` for Rocky Linux, and so on; see
-[Connect With SSH](/public-cloud/compute/connect-ssh)), and, if you did not add an SSH key, the
-**Provisioning Password**.
-
-To reach it over SSH (port 22) from the internet, the instance needs a public IP **and** a rule that
-allows the traffic. This is not opened automatically:
-
-**Public Network**
-
-- Make sure the instance has a public IPv4 address; see
-  [Public IPs](/public-cloud/networking/public-network/public-ips).
-- Allow SSH: add a [firewall](/public-cloud/compute/settings/firewall) rule for TCP **22**, then a
-  [port-forwarding](/public-cloud/compute/settings/port-forwarding) rule mapping port 22 on the
-  public IP to port 22 on the instance.
-
-**VPC Network**
-
-- Assign a [public IP](/public-cloud/networking/vpc/public-ips) and add a
-  [port-forwarding](/public-cloud/compute/settings/port-forwarding) rule for port 22.
-- Allow the traffic inbound in your [Network ACL](/public-cloud/networking/vpc/network-acls) (TCP
-  22).
+- Add a [port forwarding](/public-cloud/compute/settings/port-forwarding) rule for port 22 on a
+  [VPC public IP](/public-cloud/networking/vpc/public-ips).
+- Allow TCP 22 inbound in the tier's network ACL. See the VPC tier steps in
+  [Firewall](/public-cloud/compute/settings/firewall).
 
 Then connect:
 
-- **SSH key**: use the key you added under _Configure Server Settings_.
-- **Password**: if you did not add a key, use the **Provisioning Password** from the instance's
-  Overview tab (see
-  [Connect With SSH](/public-cloud/compute/connect-ssh#where-to-find-the-password)); change it after
-  your first login.
+- **SSH key**: use the private key of the key pair you chose.
+- **Password**: use the password shown at creation (see
+  [Connect With SSH](/public-cloud/compute/connect-ssh#where-to-find-the-password)).
 
-See [Connect With SSH](/public-cloud/compute/connect-ssh) for the exact commands. No network rules
-are needed for [Console Access](/public-cloud/compute/console-access) (browser-based), and Windows
-instances use [Connect With RDP](/public-cloud/compute/connect-rdp).
+[Console Access](/public-cloud/compute/console-access) needs no network rules. For Windows, see
+[Connect With RDP](/public-cloud/compute/connect-rdp).
 
-## See also
+## See Also
 
 - [Instance Overview](/public-cloud/compute/instance-overview)
 - [Activity Logs](/public-cloud/compute/activity-logs)

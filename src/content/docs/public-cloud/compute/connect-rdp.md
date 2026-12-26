@@ -5,12 +5,15 @@ sidebar_position: 4
 
 Remote Desktop Protocol (RDP) enables you to securely connect to and manage Windows VMs remotely.
 
-## Access the Instance Overview
+## Get the Sign-In Details
 
-- Go to **Instances** and select the Windows VM.
-- In the **VM Overview** tab, find and copy the **Username** and **Password** fields.
+1. Go to **Compute → Virtual machines → Instances** and open the Windows instance.
+2. Under **Connection information**, note the **Public IPv4** address and the login user. The user
+   for ZSoftly Windows images is `Administrator`.
+3. Use the password that the console showed once, at creation or at the last password reset.
 
-![Instance overview showing the username and password used for RDP](../../../../assets/compute/connect-rdp-access-the-instance-overview.webp)
+If you did not keep the password, stop the instance, click **Actions → Reset password**, then
+**Reset the password**. Copy the new password and click **Start instance**.
 
 ## Launch the RDP Client
 
@@ -20,28 +23,28 @@ Remote Desktop Protocol (RDP) enables you to securely connect to and manage Wind
 - **Linux**: Install **Remmina** (`sudo apt install remmina` on Ubuntu/Debian). Open Remmina and
   select RDP.
 
-![Launching the RDP client](../../../../assets/compute/connect-rdp-launch-the-rdp-client.webp)
-
 ## Connect
 
-1. Find the **Public IP Address** of your VM in the Overview tab.
-2. Enter the Public IP in the RDP client.
-3. Enter the **Username** and **Password** copied from the portal.
-4. If a security warning appears, check "Don't ask me again for connections to this computer" and
-   click **Yes**.
-5. Click **OK** or **Connect**.
-
-![Connecting to the VM over RDP](../../../../assets/compute/connect-rdp-connect.webp)
+1. Enter the public IP address in the RDP client. With port forwarding, add the public port, for
+   example `203.0.113.10:3390`.
+2. Enter the username and password.
+3. If a security warning appears, check the certificate details, then accept to continue.
+4. Click **OK** or **Connect**.
 
 ## If RDP Does Not Connect
 
-RDP listens on TCP port **3389** inside the VM. If the VM has a public IP assigned directly, allow
-TCP 3389 in the [firewall rule](/public-cloud/compute/settings/firewall/) and connect to that public
-IP on port 3389. If you use [Port Forwarding](/public-cloud/compute/settings/port-forwarding/), map
-the configured public TCP port to VM port 3389, allow the public port in the firewall rule, and
-connect to the public IP and public port.
+RDP listens on TCP port **3389** inside the instance. Traffic from the internet needs a public IP
+and a rule that allows it:
 
-If the firewall rule is correct but the connection still fails, use
+- **Isolated network**: with [port forwarding](/public-cloud/compute/settings/port-forwarding/), map
+  a public TCP port to port 3389 on the instance. Add a
+  [firewall rule](/public-cloud/compute/settings/firewall/) on the public IP that allows that public
+  port.
+- **VPC tier**: a VPC public IP has no firewall rules. Add the port forwarding rule, then allow TCP
+  3389 in the tier's network ACL. See the VPC tier steps in
+  [Firewall](/public-cloud/compute/settings/firewall/).
+
+If the rules are correct but the connection still fails, use
 [Console Access](/public-cloud/compute/console-access/) to check the Windows guest. Open an
 Administrator PowerShell window and run:
 
@@ -76,8 +79,6 @@ if ($listeners.OwningProcess -notcontains $termServicePid) {
 
 Confirm that `TermService` and `UmRdpService` show `Running`, and that the listener check matches
 the `TermService` PID. Then retry the RDP connection.
-
-![Administrator PowerShell showing the Remote Desktop service running and port 3389 listening](../../../../assets/compute/connect-rdp-console-enable-service.webp)
 
 ## See also
 

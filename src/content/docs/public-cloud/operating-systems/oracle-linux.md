@@ -49,7 +49,8 @@ Oracle Linux is a free, RHEL-compatible distribution from Oracle, with an option
 
 The default user is **`cloud-user`**, with `sudo` for administration. Sign in over
 [SSH](/public-cloud/compute/connect-ssh/) with the key you attached at create time, or with the
-portal-generated password. Confirm the exact user shown for the image in the portal.
+password that the console shows once after the instance is created. Confirm the exact user on the
+instance page.
 
 ```bash
 ssh cloud-user@<your-instance-ip>
@@ -57,11 +58,13 @@ ssh cloud-user@<your-instance-ip>
 
 ## Deploy an Oracle Linux instance
 
-1. Go to **Compute → Create Instance** (see
+1. Choose the region in the page header.
+2. Go to **Compute → Virtual machines → Instances** and click **Create instance** (see
    [Create Instance](/public-cloud/compute/create-instance/)).
-2. Choose the **Oracle Linux** image.
-3. Pick a region and a [plan](/public-cloud/compute/instance-types/), and attach an SSH key.
-4. Attach to a network and create the instance.
+3. Under **Application and OS images**, choose the **Oracle Linux** image.
+4. Choose an [instance type](/public-cloud/compute/instance-types/), an SSH key, a network, and a
+   root disk tier.
+5. Click **Launch instance**.
 
 ## Recommended first steps
 

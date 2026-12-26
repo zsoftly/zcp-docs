@@ -6,48 +6,52 @@ sidebar_position: 4
 Remote Desktop Protocol (RDP) vous permet de vous connecter de façon sécurisée à des VM Windows et
 de les gérer à distance.
 
-## Accéder à la vue d'ensemble de l'instance
+## Obtenir les informations de connexion
 
-- Allez à **Instances** et sélectionnez la VM Windows.
-- Dans l'onglet **VM Overview**, repérez et copiez les champs **Nom d'utilisateur** et **Mot de
-  passe**.
+1. Allez à **Calcul → Machines virtuelles → Instances** et ouvrez l'instance Windows.
+2. Sous **Informations de connexion**, notez l'**IPv4 publique** et l'utilisateur de connexion.
+   L'utilisateur des images Windows de ZSoftly est `Administrator`.
+3. Utilisez le mot de passe que la console a affiché une seule fois, à la création ou à la dernière
+   réinitialisation du mot de passe.
 
-![Vue d'ensemble de l'instance affichant le nom d'utilisateur et le mot de passe utilisés pour RDP](../../../../../assets/compute/connect-rdp-access-the-instance-overview.webp)
+Si vous n'avez pas conservé le mot de passe, arrêtez l'instance, cliquez sur **Actions →
+Réinitialiser le mot de passe**, puis sur **Réinitialiser le mot de passe**. Copiez le nouveau mot
+de passe et cliquez sur **Démarrer l’instance**.
 
 ## Lancer le client RDP
 
-- **Windows** : appuyez sur Win+R, tapez `mstsc`, puis appuyez sur Entrée. Vous pouvez aussi
+- **Windows** : appuyez sur Win+R, tapez `mstsc`, puis appuyez sur Entrée. Vous pouvez aussi
   rechercher "Remote Desktop Connection" dans le menu Démarrer.
-- **macOS** : téléchargez **Microsoft Remote Desktop** depuis le Mac App Store.
-- **Linux** : installez **Remmina** (`sudo apt install remmina` sur Ubuntu/Debian), ouvrez Remmina
+- **macOS** : téléchargez **Microsoft Remote Desktop** depuis le Mac App Store.
+- **Linux** : installez **Remmina** (`sudo apt install remmina` sur Ubuntu/Debian), ouvrez Remmina
   et sélectionnez RDP.
-
-![Lancement du client RDP](../../../../../assets/compute/connect-rdp-launch-the-rdp-client.webp)
 
 ## Connexion
 
-1. Trouvez l'**Adresse IP publique** de votre VM dans l'onglet Overview.
-2. Entrez l'adresse IP publique dans le client RDP.
-3. Entrez le **Nom d'utilisateur** et le **Mot de passe** copiés depuis le portail.
-4. Si un avertissement de sécurité s'affiche, cochez "Don't ask me again for connections to this
-   computer", puis cliquez sur **Yes**.
-5. Cliquez sur **OK** ou **Connect**.
-
-![Connexion à la VM via RDP](../../../../../assets/compute/connect-rdp-connect.webp)
+1. Entrez l'adresse IP publique dans le client RDP. Avec une redirection de ports, ajoutez le port
+   public, par exemple `203.0.113.10:3390`.
+2. Entrez le nom d'utilisateur et le mot de passe.
+3. Si un avertissement de sécurité s'affiche, vérifiez les détails du certificat, puis acceptez pour
+   continuer.
+4. Cliquez sur **OK** ou **Connect**.
 
 ## Si la connexion RDP échoue
 
-RDP écoute sur le port TCP **3389** dans la VM. Si une adresse IP publique est directement attribuée
-à la VM, autorisez le port TCP 3389 dans la
-[règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) et connectez-vous à cette adresse
-IP sur le port 3389. Si vous utilisez la
-[redirection de ports](/fr/public-cloud/compute/settings/port-forwarding/), associez le port TCP
-public configuré au port 3389 de la VM, autorisez le port public dans la règle de pare-feu, puis
-connectez-vous à l'adresse IP publique et au port public.
+RDP écoute sur le port TCP **3389** dans l'instance. Le trafic provenant d'Internet exige une IP
+publique et une règle qui l'autorise :
 
-Si la règle de pare-feu est correcte, mais que la connexion échoue toujours, utilisez
+- **Réseau isolé** : avec la
+  [redirection de ports](/fr/public-cloud/compute/settings/port-forwarding/), associez un port TCP
+  public au port 3389 de l'instance. Ajoutez une
+  [règle de pare-feu](/fr/public-cloud/compute/settings/firewall/) sur l'IP publique qui autorise ce
+  port public.
+- **Niveau de VPC** : une IP publique de VPC n'a pas de règles de pare-feu. Ajoutez la règle de
+  redirection de ports, puis autorisez TCP 3389 dans la liste ACL du niveau. Consultez les étapes du
+  niveau de VPC dans [Pare-feu](/fr/public-cloud/compute/settings/firewall/).
+
+Si les règles sont correctes, mais que la connexion échoue toujours, utilisez
 l'[accès à la console](/fr/public-cloud/compute/console-access/) pour vérifier le système Windows.
-Ouvrez PowerShell en tant qu'administrateur et exécutez les commandes suivantes :
+Ouvrez PowerShell en tant qu'administrateur et exécutez les commandes suivantes :
 
 ```powershell
 Set-ItemProperty `
@@ -80,8 +84,6 @@ if ($listeners.OwningProcess -notcontains $termServicePid) {
 
 Vérifiez que `TermService` et `UmRdpService` affichent l'état `Running` et que la vérification de
 l'écouteur correspond au PID de `TermService`. Essayez ensuite de vous connecter à nouveau avec RDP.
-
-![PowerShell administrateur montrant le service Remote Desktop en cours d'exécution et le port 3389 à l'écoute](../../../../../assets/compute/connect-rdp-console-enable-service.webp)
 
 ## Voir aussi
 

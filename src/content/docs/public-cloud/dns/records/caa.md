@@ -1,54 +1,62 @@
 ---
 title: CAA Records
 description:
-  Create CAA records through the CLI or API when the ZCP DNS console does not offer the record type.
+  Choose which certificate authorities may issue certificates for a domain with a CAA record set in
+  a ZCP DNS zone, with the value format.
 ---
 
-A `CAA` record lists the certificate authorities allowed to issue certificates for your domain.
-Certificate authorities check this policy before issuing a certificate.
-
-:::caution
-
-The ZCP DNS console does not offer `CAA` as a record type. Create `CAA` records with the CLI or API.
-
-:::
+A `CAA` record set lists the certificate authorities that may issue certificates for a name. A
+certificate authority checks it before it issues a certificate. With no `CAA` record, any authority
+may issue.
 
 ## Fields
 
-| Field   | Example                     | Notes                                              |
-| ------- | --------------------------- | -------------------------------------------------- |
-| Name    | `@`                         | Usually the apex. Applies to the domain and below. |
-| Type    | `CAA`                       |                                                    |
-| Content | `0 issue "letsencrypt.org"` | Flags, tag, and value.                             |
-| TTL     | `14400`                     | Seconds.                                           |
+| Field         | Example                    | Notes                                        |
+| ------------- | -------------------------- | -------------------------------------------- |
+| Name          | `@`                        | `@` covers the zone name and names below it. |
+| Type          | `CAA`                      |                                              |
+| TTL (seconds) | `3600`                     | From 60 to 86400.                            |
+| Values        | `0 issue "ca.example.com"` | Flags, tag and quoted value, one per line.   |
 
-The value has three parts: **flags** (usually `0`), a **tag** (`issue`, `issuewild`, or `iodef`),
-and a quoted **value** (the CA's domain, or a contact URL for `iodef`).
+## Add a CAA Record Set
 
-## Create
+1. Open the zone from the **DNS zones** page.
+2. Under **Record sets**, select **Add record set**.
+3. Enter the **Name**, for example `@`.
+4. Choose the **Type** `CAA`.
+5. Enter the **TTL (seconds)**, or keep the default.
+6. Enter the **Values**, one per line: the flags, the tag and the value in double quotes, for
+   example `0 issue "ca.example.com"`.
+7. Select **Save record set**.
 
-CLI (wrap the value so the quotes reach the record):
+The **Let's Encrypt certificates only** record template adds `issue` and `issuewild` values for that
+authority. See [Record Templates](/public-cloud/dns/records#record-templates).
 
-```bash
-zcp dns record-create --domain examplecom --name @ --type CAA --content '0 issue "letsencrypt.org"'
-```
+## Tags
 
-API: `POST` with
-`{ "name": "@", "type": "CAA", "content": "0 issue \"letsencrypt.org\"", "ttl": 14400 }`.
+- `issue`: the authority may issue certificates for the name.
+- `issuewild`: the authority may issue wildcard certificates for the name.
+- `iodef`: where authorities report a refused request, such as `mailto:security@example.ca`.
+
+## Example
+
+| Name | Type  | TTL (seconds) | Values                                                                                                 |
+| ---- | ----- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| `@`  | `CAA` | `3600`        | `0 issue "ca.example.com"`<br>`0 issuewild "ca.example.com"`<br>`0 iodef "mailto:security@example.ca"` |
 
 ## Verify
 
 ```bash
-dig CAA example.com +short
-# 0 issue "letsencrypt.org"
+dig +short CAA example.ca
 ```
 
-## Notes
+## Rules
 
-- **`issue`** allows a CA to issue non-wildcard certificates. **`issuewild`** covers wildcard
-  certificates. **`iodef`** sets a contact for policy-violation reports.
-- **No CAA record means no restriction.** Without a `CAA` record, no policy restricts certificate
-  issuance.
+- The flags are a number from 0 to 255. Use `0`.
+- The tag is `issue`, `issuewild` or `iodef`.
+- The value is plain ASCII text in double quotes. It cannot hold another double quote or a
+  backslash.
+- Before you add `CAA` records, list every authority that issues certificates for the domain. If you
+  leave an authority out, its next renewal fails.
 
-See also: [TXT records](/public-cloud/dns/records/txt),
-[Worked examples](/public-cloud/dns/examples), [Record types](/public-cloud/dns/records)
+See also: [TXT](/public-cloud/dns/records/txt), [DNS Records](/public-cloud/dns/records)
