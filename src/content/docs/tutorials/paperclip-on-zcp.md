@@ -8,13 +8,12 @@ sidebar:
 ---
 
 Paperclip is a self-hosted workspace for organizing AI agents and their work. This tutorial shows
-how to deploy the prepared Paperclip image on ZCP, keep its dashboard private, connect a provider,
-and verify that its data can be restored.
+how to deploy the Paperclip Marketplace image from the ZCP console, keep its dashboard private,
+connect a provider, and verify that its data can be restored.
 
 :::note
 
-The Paperclip image is in pre-release review and is not yet listed in the ZCP Marketplace. Follow
-this guide only when your ZCP administrator gives you access to the approved image.
+If the Paperclip image does not appear in the console, contact ZSoftly support.
 
 :::
 
@@ -22,9 +21,11 @@ this guide only when your ZCP administrator gives you access to the approved ima
 
 You need:
 
-- Access to the approved Paperclip image in your ZCP project
-- A VM plan selected for your expected data retention, model usage, and operating needs
-- An SSH key and permission to add a source-restricted firewall or Network ACL rule
+- Access to the ZCP console at `https://cloud.zsoftly.ca`, with permission to create instances and
+  network rules
+- An instance type and root disk sized for your expected data retention, model usage, and operating
+  needs
+- An SSH key pair on your workstation
 - An approved AI provider subscription or API key if you want to run an agent
 
 Acceptance testing used 4 vCPUs, 8 GB RAM, and a 116 GB root filesystem. This is a historical
@@ -34,34 +35,37 @@ prepared image includes `jq`, which the restore health check uses.
 Paperclip uses SSH for administration and browser access. Keep SSH restricted to your current public
 IP address. Do not expose port 3100 to the internet.
 
-## Deploy the VM
+## Deploy the Instance
 
-1. In the ZCP Console, create a VM from the approved Paperclip image.
-2. Choose your approved plan, network, and SSH key.
-3. For internet SSH access, enable a public IPv4 address during creation or select an existing
-   public address after creation. Open the selected network or VPC's **Public IP Addresses** tab and
-   select an address for SSH forwarding. If no address is available, use **Acquire New IP**, choose
-   a billing cycle, then select **Buy IP**. See
-   [Public Network IP addresses](/public-cloud/networking/public-network/public-ips) or
-   [VPC IP addresses](/public-cloud/networking/vpc/public-ips).
-4. Configure SSH access for your network:
-   - On a **Public Network**, add a firewall rule that allows TCP on your chosen public SSH port
-     only from your current public IP address as `/32`. Then add a port-forwarding rule that maps
-     that public port to VM TCP port 22. Apply the source CIDR to the firewall rule, not the
-     forwarding rule.
-   - On a **VPC Network**, add a port-forwarding rule from your chosen public SSH port to VM TCP
-     port 22. Add an inbound Network ACL rule that allows TCP port 22 only from your current public
-     IP address as `/32`.
-5. Wait until the VM shows as running.
+1. If the account has no key pair yet, open **SSH keys**. Under **Import key pair**, enter a **Key
+   pair name**, paste your public key into **Public key**, then select **Import key pair**.
+2. Open the Paperclip listing in **Marketplace** and select **Deploy Paperclip**. You can also open
+   **Compute**, select **Create instance**, and choose Paperclip under **Marketplace apps** in
+   **Application and OS images**.
+3. On the **Launch an instance** page, enter a name under **Name and tags**.
+4. Choose your **Instance type**, your key under **Key pair (login)**, and the **Network** under
+   **Network settings**.
+5. Under **Configure storage**, choose the **Root disk tier** and, if the tier allows it, the **Root
+   disk size (GiB)**.
+6. Check the **Summary**, then select **Launch instance**. Wait until the instance is Running.
 
-Your current public IP address is the `/32` source for the firewall or Network ACL rule. The
-`<vm-public-ip>` placeholder below is the public IP selected for the forwarding rule. A source-NAT
-address might not appear in the instance's Public IP field, so use the address attached to the
-forwarding rule.
+Open SSH to the instance. Choose the steps for the instance's network:
+
+- **Isolated network**: open **Public access** and select **Manage rules** on the network's
+  **Default public IP**. Select **Add port forwarding**, choose the **Instance**, and map your
+  chosen **Public port** to **Private port** `22`. Select **Also open the firewall for this port**,
+  choose `TCP`, and enter your current public IP address as a `/32` **Source CIDR**.
+- **VPC tier**: open **Public access** and select **Manage rules** on a public IP of the VPC. Select
+  **Add port forwarding**, choose the **VPC tier**, then the **Instance**, and map your chosen
+  **Public port** to **Private port** `22`. On the VPC page, add an inbound network ACL rule that
+  allows TCP port 22 only from your current public IP address as `/32`.
+
+Your current public IP address is the `/32` source of the firewall or network ACL rule. The
+`<vm-public-ip>` placeholder below is the public IP that holds the port forwarding rule.
 
 ## Verify First Boot
 
-Connect to the VM:
+Connect to the instance:
 
 ```bash
 ssh -i '<private-key-path>' -p '<public-ssh-port>' ubuntu@'<vm-public-ip>'
@@ -100,7 +104,7 @@ ssh -i '<private-key-path>' -p '<public-ssh-port>' -o IdentitiesOnly=yes \
 Open `http://localhost:3100` in a private browser window. The dashboard stays private because the VM
 accepts it only on its loopback interface. Paperclip uses `localhost:3100` for browser redirects.
 
-The tunnel closes when the SSH process stops. Recreate it after you restart the VM.
+The tunnel closes when the SSH process stops. Recreate it after you restart the instance.
 
 ## Create the First Administrator
 
@@ -134,8 +138,8 @@ sudo docker compose ps
 curl -fsS --max-time 10 http://127.0.0.1:3100/api/health
 ```
 
-Restart the VM from the ZCP Console. When it returns to running, reconnect the SSH tunnel, sign in,
-and confirm your organization and onboarding data remain available.
+Reboot the instance from its row in **Compute**. When it returns to Running, reconnect the SSH
+tunnel, sign in, and confirm your organization and onboarding data remain available.
 
 ## Create a Cold Backup
 

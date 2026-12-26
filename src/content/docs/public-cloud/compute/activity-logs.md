@@ -3,8 +3,10 @@ title: Activity Logs
 sidebar_position: 7
 ---
 
-The VM Instance Activity Log provides a detailed record of all actions and events related to a VM
-instance, useful for monitoring and performance analysis.
+The **Activity** tab of an instance lists what happened to it, newest first.
 
-- To view activity logs, go to the **Activity Logs** tab on the instance page.
-- Track when a VM was created, stopped, deleted, rebooted, and more.
+1. Go to **Compute → Virtual machines → Instances** and open the instance.
+2. Select the **Activity** tab.
+
+Each entry shows the **Action**, the **Result**, who it was **Done by**, **When** it happened, and
+**Details**.

@@ -12,7 +12,8 @@ data.
 - **Block storage**: attach a volume to a virtual machine when an application needs a mounted disk.
   Use it for filesystems, databases, and application data that run on an instance.
 - **Object storage**: store data in buckets when an application accesses objects through an
-  S3-compatible API. Use it for uploads, backups, media, and shared application data.
+  S3-compatible API. Use it for uploads, backups, media, and shared application data. You create
+  buckets directly in the console and pay for what each one stores.
 
 Read [Storage Types and Resilience](/public-cloud/storage/block-storage/storage-types) before you
 choose a block-storage tier.

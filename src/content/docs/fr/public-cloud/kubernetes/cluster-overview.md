@@ -1,46 +1,76 @@
 ---
-title: Vue d'ensemble du cluster
+title: Vue d'ensemble de la grappe
 sidebar_position: 2
 ---
 
-## Vue d'ensemble du cluster Kubernetes
+## Ouvrir une grappe
 
-La page de vue d'ensemble du cluster présente un sommaire et les options de gestion de votre cluster
-Kubernetes.
+1. Allez à **Conteneurs → Kubernetes → Grappes**. La liste affiche chaque grappe avec son
+   **Moteur**, son **État**, sa **Version**, sa **Zone** et ses **Nœuds**.
+2. Sélectionnez le nom d'une grappe. La page de la grappe s'ouvre.
 
-### Boutons d'action
+Tous les membres du compte voient les grappes et leurs pages.
 
-- **Upgrade Kubernetes Version** : mettre à jour vers une version plus récente. Les mises à niveau
-  se font une version mineure à la fois. Une mise à niveau corrective au sein de la même version
-  mineure est aussi possible.
-- **Refresh** : recharger les données les plus récentes du cluster
-- **Download Config** : télécharger le fichier `kubeconfig` pour `kubectl`
-- **Power Off** : arrêter le cluster proprement
-- **Delete** : supprimer définitivement le cluster et toutes ses ressources
+## État de la grappe
 
-![Boutons d'action de la vue d'ensemble du cluster : mettre à niveau, actualiser, télécharger la configuration, éteindre et supprimer](../../../../../assets/kubernetes/cluster-overview-action-buttons.webp)
+L'état affiché en haut de la page est **Création**, **En marche**, **Mise à l’échelle**,
+**Intervention requise**, **Échec** ou **Suppression**. Le cas échéant, une brève explication
+s'affiche sous l'état. Pendant la création, la mise à l'échelle ou la suppression de la grappe, la
+page se met à jour d'elle-même.
 
-### Vue d'ensemble du cluster
+## Détails de la grappe
 
-- **Total CPU**, **Total RAM**
-- **Noeuds de contrôle** / **noeuds de travail**
-- **Réseau**, **état**
+- **Moteur** : Kubernetes géré.
+- **Région** : l'endroit où la grappe s'exécute.
+- **Version de Kubernetes** : la version choisie à la création de la grappe.
+- **Plan de contrôle** et **Travailleurs** : le nombre total de nœuds, le nombre de nœuds prêts et
+  le forfait. Par exemple, `3 nœuds, 3 prêts · <forfait>`.
+- **Point d'accès de l'API** : l'adresse à laquelle `kubectl` se connecte.
+- **Créée** : la date de création de la grappe.
+- **ID** : l'identifiant de la grappe. Copiez-le à l'aide du bouton de copie, par exemple pour le
+  transmettre au soutien.
 
-![Sommaire de la vue d'ensemble du cluster : CPU et RAM totaux, noeuds de contrôle et de travail, réseau et état](../../../../../assets/kubernetes/cluster-overview-cluster-overview.webp)
+## Version de Kubernetes
 
-### Informations sur le cluster
+Vous choisissez la version de Kubernetes à la création de la grappe. Pour passer à une version plus
+récente, créez une nouvelle grappe dans cette version et déplacez-y vos charges de travail.
 
-- Nom du projet, date de création, adresse IP, point de terminaison API, cloud, nom d'utilisateur,
-  emplacement
-- Version Kubernetes, mise à l'échelle automatique (nombre minimal et maximal de noeuds si activée)
-- Consommation totale, réseau, clé SSH
+## Mettre les nœuds de travail à l'échelle
 
-![Panneau d'informations sur le cluster : projet, points de terminaison, version Kubernetes, mise à l'échelle automatique et consommation](../../../../../assets/kubernetes/cluster-overview-cluster-information.webp)
+Vous pouvez mettre à l'échelle seulement les nœuds de travail. Le plan de contrôle garde la taille
+choisie à la création de la grappe.
 
-### Configuration des noeuds
+1. Sous **Mettre les travailleurs à l’échelle**, entrez le nouveau **Nombre de travailleurs**, de 1
+   au maximum permis pour le compte.
+2. Cliquez sur **Mettre à l’échelle**.
 
-- Plan actuel, CPU par noeud, mémoire par noeud, stockage par noeud
+La grappe affiche **Mise à l’échelle** jusqu'à ce que les nouveaux nœuds soient prêts. Vous pouvez
+mettre la grappe à l'échelle quand son état est **En marche**, **Mise à l’échelle** ou
+**Intervention requise**. Tant que le compte est suspendu, vous pouvez seulement retirer des nœuds
+de travail.
 
-Voir aussi : [Créer un cluster](/fr/public-cloud/kubernetes/create-cluster),
-[Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access),
-[Accès au tableau de bord](/fr/public-cloud/kubernetes/dashboard-access)
+## Télécharger le kubeconfig
+
+Sous **Kubeconfig**, cliquez sur **Télécharger le kubeconfig**. Consultez
+[Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access) pour les étapes et l'utilisation du
+fichier.
+
+## Supprimer une grappe
+
+La suppression d'une grappe retire ses nœuds, son réseau et son adresse publique. Cette action est
+irréversible.
+
+1. Sous **Suppression**, cliquez sur **Supprimer le cluster**. L'écran de vérification **Supprimer
+   le cluster Kubernetes** affiche la version et le nombre de nœuds.
+2. Saisissez le nom de la grappe pour confirmer.
+3. Cliquez sur **Supprimer ce cluster**, ou sur **Conserver le cluster** pour annuler.
+
+La grappe affiche **Suppression** jusqu'à ce que ZSoftly Cloud l'ait retirée.
+
+## Qui peut modifier une grappe
+
+Seul le propriétaire du compte peut mettre une grappe à l'échelle, la supprimer ou télécharger son
+kubeconfig.
+
+Voir aussi : [Créer une grappe](/fr/public-cloud/kubernetes/create-cluster),
+[Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access)
