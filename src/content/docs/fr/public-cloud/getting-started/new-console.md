@@ -38,10 +38,13 @@ Les membres de l’équipe voient le changement à leur prochaine connexion.
 Votre ancien mot de passe n’est pas repris. Ces étapes sont les mêmes, quelle que soit votre façon
 de vous connecter aujourd’hui.
 
-1. Rendez-vous sur `https://cloud.zsoftly.ca` et entrez l’adresse courriel que vous utilisez avec
-   nous aujourd’hui.
-2. Entrez le code à usage unique que nous vous envoyons par courriel.
-3. Si la console le demande, configurez une application d’authentification en balayant le code QR.
+1. Rendez-vous sur `https://cloud.zsoftly.ca` et sélectionnez **Recevoir un code de connexion par
+   courriel**.
+2. Entrez l’adresse courriel que vous utilisez avec nous aujourd’hui, puis sélectionnez **Envoyer le
+   code**.
+3. Dans le champ **Code de connexion**, entrez le code à 6 chiffres que nous vous envoyons par
+   courriel. Le courriel contient aussi un lien de connexion à ouvrir dans le même navigateur.
+4. Si la console le demande, configurez une application d’authentification en balayant le code QR.
    La console le demande aux propriétaires d’organisation et aux personnes qui utilisent aujourd’hui
    l’authentification à deux facteurs. Cela ne se fait qu’une fois. Activez la sauvegarde dans
    l’application, ou balayez le même code QR avec un deuxième appareil, pour ne pas perdre l’accès
@@ -51,13 +54,13 @@ La console présente les conditions mises à jour au propriétaire du compte à 
 
 ## API, CLI et Terraform
 
-| Ce que vous utilisez                                                      | Après le transfert de votre compte                                                             |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Clés d’API CloudStack à l’adresse `https://compute.zsoftly.ca/client/api` | Elles continuent de fonctionner.                                                               |
-| Clés d’API CloudStack à l’ancienne adresse, `compute.zcp.zsoftly.ca`      | Elles fonctionnent encore pour le moment. Passez à la nouvelle adresse dès que vous le pouvez. |
-| Jetons d’API de l’ancien portail, utilisés avec `api.zcp.zsoftly.ca`      | Ils cessent de fonctionner.                                                                    |
-| Outil en ligne de commande `zcp`                                          | Il cesse de fonctionner. Il utilise l’API de l’ancien portail.                                 |
-| Fournisseur Terraform de ZSoftly, `zsoftly/zcp`                           | Il cesse de fonctionner. Il utilise l’API de l’ancien portail.                                 |
+| Ce que vous utilisez                                                                               | Après le transfert de votre compte                                                             |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Clés de l’API native pour les requêtes signées à l’adresse `https://compute.zsoftly.ca/client/api` | Elles continuent de fonctionner.                                                               |
+| Clés de l’API native à l’ancienne adresse, `compute.zcp.zsoftly.ca`                                | Elles fonctionnent encore pour le moment. Passez à la nouvelle adresse dès que vous le pouvez. |
+| Jetons d’API de l’ancien portail, utilisés avec `api.zcp.zsoftly.ca`                               | Ils cessent de fonctionner.                                                                    |
+| Outil en ligne de commande `zcp`                                                                   | Il cesse de fonctionner. Il utilise l’API de l’ancien portail.                                 |
+| Fournisseur Terraform de ZSoftly, `zsoftly/zcp`                                                    | Il cesse de fonctionner. Il utilise l’API de l’ancien portail.                                 |
 
 Il n’existe pas encore de version de l’outil `zcp` ni du fournisseur Terraform pour la nouvelle
 console. Si vous utilisez l’un des deux, ou si vos scripts appellent l’API de l’ancien portail,
@@ -65,6 +68,11 @@ console. Si vous utilisez l’un des deux, ou si vos scripts appellent l’API d
 planifier le changement.
 
 Les serveurs et les réseaux que vous avez créés avec ces outils continuent de fonctionner.
+
+Dans la nouvelle console, un jeton d’API personnel peut lire vos comptes, la facturation,
+l’utilisation, l’équipe, les domaines, le DNS et les certificats. Créez-en un dans **Mon profil**,
+puis **Jetons d’API**. Un jeton ne peut pas encore créer ni modifier de ressources. N’envoyez jamais
+de jeton personnel à `compute.zsoftly.ca`.
 
 ## Facturation
 

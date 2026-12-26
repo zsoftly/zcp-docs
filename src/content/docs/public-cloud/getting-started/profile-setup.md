@@ -1,102 +1,102 @@
 ---
 sidebar_position: 3
 title: Profile Setup
+description:
+  Set your name, language and appearance, manage your sign-in methods, and see your account limits
+  and activity in the ZCP console.
 ---
 
-## Setup User Profile in ZSoftly Public Cloud
+Your profile holds your name, your console preferences and your sign-in methods. It belongs to you
+and follows you to every account you use. Your limits, activity and billing belong to each account.
 
-The **ZSoftly Public Cloud** user profile setup feature lets you manage your personal information,
-configure payment settings, customize preferences, and monitor your account activity.
+## Update Your Name and Preferences
 
-:::tip
+1. Open **My Profile**, then **Settings**.
+2. Under **Your profile**, enter your **First name** and **Last name**, then select **Save name**.
+3. Choose your **Language**. It sets the language of the console and of its emails to you.
+4. Choose an **Appearance**: **System** follows your device. **Light** and **Dark** keep your
+   choice.
+5. Choose a **Style**: **Clean** is one flat surface, and **Classic** puts each group on a card.
+6. Choose a **Regional format** and a **Timezone**. They change how the console shows dates, times
+   and numbers. Invoices and rates keep their own currency and time.
 
-Looking to invite teammates, create roles, enable two-factor authentication, or change your
-password? Those live under [IAM](/public-cloud/iam/overview) (Users, Roles & Permissions, and
-Account Security).
+The console saves these preferences in your browser. You cannot save them to your profile yet, so
+set them again on each other browser.
 
-:::
+Your email address is where sign-in and security messages go. If your name or email address is
+read-only, [contact support](/troubleshooting#contact-support) to change it. Keep passwords and
+verification codes out of your request.
 
-### Update Your Personal Information
+## Manage Your Sign-In Methods
 
-Keep your personal details up-to-date to ensure that your profile reflects accurate information.
+1. Open **My Profile**, then **Authentication**.
+2. Choose **Change password**, **Set up an authenticator app**, **Register a security key** or
+   **Register a passkey**.
+3. Follow the instructions on the sign-in page. If you cancel, start again from **Authentication**.
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Personal Details** to update your personal information.
-- Click on **Submit** to save changes.
+The console never asks for your password or codes. Every change happens on the sign-in page.
 
-![Personal Details page in the Profile menu](../../../../assets/profile-setup/profile-setup-personal-details.webp)
+Use an authenticator app when sign-in asks for a second code. Keep it on a device you back up. If
+you lose it, ZSoftly support cannot restore access to your customer account yet.
 
-### Manage Billing Information
+## Create an API Token
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Company Details** and go to **Billing Details**.
-- Add or update the **Billing Address** and **Phone Number**.
-- Click on **Submit** to save changes.
+Open **My Profile**, then **API tokens**, to create a personal API token. A token can read your
+accounts, billing, usage, team, domains, DNS and certificates. It cannot create or change resources
+yet. Creating a token asks for your second factor.
 
-![Billing Details section under Company Details](../../../../assets/profile-setup/profile-setup-billing-details.webp)
+## Account Limits
 
-### Customize Account Preferences
-
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Account Preferences**.
-- Choose between **Light Mode** and **Dark Mode**.
-
-![Account Preferences with Light and Dark mode options](../../../../assets/profile-setup/profile-setup-account-preferences.webp)
-
-### Change Date and Time Settings
-
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Date & Time**.
-- Choose your **Preferred Time Zone** and **Date Time Format**.
-- Click **Submit** to apply the changes.
-
-![Date & Time settings with time zone and date format options](../../../../assets/profile-setup/profile-setup-date-time-settings.webp)
-
-### Set Account Limits
-
-New accounts start with these limits:
+Every new account starts with these limits:
 
 - **4** vCPUs
 - **8 GB** of memory
 - **2** instances
-- **2** public IP addresses
+- **2** public IPv4 addresses
 
-Starting limits stop abuse of promotional credit and fit most first projects. An account keeps these
-limits until it has a successful payment: a settled invoice, or prepaid credit covering the expected
-usage. After that payment, our team reviews each request for more. Large increases are reviewed one
-by one. Some are temporary. An increase costs nothing. You pay the usual rates for the added
-resources.
+Activating a paid plan, verifying your identity or adding a card does not change these limits. They
+stay in place until the account has its first successful payment. Free Plan credit and other
+promotional credit do not count as a payment.
 
-To view your limits or ask for more:
+To see your limits:
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Account Limit** to view the resource allocation table.
-- Click **Request To Increase** to submit a request for additional resources. Our team handles every
-  request.
+1. Open **Limits** in the navigation. The **Account limits** page lists each resource with what is
+   **Used**, the **Limit** and what is **Available**.
+2. A resource close to its limit is marked **Near the limit**. A limit that is not set reads
+   **Unlimited**.
 
-You can also email [support@zsoftly.ca](mailto:support@zsoftly.ca) or use the
-[contact form](https://zsoftly.ca/contact?source=docs&topic=support) with the topic **Help with an
-existing service**. Include your account number and the limits you need. We open a support ticket
-for every request.
+Some limits cover the whole account in every region, and others apply in each region separately:
 
-![Account Limit page showing the resource allocation table with the Request To Increase button](../../../../assets/profile-setup/profile-setup-account-limit.webp)
+- **Whole account, every region:** vCPUs, memory, instances, public IPv4 addresses, volumes, primary
+  storage, snapshots, networks, templates and Kubernetes clusters.
+- **Each region separately:** container apps and jobs (CPU, memory, instances or pods, and registry
+  storage).
 
-### Track Activity Logs
+Object storage has a quota on each bucket, not an account limit.
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Activity Logs** to monitor system actions and changes.
-- Use the search bar to filter logs based on keywords.
+After your first successful payment, you can ask for more:
 
-![Activity Logs with the search filter](../../../../assets/profile-setup/profile-setup-activity-logs.webp)
+1. On the **Account limits** page, select **Request increase** on the row of the resource.
+2. Enter the **Requested limit**. Memory is in MiB and storage in GiB, as on the **Account limits**
+   page. Select **Add another limit** to ask for more than one.
+3. Select **Submit request**.
 
-### Review Login History
+Follow your requests under **My requests**, on the **Quota increases** tab. Nothing changes in your
+account until we approve a request. Our team reviews each request. We review large increases one by
+one. Some increases are temporary. An increase costs nothing. You pay the usual rates for what you
+use.
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Login History** to view login records.
+## Review Account Activity
 
-![Login History showing recent login records](../../../../assets/profile-setup/profile-setup-login-history.webp)
+Open **Activity** in the navigation. The page lists the operations that ran for your account, newest
+first. Each row shows when it ran, the **Action**, the resource it applied to, and its **Status**:
+Running, Succeeded, Failed or Cancelled. A failed job shows its **Reason**.
 
-### Conclusion
+Choose the columns to show from the table menu. The page of an instance also has an **Activity**
+section with the jobs of that instance.
 
-Manage your ZSoftly Public Cloud profile to enhance security settings and customize your account to
-meet your needs.
+## Billing and Team
+
+- To add a card, read invoices and see usage, open **Billing**. See
+  [Billing](/public-cloud/billing).
+- To invite members to an organization, open **Team**. Only an owner can invite.

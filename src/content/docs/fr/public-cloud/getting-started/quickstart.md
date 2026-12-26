@@ -2,151 +2,159 @@
 title: Démarrage rapide
 sidebar_position: 4
 description:
-  Déployez votre première VM sur ZSoftly Public Cloud et envoyez une demande de création et
-  d’attachement d’un volume de stockage bloc.
+  Créez votre première instance dans la console ZCP, connectez-vous-y avec SSH et attachez un volume
+  de stockage en mode bloc.
 ---
 
-# Démarrage rapide
-
-Déployez une VM, connectez-vous avec SSH, puis envoyez une demande de création et d’attachement d’un
-volume de stockage bloc.
+Créez une instance, autorisez-y l'accès SSH, connectez-vous depuis votre ordinateur, puis attachez
+un volume. Chaque étape se fait dans la nouvelle console, à l'adresse
+[cloud.zsoftly.ca](https://cloud.zsoftly.ca).
 
 ## Prérequis
 
-- Un compte ZSoftly Public Cloud ([s'inscrire](/fr/public-cloud/getting-started/account-signup))
-- Un client SSH, comme Terminal sur macOS/Linux ou PowerShell/Windows Terminal sur Windows
-- Une paire de clés SSH
+- Un compte ZCP. Consultez [Création de compte](/fr/public-cloud/getting-started/account-signup).
+- Un compte qui peut créer des ressources. Un nouveau compte commence avec le forfait gratuit, qui
+  affiche uniquement les tailles qu'il inclut. Les autres tailles restent indisponibles tant que
+  vous n'activez pas le forfait payant. Consultez [Facturation](/fr/public-cloud/billing).
+- Un client SSH : Terminal sur macOS et Linux, ou PowerShell ou Windows Terminal sur Windows.
 
-Si vous avez déjà une clé SSH, affichez le contenu de son fichier `.pub`. Sinon, générez une clé
-Ed25519 :
+Tant qu'un compte n'a pas accès à l'infonuagique, les pages qui en ont besoin restent indisponibles.
+Survolez le nom de la page dans la navigation pour lire la raison.
+
+## Étape 1 : Choisir une région
+
+Sélectionnez **Région** dans l'en-tête et choisissez la région de votre instance. Tout ce que vous
+créez dans ce guide se trouve dans cette région. Consultez
+[Régions](/fr/public-cloud/getting-started/regions).
+
+## Étape 2 : Ajouter une clé SSH
+
+La plateforme ne conserve que la clé publique. Ajoutez-la avant de créer l'instance pour pouvoir la
+choisir dans l'assistant.
+
+Si vous avez déjà une paire de clés, importez sa clé publique :
+
+1. Affichez votre clé publique. Pour une clé Ed25519, exécutez :
+
+   ```bash
+   cat ~/.ssh/id_ed25519.pub
+   ```
+
+   Si vous n'avez pas encore de clé, créez-en une avec `ssh-keygen -t ed25519`.
+
+2. Ouvrez **Clés SSH**. Sous **Importer une paire de clés**, saisissez un nom.
+3. Collez la clé sur une seule ligne dans **Clé publique**. Elle commence par `ssh-ed25519`.
+4. Sélectionnez **Importer la paire de clés**.
+
+Vous pouvez aussi laisser la console créer la paire de clés. Sous **Créer une paire de clés**,
+saisissez un **Nom de la paire de clés** et sélectionnez **Créer la paire de clés**. La page affiche
+la **Nouvelle clé privée** une seule fois. Sélectionnez **Télécharger la clé privée**, conservez-la
+en lieu sûr, puis sélectionnez **J’ai enregistré la clé**. La console ne peut pas afficher la clé
+privée de nouveau.
+
+## Étape 3 : Créer un réseau
+
+1. Ouvrez **Réseau** et sélectionnez **Créer un réseau**. La console crée un **Réseau isolé** : un
+   sous-réseau privé derrière un routeur virtuel, avec NAT source, DHCP, DNS et pare-feu.
+2. Choisissez une **Zone** et une **Offre de réseau**.
+3. Laissez l'option **Autoriser tout le trafic sortant** cochée pour que l'instance puisse joindre
+   Internet. Le courriel sortant sur le port 25 reste bloqué, sauf si le soutien l'active pour vous.
+4. Sélectionnez **Vérifier le réseau**, contrôlez le résumé, puis sélectionnez **Créer ce réseau**.
+
+## Étape 4 : Créer une instance
+
+1. Ouvrez **Créer une instance**. L'assistant comporte quatre étapes, et vous pouvez revenir en
+   arrière pour modifier un choix.
+2. **Image** : choisissez l'image du système d'exploitation, comme Ubuntu.
+3. **Calcul** : choisissez l'offre de calcul. Elle fixe le nombre de vCPU et la mémoire. Le disque
+   racine utilise la taille et les valeurs par défaut de l'image.
+4. **Configurer** : saisissez un nom, puis choisissez le réseau de l'étape 3 et la clé SSH de
+   l'étape 2. Un nom compte de 1 à 63 lettres, chiffres ou traits d'union. Il commence par une
+   lettre et se termine par une lettre ou un chiffre.
+5. **Réviser** : vérifiez vos choix sous **Réviser le déploiement**, puis sélectionnez **Créer
+   l’instance**.
+
+La console suit la tâche et ouvre la nouvelle instance quand la tâche est terminée.
+
+Si la tâche échoue, ou si la console ne peut pas confirmer son état, vérifiez la page **Calcul**
+avant de réessayer. Ne soumettez pas deux fois la même demande. **Vérifier cette tâche de nouveau**
+redemande l'état de la même tâche. Utilisez **Nouvelle tentative** seulement après avoir vérifié
+qu'aucune instance n'a été créée.
+
+## Étape 5 : Autoriser le trafic SSH vers l'instance
+
+Le trafic Internet a besoin de deux règles pour atteindre une instance. Une règle de pare-feu sur
+une adresse IP publique autorise le trafic. Une redirection de port envoie le port vers l'instance.
+
+1. Ouvrez **Accès public**. Sous **Adresses IP publiques**, trouvez l'adresse de votre réseau et
+   sélectionnez **Gérer les règles**. Pour utiliser une adresse distincte, sélectionnez d'abord
+   **Obtenir une IP publique**.
+2. Sous **Règles de pare-feu**, sélectionnez **Ajouter une règle de pare-feu**. Choisissez le
+   **Protocole** TCP. Entrez `22` comme **Port de début** et **Port de fin**. Dans **CIDR source**,
+   entrez les adresses autorisées à se connecter, comme votre propre adresse publique.
+3. Sous **Redirections de ports**, sélectionnez **Ajouter une redirection de ports**. Choisissez
+   votre **Instance** et entrez `22` comme **Port public** et **Port privé**.
+
+Pour ajouter les deux règles en une seule action, sélectionnez **Ouvrir aussi le pare-feu pour ce
+port** quand vous ajoutez la redirection de ports.
+
+## Étape 6 : Se connecter avec SSH
+
+Connectez-vous depuis votre terminal avec la clé choisie pour l'instance. Pour une image Ubuntu,
+exécutez :
 
 ```bash
-ssh-keygen -t ed25519 -C "your@email.com"
+ssh -i ~/.ssh/id_ed25519 ubuntu@203.0.113.10
 ```
 
-Copiez le contenu de votre clé publique pour l’étape 2. Pour afficher la clé Ed25519 générée
-ci-dessus, exécutez :
+Remplacez `~/.ssh/id_ed25519` par le chemin de la clé privée de la clé choisie, par exemple le
+fichier téléchargé depuis la console. Mettez le chemin entre guillemets s’il contient des espaces.
+Sous macOS et Linux, exécutez d’abord `chmod 600` sur une clé téléchargée, sinon SSH refuse de
+l’utiliser. Remplacez `203.0.113.10` par l'adresse IP publique affichée dans **Accès public**. Les
+images Ubuntu utilisent `ubuntu` comme utilisateur par défaut. Pour les autres images, consultez
+[Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh).
 
-```bash
-cat ~/.ssh/id_ed25519.pub
-```
+Si la connexion SSH échoue, vérifiez que l'instance est en marche dans **Calcul** et que les règles
+de pare-feu et de redirection de ports utilisent le port TCP 22. Pour voir l'écran de l'instance
+sans SSH, sélectionnez **Ouvrir la console** sur sa ligne dans **Calcul**.
 
-## Étape 1 : créer un réseau
+## Étape 7 : Attacher un volume (facultatif)
 
-Votre VM a besoin d'un réseau. Pour une configuration simple, utilisez un réseau public.
+Un volume ajoute du stockage distinct du disque racine.
 
-1. Dans le portail, allez à **Réseaux → Réseau public**.
-2. Cliquez sur l'icône **+**. La page porte le titre **Create Isolated Network**.
-3. Sélectionnez **Choose Project**, puis **Select Location**.
-4. Dans **Network Details**, saisissez un **Network Name**.
-5. Dans **Choose Network Plan**, sélectionnez un plan réseau.
-6. Dans **Network Configuration**, ZSoftly n’a pas vérifié si **Gateway** et **Netmask** sont
-   obligatoires. Si le portail remplit un champ avec une valeur pour le réseau sélectionné, laissez
-   cette valeur inchangée. Si l’un des champs est vide ou semble afficher un texte d’espace réservé,
-   ne saisissez ni ne déduisez une valeur. Arrêtez-vous et contactez le Support.
-7. Choisissez un **Billing Cycle** et examinez le **Price Summary**.
-8. Cliquez sur **Create Network**.
+1. Ouvrez **Stockage** et sélectionnez **Créer un volume**.
+2. Saisissez un **Nom du volume** de 1 à 255 caractères.
+3. Choisissez un **Type de stockage**. Si vous pouvez choisir la taille, entrez un nombre entier de
+   Gio dans la plage indiquée sous le champ.
+4. Sélectionnez **Vérifier la création du volume**, contrôlez le résumé, puis sélectionnez
+   **Confirmer l’opération de stockage**.
+5. Ouvrez les actions du nouveau volume et sélectionnez **Attacher le volume**. Choisissez votre
+   instance, vérifiez le changement et confirmez.
 
-Si l'assistant refuse une entrée, notez le champ et le message d'erreur exacts, puis communiquez
-avec le [soutien](/fr/troubleshooting#joindre-le-soutien). Incluez le projet, l'emplacement, le
-message exact et les détails non sensibles de la ressource.
+L'instance doit être en marche ou arrêtée, et dans la même région que le volume. Après avoir attaché
+le volume, partitionnez-le, formatez-le et montez-le dans le système d'exploitation de l'instance.
+Ne formatez pas un disque d'après un nom de périphérique temporaire seulement. Si vous ne pouvez pas
+associer le volume à un périphérique, consultez
+[Créer et attacher un volume](/fr/public-cloud/storage/block-storage/create-volume).
 
-## Étape 2 : créer une VM
+## Nettoyer
 
-1. Dans le portail, allez à **Instances**.
-2. Cliquez sur l'icône **+**.
-3. Configurez l'instance :
-   - **Emplacement** : le même que celui de votre réseau
-   - **Image** : choisissez un système d'exploitation, par exemple Ubuntu 24.04
-   - **Type de CPU** : CPU partagé pour dev/test, CPU dédié pour les charges de travail prd
-   - **Plan** : General Compute, avec la plus petite taille qui convient
-   - **Projet** : assignez l'instance à votre projet
-   - **Réseau** : sélectionnez le réseau public créé à l'étape précédente
-   - **IPv4 publique** : activez cette option
-   - **Clé SSH** : dans **Server Settings**, cliquez sur **Add now** à côté de **Add SSH Key To Your
-     Instance**. Dans la boîte de dialogue, entrez un nom et collez votre clé publique, ou
-     sélectionnez une clé existante.
-   - **Nom du serveur** : donnez un nom à votre VM
-   - **Server Hostname** : examinez la valeur préremplie et modifiez-la si votre règle de nommage
-     l'exige
-4. Choisissez **Billing Cycle**, puis **Hourly** pour les tests.
-5. Cliquez sur **Review & Deploy**.
+Vous payez les ressources que vous conservez tant que vous ne les supprimez pas. ZSoftly facture
+l'utilisation chaque mois, à terme échu.
 
-Après le déploiement, actualisez la liste des instances ou la page Overview jusqu'à ce que la VM
-indique **Running**. Le délai de démarrage varie. Si le statut ne change pas, ouvrez les détails de
-l'instance et notez le message d'erreur exact. Si le portail ne démarre pas la VM ou si l'erreur
-persiste, communiquez avec le [soutien](/fr/troubleshooting#joindre-le-soutien). Incluez le projet,
-l'emplacement, le nom de l'instance et le message exact.
+1. Sur la page de l'instance, sélectionnez **Détruire l’instance**.
+2. Saisissez le nom de l'instance, puis sélectionnez **Détruire cette instance**.
 
-## Étape 3 : se connecter avec SSH
-
-Lorsque la VM indique l'état **Running** :
-
-1. Ouvrez la page **Overview** de la VM pour trouver l'**Adresse IP publique**.
-2. Dans **VM Settings**, ajoutez une règle de [pare-feu](/fr/public-cloud/compute/settings/firewall)
-   pour le TCP **22**. Ajoutez ensuite une règle de
-   [redirection de ports](/fr/public-cloud/compute/settings/port-forwarding) associant le port 22 de
-   l'adresse IP publique au port 22 de la VM.
-3. Connectez-vous depuis votre terminal. Pour une image Ubuntu, utilisez :
-
-```bash
-ssh ubuntu@203.0.113.10
-```
-
-Remplacez `203.0.113.10` par l'adresse IP publique affichée dans le portail. Les images Ubuntu
-utilisent `ubuntu` par défaut. Pour les autres images, utilisez le nom d'utilisateur par défaut
-indiqué dans [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh). Utilisez `root`
-seulement si l'image l'indique comme utilisateur par défaut.
-
-Si la connexion SSH échoue, notez l'erreur du terminal et vérifiez que la VM est **Running**.
-Vérifiez l'adresse IP publique, la règle de pare-feu et la règle de redirection de ports pour le
-port TCP 22. Consultez ensuite les
-[paramètres de clés SSH](/fr/public-cloud/compute/settings/ssh-keys) et
-[Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh) pour le nom d'utilisateur de l'image
-et la méthode d'authentification. Si l'échec persiste, communiquez avec le
-[soutien](/fr/troubleshooting#joindre-le-soutien) en indiquant le projet, l'emplacement, le nom de
-l'instance et les détails non sensibles de l'erreur.
-
-## Étape 4 : attacher du stockage bloc (facultatif)
-
-Pour ajouter du stockage persistant séparé du disque racine, envoyez une demande de création et
-d’attachement de volume pour l’instance virtuelle cible.
-
-1. Allez à **Volumes** dans le portail.
-2. Cliquez sur l'icône **+**.
-3. Dans **Choose Project**, sélectionnez le projet attribué à votre instance virtuelle.
-4. Dans **Select Location**, sélectionnez l'emplacement de votre instance virtuelle.
-5. Dans **Select Instance to attach Volumes**, sélectionnez votre instance virtuelle.
-6. Dans **Choose Storage Type**, sélectionnez un type de stockage, puis choisissez la taille dans
-   **Select Volumes Size**.
-7. Dans **Choose Name**, saisissez un **Volumes Name**, choisissez **Billing Cycle**, puis examinez
-   le **Price Summary**.
-8. Cliquez sur **Review & Deploy**.
-9. Examinez le résumé, puis cliquez sur **Create Volumes**.
-
-Si l'assistant refuse une entrée, notez le champ et le message d'erreur exacts. La page
-[Créer un volume](/fr/public-cloud/storage/block-storage/create-volume) documente les captures
-d'écran publiées et les libellés visibles. Si le message n'est pas clair ou si le portail refuse
-toujours la valeur, communiquez avec le [soutien](/fr/troubleshooting#joindre-le-soutien) en
-indiquant le projet, l'emplacement, les détails non sensibles de la ressource et le message exact.
-
-La capture d'écran publiée affiche le texte « Minimum 8GB storage is required ». Cette capture
-d’écran est fournie à titre indicatif. Utilisez la valeur actuelle affichée pour le plan de stockage
-sélectionné dans le portail.
-
-La documentation publique s’arrête après l’envoi de la demande de création et d’attachement du
-volume. Ne formatez pas un disque en vous fondant uniquement sur un nom de périphérique transitoire
-ou sur une sélection manuelle. Demandez au [soutien](/fr/troubleshooting#joindre-le-soutien) si le
-volume du portail peut être associé au périphérique de l’instance virtuelle et si une procédure
-validée d’initialisation et de montage est disponible. Si une erreur s’affiche, indiquez le projet,
-l’emplacement et le message exact. Dans tous les cas, fournissez les détails non sensibles de la
-ressource.
+La console conserve par défaut les volumes de données attachés. Cochez un volume dans la
+confirmation seulement si vous voulez le supprimer. Les volumes conservés restent sous **Stockage**,
+et vous continuez à payer leur stockage. Si l'instance est la seule sur son réseau, vous pouvez
+aussi cocher **Supprimer aussi le réseau**.
 
 ## Prochaines étapes
 
-- [Réseau VPC](/fr/public-cloud/networking/vpc/create-vpc) : isolez votre infrastructure avec des
-  réseaux privés.
-- [Stockage objet](/fr/public-cloud/storage/object-storage/create-bucket) : stockage compatible S3
-  pour les fichiers et les sauvegardes.
-- [Kubernetes](/fr/public-cloud/kubernetes/create-cluster) : grappes de conteneurs gérées.
-- [ZCP CLI](/fr/public-cloud/cli/installation) : gérez vos ressources depuis le terminal.
+- [Instances](/fr/public-cloud/compute) : gérez, redimensionnez et détruisez des instances.
+- [Réseau](/fr/public-cloud/networking) : réseaux, adresses IP publiques et règles.
+- [Stockage en mode bloc](/fr/public-cloud/storage/block-storage/create-volume) : volumes et
+  instantanés.
+- [Configuration du profil](/fr/public-cloud/getting-started/profile-setup) : méthodes de connexion
+  et limites du compte.

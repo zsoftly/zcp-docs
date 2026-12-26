@@ -1,103 +1,115 @@
 ---
 sidebar_position: 3
 title: Configuration du profil
+description:
+  Réglez votre nom, votre langue et l'apparence, gérez vos méthodes de connexion, et consultez les
+  limites et l'activité de votre compte dans la console ZCP.
 ---
 
-## Configurer votre profil utilisateur dans ZSoftly Public Cloud
+Votre profil contient votre nom, vos préférences de console et vos méthodes de connexion. Il vous
+appartient et vous suit dans chaque compte que vous utilisez. Les limites, l'activité et la
+facturation appartiennent à chaque compte.
 
-La configuration du profil utilisateur de **ZSoftly Public Cloud** vous permet de gérer vos
-renseignements personnels, de configurer les paramètres de paiement, de personnaliser vos
-préférences et de suivre l'activité de votre compte.
+## Modifier votre nom et vos préférences
 
-:::tip
+1. Ouvrez **Mon profil**, puis **Paramètres**.
+2. Sous **Votre profil**, entrez votre **Prénom** et votre **Nom**, puis sélectionnez **Enregistrer
+   le nom**.
+3. Choisissez votre **Langue**. Elle détermine la langue de la console et de ses courriels.
+4. Choisissez une **Apparence** : **Système** suit votre appareil, tandis que **Clair** et
+   **Sombre** conservent votre choix.
+5. Choisissez un **Style** : **Épuré** affiche une seule surface, et **Classique** place chaque
+   groupe sur une carte.
+6. Choisissez un **Format régional** et un **Fuseau horaire**. Ils changent l'affichage des dates,
+   des heures et des nombres dans la console. Les factures et les tarifs gardent leur devise et leur
+   heure.
 
-Vous voulez inviter des collègues, créer des rôles, activer l'authentification à deux facteurs ou
-changer votre mot de passe? Ces fonctions se trouvent sous [IAM](/fr/public-cloud/iam/overview),
-dans Utilisateurs, Rôles et permissions, et Sécurité du compte.
+La console enregistre ces préférences dans votre navigateur. Vous ne pouvez pas encore les
+enregistrer dans votre profil. Réglez-les de nouveau dans chaque autre navigateur.
 
-:::
+Votre adresse courriel reçoit les messages de connexion et de sécurité. Si votre nom ou votre
+adresse courriel est en lecture seule,
+[communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien) pour le modifier. N'incluez
+aucun mot de passe ni code de vérification dans votre demande.
 
-### Mettre à jour vos renseignements personnels
+## Gérer vos méthodes de connexion
 
-Gardez vos renseignements personnels à jour afin que votre profil demeure exact.
+1. Ouvrez **Mon profil**, puis **Authentification**.
+2. Choisissez **Changer le mot de passe**, **Configurer une application d’authentification**,
+   **Enregistrer une clé de sécurité** ou **Enregistrer une clé d’accès**.
+3. Suivez les instructions sur la page de connexion. Si vous annulez, recommencez dans
+   **Authentification**.
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Personal Details** pour mettre à jour vos renseignements personnels.
-- Cliquez sur **Soumettre** pour enregistrer les changements.
+La console ne demande jamais votre mot de passe ni vos codes. Chaque changement se fait sur la page
+de connexion.
 
-![Page Renseignements personnels dans le menu Profil](../../../../../assets/profile-setup/profile-setup-personal-details.webp)
+Si la connexion demande un deuxième code, utilisez votre application d'authentification. Gardez-la
+sur un appareil que vous sauvegardez. Si vous la perdez, le soutien ZSoftly ne peut pas encore
+rétablir l'accès à votre compte client.
 
-### Gérer les renseignements de facturation
+## Créer un jeton d'API
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Personal Details**, puis ouvrez **Billing Details**.
-- Ajoutez ou mettez à jour la **Billing Address** et le **Phone Number**.
-- Cliquez sur **Soumettre** pour enregistrer les changements.
+Ouvrez **Mon profil**, puis **Jetons d’API**, pour créer un jeton d'API personnel. Un jeton peut
+lire vos comptes, la facturation, l'utilisation, l'équipe, les domaines, le DNS et les certificats.
+Il ne peut pas encore créer ni modifier de ressources. La création d'un jeton demande votre deuxième
+facteur.
 
-![Section Renseignements de facturation sous Détails de l'entreprise](../../../../../assets/profile-setup/profile-setup-billing-details.webp)
+## Limites du compte
 
-### Personnaliser les préférences du compte
-
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Account Preferences**.
-- Choisissez **Light Mode** ou **Dark Mode**.
-
-![Préférences du compte avec les options de mode clair et sombre](../../../../../assets/profile-setup/profile-setup-account-preferences.webp)
-
-### Modifier les paramètres de date et d'heure
-
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Date and Time Settings**.
-- Choisissez votre **Preferred Time Zone** et votre **Date Time Format**.
-- Cliquez sur **Soumettre** pour appliquer les changements.
-
-![Paramètres de date et d'heure avec les options de fuseau horaire et de format de date](../../../../../assets/profile-setup/profile-setup-date-time-settings.webp)
-
-### Définir les limites du compte
-
-Les nouveaux comptes commencent avec ces limites :
+Chaque nouveau compte commence avec ces limites :
 
 - **4** vCPU
 - **8 Go** de mémoire
 - **2** instances
-- **2** adresses IP publiques
+- **2** adresses IPv4 publiques
 
-Les limites de départ empêchent l'abus du crédit promotionnel et suffisent à la plupart des premiers
-projets. Un compte garde ces limites jusqu'à un premier paiement accepté : une facture payée, ou un
-crédit prépayé couvrant l'utilisation prévue. Après ce paiement, notre équipe examine chaque demande
-d'augmentation. Les augmentations importantes sont examinées une à une. Certaines sont temporaires.
-Une augmentation est sans frais. Les ressources ajoutées sont facturées aux tarifs habituels.
+Activer le forfait payant, vérifier votre identité ou ajouter une carte ne change pas ces limites.
+Elles restent en place jusqu'au premier paiement réussi du compte. Le crédit du forfait gratuit et
+les autres crédits promotionnels ne comptent pas comme un paiement.
 
-Pour consulter vos limites ou en demander davantage :
+Pour consulter vos limites :
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Account Limit** pour consulter le tableau d'allocation des ressources.
-- Cliquez sur **Request To Increase** pour demander des ressources supplémentaires. Notre équipe
-  traite chaque demande.
+1. Ouvrez **Limites** dans la navigation. La page **Limites du compte** liste chaque ressource avec
+   ce qui est **Utilisé**, la **Limite** et ce qui est **Disponible**.
+2. Une ressource proche de sa limite est signalée **Près de la limite**. Une limite non définie
+   affiche **Illimité**.
 
-Vous pouvez aussi écrire à [support@zsoftly.ca](mailto:support@zsoftly.ca) ou utiliser le
-[formulaire de contact](https://zsoftly.ca/contact?source=docs&topic=support) avec le sujet **Help
-with an existing service**. Indiquez votre numéro de compte et les limites dont vous avez besoin.
-Nous ouvrons un billet de soutien pour chaque demande.
+Certaines limites couvrent tout le compte, dans toutes les régions, et d'autres s'appliquent
+séparément dans chaque région :
 
-![Page Limite du compte affichant le tableau d'allocation des ressources avec le bouton Demander une augmentation](../../../../../assets/profile-setup/profile-setup-account-limit.webp)
+- **Tout le compte, toutes les régions :** vCPU, mémoire, instances, adresses IPv4 publiques,
+  volumes, stockage principal, instantanés, réseaux, modèles et grappes Kubernetes.
+- **Chaque région séparément :** applications et tâches de conteneurs (processeur, mémoire,
+  instances ou pods, et stockage du registre).
 
-### Consulter les journaux d'activité
+Le stockage d’objets a un quota par compartiment, et non une limite de compte.
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Journaux d'activité** pour surveiller les actions et changements du système.
-- Utilisez la barre de recherche pour filtrer les journaux par mots-clés.
+Après votre premier paiement réussi, vous pouvez demander une hausse :
 
-![Journaux d'activité avec le filtre de recherche](../../../../../assets/profile-setup/profile-setup-activity-logs.webp)
+1. Sur la page **Limites du compte**, sélectionnez **Demander une hausse** sur la ligne de la
+   ressource.
+2. Entrez la **Limite demandée**. La mémoire est en Mio et le stockage en Gio, comme sur la page
+   **Limites du compte**. Sélectionnez **Ajouter une autre limite** pour modifier plusieurs limites.
+3. Sélectionnez **Envoyer la demande**.
 
-### Consulter l'historique de connexion
+Suivez vos demandes dans **Mes demandes**, sous l'onglet **Augmentations de quotas**. Rien ne change
+dans votre compte tant que nous n'avons pas approuvé une demande. Notre équipe examine chaque
+demande. Nous examinons les fortes augmentations une à une. Certaines sont temporaires. Une
+augmentation est gratuite. Vous payez les tarifs habituels pour ce que vous utilisez.
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Login History** pour consulter les connexions enregistrées.
+## Consulter l'activité du compte
 
-![Historique de connexion affichant les connexions récentes](../../../../../assets/profile-setup/profile-setup-login-history.webp)
+Ouvrez **Activité** dans la navigation. La page liste les opérations exécutées pour votre compte, de
+la plus récente à la plus ancienne. Chaque ligne indique quand elle a été exécutée, l'**Action**, la
+ressource visée et son **État** : En cours, Réussie, Échec ou Annulée. Une tâche en échec affiche sa
+**Raison**.
 
-### Conclusion
+Choisissez les colonnes à afficher dans le menu du tableau. La page d'une instance a aussi une
+section **Activité** avec les tâches de cette instance.
 
-Gérez votre profil ZSoftly Public Cloud pour renforcer les paramètres de sécurité et personnaliser
-votre compte selon vos besoins.
+## Facturation et équipe
+
+- Pour ajouter une carte, consulter les factures et voir l'utilisation, ouvrez **Facturation**.
+  Consultez [Facturation](/fr/public-cloud/billing).
+- Pour inviter des membres dans une organisation, ouvrez **Équipe**. Seul un propriétaire peut
+  inviter.
