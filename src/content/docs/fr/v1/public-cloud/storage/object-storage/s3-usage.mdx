@@ -266,23 +266,61 @@ compartiments. Choisissez votre langage :
 `use_path_style_endpoint` (PHP). Le stockage objet ZSoftly l'exige. Le style virtual-hosted n'est
 pas pris en charge. :::
 
-:::danger N'activez pas le chiffrement par défaut des compartiments (SSE-S3). La passerelle de
-stockage ne dispose pas encore de backend de clés de chiffrement, et un compartiment configuré avec
-le chiffrement par défaut rejette **tous** les téléversements suivants avec `InvalidArgument`
-jusqu'au retrait du paramètre. Cela vaut pour `PutBucketEncryption` depuis n'importe quel SDK ainsi
-que pour `aws s3api put-bucket-encryption`.
+### Chiffrement côté serveur facultatif
 
-Retirez le paramètre sur un compartiment déjà touché :
+Le SSE-S3 (`AES256`) et le SSE-KMS géré par le service (`aws:kms`) sont offerts à YUL et à YOW pour
+les compartiments nouveaux et existants. Le chiffrement est facultatif. Définir ou retirer un
+chiffrement par défaut sur un compartiment ne change que les écritures suivantes. Les objets et les
+versions existants restent inchangés.
+
+Privilégiez un chiffrement par défaut sur le compartiment pour que les téléversements héritent du
+chiffrement demandé. Avec les identifiants AWS CLI configurés plus haut, définissez le SSE-S3 et
+relisez le réglage :
 
 ```bash
-zcp object-storage bucket encryption status <storage-slug> <bucket-name>
-zcp object-storage bucket encryption disable <storage-slug> <bucket-name>
+aws s3api put-bucket-encryption \
+  --endpoint-url https://objects.yul.zcp.zsoftly.ca \
+  --bucket my-bucket \
+  --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"}}]}'
+
+aws s3api get-bucket-encryption \
+  --endpoint-url https://objects.yul.zcp.zsoftly.ca --bucket my-bucket
 ```
 
-Pour chiffrer vos données, utilisez le [SSE-C](#chiffrement-avec-clé-fournie-par-le-client-sse-c) ou
-chiffrez côté client avant le téléversement. Voir
-[Sauvegarder Vaultwarden vers le stockage objet avec restic](/fr/v1/tutorials/backup-vaultwarden-restic-object-storage/)
-pour un exemple complet. :::
+Pour le SSE-KMS, utilisez un identifiant de clé géré par le service et fourni par ZSoftly :
+
+```bash
+aws s3api put-bucket-encryption \
+  --endpoint-url https://objects.yul.zcp.zsoftly.ca \
+  --bucket my-bucket \
+  --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"aws:kms","KMSMasterKeyID":"<service-managed-key-id>"}}]}'
+```
+
+La clé d’accès et la clé secrète authentifient les requêtes S3. L’identifiant de clé KMS choisit une
+clé de chiffrement gérée par le service. Les autorisations S3 habituelles s’appliquent aux deux
+modes.
+
+Pour une instance du plan de contrôle, le [tutoriel du CLI](/v1/tutorials/encrypt-object-storage/)
+(en anglais) couvre les identifiants S3 actifs, les deux chiffrements par défaut, la vérification
+des métadonnées, la correspondance des téléchargements et le nettoyage avec le CLI ZCP v1.3.0. Le
+jeton porteur du compte autorise les requêtes au plan de contrôle. La paire de clés S3 autorise les
+requêtes sur les objets.
+
+Activez un chiffrement SSE-S3 par défaut sur le compartiment avant le premier téléversement chiffré.
+Un `AES256` explicite par objet peut échouer à la première utilisation.
+
+Pour un téléversement individuel, `aws s3api put-object` accepte `--server-side-encryption AES256`,
+ou `--server-side-encryption aws:kms --ssekms-key-id <service-managed-key-id>`. Voir la
+[référence de la configuration du chiffrement](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-encryption.html)
+et la
+[référence du téléversement](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html)
+d’AWS CLI (en anglais).
+
+:::caution Une copie en une seule requête sans réglage de chiffrement n’hérite pas du chiffrement
+par défaut du compartiment de destination. Le service refuse les copies en une seule requête avec
+des en-têtes de chiffrement ou une source chiffrée. Utilisez une copie multipartie, ou téléchargez
+puis téléversez de nouveau, pour les copies chiffrées. Définissez le chiffrement au lancement d’un
+téléversement ou d’une copie multipartie. :::
 
 ### Chiffrement avec clé fournie par le client (SSE-C)
 

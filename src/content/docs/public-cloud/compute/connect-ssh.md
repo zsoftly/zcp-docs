@@ -9,15 +9,20 @@ Manage your instance using a terminal and SSH for secure remote access.
 
 Before connecting, ensure you have:
 
-- **IP Address**: Available on the instance card or Instance Overview.
-- **Default Username**: Depends on the OS image; see the table below.
-- **Authentication Method**: SSH Key (recommended) or the **Provisioning Password** shown on the
-  instance's Overview tab (see below).
+- **IP address**: shown under **Connection information** on the instance page.
+- **Login user**: shown in the same section. It depends on the image. See the table below.
+- **Authentication**: an SSH key (recommended) or the instance password (see below).
+- **Network access**: from the internet, a public IP and rules that allow TCP 22. See
+  [Create Instance](/public-cloud/compute/create-instance). From a computer connected to the network
+  through a remote access VPN, use the instance's private IP instead. You do not need a public IP.
 
-The table below lists common default usernames. It is not an availability catalog. Debian images use
-`debian` as the default username. Confirm the image and region in the portal before connecting.
+The **SSH** row under **Connection information** gives a command that you can copy. It uses the
+public IP when the instance has one, and the private IP otherwise. Over the remote access VPN,
+replace the address in the command with the instance's private IP.
 
-### Default username by OS
+The table below lists common default usernames. It is not an availability catalog.
+
+### Default Username by OS
 
 | OS image     | Default username |
 | ------------ | ---------------- |
@@ -29,18 +34,24 @@ The table below lists common default usernames. It is not an availability catalo
 | Oracle Linux | `cloud-user`     |
 | Fedora       | `fedora`         |
 
-If an image has no distribution-specific user, it may use `root`. The exact username is shown in
-**Instance Overview**. Windows instances use [RDP](/public-cloud/compute/connect-rdp), not SSH.
+If an image has no distribution-specific user, it may use `root`. For your own templates, use the
+user that the template defines. Windows instances use [RDP](/public-cloud/compute/connect-rdp), not
+SSH.
 
-### Where to find the password
+### Where to Find the Password
 
-If you deployed without an SSH key, open the instance's **Overview** tab and reveal the
-**Provisioning Password**: click the eye icon to show it, or the copy icon to copy it. Use it with
-the default username above. The password is a random sixteen character string generated when the
-instance is created. Instances created before October 11, 2026 keep their original six character
-password until you reset it from the instance actions.
+The console shows a generated password once: on the instance page right after creation, and after a
+password reset. It is not stored and cannot be shown again.
 
-![Virtual Machine Overview with the Provisioning Password field highlighted](../../../../assets/compute/provisioning-password.webp)
+If you no longer have it:
+
+1. Stop the instance.
+2. Click **Actions → Reset password**, then **Reset the password**.
+3. Copy the new password.
+4. Click **Start instance**. The new password applies at the next start.
+
+**Reset password** is available only for images that support passwords. An instance created before
+October 11, 2026 keeps its original six-character password until you reset it.
 
 ## Generate an SSH Key Pair
 
@@ -69,10 +80,10 @@ Print the public key to copy it:
 cat ~/.ssh/id_ed25519.pub
 ```
 
-You add the public key when you create the instance: in **Server Settings**, click **Add now**
-beside **Add SSH Key To Your Instance**. In the dialog, either enter a key name and paste your
-public key, or select an existing key. Keep the private key (`~/.ssh/id_ed25519`) private and never
-share it.
+Add the public key to your account under **Security → Access keys → SSH key pairs**, with **Import a
+public key**. Then choose it in **SSH key** when you launch the instance. See
+[SSH Keys](/public-cloud/compute/settings/ssh-keys). Keep the private key (`~/.ssh/id_ed25519`)
+private and never share it.
 
 ## Connecting
 
@@ -96,9 +107,8 @@ Example:
 ssh ubuntu@203.0.113.10
 ```
 
-Replace `203.0.113.10` with the public IP address from the portal.
-
-![Connecting to a VM over SSH from a terminal](../../../../assets/compute/connect-ssh-connecting.webp)
+Replace `203.0.113.10` with the public IP address from the console, or with the private IP if you
+connect over the remote access VPN.
 
 ## See also
 

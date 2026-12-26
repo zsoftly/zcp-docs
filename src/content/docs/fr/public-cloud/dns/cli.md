@@ -135,7 +135,7 @@ Règles relatives aux enregistrements :
 :::note
 
 Vous pouvez aussi créer des enregistrements `MX` dans le [portail](/fr/public-cloud/dns/records) ou
-avec l'[API](/fr/public-cloud/dns/api/#enregistrements-mx).
+avec l'[API](/fr/v1/public-cloud/dns/api/#enregistrements-mx).
 
 :::
 

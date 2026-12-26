@@ -1,101 +1,41 @@
 ---
 title: Projects
 description:
-  What Projects are in ZSoftly Public Cloud, and how to create one, add users, and set resource
-  quotas.
+  How the ZSoftly Cloud console organizes resources by account, and where the word project still
+  appears.
 ---
 
-A **Project** is a workspace that groups related cloud resources (Compute Instances, networks,
-volumes, snapshots, load balancers, and more) under a single, shared boundary. Instead of resources
-living loosely under one account, a Project lets a team collaborate on a shared set of resources
-with its own membership and its own resource quotas.
+The ZSoftly Cloud console organizes work by **account**. You do not create or manage projects in the
+console.
 
-Projects are a foundational concept: almost every resource you create (an instance, a network, a
-block storage volume) is assigned to a Project. If you've ever been asked to "**Choose the
-Project**" while creating a resource, that selector points here. Every account starts with a default
-Project. Create additional Projects to separate environments (e.g. `dev` vs `prd`), teams, or
-clients.
+## Use accounts to separate work
 
-## Why use Projects
+Each account has its own resources, access and billing. Access to one account gives no access to
+another.
 
-- **Collaboration**: add teammates so everyone views and manages the same resources without sharing
-  one login.
-- **Separation**: keep workloads isolated. A `dev` Project and a `prd` Project hold completely
-  separate instances, networks, and volumes.
-- **Cost and quota control**: set per-Project resource limits (account limits) so one team or
-  environment does not consume more than its allocation.
-- **Organization**: view resource lists, usage, and billing per Project to see what each team or
-  environment is running.
+- A **personal account** belongs to one person.
+- A team shares an **organization** account. Each member has a role in it.
 
-## Create a New Project
+To keep workloads apart, for example `dev` and `prd`, or two teams or clients, use separate
+accounts. After you sign in, the **Accounts** page lists every account you can use. You can create a
+personal account from the same page, and an organization from the **Organizations** page.
 
-- From the left-hand menu, click **Projects**.
-- Click **Create a New Project**.
-- Enter the project details:
-  - **Project Name**: a short, recognizable name (e.g. `team-platform-prd`).
-  - **Project Description**: what the Project is for.
-  - **Project Purpose**: the intended use or owning team.
-- Click **Create Project**. The Project is created and becomes available in the **Project** selector
-  when you create resources.
+To decide who can do what in an account, see [IAM Overview](/public-cloud/iam/overview) and
+[Users](/public-cloud/iam/users).
 
-![Create a New Project dialog with name, description, and purpose fields](../../../../assets/projects/projects-create-a-new-project.webp)
+## Where you still see "project"
 
-## Project Resources
+- **Projects** appears in the navigation, but it is not offered. Hover over it to read the reason.
+- **Cost Explorer** and **Usage Reports** can group costs by **Project**. Costs without a project
+  appear as **No project**.
+- **Cost Explorer** can filter costs by **Project**, and **Budgets and Alerts** can limit a budget
+  to one or more projects.
 
-Once a Project is created, its overview shows the resources associated with it. From here you can
-see and manage everything the Project contains:
+You cannot create, rename or delete projects in the console.
 
-| Resource             | Description                                                               |
-| -------------------- | ------------------------------------------------------------------------- |
-| **Compute Instance** | Virtual servers for running applications or hosting websites.             |
-| **VM Snapshot**      | Point-in-time capture of an instance's state and data.                    |
-| **Backup**           | Managed backups that protect data and support business continuity.        |
-| **Block Storage**    | Additional storage volumes attached to instances.                         |
-| **Network**          | Public and private (VPC) networking that connects and isolates resources. |
-| **Load Balancer**    | Distributes traffic across multiple instances for high availability.      |
+## Related
 
-When you create any of these resources, you select the Project they belong to. See
-[Create a Compute Instance](/public-cloud/compute/create-instance/) for an example of the Project
-selector in action.
-
-## Add Users to a Project
-
-Invite teammates so they can collaborate on the Project's resources.
-
-- Open the Project and click **Add Users to the Project**.
-- Use the search bar to find the user you want to add.
-- Click **Add** to include them in the Project.
-
-The added user can now view and manage resources within this Project.
-
-![Add Users to the Project view with the search bar and Add action](../../../../assets/projects/projects-add-users-to-a-project.webp)
-
-## Set Account Limits and Quotas
-
-Account limits cap how much of each resource a Project can consume, per Location. Use them to
-prevent runaway usage and to allocate capacity fairly across teams or environments.
-
-- Open the Project and go to the **Project Account Limit** section. Here you can see the current
-  limit and usage for each resource.
-- Select the **Location** you want to set limits for.
-- Click **Edit Account Limit** to open the **Assign a Quota to the Project** page.
-- Choose the **Location** and the specific **Resource** whose quota you want to change.
-- Enter the desired **Quota Limit**.
-
-:::tip
-
-Setting a quota limit to `-1` grants **unlimited** quota for that resource.
-
-:::
-
-- Click **Submit** to apply the new limit.
-
-![Project Account Limit section showing per-resource quota and usage by Location](../../../../assets/projects/projects-set-account-limits-and-quotas.webp)
-
-## Next steps
-
-- [Create a Compute Instance](/public-cloud/compute/create-instance/): deploy your first VM into a
-  Project.
-- [Quickstart](/public-cloud/getting-started/quickstart/): go from zero to a running, reachable VM.
-- [Networking](/public-cloud/networking/public-network/create/): give your Project's resources
-  connectivity.
+- [IAM Overview](/public-cloud/iam/overview): accounts, roles and policies.
+- [Users](/public-cloud/iam/users): invite members to an organization.
+- [Move to the New Console](/public-cloud/getting-started/new-console/): what changes when your
+  account moves.
