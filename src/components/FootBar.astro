@@ -139,11 +139,11 @@ const statusLabels = {
 </footer>
 
 <script>
-  // Live platform status, read from the public status page API the console footer uses
-  // (allowed by the docs Content-Security-Policy). Refreshed every minute; on any failure the
-  // label falls back to "Status unavailable" with a grey dot.
-  const OVERVIEW_URL =
-    'https://status.zcp.zsoftly.ca/status-page-api/overview/e6c6cd2d-5290-4091-a150-2d046be03d75';
+  // Live platform status, read from the public status page API that the notices use (allowed by
+  // the docs Content-Security-Policy). Refreshed every minute; on any failure the label falls back
+  // to "Status unavailable" with a grey dot.
+  import { ONEUPTIME_OVERVIEW_URL as OVERVIEW_URL } from '../data/oneuptime-notices.mjs';
+
   const link = document.querySelector<HTMLElement>('[data-zs-status]');
   const dot = link?.querySelector<HTMLElement>('i');
   const label = link?.querySelector<HTMLElement>('span');

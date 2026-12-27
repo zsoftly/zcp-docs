@@ -8,12 +8,17 @@ export const COMMUNITY_PAGE_URL = `${websiteUrl}/community`;
 /** The website page for the Forward Deployed Engineering service. */
 export const FDE_PAGE_URL = `${websiteUrl}/professional-services/forward-deployed-engineering/`;
 
-export const cloudUrl = (
-  import.meta.env.PUBLIC_CLOUD_URL ?? 'https://cloud.zcp.zsoftly.ca'
-).replace(/\/+$/, '');
+// Set the console host with PUBLIC_CLOUD_URL: a new console name changes only this variable
+// (ZCP-1974). The console serves under /console/ and its pages are #/ routes.
+export const cloudUrl = (import.meta.env.PUBLIC_CLOUD_URL ?? 'https://cloud.zsoftly.ca').replace(
+  /\/+$/,
+  ''
+);
 
-export const CLOUD_LOGIN_URL = `${cloudUrl}/login`;
-export const CLOUD_REGISTER_URL = `${cloudUrl}/register`;
+export const CONSOLE_URL = `${cloudUrl}/console/`;
+// Sign-up is not open to everyone yet: "get started" opens the console's welcome page, which shows
+// the plans and how to get an account.
+export const CONSOLE_START_URL = `${CONSOLE_URL}#/welcome`;
 
 export const COMMUNITY_SLACK_URL =
   'https://join.slack.com/t/zsoftlycloudp-exg5502/shared_invite/zt-469b56b2b-lG5HB2WnuntgwFG4UwfMew';

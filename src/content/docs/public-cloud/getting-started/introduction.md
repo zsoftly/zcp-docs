@@ -31,11 +31,11 @@ Throughout these docs:
 
 ## Access methods
 
-| Method | Use case                                                                                                                           |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Portal | Web UI at [cloud.zcp.zsoftly.ca](https://cloud.zcp.zsoftly.ca)                                                                     |
-| CLI    | [`zcp`](/public-cloud/cli/installation): scriptable, cross-platform CLI tool                                                       |
-| API    | REST API: [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Object Storage](https://api.zcp.zsoftly.ca/api/docs/ceph) |
+| Method  | Use case                                                                                                                           |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Console | Web UI at [cloud.zsoftly.ca](https://cloud.zsoftly.ca)                                                                             |
+| CLI     | [`zcp`](/public-cloud/cli/installation): scriptable, cross-platform CLI tool                                                       |
+| API     | REST API: [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Object Storage](https://api.zcp.zsoftly.ca/api/docs/ceph) |
 
 ## Get started
 

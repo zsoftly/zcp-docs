@@ -130,7 +130,7 @@ Règles relatives aux enregistrements :
   nouvelle valeur à l'ensemble.
 - Les types pris en charge sont `A`, `AAAA`, `CNAME`, `MX`, `TXT` et `NS`. La CLI ne crée pas encore
   d'enregistrements `SRV` ni `LOC`. Créez-les dans la section DNS de la
-  [console](https://cloud.zcp.zsoftly.ca/login) ou avec l'[API](/fr/public-cloud/dns/api/).
+  [console](https://cloud.zsoftly.ca) ou avec l'[API](/fr/public-cloud/dns/api/).
 
 :::note
 

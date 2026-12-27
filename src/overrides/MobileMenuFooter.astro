@@ -3,7 +3,7 @@ import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import VersionSelect from 'starlight-versions/components/VersionSelect.astro';
 import {
-  CLOUD_LOGIN_URL,
+  CONSOLE_URL,
   docsNavCurrent,
   docsNavHref,
   docsNavLinks,
@@ -51,7 +51,7 @@ const docsLinks = docsNavLinks.map((link) => ({
     </div>
   </div>
 
-  <a class="mobile-console" href={CLOUD_LOGIN_URL} target="_blank" rel="noopener noreferrer">
+  <a class="mobile-console" href={CONSOLE_URL} target="_blank" rel="noopener noreferrer">
     {Astro.locals.t('zs.header.openConsole')}
   </a>
 </div>

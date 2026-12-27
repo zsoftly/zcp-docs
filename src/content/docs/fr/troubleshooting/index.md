@@ -25,8 +25,8 @@ Si votre problème n'est pas listé ici, ou si une page vous demande de communiq
   [formulaire](https://zsoftly.ca/fr/contact?source=docs&topic=support) et choisissez **Aide pour un
   service existant** comme sujet.
 
-La page **Soutien** de la [console](https://cloud.zcp.zsoftly.ca) présente ces canaux et les
-forfaits de soutien : Basic, Pro et Enterprise. Chaque compte comprend Basic Support sans frais. La
+La page **Soutien** de la [console](https://cloud.zsoftly.ca) présente ces canaux et les forfaits de
+soutien : Basic, Pro et Enterprise. Chaque compte comprend Basic Support sans frais. La
 [page des tarifs](https://zsoftly.ca/pricing#support) compare les forfaits. Vous ne pouvez pas
 encore ouvrir ni suivre de billets dans la console ou avec la CLI.
 

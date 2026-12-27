@@ -3,7 +3,7 @@
 // and the notice bar above Starlight's fixed nav header, plus the Privacy choices panel and Ask Docs.
 import Default from '@astrojs/starlight/components/PageFrame.astro';
 import type { Props } from '@astrojs/starlight/props';
-import { CLOUD_REGISTER_URL, localePathPrefix } from '../data/site';
+import { CONSOLE_START_URL, localePathPrefix } from '../data/site';
 import { getActiveNotice } from '../data/notices';
 import { promoBar } from '../data/promo';
 import PrivacyChoices from './PrivacyChoices.astro';
@@ -77,7 +77,7 @@ const noticeHref = notice?.path ? `${localePrefix}/${notice.path}` : undefined;
       <span class="promo-sep promo-sep--cta" aria-hidden="true">
         ·
       </span>
-      <a href={CLOUD_REGISTER_URL} class="promo-cta" target="_blank" rel="noopener noreferrer">
+      <a href={CONSOLE_START_URL} class="promo-cta" target="_blank" rel="noopener noreferrer">
         {Astro.locals.t('zs.promo.cta')}
       </a>
       <button

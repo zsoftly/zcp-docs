@@ -5,8 +5,8 @@ sidebar_position: 4
 
 Full command reference for the ZCP CLI.
 
-For the interactive reference with search, see the
-[ZCP CLI reference on the main site](https://cloud.zcp.zsoftly.ca).
+The source and releases are in the
+[ZCP CLI repository on GitHub](https://github.com/zsoftly/zcp-cli).
 
 :::note
 
