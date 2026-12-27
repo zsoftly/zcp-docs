@@ -1,362 +1,107 @@
 ---
 title: Store
 description:
-  Buy support plans, professional services, bare metal servers and licences from the Store tab in
-  the ZCP console. Products bill on the same invoice as your instances.
+  Order professional services, managed add-ons and licences from the Store in the ZSoftly Cloud
+  console, and follow your orders in My orders.
 ---
 
-The Store is a tab in the ZCP console where an account buys services and licences. Everything you
-order there bills on the same invoice as your instances, volumes and other resources. Store products
-are account level. They are not tied to a project, so a support plan or a licence covers the whole
-account.
+The **Store** is a page of the ZSoftly Cloud console. It lists professional services, managed
+add-ons and licences that ZSoftly staff or a ZSoftly partner deliver. You order an offer, and staff
+review the order with you.
 
-## Buy a Product
+Ordering is a request to ZSoftly. Nothing is charged when you order. Ordering creates no resources
+and grants no service until staff fulfil the order.
 
-- From the left-hand menu, click **Store**.
-- Choose a category tab, for example Support, Professional Services or Bare Metal.
-- Pick a quantity where the product allows it.
-- Click the product and confirm the order.
+## Browse the Store
 
-Billing starts when the order is placed. A recurring product renews each billing cycle until you
-cancel it. A one-time product bills once. Orders and their status appear under **Billing** in the
-console, next to your invoices and transactions. See [Billing](/public-cloud/billing/) for how
-invoices and payment methods work.
+1. Select **Store** in the console navigation.
+2. Choose a category, or search by offer, description or deliverable.
+3. Select **View offer** to read what is included, how it is delivered and its price.
 
-:::note
+Each offer shows its type: **Professional service**, **Managed add-on** or **Licence**. An offer
+with a price shows it in CAD. Taxes are not included. An offer without a price reads **Staff quote
+the price after reviewing your order**.
 
-Cancelling a recurring product mid-cycle stops the next renewal. It does not credit an invoice we
-have already issued.
+You can browse the Store without signing in, and while your account waits for approval. The offers
+can change. The Store always shows the current list. If it reads **The Store isn't set up yet**, no
+offer is published yet.
 
-:::
+## What the Store Offers
 
-## How purchases are approved
+- **Support:** **Basic Support** is free. It gives 8x5 support through the ticket portal, with
+  best-effort response and a 99.5% SLA. **Pro Support** costs CA$99 a month. It is a recurring
+  monthly plan with business hours support, a 4 hour response to urgent (P1) issues and a 99.9%
+  uptime SLA.
+- **Bare metal servers:** dedicated servers in a ZSoftly data centre, racked and connected by our
+  staff. Each one is a recurring monthly contract with a one month minimum, subject to availability.
+  Each offer shows its memory and storage. Monthly prices in CAD:
+  - AMD EPYC 4124P: $231
+  - AMD Ryzen 5 7600X: $260
+  - AMD Ryzen 9 7950X: $405
+  - AMD Ryzen 9 9950X: $434
+  - AMD EPYC 7642: $550
+  - Intel Xeon Gold 5412U: $623
+  - 2x Intel Xeon Silver 4510: $840
+  - 2x AMD EPYC 7642: $840
+  - AMD EPYC 9634: $985
+  - AMD EPYC 9554: $1,029
+  - 2x AMD EPYC 9634 and 2x AMD EPYC 9554: on request
 
-Products priced at CAD 100 a month or less, and one-time products of CAD 100 or less, can be bought
-directly in the Store by any account.
+Prices are in CAD, before taxes, and can change. The console shows the current price on each offer,
+or **Pricing on review** when our staff quote the price after reviewing your order. Other categories
+appear when they have an offer.
 
-Products above CAD 100 can be bought directly by accounts on postpaid terms, and by prepaid accounts
-whose credit balance covers the order. If you would rather not contact us before ordering, add
-enough credit to your account and place the order.
+## Order an Offer
 
-Accounts on manual invoicing order those products by contacting us. We confirm the scope, send an
-invoice, and place the order on the account once the invoice is paid. Delivery starts after payment.
+Only an owner or a billing administrator of an approved, active account can order.
 
-Postpaid terms are granted to accounts with an established history of paid invoices, and can be
-requested through support.
+1. Open the offer and select **Order** followed by the name of the offer.
+2. Enter a **Contact email**. Staff write to this address about the order.
+3. Optionally, add a **Note for staff** of up to 2,000 characters.
+4. Select **Review order**, check the summary, then select **Submit order**.
 
-We review orders and credit activity. An account whose activity does not look like normal business
-use may be flagged or suspended. The account holder is informed when that happens and can contact
-support to have the decision reviewed if it was made in error.
+Staff review the order, confirm the scope with your contact and do the work.
 
-Bare metal servers are above the limit, so the rules above decide whether an account orders one
-directly or through an invoice. Servers are subject to availability, have a one month minimum, and
-carry a one-time setup fee.
+If the console cannot confirm the order, select **Submit again**. The console sends the same
+request, so you cannot order the offer twice.
 
-## Products Available Today
+## Follow Your Orders
 
-Prices are in CAD and can change. The console shows the current price at checkout. The
-[pricing page](https://zsoftly.ca/pricing) is the source of truth.
+Open **Billing**, then the **My orders** tab. It lists the Store orders of the account with their
+state:
 
-### Support
+- **Submitted**: ZSoftly received the order. You can still cancel it.
+- **In progress**: staff accepted the order and are doing the work.
+- **Fulfilled**: staff finished the work.
+- **Rejected**: staff declined the order. The order shows the reason.
+- **Cancelled**: you cancelled the order.
 
-- Basic Support. Free and included with every account. Ticket portal support, 8 hours a day, 5 days
-  a week, with best effort response and a 99.5% uptime SLA.
-- Pro Support. $99 a month. Business hours support with a 4 hour P1 response and a 99.9% uptime SLA.
+Open an order to see its history. To cancel an order while it is **Submitted**, select **Cancel this
+order**, enter a reason, then select **Cancel order**. After staff start the work, contact support
+if something needs to change.
 
-### Bare Metal Servers
+## Payment and Credit
 
-The Bare Metal tab lists dedicated servers. Store product names take the form Bare Metal followed by
-the CPU, for example Bare Metal AMD EPYC 4124P. Servers are listed in the Store tab. Most accounts
-order them through the invoice-first path in How purchases are approved. A server bills monthly on
-the same invoice as your instances. You choose the quantity. Prices are in CAD per month. Servers
-are subject to availability, the minimum term is one month, and a one-time setup fee applies and is
-shown at checkout.
+Account credit never pays for third-party products, such as domains, certificates, email and
+licences. Third-party purchases are always paid by card, at their full price, on their own invoice.
+For example, a domain order asks for a payment method on the **Billing** page.
 
-<table>
-  <caption>Bare metal servers with specifications and monthly price in CAD</caption>
-  <thead>
-    <tr>
-      <th scope="col">Server</th>
-      <th scope="col">Cores</th>
-      <th scope="col">RAM</th>
-      <th scope="col">Storage</th>
-      <th scope="col">Port</th>
-      <th scope="col">Transfer</th>
-      <th scope="col">Monthly CAD</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>AMD EPYC 4124P</td>
-      <td>4 x 3.8 GHz / 5.1 GHz</td>
-      <td>32 GB DDR5</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$231</td>
-    </tr>
-    <tr>
-      <td>AMD Ryzen 7600X</td>
-      <td>6 x 4.7 GHz / 5.3 GHz</td>
-      <td>64 GB DDR5</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$260</td>
-    </tr>
-    <tr>
-      <td>AMD Ryzen 7950X</td>
-      <td>16 x 4.5 GHz / 5.7 GHz</td>
-      <td>64 GB DDR5</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$405</td>
-    </tr>
-    <tr>
-      <td>AMD Ryzen 9950X</td>
-      <td>16 x 4.3 GHz / 5.7 GHz</td>
-      <td>64 GB DDR5</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$434</td>
-    </tr>
-    <tr>
-      <td>AMD EPYC 7642</td>
-      <td>48 x 2.3 GHz / 3.3 GHz</td>
-      <td>128 GB DDR4</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$550</td>
-    </tr>
-    <tr>
-      <td>Intel Xeon Gold 5412U</td>
-      <td>24 x 2.1 GHz / 3.9 GHz</td>
-      <td>64 GB DDR5</td>
-      <td>960 GB U.2</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$623</td>
-    </tr>
-    <tr>
-      <td>2x Intel Xeon Silver 4510</td>
-      <td>24 x 2.4 GHz / 4.1 GHz</td>
-      <td>128 GB DDR5</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$840</td>
-    </tr>
-    <tr>
-      <td>2x AMD EPYC 7642</td>
-      <td>96 x 2.3 GHz / 3.3 GHz</td>
-      <td>128 GB DDR4</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$840</td>
-    </tr>
-    <tr>
-      <td>AMD EPYC 9634</td>
-      <td>84 x 2.25 GHz / 3.7 GHz</td>
-      <td>128 GB DDR5</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$985</td>
-    </tr>
-    <tr>
-      <td>AMD EPYC 9554</td>
-      <td>64 x 3.1 GHz / 3.75 GHz</td>
-      <td>128 GB DDR5</td>
-      <td>1 TB NVMe</td>
-      <td>1 Gbps</td>
-      <td>100 TB/month</td>
-      <td>$1,029</td>
-    </tr>
-  </tbody>
-</table>
+Your instances, volumes and other usage are invoiced monthly in arrears. Those invoices are paid
+from your account credit first, then by bank transfer. The card on file is never charged for them.
 
-We quote the two largest servers, 2x AMD EPYC 9634 and 2x AMD EPYC 9554, on request. They appear in
-the table below.
+See [Billing](/public-cloud/billing/) for invoices and payment methods.
 
-## Products Available on Request
+## Services That Are Not in the Store
 
-These products can be bought directly by accounts that meet the rules in How purchases are approved,
-and otherwise through a quote. Prices are published for some of them and quoted for the rest. We
-scope each product first. [Contact support](/troubleshooting#contact-support) to start. Once agreed,
-our team places the product on your account and it bills like any other Store product.
+To order a service that the Store does not list, contact ZSoftly. Select **Support** in the console
+navigation and use one of its contact options. See
+[Contact Support](/troubleshooting#contact-support).
 
-<table>
-  <caption>Products available on request, grouped by category</caption>
-  <thead>
-    <tr>
-      <th scope="col">Category</th>
-      <th scope="col">Product</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Managed Services</td>
-      <td>Managed Linux Instance</td>
-    </tr>
-    <tr>
-      <td>Managed Services</td>
-      <td>Managed Windows Instance</td>
-    </tr>
-    <tr>
-      <td>Managed Services</td>
-      <td>Managed Kubernetes Cluster</td>
-    </tr>
-    <tr>
-      <td>Managed Services</td>
-      <td>Managed CI Runner</td>
-    </tr>
-    <tr>
-      <td>Managed Services</td>
-      <td>Managed Database Instance</td>
-    </tr>
-    <tr>
-      <td>Backup and DR</td>
-      <td>Managed Backup Standard</td>
-    </tr>
-    <tr>
-      <td>Backup and DR</td>
-      <td>Managed Backup Extended</td>
-    </tr>
-    <tr>
-      <td>Backup and DR</td>
-      <td>Restore on Demand</td>
-    </tr>
-    <tr>
-      <td>Backup and DR</td>
-      <td>DR Runbook and Failover Test</td>
-    </tr>
-    <tr>
-      <td>Security and Compliance</td>
-      <td>Security Baseline Hardening</td>
-    </tr>
-    <tr>
-      <td>Security and Compliance</td>
-      <td>Vulnerability Scanning</td>
-    </tr>
-    <tr>
-      <td>Security and Compliance</td>
-      <td>Quarterly Security Review</td>
-    </tr>
-    <tr>
-      <td>Security and Compliance</td>
-      <td>SOC 2 or ISO 27001 Readiness</td>
-    </tr>
-    <tr>
-      <td>Security and Compliance</td>
-      <td>Penetration Test Coordination</td>
-    </tr>
-    <tr>
-      <td>Security and Compliance</td>
-      <td>Annual Security Audit, $3,500 one time</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Cloud Onboarding and Landing Zone</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Workload Migration</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Migration Block of Ten</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Infrastructure as Code Bootstrap</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Architecture Review</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Services Block of Ten Hours</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Services Retainer</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Architecture &amp; Design Workshop, $2,500 one time</td>
-    </tr>
-    <tr>
-      <td>Professional Services</td>
-      <td>Monitoring Stack Deployment, $1,000 one time</td>
-    </tr>
-    <tr>
-      <td>Networking</td>
-      <td>Site to Site VPN Setup</td>
-    </tr>
-    <tr>
-      <td>Networking</td>
-      <td>Managed DNS Zone</td>
-    </tr>
-    <tr>
-      <td>Networking</td>
-      <td>Dedicated Public IP Block</td>
-    </tr>
-    <tr>
-      <td>Bare Metal</td>
-      <td>Bare Metal 2x AMD EPYC 9634</td>
-    </tr>
-    <tr>
-      <td>Bare Metal</td>
-      <td>Bare Metal 2x AMD EPYC 9554</td>
-    </tr>
-    <tr>
-      <td>Training</td>
-      <td>Platform Onboarding Workshop</td>
-    </tr>
-    <tr>
-      <td>Training</td>
-      <td>Kubernetes Fundamentals</td>
-    </tr>
-    <tr>
-      <td>Licensing and SaaS</td>
-      <td>Windows Server Licence</td>
-    </tr>
-    <tr>
-      <td>Licensing and SaaS</td>
-      <td>SQL Server Licence</td>
-    </tr>
-    <tr>
-      <td>Licensing and SaaS</td>
-      <td>RHEL Subscription</td>
-    </tr>
-    <tr>
-      <td>Licensing and SaaS</td>
-      <td>cPanel and WHM Licence</td>
-    </tr>
-    <tr>
-      <td>Licensing and SaaS</td>
-      <td>Managed Dokploy Platform</td>
-    </tr>
-    <tr>
-      <td>Licensing and SaaS</td>
-      <td>OneUptime Monitoring</td>
-    </tr>
-  </tbody>
-</table>
-
-## For Software Vendors
-
-ZSoftly lists third-party products in the Store for its customers. ZSoftly handles billing and
-first-line order handling, and pays the vendor a revenue share on each sale. To list a product,
-reach us through the [contact form](https://zsoftly.ca/contact?source=docs&topic=partnership) with
-the partnership topic selected.
+The **Support** page also compares the support plans. Every account includes Basic support at no
+cost.
 
 ## Related
 
-- [Pricing](https://zsoftly.ca/pricing): current prices for every ZCP product.
-- [Billing](/public-cloud/billing/): invoices, payment methods, subscriptions and transactions.
+- [Pricing](https://zsoftly.ca/pricing): current prices for ZSoftly Cloud.
+- [Billing](/public-cloud/billing/): invoices, payment methods and usage.
+- [Troubleshooting](/troubleshooting/): common console messages and how to fix them.

@@ -1,57 +1,63 @@
 ---
-title: Detach or Delete Blocked by a Snapshot Error
+title: Detach Blocked by a VM Snapshot
 description:
-  Detaching a volume or deleting an instance fails with a snapshot error, but no snapshots are
-  listed. Contact support to resolve it.
+  Detaching a volume fails while its instance has VM snapshots. Delete the VM snapshots, then detach
+  the volume again.
 ---
 
 ## Symptom
 
-One or both of the following operations fail repeatedly:
-
-- Detaching a block storage volume from an instance.
-- Deleting an instance.
-
-The portal shows a **Detach Disk** error notification with the message:
+You select **Detach volume** on a data volume and confirm. The job fails, and the console shows:
 
 ```text
-Unable to detach volume, please specify an Instance that does not have Instance Snapshots
+The change could not be completed. Try again in a few minutes. If it keeps failing, contact support.
 ```
 
-When you open the instance and check the **Instance Snapshots** tab, the list is empty. There is
-nothing to delete. The operation remains blocked regardless.
+Trying again gives the same result. The instance the volume is attached to has one or more VM
+snapshots.
 
 ## Cause
 
-This happens when an earlier instance snapshot attempt failed partway through. A failed attempt
-leaves behind an internal snapshot record in an error state. The portal hides failed snapshots, so
-the list looks empty. The platform still counts the record and blocks the operation until our team
-clears it.
-
-This is a rare platform-side condition. There is no way to clear it from the portal, the CLI, or the
-API.
+A VM snapshot captures every disk of an instance at one moment. The platform does not detach a data
+volume from an instance while that instance has VM snapshots, in any state. A VM snapshot in the
+**Error** state blocks the detach too. A VM snapshot that fails partway through can stay in that
+state.
 
 ## Resolution
 
-[Contact support](/troubleshooting#contact-support) so our engineering team removes the failed
-snapshot record. This is a quick, safe fix and does not affect your data or other resources.
+Delete the VM snapshots of the instance, then detach the volume.
 
-Include the following in your request:
+1. Open the instance the volume is attached to, then its **Snapshots** tab. The **VM snapshots**
+   list shows every VM snapshot of the instance, with its **State**.
+2. On a VM snapshot, select **Delete**, check the review, then select **Delete this VM snapshot**.
+   You can delete a VM snapshot that is **Ready**, **Deleting** or **Error**.
+3. Repeat for each VM snapshot of the instance. Wait for each job to finish.
+4. Open **Storage**, open the actions of the volume and select **Detach volume** again.
 
-1. The instance name.
-2. The volume name, if a detach is failing.
-3. The region the instance is in.
-4. The exact error message.
-5. The approximate date and time you last tried to create a snapshot of the instance, if known.
+Deleting a VM snapshot is permanent. The instance itself does not change. If you still need that
+recovery point, back up the instance first. See [Backups](/public-cloud/backups-snapshots/backups/).
 
-After our team clears the record, detach and delete work normally.
+:::note
 
-:::tip
-
-If creating an instance snapshot ever fails, contact support right away with the instance name and
-the time of the failure. That clears the condition early, before it blocks a detach or delete later.
+The console also lists the VM snapshots of every instance in your account under **Snapshots**, on
+the **VM snapshots** page.
 
 :::
 
-See also: [VM Snapshots](/public-cloud/backups-snapshots/vm-snapshots),
-[Block Storage](/public-cloud/compute/settings/block-storage)
+## When to Contact Support
+
+[Contact support](/troubleshooting#contact-support) if one of these happens:
+
+- The **VM snapshots** list is empty, and the detach still fails.
+- **Delete** stays unavailable on a VM snapshot, or the delete job fails.
+
+Include the following in your request:
+
+1. The instance name and the volume name.
+2. The region the instance is in.
+3. The **Support reference** from the failed job. Select **Copy the support reference** under
+   **Details for support**.
+4. The approximate date and time of your last try.
+
+See also: [VM Snapshots](/public-cloud/backups-snapshots/vm-snapshots/),
+[Storage](/public-cloud/storage/)
