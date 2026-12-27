@@ -1,37 +1,50 @@
 ---
 title: Regions
-description: ZSoftly Cloud Platform regions (YOW and YUL) and what each offers.
+description:
+  ZSoftly Cloud Platform regions (YOW and YUL), what each offers, and how to switch region in the
+  console.
 ---
 
-ZCP runs in two Canadian regions. You pick a region when you create a resource (instance, network,
-volume, cluster). Resources are region-scoped: a VM uses networks and volumes in the same region.
+ZCP runs in two Canadian regions.
 
-| Code  | Location | Role                                          | Processors | Storage tiers                                                             |
-| ----- | -------- | --------------------------------------------- | ---------- | ------------------------------------------------------------------------- |
-| `YUL` | Montreal | Recommended for all production workloads      | Intel, AMD | `b2.g1` (shared replicated NVMe), `b2.g2` (shared replicated SSD, budget) |
-| `YOW` | Ottawa   | Development, testing, and private cloud demos | Intel, AMD | `b1.g1` (shared replicated NVMe), `b1.g3` (shared HDD, budget)            |
+| Code  | Location | Role                                          | Processors |
+| ----- | -------- | --------------------------------------------- | ---------- |
+| `YUL` | Montreal | Recommended for all production workloads      | Intel, AMD |
+| `YOW` | Ottawa   | Development, testing, and private cloud demos | Intel, AMD |
 
-`YUL` and `YOW` are the region codes. The CLI, the API, and Terraform take a region as a slug,
-`yul-1` or `yow-1`. Run `zcp region list` to read them. The digit in a slug is not the region digit
-in a plan ID. YUL has the slug `yul-1` and the plan digit `2`.
+## Switch Region in the Console
 
-The region is encoded in every plan ID (`1` = YOW, `2` = YUL). See
-[Plan Names](/public-cloud/compute/plan-names) for the naming scheme and
-[Instance Types](/public-cloud/compute/instance-types) for the specs and storage tiers available in
-each region.
+The console works in one region at a time. The **Region** button in the header shows the current
+region.
 
-## Choosing a region
+1. Select **Region** in the header.
+2. Choose a region in the list. The console shows the resources of that region.
+
+The pages for instances, volumes, object storage and Kubernetes show what your account has in the
+selected region. The console creates new instances and volumes in the selected region.
+
+Two items belong to the whole account and do not change with the region:
+
+- Your compute and Kubernetes limits. Container apps and jobs have separate limits in each region.
+  See [Profile Setup](/public-cloud/getting-started/profile-setup).
+- Your SSH key pairs.
+
+An instance uses networks and volumes in its own region. A volume attaches only to an instance in
+the same region.
+
+## Choosing a Region
 
 - **Workload type:** run production and business-critical workloads in YUL. Use YOW for development,
   testing, and private cloud demos.
 - **Latency:** pick the region closest to your users.
-- **Processor:** both YOW and YUL offer Intel and AMD. The processor does not set the storage tier.
-- **Storage:** each plan series has a default root disk tier. Pick any tier the console lists for
-  your region. Budget series default to `b2.g2` in YUL and `b1.g3` in YOW. See
-  [Instance Types](/public-cloud/compute/instance-types#storage-tiers).
+- **Processor:** both YOW and YUL offer Intel and AMD.
+- **Storage:** the **Storage types** tab of the **Storage** page lists the storage types of the
+  selected region. Pick any type the console lists.
+- **Sizes and prices:** if the console says a plan is not sold in the region, switch to another
+  region to order it.
 - **Data residency:** both regions are in Canada.
 
-## See also
+## See Also
 
-- [Create an Instance](/public-cloud/compute/create-instance)
+- [Quickstart](/public-cloud/getting-started/quickstart)
 - [Instance Types](/public-cloud/compute/instance-types)
