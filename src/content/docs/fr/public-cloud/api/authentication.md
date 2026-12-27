@@ -18,7 +18,7 @@ compte.
 
 Une personne crée le jeton dans la console. Un jeton ne peut pas créer un autre jeton.
 
-1. Connectez-vous à la console à l’adresse `https://cloud.zsoftly.ca`.
+1. Connectez-vous à la console à l’adresse `https://console.zcp.zsoftly.ca`.
 2. Ouvrez **Mon profil**, puis **Jetons d’API**.
 3. Dans la section **Créer un jeton**, entrez un **Nom du jeton** et choisissez un seul **Compte**.
 4. Dans la section **Sélectionnez les droits de lecture**, choisissez seulement ce que votre outil

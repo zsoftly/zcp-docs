@@ -134,7 +134,7 @@ Record rules:
 - Creating a record at a name and type with existing values adds the new value to the set.
 - Supported types are `A`, `AAAA`, `CAA`, `CNAME`, `MX`, `TXT`, and `NS`. The CLI does not create
   `SRV` or `LOC` records yet. Create them in the DNS section of the
-  [console](https://cloud.zsoftly.ca) or with the [API](/public-cloud/dns/api/).
+  [console](https://console.zcp.zsoftly.ca) or with the [API](/public-cloud/dns/api/).
 
 By default, `record-create` prints one row for the value it created. The result includes the name,
 type, content, TTL, and, for an `MX` record, its priority. A priority of `0` is shown as `0`.

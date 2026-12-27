@@ -10,10 +10,9 @@ export const FDE_PAGE_URL = `${websiteUrl}/professional-services/forward-deploye
 
 // Set the console host with PUBLIC_CLOUD_URL: a new console name changes only this variable
 // (ZCP-1974). The console serves under /console/ and its pages are #/ routes.
-export const cloudUrl = (import.meta.env.PUBLIC_CLOUD_URL ?? 'https://cloud.zsoftly.ca').replace(
-  /\/+$/,
-  ''
-);
+export const cloudUrl = (
+  import.meta.env.PUBLIC_CLOUD_URL ?? 'https://console.zcp.zsoftly.ca'
+).replace(/\/+$/, '');
 
 export const CONSOLE_URL = `${cloudUrl}/console/`;
 // Sign-up is not open to everyone yet: "get started" opens the console's welcome page, which shows

@@ -71,8 +71,8 @@ change.
 ## Console Documentation
 
 The console has its own guides for each service, with requests and responses for the routes a token
-can read. Sign in at `https://cloud.zsoftly.ca` and open **Documentation**. Start with **Start here
-for agents**.
+can read. Sign in at `https://console.zcp.zsoftly.ca` and open **Documentation**. Start with **Start
+here for agents**.
 
 See also: [Authentication](/public-cloud/api/authentication/),
 [API Quickstart](/public-cloud/api/quickstart/)

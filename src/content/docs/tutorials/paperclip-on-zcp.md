@@ -21,8 +21,8 @@ If the Paperclip image does not appear in the console, contact ZSoftly support.
 
 You need:
 
-- Access to the ZCP console at `https://cloud.zsoftly.ca`, with permission to create instances and
-  network rules
+- Access to the ZCP console at `https://console.zcp.zsoftly.ca`, with permission to create instances
+  and network rules
 - An instance type and root disk sized for your expected data retention, model usage, and operating
   needs
 - An SSH key pair on your workstation

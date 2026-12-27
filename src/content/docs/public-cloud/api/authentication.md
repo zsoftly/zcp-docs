@@ -16,7 +16,7 @@ console, under **My Profile**. A token is read-only and covers one account.
 
 A person creates the token in the console. A token cannot create another token.
 
-1. Sign in to the console at `https://cloud.zsoftly.ca`.
+1. Sign in to the console at `https://console.zcp.zsoftly.ca`.
 2. Open **My Profile**, then **API tokens**.
 3. Under **Create a token**, enter a **Token name** and choose one **Account**.
 4. Under **Select read permissions**, choose only what your tool needs to read:

@@ -29,7 +29,7 @@ Chaque étape est décrite ci-dessous. Les types d’enregistrements sont sur la
 
 ## Ouvrir le DNS dans la console
 
-1. Connectez-vous à la console à l’adresse `https://cloud.zsoftly.ca`.
+1. Connectez-vous à la console à l’adresse `https://console.zcp.zsoftly.ca`.
 2. Dans le menu, sous **Domaines, DNS et courriel**, ouvrez **DNS**, puis **Zones DNS**.
 
 La page **Zones DNS** énumère les zones du compte, avec les colonnes **Type**, **État** et

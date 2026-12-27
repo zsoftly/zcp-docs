@@ -32,7 +32,8 @@ workstation access during initial testing.
 
 You need:
 
-- Access to the ZCP console at `https://cloud.zsoftly.ca`, with permission to create instances.
+- Access to the ZCP console at `https://console.zcp.zsoftly.ca`, with permission to create
+  instances.
 - An Ed25519 SSH key pair on your workstation.
 - A workstation with `ssh`, `curl`, and `date`.
 - Enough memory and disk for every model you plan to keep.

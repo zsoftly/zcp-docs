@@ -73,7 +73,7 @@ message peut changer.
 ## Documentation de la console
 
 La console offre ses propres guides pour chaque service, avec les requêtes et les réponses des
-routes qu’un jeton peut lire. Connectez-vous à `https://cloud.zsoftly.ca` et ouvrez
+routes qu’un jeton peut lire. Connectez-vous à `https://console.zcp.zsoftly.ca` et ouvrez
 **Documentation**. Commencez par **Pour les agents, commencez ici**.
 
 Voir aussi : [Authentification](/fr/public-cloud/api/authentication/),

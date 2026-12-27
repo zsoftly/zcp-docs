@@ -6,7 +6,7 @@ description: >-
 ---
 
 **Identity and access management (IAM)** decides who can use an account in the ZSoftly Cloud console
-and what each person can do there. You manage it in the console at `https://cloud.zsoftly.ca`.
+and what each person can do there. You manage it in the console at `https://console.zcp.zsoftly.ca`.
 
 ## Accounts
 

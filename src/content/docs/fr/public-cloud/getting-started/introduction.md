@@ -35,7 +35,7 @@ Dans cette documentation :
 
 | Méthode | Utilisation                                                                                                                         |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Console | Interface Web à [cloud.zsoftly.ca](https://cloud.zsoftly.ca)                                                                        |
+| Console | Interface Web à [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca)                                                            |
 | CLI     | [`zcp`](/fr/public-cloud/cli/installation) : outil CLI multiplateforme scriptable                                                   |
 | API     | API REST : [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Stockage objet](https://api.zcp.zsoftly.ca/api/docs/ceph) |
 

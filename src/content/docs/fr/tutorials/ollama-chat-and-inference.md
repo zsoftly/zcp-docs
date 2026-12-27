@@ -31,7 +31,8 @@ possible. Utilisez un tunnel SSH pour accéder à l’API depuis votre poste pen
 
 Il vous faut :
 
-- un accès à la console ZCP à `https://cloud.zsoftly.ca`, avec la permission de créer des instances;
+- un accès à la console ZCP à `https://console.zcp.zsoftly.ca`, avec la permission de créer des
+  instances;
 - une paire de clés SSH Ed25519 sur votre poste;
 - un poste avec `ssh`, `curl` et `date`;
 - assez de mémoire et de disque pour les modèles à conserver;

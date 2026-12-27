@@ -33,7 +33,7 @@ Throughout these docs:
 
 | Method  | Use case                                                                                                                           |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Console | Web UI at [cloud.zsoftly.ca](https://cloud.zsoftly.ca)                                                                             |
+| Console | Web UI at [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca)                                                                 |
 | CLI     | [`zcp`](/public-cloud/cli/installation): scriptable, cross-platform CLI tool                                                       |
 | API     | REST API: [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Object Storage](https://api.zcp.zsoftly.ca/api/docs/ceph) |
 
