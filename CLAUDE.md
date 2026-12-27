@@ -19,12 +19,12 @@ AI assistant instructions for this repository (the ZSoftly documentation site).
 
 ## Critical AI Policies
 
-### Never Commit or Push
+### Commit Only on Pull Request Branches
 
-Do NOT run `git commit`, `git push`, `git add`, or any git write operation — ever. The maintainer
-personally reviews, commits, and pushes all code. Make the file changes, validate them, and stop.
+Commit and push only on a pull request branch, the same as in every other ZSoftly repository. Every
+change reaches `main` through a reviewed pull request.
 
-Read-only git operations (`git status`, `git diff`, `git log`, `git show`) are fine.
+Do NOT commit or push directly to `main`.
 
 ### No AI Attribution
 
@@ -154,7 +154,7 @@ Always use the short forms:
 
 ## Validating Changes
 
-Before handing back (do not commit afterward), first run the
+Before handing back or committing, first run the
 [`content-review-agent`](~/.claude/agents/content-review-agent.md) on every changed file and apply
 its fixes (see [Always Run the Content Review Agent](#always-run-the-content-review-agent)), then
 run these to validate:
