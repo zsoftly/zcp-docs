@@ -43,7 +43,7 @@ zcp_pat_0f3a6c2e9b8d4f1a7c5e3b2d1f0a9e8c_<43 characters>
 
 ## Send the Token
 
-Set `ZCP_API` to the API address, `https://cloud.zsoftly.ca/api`, without a trailing slash. Keep the
+Set `ZCP_API` to the API address, `https://api.zcp.zsoftly.ca`, without a trailing slash. Keep the
 token in `ZCP_TOKEN`. Every route starts with `/v1`.
 
 Send the token in the `Authorization` header:

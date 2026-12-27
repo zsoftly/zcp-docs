@@ -4,7 +4,7 @@ sidebar_position: 3
 ---
 
 L’API de ZSoftly Cloud est une API JSON sur HTTPS. Attribuez à `ZCP_API` l’adresse de l’API
-(`https://cloud.zsoftly.ca/api`), sans barre oblique finale. Toutes les routes commencent par
+(`https://api.zcp.zsoftly.ca`), sans barre oblique finale. Toutes les routes commencent par
 `$ZCP_API/v1`.
 
 Un jeton d’API personnel lit seulement les routes listées dans la section « Ce qu’un jeton peut
