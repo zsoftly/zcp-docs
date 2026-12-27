@@ -5,8 +5,8 @@ sidebar_position: 4
 
 Référence complète des commandes de la CLI ZCP v0.0.19.
 
-Pour la référence interactive avec recherche, consultez la
-[référence de la CLI ZCP sur le site principal](https://cloud.zcp.zsoftly.ca).
+Le code source et les versions se trouvent dans le
+[dépôt de la CLI ZCP sur GitHub](https://github.com/zsoftly/zcp-cli).
 
 :::note
 

@@ -11,7 +11,7 @@ registered elsewhere to a [DNS zone](/public-cloud/dns/overview).
 
 ## Open Domains in the Console
 
-1. Sign in to the console at `https://cloud.zsoftly.ca`.
+1. Sign in to the console at `https://console.zcp.zsoftly.ca`.
 2. In the menu, under **Domains, DNS & Email**, open **Domains**.
 
 The **Domains** page has the tabs **Your domains**, **Register**, **Transfer in**, **Renewals** and

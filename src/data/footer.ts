@@ -1,4 +1,4 @@
-import { CLOUD_REGISTER_URL, FDE_PAGE_URL, websiteUrl } from './site';
+import { CONSOLE_START_URL, FDE_PAGE_URL, websiteUrl } from './site';
 
 export const DOCS_REPO_URL = 'https://github.com/zsoftly/zcp-docs';
 export const DOCS_FEEDBACK_URL = `${DOCS_REPO_URL}/issues/new?labels=feedback&title=Feedback+on+docs`;
@@ -50,7 +50,7 @@ export const footerColumns: FooterColumn[] = [
         href: `${websiteUrl}/pricing#calculator`,
         kind: 'external',
       },
-      { labelKey: 'zs.footer.createAccount', href: CLOUD_REGISTER_URL, kind: 'external' },
+      { labelKey: 'zs.footer.getStarted', href: CONSOLE_START_URL, kind: 'external' },
     ],
   },
   {

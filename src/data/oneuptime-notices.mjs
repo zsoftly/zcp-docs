@@ -1,8 +1,8 @@
 export const ONEUPTIME_OVERVIEW_URL =
-  'https://status.zcp.zsoftly.ca/status-page-api/overview/e6c6cd2d-5290-4091-a150-2d046be03d75';
+  'https://status.zsoftly.ca/status-page-api/overview/e6c6cd2d-5290-4091-a150-2d046be03d75';
 
 export const ONEUPTIME_STATUS_PAGE_URL =
-  'https://status.zcp.zsoftly.ca/status-page/e6c6cd2d-5290-4091-a150-2d046be03d75';
+  'https://status.zsoftly.ca/status-page/e6c6cd2d-5290-4091-a150-2d046be03d75';
 
 export const ONEUPTIME_NOTICE_CACHE_KEY = 'zs-oneuptime-overview-v2';
 export const MAX_TIMEOUT_MS = 2 ** 31 - 1;

@@ -33,8 +33,8 @@ partagée, utilisez des comptes distincts.
 
 ### Créer le compte
 
-1. Ouvrez la nouvelle console à [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et sélectionnez **Créer
-   un compte**.
+1. Ouvrez la nouvelle console à [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) et
+   sélectionnez **Créer un compte**.
 2. Choisissez comment créer votre compte. Sélectionnez une des options **Continuer avec** offertes
    sur la page, ou sélectionnez **Continuer avec une adresse courriel**.
 3. Si vous continuez avec une adresse courriel, suivez les trois étapes :
@@ -123,10 +123,10 @@ du compte** affiche aussi vos limites et votre utilisation actuelles.
 
 ### Se connecter à la console
 
-Une fois votre compte actif, ouvrez [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et connectez-vous
-avec votre adresse courriel et votre mot de passe, ou avec l'option utilisée pour créer votre
-compte. Si la connexion demande une deuxième étape, effectuez-la. Une fois connecté, choisissez sur
-la page **Comptes** le compte à utiliser.
+Une fois votre compte actif, ouvrez [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) et
+connectez-vous avec votre adresse courriel et votre mot de passe, ou avec l'option utilisée pour
+créer votre compte. Si la connexion demande une deuxième étape, effectuez-la. Une fois connecté,
+choisissez sur la page **Comptes** le compte à utiliser.
 
 #### Réinitialiser votre mot de passe
 

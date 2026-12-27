@@ -32,7 +32,8 @@ accounts.
 
 ### Register Account
 
-1. Open the new console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca) and select **Sign up**.
+1. Open the new console at [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) and select
+   **Sign up**.
 2. Choose how to sign up. Select one of the **Continue with** options on the page, or select
    **Continue with email**.
 3. If you continue with email, complete the three steps:
@@ -113,9 +114,10 @@ staff review each request. **Account limits** also shows your current limits and
 
 ### Sign in to the console
 
-Once your account is active, open [cloud.zsoftly.ca](https://cloud.zsoftly.ca) and sign in with your
-email address and password, or with the option you used to sign up. If the sign-in asks for a second
-step, complete it. After you sign in, choose the account to work in on the **Accounts** page.
+Once your account is active, open [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) and sign
+in with your email address and password, or with the option you used to sign up. If the sign-in asks
+for a second step, complete it. After you sign in, choose the account to work in on the **Accounts**
+page.
 
 #### Reset your password
 

@@ -15,7 +15,7 @@ import { Icon } from '@astrojs/starlight/components';
 import type { Props } from '@astrojs/starlight/props';
 import MobileMenuFooter from './MobileMenuFooter.astro';
 import {
-  CLOUD_LOGIN_URL,
+  CONSOLE_URL,
   docsNavCurrent,
   docsNavHref,
   docsNavLinks,
@@ -74,7 +74,7 @@ const docsLinks = docsNavLinks.map((link) => ({
     </div>
     <VersionSelect />
     <ThemeSelect {...Astro.props} />
-    <a class="header-console" href={CLOUD_LOGIN_URL} target="_blank" rel="noopener noreferrer">
+    <a class="header-console" href={CONSOLE_URL} target="_blank" rel="noopener noreferrer">
       {Astro.locals.t('zs.header.openConsole')}
     </a>
   </div>

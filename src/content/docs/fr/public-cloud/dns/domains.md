@@ -12,7 +12,7 @@ domaine, en transférer un ou le renouveler. Vous pouvez aussi y connecter à un
 
 ## Ouvrir les domaines dans la console
 
-1. Connectez-vous à la console à l’adresse `https://cloud.zsoftly.ca`.
+1. Connectez-vous à la console à l’adresse `https://console.zcp.zsoftly.ca`.
 2. Dans le menu, sous **Domaines, DNS et courriel**, ouvrez **Domaines**.
 
 La page **Domaines** a les onglets **Vos domaines**, **Enregistrer**, **Transfert entrant**,

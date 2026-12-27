@@ -21,7 +21,7 @@ support ticket for every request.
 - **Contact form**: use the [contact form](https://zsoftly.ca/contact?source=docs&topic=support) and
   choose **Help with an existing service** as the topic.
 
-The **Support** page in the [console](https://cloud.zcp.zsoftly.ca) lists these channels and the
+The **Support** page in the [console](https://console.zcp.zsoftly.ca) lists these channels and the
 support plans: Basic, Pro, and Enterprise. Every account includes Basic Support at no cost. The
 [pricing page](https://zsoftly.ca/pricing#support) compares the plans. You cannot open or follow
 tickets in the console or with the CLI yet.

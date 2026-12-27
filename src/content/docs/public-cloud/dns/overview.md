@@ -25,7 +25,7 @@ The sections below describe each step. The record types are on
 
 ## Open DNS in the Console
 
-1. Sign in to the console at `https://cloud.zsoftly.ca`.
+1. Sign in to the console at `https://console.zcp.zsoftly.ca`.
 2. In the menu, under **Domains, DNS & Email**, open **DNS**, then **DNS zones**.
 
 The **DNS zones** page lists the zones of the account, with their **Type**, **Status** and

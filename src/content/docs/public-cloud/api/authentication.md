@@ -16,7 +16,7 @@ console, under **My Profile**. A token is read-only and covers one account.
 
 A person creates the token in the console. A token cannot create another token.
 
-1. Sign in to the console at `https://cloud.zsoftly.ca`.
+1. Sign in to the console at `https://console.zcp.zsoftly.ca`.
 2. Open **My Profile**, then **API tokens**.
 3. Under **Create a token**, enter a **Token name** and choose one **Account**.
 4. Under **Select read permissions**, choose only what your tool needs to read:
@@ -43,7 +43,7 @@ zcp_pat_0f3a6c2e9b8d4f1a7c5e3b2d1f0a9e8c_<43 characters>
 
 ## Send the Token
 
-Set `ZCP_API` to the API address, `https://cloud.zsoftly.ca/api`, without a trailing slash. Keep the
+Set `ZCP_API` to the API address, `https://api.zcp.zsoftly.ca`, without a trailing slash. Keep the
 token in `ZCP_TOKEN`. Every route starts with `/v1`.
 
 Send the token in the `Authorization` header:
