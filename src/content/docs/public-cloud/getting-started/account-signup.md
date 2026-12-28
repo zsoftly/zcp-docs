@@ -32,8 +32,17 @@ accounts.
 
 ### Register Account
 
-1. Open the new console at [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) and select
-   **Sign up**.
+:::note[When sign-up is closed]
+
+ZSoftly can close sign-up for new accounts. While it is closed, the console's sign-in page does not
+show **Create an account**, and existing accounts keep working. If someone invited you to their
+organization, open the link in the invitation email. To ask about a new account,
+[contact us](https://zsoftly.ca/contact?source=docs&topic=support).
+
+:::
+
+1. Open the console at [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca). On the sign-in
+   page, under **New user?**, select **Create an account**.
 2. Choose how to sign up. Select one of the **Continue with** options on the page, or select
    **Continue with email**.
 3. If you continue with email, complete the three steps:

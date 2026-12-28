@@ -33,8 +33,18 @@ partagée, utilisez des comptes distincts.
 
 ### Créer le compte
 
-1. Ouvrez la nouvelle console à [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) et
-   sélectionnez **Créer un compte**.
+:::note[Lorsque les inscriptions sont fermées]
+
+ZSoftly peut fermer les inscriptions aux nouveaux comptes. Pendant cette période, la page de
+connexion de la console n’affiche pas **Créer un compte**, et les comptes existants continuent de
+fonctionner. Si quelqu’un vous a invité dans son organisation, ouvrez le lien du courriel
+d’invitation. Pour vous renseigner sur un nouveau compte,
+[communiquez avec nous](https://zsoftly.ca/contact?source=docs&topic=support).
+
+:::
+
+1. Ouvrez la console à [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca). Sur la page de
+   connexion, sous **Nouvel utilisateur?**, sélectionnez **Créer un compte**.
 2. Choisissez comment créer votre compte. Sélectionnez une des options **Continuer avec** offertes
    sur la page, ou sélectionnez **Continuer avec une adresse courriel**.
 3. Si vous continuez avec une adresse courriel, suivez les trois étapes :
