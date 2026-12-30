@@ -8,12 +8,18 @@ tier based on performance, recovery requirements, and workload criticality.
 
 ## Availability
 
-See [Regional Service Availability](/public-cloud/getting-started/regional-service-availability/)
-for the available evidence by region. Select the account and region in the Console to see which
-local and shared storage plans you can order.
+Compare block storage options in
+[Regional Service Availability](/public-cloud/getting-started/regional-service-availability/).
 
-For host-local block storage, use Montréal (YUL-1) for production and Ottawa (YOW-1) for development
-and testing.
+- **YUL-1** is the primary production region for local storage.
+- **YOW-1** is intended for development and testing. Do not use it as the production target for this
+  storage offering.
+- Availability and ordering status depend on the selected region and plan. Confirm the current
+  selection in the console or with ZSoftly before deployment.
+- The storage types shown in the console are the source of truth for current regional availability.
+  If a type is not listed, do not assume it is available for self-service deployment.
+- To see the types and prices for a region, choose the region in the console header, then open
+  **Storage → Block storage → Storage types**.
 
 ## Pricing and ordering
 
@@ -40,14 +46,14 @@ recovery on another host.
 
 ## Sizes and root disks
 
-Root disk size is chosen per instance, with the template size as the minimum. Data volumes have a 10
-GiB minimum.
+You choose the root disk size for each instance. The template size is the minimum. For a data
+volume, the create form shows the allowed size range.
 
 Root storage is no longer included with the VM plan. Since October 11, 2026, the root disk is a
-block storage volume on the tier you choose on the **OS Disk Offering** step. It is billed per GB
-per month at the rate for that tier. The minimum size is the template size. Grow the disk at any
-time. You cannot shrink it. See [Instance Types](/public-cloud/compute/instance-types). Servers
-created before that date keep their bundled root disk and their price.
+block storage volume on the tier you choose under **Configure storage** when you launch. It is
+billed per GB per month at the rate for that tier. The minimum size is the template size. Grow the
+disk at any time. You cannot shrink it. See [Instance Types](/public-cloud/compute/instance-types).
+Servers created before that date keep their bundled root disk and their price.
 
 Use a data volume to keep application data apart from the operating system, change the VM without
 touching the data, or back up the data on its own plan.
