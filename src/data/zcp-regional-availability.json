@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-30",
+  "groups": [
+    {
+      "id": "compute",
+      "name": {
+        "en": "Compute",
+        "fr": "Calcul"
+      },
+      "services": [
+        {
+          "id": "virtual-machines",
+          "name": {
+            "en": "Virtual machines",
+            "fr": "Machines virtuelles"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "General-purpose, compute-optimized and memory-optimized plans are listed for both cities. Check plans, capacity, OS images and licences in the Console.",
+            "fr": "Des forfaits généralistes et optimisés pour le calcul ou la mémoire sont affichés pour les deux villes. Vérifiez les forfaits, la capacité, les images et les licences dans la console."
+          }
+        },
+        {
+          "id": "linux-windows",
+          "name": {
+            "en": "Linux and Windows images",
+            "fr": "Images Linux et Windows"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Images and Windows licensing depend on the selected VM plan and region.",
+            "fr": "Les images et les licences Windows dépendent du forfait de VM et de la région."
+          }
+        },
+        {
+          "id": "images-isos",
+          "name": {
+            "en": "Custom images, templates and ISOs",
+            "fr": "Images personnalisées, modèles et ISO"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check image upload, import and copy options for the target region.",
+            "fr": "Vérifiez les options de téléversement, d’importation et de copie pour la région cible."
+          }
+        },
+        {
+          "id": "affinity-ssh",
+          "name": {
+            "en": "Affinity groups, SSH keys and user data",
+            "fr": "Groupes d’affinité, clés SSH et données utilisateur"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "These features depend on the account, deployment and provider.",
+            "fr": "Ces fonctions dépendent du compte, du déploiement et du fournisseur."
+          }
+        },
+        {
+          "id": "vm-autoscaling",
+          "name": {
+            "en": "VM autoscaling",
+            "fr": "Mise à l’échelle automatique des VM"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check your plan and the available load-balancing options.",
+            "fr": "Vérifiez votre forfait et les options d’équilibrage de charge."
+          }
+        },
+        {
+          "id": "reserved-vms",
+          "name": {
+            "en": "Reserved VM purchases",
+            "fr": "Achats de VM réservées"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Published term prices do not establish that you can buy a reservation in the Console.",
+            "fr": "Les tarifs à terme affichés ne garantissent pas la possibilité d’acheter une réservation dans la console."
+          }
+        },
+        {
+          "id": "gpu-instances",
+          "name": {
+            "en": "GPU instances",
+            "fr": "Instances avec GPU"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Confirm public-cloud GPU instance options before planning a deployment.",
+            "fr": "Confirmez les options d’instances GPU du nuage public avant de planifier un déploiement."
+          }
+        },
+        {
+          "id": "bare-metal",
+          "name": {
+            "en": "Bare metal and dedicated GPU servers",
+            "fr": "Serveurs dédiés et serveurs GPU"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Request a quote to confirm location, hardware and lead time. These are separate from public-cloud GPU instances.",
+            "fr": "Demandez une soumission pour confirmer l’emplacement, le matériel et le délai. Cette offre est distincte des instances GPU du nuage public."
+          }
+        },
+        {
+          "id": "self-managed",
+          "name": {
+            "en": "Self-managed software on VMs",
+            "fr": "Logiciels autogérés sur des VM"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Run your own databases, containers or Kubernetes on an eligible VM.",
+            "fr": "Exécutez vos propres bases de données, conteneurs ou grappes Kubernetes sur une VM admissible."
+          }
+        },
+        {
+          "id": "classic-kubernetes",
+          "name": {
+            "en": "Classic Kubernetes (CloudStack CKS)",
+            "fr": "Kubernetes classique (CloudStack CKS)"
+          },
+          "yul": "existing",
+          "yow": "existing",
+          "notes": {
+            "en": "The current Console does not create Classic clusters. For an existing cluster, check the actions your account can use.",
+            "fr": "La console actuelle ne crée pas de grappes classiques. Pour une grappe existante, vérifiez les actions accessibles à votre compte."
+          }
+        },
+        {
+          "id": "managed-kubernetes",
+          "name": {
+            "en": "Managed Kubernetes and worker pools",
+            "fr": "Kubernetes géré et groupes de nœuds de travail"
+          },
+          "yul": "unavailable",
+          "yow": "unavailable",
+          "notes": {
+            "en": "New Managed Kubernetes deployments are currently closed. Management options for an existing cluster depend on its engine and account permissions.",
+            "fr": "Les nouveaux déploiements de Kubernetes géré sont actuellement fermés. Les options de gestion d’une grappe existante dépendent de son moteur et des autorisations du compte."
+          }
+        },
+        {
+          "id": "kubernetes-autoscaling",
+          "name": {
+            "en": "Managed Kubernetes autoscaling",
+            "fr": "Mise à l’échelle automatique de Kubernetes géré"
+          },
+          "yul": "unavailable",
+          "yow": "unavailable",
+          "notes": {
+            "en": "Check the cluster’s engine and capabilities for scaling options. Manual worker scaling and VM autoscaling are separate.",
+            "fr": "Vérifiez le moteur et les capacités de la grappe pour connaître les options de mise à l’échelle. La mise à l’échelle manuelle des nœuds et celle des VM sont distinctes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "managed",
+      "name": {
+        "en": "Managed applications and data",
+        "fr": "Applications et données gérées"
+      },
+      "services": [
+        {
+          "id": "postgresql",
+          "name": {
+            "en": "Managed PostgreSQL",
+            "fr": "PostgreSQL géré"
+          },
+          "yul": null,
+          "yow": "unavailable",
+          "notes": {
+            "en": "Montréal is the configured region. Confirm that the engine, version and plan can be provisioned before relying on them.",
+            "fr": "Montréal est la région configurée. Confirmez que le moteur, la version et le forfait peuvent être provisionnés avant de compter sur eux."
+          }
+        },
+        {
+          "id": "mysql",
+          "name": {
+            "en": "Managed MySQL",
+            "fr": "MySQL géré"
+          },
+          "yul": null,
+          "yow": "unavailable",
+          "notes": {
+            "en": "Check engine and plan availability separately from PostgreSQL.",
+            "fr": "Vérifiez la disponibilité du moteur et du forfait séparément de PostgreSQL."
+          }
+        },
+        {
+          "id": "managed-db-other",
+          "name": {
+            "en": "Other managed database engines",
+            "fr": "Autres moteurs de bases de données gérées"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "A Marketplace image or self-managed installation is a separate offer.",
+            "fr": "Une image du catalogue d’applications ou une installation autogérée constitue une offre distincte."
+          }
+        },
+        {
+          "id": "database-protection",
+          "name": {
+            "en": "Managed database backups, HA and restores",
+            "fr": "Sauvegardes, haute disponibilité et restaurations de bases de données gérées"
+          },
+          "yul": null,
+          "yow": "unavailable",
+          "notes": {
+            "en": "Verify the destination plan and recovery options independently. A restore that creates a database requires an eligible destination.",
+            "fr": "Vérifiez séparément le forfait et les options de restauration de la destination. Une restauration qui crée une base exige une destination admissible."
+          }
+        },
+        {
+          "id": "database-replicas",
+          "name": {
+            "en": "Managed database read replicas",
+            "fr": "Réplicas de lecture de bases de données gérées"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "High availability and a separate read replica are different capabilities.",
+            "fr": "La haute disponibilité et un réplica de lecture distinct sont deux fonctions différentes."
+          }
+        },
+        {
+          "id": "container-apps",
+          "name": {
+            "en": "Container Apps and Container Jobs",
+            "fr": "Applications et tâches de conteneurs"
+          },
+          "yul": "unavailable",
+          "yow": "unavailable",
+          "notes": {
+            "en": "New managed container deployments are currently closed. You can run containers on an eligible VM.",
+            "fr": "Les nouveaux déploiements de conteneurs gérés sont actuellement fermés. Vous pouvez exécuter des conteneurs sur une VM admissible."
+          }
+        },
+        {
+          "id": "registry",
+          "name": {
+            "en": "Container Registry",
+            "fr": "Registre de conteneurs"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Verify the registry service separately from Container Apps and Jobs.",
+            "fr": "Vérifiez le service de registre séparément des applications et des tâches de conteneurs."
+          }
+        },
+        {
+          "id": "serverless",
+          "name": {
+            "en": "Serverless functions and managed inference",
+            "fr": "Fonctions sans serveur et inférence gérée"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Confirm the exact service and region before planning a deployment.",
+            "fr": "Confirmez le service et la région avant de planifier un déploiement."
+          }
+        },
+        {
+          "id": "marketplace",
+          "name": {
+            "en": "Marketplace applications",
+            "fr": "Applications du catalogue"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "The catalogue can be browsed independently. A deployment requires a published plan, a regional image and an eligible VM offer.",
+            "fr": "Le catalogue peut être consulté séparément. Un déploiement exige un forfait publié, une image régionale et une offre de VM admissible."
+          }
+        },
+        {
+          "id": "managed-observability",
+          "name": {
+            "en": "Managed observability, logs and monitoring",
+            "fr": "Observabilité, journaux et surveillance gérés"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Confirm the delivery model. VM metrics and resource activity are separate features.",
+            "fr": "Confirmez le mode de prestation. Les mesures de VM et l’activité des ressources sont des fonctions distinctes."
+          }
+        },
+        {
+          "id": "queues",
+          "name": {
+            "en": "Managed message queues",
+            "fr": "Files de messages gérées"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Confirm whether your required service is offered before planning a deployment.",
+            "fr": "Confirmez que le service requis est offert avant de planifier un déploiement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": {
+        "en": "Storage and recovery",
+        "fr": "Stockage et restauration"
+      },
+      "services": [
+        {
+          "id": "shared-nvme",
+          "name": {
+            "en": "Shared NVMe block storage",
+            "fr": "Stockage bloc NVMe partagé"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Pricing lists b2.g1 in Montréal and b1.g1 in Ottawa. Check the volume or root disk selection for your plan.",
+            "fr": "La tarification indique b2.g1 à Montréal et b1.g1 à Ottawa. Vérifiez la sélection de volume ou de disque racine pour votre forfait."
+          }
+        },
+        {
+          "id": "shared-ssd",
+          "name": {
+            "en": "Shared SSD block storage",
+            "fr": "Stockage bloc SSD partagé"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Pricing lists the b2.g2 shared SSD tier in Montréal.",
+            "fr": "La tarification indique le niveau SSD partagé b2.g2 à Montréal."
+          }
+        },
+        {
+          "id": "shared-hdd",
+          "name": {
+            "en": "Shared HDD block storage",
+            "fr": "Stockage bloc HDD partagé"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Pricing lists the b1.g3 shared HDD tier in Ottawa.",
+            "fr": "La tarification indique le niveau HDD partagé b1.g3 à Ottawa."
+          }
+        },
+        {
+          "id": "local-block",
+          "name": {
+            "en": "Local NVMe and SSD block storage",
+            "fr": "Stockage bloc NVMe et SSD local"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Pricing lists b2.l1 and b2.l2 in Montréal. Local disks have different resilience and placement properties from shared volumes.",
+            "fr": "La tarification indique b2.l1 et b2.l2 à Montréal. Les disques locaux ont des propriétés de résilience et de placement différentes des volumes partagés."
+          }
+        },
+        {
+          "id": "object-storage",
+          "name": {
+            "en": "S3-compatible object storage",
+            "fr": "Stockage objet compatible S3"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Pricing lists o2 SSD in Montréal and o1 HDD in Ottawa. The bucket form determines which class your account can create.",
+            "fr": "La tarification indique la classe SSD o2 à Montréal et la classe HDD o1 à Ottawa. Le formulaire de création indique la classe offerte à votre compte."
+          }
+        },
+        {
+          "id": "file-storage",
+          "name": {
+            "en": "Managed file shares",
+            "fr": "Partages de fichiers gérés"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Confirm the regional file share plan. A shared block volume is a different service.",
+            "fr": "Confirmez le forfait régional de partage de fichiers. Un volume bloc partagé est un service différent."
+          }
+        },
+        {
+          "id": "snapshots",
+          "name": {
+            "en": "VM and volume snapshots",
+            "fr": "Instantanés de VM et de volumes"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check the resource’s snapshot options and limits in its current region.",
+            "fr": "Vérifiez les options et les limites d’instantanés de la ressource dans sa région actuelle."
+          }
+        },
+        {
+          "id": "backups",
+          "name": {
+            "en": "VM backups and scheduled protection",
+            "fr": "Sauvegardes de VM et protection planifiée"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Backup plans and schedules depend on the resource’s region and plan.",
+            "fr": "Les forfaits et les calendriers de sauvegarde dépendent de la région et du forfait de la ressource."
+          }
+        },
+        {
+          "id": "restore",
+          "name": {
+            "en": "Restores and disaster recovery",
+            "fr": "Restaurations et reprise après sinistre"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check the target before creating a new resource from a backup. Verify cross-region recovery with ZSoftly for your workload.",
+            "fr": "Vérifiez la destination avant de créer une ressource à partir d’une sauvegarde. Confirmez la reprise interrégionale auprès de ZSoftly pour votre charge de travail."
+          }
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "name": {
+        "en": "Networking and security",
+        "fr": "Réseautage et sécurité"
+      },
+      "services": [
+        {
+          "id": "networks",
+          "name": {
+            "en": "VPCs, isolated networks, public networks and Layer 2",
+            "fr": "VPC, réseaux isolés, réseaux publics et couche 2"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Available network types and tiers depend on the region and network offering.",
+            "fr": "Les types et niveaux de réseaux dépendent de la région et de l’offre réseau."
+          }
+        },
+        {
+          "id": "public-ips",
+          "name": {
+            "en": "Public IPs, floating IPs and IPv6",
+            "fr": "IP publiques, IP flottantes et IPv6"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check address family support, free addresses and the selected network.",
+            "fr": "Vérifiez les familles d’adresses prises en charge, les adresses libres et le réseau sélectionné."
+          }
+        },
+        {
+          "id": "firewall",
+          "name": {
+            "en": "Firewall, ACLs, NAT and port forwarding",
+            "fr": "Pare-feu, ACL, NAT et redirection de ports"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check individual rules for IPv4 or IPv6 and the parent network type.",
+            "fr": "Vérifiez chaque règle pour IPv4 ou IPv6 ainsi que le type du réseau parent."
+          }
+        },
+        {
+          "id": "load-balancing",
+          "name": {
+            "en": "Load balancers and stickiness",
+            "fr": "Répartiteurs de charge et persistance des sessions"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check the network offering, load balancer type and supported options.",
+            "fr": "Vérifiez l’offre réseau, le type de répartiteur et les options prises en charge."
+          }
+        },
+        {
+          "id": "vpn",
+          "name": {
+            "en": "Site-to-site VPN and remote-access VPN",
+            "fr": "VPN site à site et VPN d’accès à distance"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "VPN types depend on the network and its enabled services.",
+            "fr": "Les types de VPN dépendent du réseau et de ses services activés."
+          }
+        },
+        {
+          "id": "private-connectivity",
+          "name": {
+            "en": "Private connectivity, gateways and routes",
+            "fr": "Connectivité privée, passerelles et routes"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Confirm gateway, route and connectivity options for the target network and location.",
+            "fr": "Confirmez les options de passerelle, de routage et de connectivité du réseau et de l’emplacement cibles."
+          }
+        },
+        {
+          "id": "public-dns",
+          "name": {
+            "en": "Public Managed DNS and DNSSEC",
+            "fr": "DNS public géré et DNSSEC"
+          },
+          "yul": "unavailable",
+          "yow": "unavailable",
+          "notes": {
+            "en": "New hosted DNS setup in the current Console is closed. Existing authoritative DNS service is separate from Console provisioning.",
+            "fr": "La nouvelle configuration du DNS hébergé est fermée dans la console actuelle. Le service DNS faisant autorité déjà en place est distinct du provisionnement dans la console."
+          }
+        },
+        {
+          "id": "domains",
+          "name": {
+            "en": "Domain registration, transfer and renewal",
+            "fr": "Enregistrement, transfert et renouvellement de domaines"
+          },
+          "yul": "unavailable",
+          "yow": "unavailable",
+          "notes": {
+            "en": "Domain purchases in the Console are currently closed. Domain management is an account function.",
+            "fr": "Les achats de domaines dans la console sont actuellement fermés. La gestion des domaines relève du compte."
+          }
+        },
+        {
+          "id": "managed-network-services",
+          "name": {
+            "en": "Managed application gateways, WAF and private DNS",
+            "fr": "Passerelles applicatives gérées, WAF et DNS privé"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Confirm the supported product separately from standard networking.",
+            "fr": "Confirmez le produit pris en charge séparément des fonctions réseau standard."
+          }
+        },
+        {
+          "id": "vault",
+          "name": {
+            "en": "Key Management Service, Secrets and Parameter Store",
+            "fr": "Gestion des clés, des secrets et des paramètres"
+          },
+          "yul": null,
+          "yow": "unavailable",
+          "notes": {
+            "en": "Montréal has the regional vault configuration. Check each service and its permissions independently.",
+            "fr": "Montréal possède la configuration du coffre régional. Vérifiez chaque service et ses autorisations séparément."
+          }
+        },
+        {
+          "id": "certificates",
+          "name": {
+            "en": "Certificates and managed certificate deployment",
+            "fr": "Certificats et déploiement géré de certificats"
+          },
+          "yul": null,
+          "yow": null,
+          "notes": {
+            "en": "Check the certificate order or import path and the destination’s attachment options separately.",
+            "fr": "Vérifiez séparément les options de commande ou d’importation de certificats et les options d’association à la destination."
+          }
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "name": {
+        "en": "Account and existing resources",
+        "fr": "Compte et ressources existantes"
+      },
+      "services": [
+        {
+          "id": "existing-resources",
+          "name": {
+            "en": "Manage an existing regional resource",
+            "fr": "Gérer une ressource régionale existante"
+          },
+          "yul": "existing",
+          "yow": "existing",
+          "notes": {
+            "en": "Use the resource’s original region and your current permissions. Actions that create a new resource can require a new eligibility check.",
+            "fr": "Utilisez la région d’origine et vos autorisations actuelles. Les actions qui créent une ressource peuvent exiger une nouvelle vérification d’admissibilité."
+          }
+        },
+        {
+          "id": "accounts",
+          "name": {
+            "en": "Accounts, projects, IAM and sign-in",
+            "fr": "Comptes, projets, GIA et connexion"
+          },
+          "yul": "available",
+          "yow": "available",
+          "notes": {
+            "en": "Account access is global. Permissions still apply to each resource and action.",
+            "fr": "L’accès au compte est global. Les autorisations s’appliquent toujours à chaque ressource et à chaque action."
+          }
+        },
+        {
+          "id": "billing",
+          "name": {
+            "en": "Billing, payments, credits, quota and support",
+            "fr": "Facturation, paiements, crédits, quotas et soutien"
+          },
+          "yul": "available",
+          "yow": "available",
+          "notes": {
+            "en": "These are account functions. Regional rates, limits and plan eligibility still apply to orders.",
+            "fr": "Ces fonctions relèvent du compte. Les tarifs régionaux, les limites et l’admissibilité des forfaits s’appliquent aux commandes."
+          }
+        },
+        {
+          "id": "developer-tools",
+          "name": {
+            "en": "API, CLI, Terraform and documentation",
+            "fr": "API, CLI, Terraform et documentation"
+          },
+          "yul": "available",
+          "yow": "available",
+          "notes": {
+            "en": "Developer entry points are global. Check which interface and region identifiers your operation supports.",
+            "fr": "Les points d’entrée de développement sont globaux. Vérifiez l’interface et les identifiants de région pris en charge par votre opération."
+          }
+        },
+        {
+          "id": "activity",
+          "name": {
+            "en": "Audit, activity, resource maps and metrics",
+            "fr": "Audit, activité, topologie et mesures"
+          },
+          "yul": "limited",
+          "yow": "limited",
+          "notes": {
+            "en": "Visibility follows account permissions and the resource’s supported integrations.",
+            "fr": "La visibilité dépend des autorisations du compte et des intégrations prises en charge par la ressource."
+          }
+        }
+      ]
+    }
+  ]
+}

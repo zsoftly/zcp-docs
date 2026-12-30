@@ -3,6 +3,11 @@ title: Sauvegardes
 sidebar_position: 3
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) des
+forfaits de sauvegarde et des destinations de restauration. Une restauration qui crée une instance
+nécessite aussi un forfait de calcul admissible dans la région de destination.
+
 ## Sauvegardes d'instance
 
 Les sauvegardes créent des copies planifiées des données de votre instance afin de vous protéger

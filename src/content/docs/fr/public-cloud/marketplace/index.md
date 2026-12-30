@@ -3,6 +3,12 @@ title: Marché
 tableOfContents: false
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) avant de
+choisir la région de déploiement. Vous pouvez parcourir le catalogue sans sélectionner de région. Le
+lancement d’une application requiert un forfait et une image compatibles dans la région
+sélectionnée.
+
 Les images du Marché ZCP sont des images de machine virtuelle préconfigurées que vous déployez
 depuis la console ZCP. La plupart des images Linux sont fournies sur **Ubuntu 24.04 LTS** avec un
 service de premier démarrage qui termine la configuration automatiquement. OPNsense fait exception :

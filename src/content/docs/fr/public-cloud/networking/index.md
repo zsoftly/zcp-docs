@@ -5,6 +5,11 @@ description:
   et un accès VPN.
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) des
+réseaux, VPC, adresses IP, pare-feu, répartiteurs de charge et VPN avant un déploiement. Comparez
+les forfaits réseau offerts dans la console pour la région sélectionnée.
+
 Le réseautage connecte vos charges de travail ZCP à Internet, entre elles et à des réseaux externes.
 Utilisez un réseau isolé pour un seul réseau avec un accès Internet sortant. Utilisez un VPC
 lorsqu'une charge de travail a besoin de plusieurs sous-réseaux, de listes d'accès ou d'un VPN de

@@ -1,0 +1,55 @@
+---
+title: Regional Service Availability
+description: Compare services in Montréal and Ottawa and check which resources you can deploy.
+---
+
+import RegionalAvailability from '../../../../components/RegionalAvailability.astro';
+
+Choose a region before you plan a new deployment. This reference describes regional offers. In the
+[ZCP Console](https://console.zcp.zsoftly.ca/), select the account and region to confirm the plans,
+versions, storage classes, prices and actions available to you before you order.
+
+## Availability Labels
+
+- **Available** means ZCP offers the service for new deployments in the region. Your account,
+  permissions, plan, quota and available capacity still apply.
+- **Limited availability** means only some plans, features or accounts qualify. Read the notes and
+  check the regional options in the Console.
+- **Existing deployments only** means the region supports existing resources. New deployments are
+  closed.
+- **Coming soon** identifies an approved upcoming offer.
+- **Not available** means the region does not offer the service.
+- **Check in Console** means this reference does not have a confirmed regional offer. Check your
+  account's current options before planning a deployment.
+
+## Services by Region
+
+<RegionalAvailability lang="en" />
+
+## Kubernetes Options
+
+**Classic Kubernetes (CloudStack CKS)** and **Managed Kubernetes** are separate offerings. The
+Console no longer creates Classic clusters. Available actions on existing Classic clusters depend on
+your account status and permissions. For new Managed Kubernetes deployments, check whether the
+selected region offers the engine, version and worker plan before ordering.
+
+Changing the worker count manually differs from automatic worker scaling. Pod autoscaling is a
+separate Kubernetes feature with its own prerequisites. See [Kubernetes](/public-cloud/kubernetes/)
+and [Create a Cluster](/public-cloud/kubernetes/create-cluster/).
+
+## Existing Resources and Recovery
+
+Changing the selected region changes which resources and plans you see. It does not move a resource.
+Return to its original region to manage it. If a service stops accepting new deployments, check the
+existing resource's actions before you resize, replace or restore it. An operation that creates a
+new resource uses the destination region's current availability and your account's limits.
+
+Public DNS and other account-wide services do not require a compute region. The Console still checks
+whether your account can use them.
+
+## Related References
+
+- [Choose a region](/public-cloud/getting-started/regions/)
+- [Storage types and resilience](/public-cloud/storage/block-storage/storage-types/)
+- [Managed databases](/public-cloud/databases/)
+- [Regional availability data, JSON](/data/regional-service-availability.v1.json)

@@ -3,6 +3,10 @@ title: Create VPC
 sidebar_position: 1
 ---
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) before
+choosing a region. Select a VPC plan from the Console and confirm it supports the networking
+features you need.
+
 A Virtual Private Cloud (VPC) holds several subnets, called tiers, behind one network gateway. It
 has network ACLs on each tier, public IP addresses, and private network options.
 

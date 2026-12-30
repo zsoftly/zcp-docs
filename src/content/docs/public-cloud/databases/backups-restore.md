@@ -6,6 +6,10 @@ description:
 sidebar_position: 5
 ---
 
+Check the [regional availability](/public-cloud/getting-started/regional-service-availability/) of
+the engine, backup options and target plans before restoring. A new database needs an eligible plan
+in the destination region.
+
 Backups are available only where the regional catalogue offers them. **Versions & plans** shows it
 as **Backups**. A restore always creates a new database. The source database stays as it is.
 

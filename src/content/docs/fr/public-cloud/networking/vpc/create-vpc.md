@@ -3,6 +3,11 @@ title: Créer un VPC
 sidebar_position: 1
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) avant de
+choisir une région. Sélectionnez un forfait VPC dans la console et vérifiez qu’il prend en charge
+les fonctions réseau requises.
+
 Un cloud privé virtuel (VPC) regroupe plusieurs sous-réseaux, appelés niveaux, derrière une
 passerelle réseau. Il offre des ACL réseau sur chaque niveau, des adresses IP publiques et des
 options de réseau privé.

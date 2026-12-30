@@ -8,13 +8,9 @@ tier based on performance, recovery requirements, and workload criticality.
 
 ## Availability
 
-- **YUL-1** is the primary production region for local storage.
-- **YOW-1** is intended for development and testing. Do not use it as the production target for this
-  storage offering.
-- Availability and ordering status depend on the selected region and plan. Confirm the current
-  selection in the portal or with ZSoftly before deployment.
-- The plans shown in the portal are the source of truth for current regional availability. If a plan
-  is not shown as orderable, do not assume it is available for self-service deployment.
+See [Regional Service Availability](/public-cloud/getting-started/regional-service-availability/)
+for the available evidence by region. Select the account and region in the Console to see which
+local and shared storage plans you can order.
 
 ## Pricing and ordering
 

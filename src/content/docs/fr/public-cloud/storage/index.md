@@ -5,6 +5,10 @@ description:
   travail ZCP.
 ---
 
+Comparez les niveaux de stockage bloc, les classes de stockage objet et les options de protection
+dans la [disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/).
+Vérifiez la région sélectionnée avant de créer un volume ou un compartiment.
+
 ZCP fournit du stockage en mode bloc pour les machines virtuelles et du stockage d’objets compatible
 S3 pour les données accessibles avec des compartiments et une API. Choisissez le type de stockage
 selon la façon dont votre application lit et écrit les données.

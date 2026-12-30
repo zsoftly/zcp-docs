@@ -1,0 +1,61 @@
+---
+title: Disponibilité des services par région
+description:
+  Comparez les services à Montréal et à Ottawa et vérifiez quelles ressources vous pouvez déployer.
+---
+
+import RegionalAvailability from '../../../../../components/RegionalAvailability.astro';
+
+Choisissez une région avant de planifier un nouveau déploiement. Cette référence décrit les offres
+régionales. Dans la [console ZCP](https://console.zcp.zsoftly.ca/), sélectionnez le compte et la
+région pour vérifier les forfaits, les versions, les classes de stockage, les tarifs et les actions
+à votre disposition avant de commander.
+
+## États de disponibilité
+
+- **Disponible** signifie que ZCP offre le service pour de nouveaux déploiements dans la région.
+  Votre compte, vos autorisations, votre forfait, votre quota et la capacité disponible
+  s’appliquent.
+- **Disponibilité limitée** signifie que seuls certains forfaits, fonctionnalités ou comptes sont
+  admissibles. Lisez les notes et vérifiez les options régionales dans la console.
+- **Déploiements existants seulement** signifie que la région prend en charge les ressources
+  existantes. Les nouveaux déploiements sont fermés.
+- **Bientôt offert** indique une offre à venir approuvée.
+- **Non disponible** signifie que la région n’offre pas le service.
+- **Vérifier dans la console** signifie que cette référence ne contient aucune offre confirmée pour
+  la région. Vérifiez les options de votre compte avant de planifier un déploiement.
+
+## Services par région
+
+<RegionalAvailability lang="fr" />
+
+## Options Kubernetes
+
+**Kubernetes classique (CloudStack CKS)** et **Kubernetes géré** sont des offres distinctes. La
+console ne crée plus de grappes classiques. Les actions offertes pour les grappes existantes
+dépendent de l’état et des autorisations de votre compte. Pour un nouveau déploiement de Kubernetes
+géré, vérifiez que la région choisie offre le moteur, la version et le forfait des nœuds de travail
+avant de commander.
+
+Le changement manuel du nombre de nœuds de travail diffère de la mise à l’échelle automatique des
+nœuds. La mise à l’échelle automatique des pods est une fonction distincte de Kubernetes avec ses
+propres prérequis. Consultez [Kubernetes](/fr/public-cloud/kubernetes/) et
+[Créer une grappe](/fr/public-cloud/kubernetes/create-cluster/).
+
+## Ressources existantes et reprise
+
+Changer la région sélectionnée modifie les ressources et les forfaits affichés. La ressource reste
+dans sa région d’origine. Revenez à cette région pour la gérer. Si un service cesse d’accepter de
+nouveaux déploiements, vérifiez les actions offertes pour la ressource existante avant de la
+redimensionner, de la remplacer ou de la restaurer. Une opération qui crée une ressource dépend de
+la disponibilité dans la région de destination et des limites de votre compte.
+
+Le DNS public et les autres services à l’échelle du compte ne nécessitent aucune région de calcul.
+La console vérifie tout de même si votre compte peut les utiliser.
+
+## Références connexes
+
+- [Choisir une région](/fr/public-cloud/getting-started/regions/)
+- [Types de stockage et résilience](/fr/public-cloud/storage/block-storage/storage-types/)
+- [Bases de données gérées](/fr/public-cloud/databases/)
+- [Données de disponibilité régionale, JSON](/data/regional-service-availability.v1.json)

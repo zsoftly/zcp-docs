@@ -9,14 +9,10 @@ criticité de la charge de travail.
 
 ## Disponibilité
 
-- **YUL-1** est la région de production principale pour le stockage local.
-- **YOW-1** est destiné au développement et aux tests. Ne l'utilisez pas comme cible de production
-  pour cette offre de stockage.
-- La disponibilité et la possibilité de commander dépendent de la région et du plan sélectionnés.
-  Confirmez la sélection actuelle dans le portail ou auprès de ZSoftly avant le déploiement.
-- Les plans affichés dans le portail constituent la référence pour la disponibilité régionale
-  actuelle. Si un plan n'est pas indiqué comme pouvant être commandé, ne présumez pas qu'il est
-  disponible pour un déploiement en libre-service.
+Consultez la
+[disponibilité des services par région](/fr/public-cloud/getting-started/regional-service-availability/)
+pour comparer les renseignements disponibles. Sélectionnez le compte et la région dans la console
+pour voir les forfaits de stockage local et partagé que vous pouvez commander.
 
 ## Tarification et commande
 

@@ -3,6 +3,10 @@ title: VM Snapshots
 sidebar_position: 1
 ---
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) and the
+instance's Console actions for snapshot support. A snapshot does not promise a cross-region recovery
+option.
+
 Instance snapshots capture the current state of a VM, including configuration and data, at a
 specific point in time. Use them for backup, disaster recovery, and testing.
 

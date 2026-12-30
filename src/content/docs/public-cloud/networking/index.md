@@ -4,6 +4,10 @@ description:
   Connect ZCP workloads with isolated networks, VPCs, public IP addresses, and VPN access.
 ---
 
+Use [regional availability](/public-cloud/getting-started/regional-service-availability/) to check
+networks, VPCs, IP addresses, firewalls, load balancers and VPNs before deploying. Compare the
+network plans offered in the Console for the selected region.
+
 Networking connects your ZCP workloads to the internet, to each other, and to external networks. Use
 an isolated network for a single network with outbound internet access. Use a VPC when a workload
 needs several subnets, access lists, or a site-to-site VPN.

@@ -3,6 +3,10 @@ title: Backups
 sidebar_position: 3
 ---
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) for
+backup plans and restore targets. A restore that creates a new instance also needs an eligible
+compute plan in the destination region.
+
 ## Instance Backups
 
 Backups create copies of your instance's data on a scheduled basis to protect against accidental

@@ -39,15 +39,20 @@ inclus dans une nouvelle grappe et ceux que vous installez vous-même.
 
 ## Créer une grappe
 
-Seul le propriétaire du compte peut créer une grappe. Tous les membres du compte voient les grappes.
+Suivez ces étapes si la région sélectionnée offre Kubernetes géré à votre compte. Seul le
+propriétaire du compte peut créer une grappe. Tous les membres du compte voient les grappes.
 
-1. Choisissez la région dans l'en-tête de la page. La grappe est créée dans cette région.
+1. Choisissez la région dans l’en-tête. Consultez la
+   [disponibilité des services par région](/fr/public-cloud/getting-started/regional-service-availability/)
+   avant de choisir la destination. La grappe reste dans cette région.
 2. Allez à **Conteneurs → Kubernetes → Grappes**.
-3. Cliquez sur **Créer la grappe**. La page **Créer une grappe Kubernetes** s'ouvre.
+3. Cliquez sur **Créer la grappe**. Dans **Créer une grappe Kubernetes**, utilisez **Kubernetes
+   géré**. Les grappes classiques existantes utilisent un moteur distinct.
 4. Dans **Nom de la grappe**, entrez de 1 à 40 lettres minuscules, chiffres ou traits d'union.
    Commencez et finissez par une lettre ou un chiffre. Par exemple, `web-cluster-1`.
-5. Choisissez une **Version de Kubernetes**. La liste n'affiche que les versions offertes dans la
-   région. Si la région n'en offre aucune, la page l'indique. Changez de région dans l'en-tête.
+5. Choisissez une **Version de Kubernetes**. La liste affiche les versions du moteur et de la région
+   sélectionnés. Si aucune version n’est offerte, consultez la référence régionale pour trouver une
+   autre destination admissible.
 6. Dans **Nœuds du plan de contrôle**, choisissez **1 nœud**, ou **3 nœuds (haute disponibilité)**.
 7. Choisissez le **Forfait de contrôle** des nœuds du plan de contrôle. Chaque forfait affiche son
    prix.

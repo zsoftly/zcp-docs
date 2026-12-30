@@ -3,6 +3,9 @@ title: Container Registry
 description: Store, scan and run your own container images in ZCP.
 ---
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) and
+confirm the registry endpoint for your account in the selected region before pushing an image.
+
 The Container Registry stores your account's container images in the region you select. Jobs and
 apps run only images from your own registry in the same region, so push an image here before you use
 it. Jobs and apps don't start an image that runs as root.

@@ -85,15 +85,19 @@ and the ones you install yourself.
 
 ## Create a cluster
 
-Only the account owner can create a cluster. Every member of the account can see the clusters.
+Follow these steps when the selected region offers Managed Kubernetes to your account. Only the
+account owner can create a cluster. Every member of the account can see the clusters.
 
-1. Choose the region in the page header. The cluster is created in that region.
+1. Choose the region in the page header. Check
+   [Regional Service Availability](/public-cloud/getting-started/regional-service-availability/)
+   before choosing a destination. The cluster stays in this region.
 2. Go to **Containers → Kubernetes → Clusters**.
-3. Click **Create cluster**. The **Create Kubernetes cluster** page opens.
+3. Click **Create cluster**. On **Create Kubernetes cluster**, use **Managed Kubernetes**. Existing
+   Classic Kubernetes clusters use a separate engine.
 4. In **Cluster name**, enter 1 to 40 lower-case letters, digits, or hyphens. Start and end with a
    letter or digit. For example, `web-cluster-1`.
-5. Choose a **Kubernetes version**. The list shows only the versions offered in the region. If the
-   region offers none, the page says so. Switch regions in the header.
+5. Choose a **Kubernetes version**. The list shows versions for the selected engine and region. If
+   no version is offered, check the region reference for another eligible destination.
 6. In **Control plane nodes**, choose **1 node**, or **3 nodes (high availability)**.
 7. Choose the **Control plan** for the control plane nodes. Each plan shows its price.
 8. In **Worker nodes**, enter the number of workers, from 1 to the maximum the form shows.

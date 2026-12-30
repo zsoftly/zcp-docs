@@ -3,6 +3,11 @@ title: Instantanés de VM
 sidebar_position: 1
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) et les
+actions de l’instance dans la console pour vérifier la prise en charge des instantanés. Un
+instantané ne garantit pas la reprise dans une autre région.
+
 Les instantanés d'instance capturent l'état actuel d'une VM, y compris sa configuration et ses
 données, à un moment précis. Utilisez-les pour la sauvegarde, la reprise après sinistre et les
 tests.

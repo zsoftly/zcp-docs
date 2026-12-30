@@ -3,6 +3,10 @@ title: Create Volume
 sidebar_position: 1
 ---
 
+Before you create a volume, check
+[regional availability](/public-cloud/getting-started/regional-service-availability/) for the
+storage tier you need. Choose the region of the VM if you plan to attach the volume.
+
 ## Block Storage Volumes
 
 Block storage volumes add persistent storage to virtual machines. They provide local NVMe SSD, local

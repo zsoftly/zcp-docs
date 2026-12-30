@@ -3,6 +3,10 @@ title: Créer un volume
 sidebar_position: 1
 ---
 
+Avant de créer un volume, consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) du
+niveau de stockage requis. Choisissez la région de la VM si vous comptez lui attacher le volume.
+
 ## Volumes de stockage bloc
 
 Les volumes de stockage bloc ajoutent du stockage persistant aux machines virtuelles. Ils

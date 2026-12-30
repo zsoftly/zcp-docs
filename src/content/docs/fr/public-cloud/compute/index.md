@@ -3,6 +3,11 @@ title: Calcul
 description: Déployez et gérez des machines virtuelles dans ZCP.
 ---
 
+Comparez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) des
+familles de VM, des images et du stockage. Le compte et la région sélectionnés dans la console
+déterminent les forfaits que vous pouvez commander.
+
 Le calcul fournit des machines virtuelles pour les applications, les environnements de développement
 et les charges de travail qui exigent des ressources dédiées. Lancez une instance, choisissez son
 système d'exploitation et son type, puis connectez-vous par SSH, par RDP ou par la console dans le

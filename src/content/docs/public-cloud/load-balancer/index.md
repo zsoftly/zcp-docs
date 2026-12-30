@@ -2,6 +2,10 @@
 title: Load Balancer
 ---
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) and the
+selected network's supported services before adding a load balancer. Manage it in the region of its
+network.
+
 A network load balancer spreads traffic that arrives on a public port across several instances. You
 create it on a public IP address of an isolated network or a VPC.
 

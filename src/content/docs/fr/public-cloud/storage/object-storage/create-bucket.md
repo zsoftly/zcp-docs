@@ -3,6 +3,11 @@ title: Créer un compartiment
 sidebar_position: 1
 ---
 
+Consultez la [référence régionale](/fr/public-cloud/getting-started/regional-service-availability/)
+avant de créer un compartiment. La console affiche les classes et les tarifs offerts pour votre
+compte dans la région sélectionnée. Changer la région sélectionnée ne déplace pas un compartiment
+existant.
+
 Le stockage d’objets ZSoftly Public Cloud est compatible S3. Utilisez-le pour les fichiers, les
 sauvegardes, les ressources statiques ou toute donnée non structurée.
 

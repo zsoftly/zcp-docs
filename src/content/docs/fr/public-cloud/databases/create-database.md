@@ -4,6 +4,11 @@ description: Créez une base PostgreSQL ou MySQL dans la console ZSoftly Cloud, 
 sidebar_position: 1
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/), puis
+vérifiez le moteur et le forfait dans **Versions et forfaits**. Une région affichée dans l’en-tête
+peut offrir d’autres services ZCP sans accepter de nouveaux déploiements de bases de données.
+
 La console crée la base dans la région choisie dans l’en-tête. Pour une autre région, changez-la
 dans l’en-tête avant de commencer.
 
