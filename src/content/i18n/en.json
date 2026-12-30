@@ -137,5 +137,7 @@
   "starlightVersions.search.outdated.label": "Search limited to {{label}}.",
   "starlightVersions.search.outdated.slug": "Search limited to the {{slug}} version.",
   "starlightVersions.search.link.latest": "Switch to the <a href={{link}}>new CMP docs</a> to search them.",
-  "starlightVersions.select.accessibleLabel": "Select version"
+  "starlightVersions.select.accessibleLabel": "Select version",
+  "zs.version.current": "V2 New CMP (Preview)",
+  "zs.version.legacyHome": "V1 Legacy CMP documentation home"
 }
