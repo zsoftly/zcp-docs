@@ -4,8 +4,7 @@ sidebar_position: 1
 ---
 
 Check [regional availability](/public-cloud/getting-started/regional-service-availability/) before
-choosing a region. Select a VPC plan from the Console and confirm it supports the networking
-features you need.
+choosing a region.
 
 A Virtual Private Cloud (VPC) holds several subnets, called tiers, behind one network gateway. It
 has network ACLs on each tier, public IP addresses, and private network options.
@@ -19,7 +18,8 @@ has network ACLs on each tier, public IP addresses, and private network options.
 4. Enter a **Name** of up to 255 characters. **Description** is optional.
 5. Enter the **IPv4 CIDR**. Use a private block from /8 to /28 that starts on its first address, for
    example `10.0.0.0/16`.
-6. Choose the **VPC type**.
+6. Choose the **VPC type**. The type determines the services the VPC gateway provides. The form
+   shows a note below the field when the selected type supports dual stack.
 7. **DNS domain** is optional. It is the DNS suffix that instances in the VPC receive.
 8. Click **Review VPC**, then **Create this VPC**.
 

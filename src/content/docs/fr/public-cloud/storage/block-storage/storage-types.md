@@ -14,6 +14,9 @@ Consultez la
 pour comparer les renseignements disponibles. Sélectionnez le compte et la région dans la console
 pour voir les forfaits de stockage local et partagé que vous pouvez commander.
 
+Pour le stockage bloc local à l’hôte, utilisez Montréal (YUL-1) pour la production et Ottawa (YOW-1)
+pour le développement et les tests.
+
 ## Tarification et commande
 
 La [page de tarification de ZCP](https://zsoftly.ca/pricing/#block-storage) est la source des tarifs

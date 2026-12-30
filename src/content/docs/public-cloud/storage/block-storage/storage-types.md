@@ -12,6 +12,9 @@ See [Regional Service Availability](/public-cloud/getting-started/regional-servi
 for the available evidence by region. Select the account and region in the Console to see which
 local and shared storage plans you can order.
 
+For host-local block storage, use Montréal (YUL-1) for production and Ottawa (YOW-1) for development
+and testing.
+
 ## Pricing and ordering
 
 The [ZCP pricing page](https://zsoftly.ca/pricing/#block-storage) is the source for current storage

@@ -5,8 +5,8 @@ sidebar_position: 6
 
 Consultez la
 [disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) et
-vérifiez que votre forfait VPC prend en charge le VPN site à site. Configurez le VPN dans la région
-du VPC.
+vérifiez que votre **Type de VPC** prend en charge le VPN site à site. Configurez le VPN dans la
+région du VPC.
 
 Un VPN de site à site relie un VPC à un autre réseau, comme votre bureau, par un tunnel IPsec
 chiffré. Vous ajoutez une passerelle client pour l'autre extrémité, créez une passerelle VPN pour le

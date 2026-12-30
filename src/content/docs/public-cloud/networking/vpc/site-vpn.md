@@ -4,7 +4,7 @@ sidebar_position: 6
 ---
 
 Check [regional availability](/public-cloud/getting-started/regional-service-availability/) and
-confirm that your VPC plan supports site-to-site VPN. Configure the VPN in the VPC's region.
+confirm that your **VPC type** supports site-to-site VPN. Configure the VPN in the VPC's region.
 
 A site-to-site VPN connects a VPC to another network, such as your office, over an encrypted IPsec
 tunnel. You add a customer gateway for the far end, create a VPN gateway for the VPC, then connect
