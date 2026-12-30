@@ -1,20 +1,19 @@
 ---
 title: Passer à la nouvelle console
 description:
-  Dates, première connexion, clés d’API et facturation pour le passage à la nouvelle console ZSoftly
-  Cloud.
+  À quoi vous attendre lors du transfert de votre compte vers la nouvelle console ZSoftly Cloud.
 ---
 
-Les comptes ZSoftly Cloud passent à la nouvelle console, à l’adresse `https://cloud.zsoftly.ca`, le
-30 décembre 2026. Vos serveurs, volumes et réseaux continuent de fonctionner pendant le transfert.
-Rien n’est supprimé.
+Le transfert des comptes ZSoftly Cloud vers la nouvelle console, à l’adresse
+`https://cloud.zsoftly.ca`, s’effectue par étapes. Vos serveurs, volumes et réseaux continuent de
+fonctionner pendant le transfert. Rien n’est supprimé.
 
-## Date
+<span id="date"></span>
 
-| Date        | Ce qui se passe                                                                       |
-| ----------- | ------------------------------------------------------------------------------------- |
-| 30 décembre | Votre compte est transféré. Nous écrivons au propriétaire du compte quand c’est fait. |
-| 30 décembre | L’ancien portail, `cloud.zcp.zsoftly.ca`, ferme.                                      |
+## Quand votre compte sera transféré
+
+Nous écrirons au propriétaire de votre compte avant le transfert. L’ancien portail, à l’adresse
+`cloud.zcp.zsoftly.ca`, reste accessible. Continuez à l’utiliser jusqu’au transfert de votre compte.
 
 La nouvelle console s’ouvre pour votre compte une fois le transfert terminé. Pour certains comptes,
 l’équipe y a accès après que le propriétaire s’est connecté et a accepté les conditions en vigueur.
@@ -49,18 +48,10 @@ La console présente les conditions mises à jour au propriétaire du compte à 
 
 ## API, CLI et Terraform
 
-| Ce que vous utilisez                                                      | Après le transfert de votre compte                                                             |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Clés d’API CloudStack à l’adresse `https://compute.zsoftly.ca/client/api` | Elles continuent de fonctionner.                                                               |
-| Clés d’API CloudStack à l’ancienne adresse, `compute.zcp.zsoftly.ca`      | Elles fonctionnent encore pour le moment. Passez à la nouvelle adresse dès que vous le pouvez. |
-| Jetons d’API de l’ancien portail, utilisés avec `api.zcp.zsoftly.ca`      | Ils cessent de fonctionner.                                                                    |
-| Outil en ligne de commande `zcp`                                          | Il cesse de fonctionner. Il utilise l’API de l’ancien portail.                                 |
-| Fournisseur Terraform de ZSoftly, `zsoftly/zcp`                           | Il cesse de fonctionner. Il utilise l’API de l’ancien portail.                                 |
-
-Il n’existe pas encore de version de l’outil `zcp` ni du fournisseur Terraform pour la nouvelle
-console. Nous vous informerons quand ils fonctionneront avec la nouvelle console. Si vous utilisez
-l’un des deux, ou si vos scripts appellent l’API de l’ancien portail, écrivez à
-[support@zsoftly.ca](mailto:support@zsoftly.ca). Nous vous aiderons à planifier le changement.
+Continuez à utiliser vos clés et jetons d’API actuels, l’outil en ligne de commande `zcp` et le
+fournisseur Terraform de ZSoftly. Ils continuent de fonctionner pour le moment. Nous vous donnerons
+les instructions avant tout changement qui touche votre intégration. Si vous avez des questions,
+écrivez à [support@zsoftly.ca](mailto:support@zsoftly.ca).
 
 Les serveurs et les réseaux que vous avez créés avec ces outils continuent de fonctionner.
 
@@ -85,8 +76,8 @@ fournisseur Terraform ou l’API de l’ancien portail, écrivez-nous.
 
 La plupart des équipes le peuvent, dès le transfert du compte. Chaque personne se connecte avec sa
 propre adresse courriel et un code à usage unique. Pour certains comptes, la console s’ouvre à
-l’équipe une fois que le propriétaire s’est connecté et a accepté les conditions en vigueur. Le
-premier courriel que nous vous avons envoyé au sujet du transfert précise votre cas.
+l’équipe une fois que le propriétaire s’est connecté et a accepté les conditions en vigueur.
+Consultez le courriel sur le transfert pour connaître les détails qui s’appliquent à votre compte.
 
 ### Mon compte est suspendu. Que devient-il?
 

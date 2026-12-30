@@ -1,18 +1,17 @@
 ---
 title: Move to the New Console
-description:
-  Dates, first sign-in, API keys and billing for the move to the new ZSoftly Cloud console.
+description: What to expect when your account moves to the new ZSoftly Cloud console.
 ---
 
-ZSoftly Cloud accounts move to the new console at `https://cloud.zsoftly.ca` on December 30, 2026.
-Your servers, volumes and networks keep running through the move. Nothing is deleted.
+ZSoftly Cloud is moving accounts to the new console at `https://cloud.zsoftly.ca` in phases. Your
+servers, volumes and networks keep running through the move. Nothing is deleted.
 
-## Date
+<span id="date"></span>
 
-| Date        | What happens                                                    |
-| ----------- | --------------------------------------------------------------- |
-| December 30 | Your account moves. We email the account owner when it is done. |
-| December 30 | The old portal at `cloud.zcp.zsoftly.ca` closes.                |
+## When Your Account Moves
+
+We'll email your account owner before your account moves. The legacy portal at
+`cloud.zcp.zsoftly.ca` remains available. Keep using it until your account moves.
 
 The new console opens for your account once it has moved. For some accounts, the team gets access
 after the owner signs in and accepts the current terms. Team members see the change the next time
@@ -42,18 +41,9 @@ The console shows the updated terms to the account owner at their next sign-in.
 
 ## API, CLI and Terraform
 
-| What you use                                                     | After your account moves                                           |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------ |
-| CloudStack API keys at `https://compute.zsoftly.ca/client/api`   | They keep working.                                                 |
-| CloudStack API keys at the old address, `compute.zcp.zsoftly.ca` | They keep working for now. Change to the new address when you can. |
-| API tokens from the old portal, used at `api.zcp.zsoftly.ca`     | They stop working.                                                 |
-| The `zcp` command line tool                                      | It stops working. It uses the old portal's API.                    |
-| The ZSoftly Terraform provider, `zsoftly/zcp`                    | It stops working. It uses the old portal's API.                    |
-
-There is no version of the `zcp` tool or the Terraform provider for the new console yet. We'll tell
-you when they work with the new console. If you use either one, or call the old portal's API from
-your own scripts, write to [support@zsoftly.ca](mailto:support@zsoftly.ca). We will help you plan
-the change.
+Keep using your existing API keys and tokens, the `zcp` CLI and the ZSoftly Terraform provider. They
+continue to work for now. We'll share instructions before any change affects your integration. If
+you have questions, email [support@zsoftly.ca](mailto:support@zsoftly.ca).
 
 The servers and networks you created with these tools keep running.
 
@@ -76,8 +66,7 @@ portal's API, write to us.
 
 Most teams can, from the day the account moves. Each person signs in with their own email address
 and a one-time code. For some accounts, the console opens for the team after the owner has signed in
-and accepted the current terms. The first email we sent you about the move says which applies to
-your account.
+and accepted the current terms. Check your migration email for details about your account.
 
 ### My Account Is Suspended. What Happens to It?
 
