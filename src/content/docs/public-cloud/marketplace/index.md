@@ -15,7 +15,8 @@ automatically. OPNsense is the exception. It runs on FreeBSD, and you configure 
 
 Your account must be approved before you can deploy.
 
-1. Sign in to the console at [cloud.zsoftly.ca](https://cloud.zsoftly.ca) and choose your account.
+1. Sign in to the console at [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) and choose
+   your account.
 2. In the sidebar, select **Marketplace**.
 3. Find the app with **Search the Marketplace** or a category, then open its listing.
 4. In the **Deploy** box, check the plan, then select **Deploy** followed by the app name.

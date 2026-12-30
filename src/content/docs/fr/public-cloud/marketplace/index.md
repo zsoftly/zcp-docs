@@ -18,8 +18,8 @@ il repose sur FreeBSD et vous le configurez depuis sa console.
 
 Votre compte doit être approuvé avant que vous puissiez déployer.
 
-1. Connectez-vous à la console sur [cloud.zsoftly.ca](https://cloud.zsoftly.ca) et choisissez votre
-   compte.
+1. Connectez-vous à la console sur [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) et
+   choisissez votre compte.
 2. Dans la barre latérale, sélectionnez **Marché**.
 3. Trouvez l'application avec **Rechercher dans le Marché** ou une catégorie, puis ouvrez sa fiche.
 4. Dans l'encadré **Déployer**, vérifiez la formule, puis sélectionnez **Déployer** suivi du nom de
