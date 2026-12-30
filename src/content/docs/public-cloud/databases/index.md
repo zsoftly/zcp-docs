@@ -10,7 +10,7 @@ plan, backup and recovery options.
 
 Managed Databases runs PostgreSQL and MySQL databases for you. ZCP applies minor updates and
 encrypts connections. You choose the engine, the plan, the storage and who may connect. You manage
-everything from the console at `https://cloud.zsoftly.ca`.
+everything from the console at `https://console.zcp.zsoftly.ca`.
 
 ## Where to Find It
 

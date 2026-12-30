@@ -5,15 +5,15 @@ description:
 ---
 
 Le transfert des comptes ZSoftly Cloud vers la nouvelle console, à l’adresse
-`https://cloud.zsoftly.ca`, s’effectue par étapes. Vos serveurs, volumes et réseaux continuent de
-fonctionner pendant le transfert. Rien n’est supprimé.
+[console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca), s’effectue par étapes. Vos serveurs,
+volumes et réseaux continuent de fonctionner pendant le transfert. Rien n’est supprimé.
 
 <span id="date"></span>
 
 ## Quand votre compte sera transféré
 
-Nous écrirons au propriétaire de votre compte avant le transfert. L’ancien portail, à l’adresse
-`cloud.zcp.zsoftly.ca`, reste accessible. Continuez à l’utiliser jusqu’au transfert de votre compte.
+Nous écrirons au propriétaire de votre compte avant le transfert. L’ancien portail reste accessible.
+Continuez à l’utiliser jusqu’au transfert de votre compte.
 
 La nouvelle console s’ouvre pour votre compte une fois le transfert terminé. Pour certains comptes,
 l’équipe y a accès après que le propriétaire s’est connecté et a accepté les conditions en vigueur.
@@ -35,8 +35,11 @@ Les membres de l’équipe voient le changement à leur prochaine connexion.
 Votre ancien mot de passe n’est pas repris. Ces étapes sont les mêmes, quelle que soit votre façon
 de vous connecter aujourd’hui.
 
-1. Rendez-vous sur `https://cloud.zsoftly.ca` et entrez l’adresse courriel que vous utilisez avec
-   nous aujourd’hui.
+L’adresse à privilégier pour le service de connexion de ZSoftly est `id.zcp.zsoftly.ca`. Commencez
+la connexion à partir de la console.
+
+1. Rendez-vous sur [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) et entrez l’adresse
+   courriel que vous utilisez avec nous aujourd’hui.
 2. Entrez le code à usage unique que nous vous envoyons par courriel.
 3. Si la console le demande, configurez une application d’authentification en balayant le code QR.
    La console le demande aux propriétaires d’organisation et aux personnes qui utilisent aujourd’hui

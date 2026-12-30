@@ -3,15 +3,16 @@ title: Move to the New Console
 description: What to expect when your account moves to the new ZSoftly Cloud console.
 ---
 
-ZSoftly Cloud is moving accounts to the new console at `https://cloud.zsoftly.ca` in phases. Your
-servers, volumes and networks keep running through the move. Nothing is deleted.
+ZSoftly Cloud is moving accounts to the new console at
+[console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) in phases. Your servers, volumes and
+networks keep running through the move. Nothing is deleted.
 
 <span id="date"></span>
 
 ## When Your Account Moves
 
-We'll email your account owner before your account moves. The legacy portal at
-`cloud.zcp.zsoftly.ca` remains available. Keep using it until your account moves.
+We'll email your account owner before your account moves. The legacy portal remains available. Keep
+using it until your account moves.
 
 The new console opens for your account once it has moved. For some accounts, the team gets access
 after the owner signs in and accepts the current terms. Team members see the change the next time
@@ -30,7 +31,11 @@ they sign in.
 
 Your old password doesn't carry over. These steps are the same however you sign in today.
 
-1. Go to `https://cloud.zsoftly.ca` and enter the email address you use with us today.
+The preferred address for ZSoftly's sign-in service is `id.zcp.zsoftly.ca`. Start sign-in from the
+console.
+
+1. Go to [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca) and enter the email address you
+   use with us today.
 2. Enter the one-time code we email you.
 3. If the console asks, set up an authenticator app by scanning the QR code. The console asks
    organization owners, and people who use two-factor sign-in today. You do this once. Turn on

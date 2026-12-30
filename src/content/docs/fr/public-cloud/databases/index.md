@@ -13,7 +13,7 @@ sauvegarde et de reprise peuvent différer entre PostgreSQL et MySQL.
 Le service Bases de données gérées exploite pour vous des bases PostgreSQL et MySQL. ZCP applique
 les mises à jour mineures et chiffre les connexions. Vous choisissez le moteur, le forfait, le
 stockage et qui peut se connecter. Vous gérez tout à partir de la console, à
-`https://cloud.zsoftly.ca`.
+`https://console.zcp.zsoftly.ca`.
 
 ## Où le trouver
 
