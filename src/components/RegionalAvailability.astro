@@ -1,0 +1,103 @@
+---
+import catalogue from '../data/zcp-regional-availability.json';
+
+interface Props {
+  lang: 'en' | 'fr';
+}
+
+const { lang } = Astro.props;
+const reviewedDate = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(new Date(catalogue.reviewedOn));
+const messages = {
+  service: { en: 'Service', fr: 'Service' },
+  unverified: { en: 'Check in Console', fr: 'Vérifier dans la console' },
+  reviewed: { en: 'Last reviewed', fr: 'Dernière vérification' },
+};
+const statusLabels: Record<string, { en: string; fr: string }> = {
+  available: { en: 'Available', fr: 'Disponible' },
+  limited: { en: 'Limited availability', fr: 'Disponibilité limitée' },
+  existing: { en: 'Existing deployments only', fr: 'Déploiements existants seulement' },
+  'coming-soon': { en: 'Coming soon', fr: 'Bientôt offert' },
+  unavailable: { en: 'Not available', fr: 'Non disponible' },
+};
+
+function statusLabel(status: string | null) {
+  if (status === null) return messages.unverified[lang];
+  if (!Object.hasOwn(statusLabels, status))
+    throw new Error(`Invalid regional availability status: ${status}`);
+  return statusLabels[status][lang];
+}
+---
+
+<p>{messages.reviewed[lang]} <time datetime={catalogue.reviewedOn}>{reviewedDate}</time></p>
+
+{
+  catalogue.groups.map((group) => (
+    <div
+      class="regional-availability-table"
+      role="region"
+      aria-label={group.name[lang]}
+      tabindex="0"
+    >
+      <table>
+        <caption>{group.name[lang]}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{messages.service[lang]}</th>
+            <th scope="col">Montréal (YUL)</th>
+            <th scope="col">Ottawa (YOW)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {group.services.map((service) => (
+            <tr>
+              <th scope="row">
+                {service.name[lang]}
+                {service.notes[lang] && <span class="service-note">{service.notes[lang]}</span>}
+              </th>
+              <td>{statusLabel(service.yul)}</td>
+              <td>{statusLabel(service.yow)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ))
+}
+
+<style>
+  .regional-availability-table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .regional-availability-table:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: -2px;
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    min-width: 28rem;
+  }
+
+  caption {
+    color: var(--sl-color-white);
+    padding-block: 0.5rem;
+    text-align: start;
+    font-weight: 700;
+  }
+
+  th[scope='row'] {
+    width: 54%;
+  }
+
+  .service-note {
+    color: var(--sl-color-gray-2);
+    display: block;
+    font-weight: normal;
+  }
+</style>

@@ -5,6 +5,11 @@ description:
   the zone, and manage DNSSEC from the console.
 ---
 
+New hosted DNS setup is currently closed in the Console. Hosted DNS is an account-wide service.
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) for the
+current service status before creating a new zone. Changing the compute region does not change your
+domain's delegation.
+
 ZCP hosts the DNS of your domains. A **zone** holds the record sets of one domain or subdomain, such
 as `example.ca` or `shop.example.ca`. ZCP answers for the zone once the domain points at ZCP's name
 servers. You do not need a cloud environment or a server to use DNS.

@@ -3,6 +3,10 @@ title: Créer un VPC
 sidebar_position: 1
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) avant de
+choisir une région.
+
 Un cloud privé virtuel (VPC) regroupe plusieurs sous-réseaux, appelés niveaux, derrière une
 passerelle réseau. Il offre des ACL réseau sur chaque niveau, des adresses IP publiques et des
 options de réseau privé.
@@ -16,7 +20,9 @@ options de réseau privé.
 4. Saisissez un **Nom** d'au plus 255 caractères. La **Description** est facultative.
 5. Saisissez le **CIDR IPv4**. Utilisez un bloc privé de /8 à /28 qui commence à sa première
    adresse, par exemple `10.0.0.0/16`.
-6. Choisissez le **Type de VPC**.
+6. Choisissez le **Type de VPC**. Ce type détermine les services fournis par la passerelle du VPC.
+   Le formulaire affiche une note sous le champ si le type sélectionné prend en charge la double
+   pile.
 7. Le **Domaine DNS** est facultatif. C'est le suffixe DNS que reçoivent les instances du VPC.
 8. Cliquez sur **Vérifier le VPC**, puis sur **Créer ce VPC**.
 

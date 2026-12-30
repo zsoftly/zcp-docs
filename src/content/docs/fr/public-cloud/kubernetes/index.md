@@ -10,6 +10,15 @@ remplace les nœuds perdus. Vous déployez et exploitez vos charges de travail a
 ZSoftly Managed Clusters est le nom de produit de ce service, dans la famille de conteneurs Bloc 67.
 Voir [Noms de produits](/fr/public-cloud/getting-started/product-names).
 
+## Choisir un moteur et une région
+
+La console ne crée plus de grappes **Kubernetes classique (CloudStack CKS)**. Les actions offertes
+pour les grappes existantes dépendent de l’état et des autorisations de votre compte. Cette page
+décrit **Kubernetes géré**. Consultez la
+[référence régionale](/fr/public-cloud/getting-started/regional-service-availability/) avant de
+créer une grappe gérée. Les versions et les forfaits régionaux apparaissent dans la console lorsque
+le service est offert.
+
 ## Ce que comprend une nouvelle grappe
 
 Une nouvelle grappe comprend CoreDNS, kube-proxy et le plugiciel réseau Calico. Vous ne pouvez pas
@@ -39,6 +48,10 @@ Avant de créer une grappe, choisissez :
 
 Tenez compte de la capacité requise par les pods de vos applications. Vous pourrez modifier le
 nombre de nœuds de travail plus tard. Un compte peut avoir jusqu'à 10 grappes.
+
+Vous ajustez manuellement le nombre de nœuds de travail. Prévoyez leur mise à l’échelle automatique
+seulement si le moteur et la région choisis l’offrent. La mise à l’échelle automatique des pods ne
+modifie pas le nombre de nœuds de travail.
 
 Consultez [Créer une grappe](/fr/public-cloud/kubernetes/create-cluster) pour les étapes dans la
 console.

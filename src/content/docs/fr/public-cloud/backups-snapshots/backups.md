@@ -8,6 +8,11 @@ forfait de sauvegarde. Utilisez les sauvegardes pour récupérer après une supp
 une défaillance logicielle ou un incident de sécurité. Vous pouvez lancer une sauvegarde à tout
 moment ou en planifier selon un calendrier.
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) des
+forfaits de sauvegarde et des destinations de restauration. Une restauration qui crée une instance
+nécessite aussi un forfait de calcul admissible dans la région de destination.
+
 ## Facturation
 
 Chaque sauvegarde est facturée selon l'espace de stockage qu'elle occupe, jusqu'à ce que vous la

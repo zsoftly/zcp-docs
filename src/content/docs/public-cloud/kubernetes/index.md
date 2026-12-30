@@ -10,6 +10,14 @@ deploy and operate your workloads with `kubectl` and Helm.
 ZSoftly Managed Clusters is the product name for this service, part of the Bloc 67 containers
 family. See [Product Names](/public-cloud/getting-started/product-names).
 
+## Choose an Engine and Region
+
+The Console no longer creates **Classic Kubernetes (CloudStack CKS)** clusters. Actions on existing
+clusters depend on your account status and permissions. This page describes **Managed Kubernetes**.
+Check the [region reference](/public-cloud/getting-started/regional-service-availability/) before
+creating a Managed cluster. Regional versions and plans appear in the Console when the service is
+offered.
+
 ## What a New Cluster Includes
 
 A new cluster includes CoreDNS, kube-proxy and the Calico network plugin. You cannot choose another
@@ -37,6 +45,9 @@ Before you create a cluster, decide on:
 
 Consider the capacity your application pods need. You can change the number of workers later. An
 account can have up to 10 clusters.
+
+The worker count you set is a manual scaling control. Plan for automatic worker scaling only when
+the selected engine and region offer it. Pod autoscaling does not change the number of workers.
 
 Use [Create Cluster](/public-cloud/kubernetes/create-cluster) for the console steps.
 

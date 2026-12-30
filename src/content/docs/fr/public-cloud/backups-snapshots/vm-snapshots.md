@@ -8,6 +8,11 @@ l'incluez. Utilisez-le avant un changement risqué ou pour des essais. Pour une 
 part de l'instance, utilisez les [sauvegardes](/fr/public-cloud/backups-snapshots/backups). Les
 instantanés de VM sont facturés à l'heure tant que vous les conservez.
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) et les
+actions de l’instance dans la console pour vérifier la prise en charge des instantanés. Un
+instantané ne garantit pas la reprise dans une autre région.
+
 ## Prendre un instantané de VM
 
 L'instance doit être en marche ou arrêtée.

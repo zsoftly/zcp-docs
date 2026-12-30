@@ -4,6 +4,10 @@ description:
   Run PostgreSQL and MySQL databases that ZCP operates for you, from the ZSoftly Cloud console.
 ---
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) and the
+Console's **Versions & plans** for the selected region. PostgreSQL and MySQL can have different
+plan, backup and recovery options.
+
 Managed Databases runs PostgreSQL and MySQL databases for you. ZCP applies minor updates and
 encrypts connections. You choose the engine, the plan, the storage and who may connect. You manage
 everything from the console at `https://cloud.zsoftly.ca`.

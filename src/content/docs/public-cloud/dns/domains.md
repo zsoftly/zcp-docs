@@ -5,6 +5,11 @@ description:
   elsewhere, and serve any of them from a ZCP DNS zone.
 ---
 
+New domain orders are currently closed in the Console. Domain registration and transfer are
+account-wide. Check
+[current service availability](/public-cloud/getting-started/regional-service-availability/) before
+planning a purchase. Changing the compute region does not enable domain ordering.
+
 The **Domains** page lists the domain names of your account, with their status, expiry date and
 auto-renew setting. Use it to register, transfer in or renew a domain, or to connect a domain
 registered elsewhere to a [DNS zone](/public-cloud/dns/overview).

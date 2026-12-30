@@ -8,6 +8,9 @@ tier based on performance, recovery requirements, and workload criticality.
 
 ## Availability
 
+Compare block storage options in
+[Regional Service Availability](/public-cloud/getting-started/regional-service-availability/).
+
 - **YUL-1** is the primary production region for local storage.
 - **YOW-1** is intended for development and testing. Do not use it as the production target for this
   storage offering.

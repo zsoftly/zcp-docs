@@ -12,6 +12,10 @@ Avant de commencer, choisissez un
 [type de stockage](/fr/public-cloud/storage/block-storage/storage-types). Choisissez la région avec
 le sélecteur de région dans l'en-tête de la console. Le volume est créé dans cette région.
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) du type
+de stockage requis. Choisissez la région de l’instance si vous comptez lui attacher le volume.
+
 ## Créer un volume
 
 1. Dans le menu latéral, ouvrez **Stockage → Stockage en mode bloc → Volumes**.

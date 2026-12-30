@@ -119,6 +119,19 @@ Content jammed onto the `:::type` line, or a closing `:::` on a content line, do
 
 ---
 
+## Regional Service Availability
+
+Update both languages in [the regional catalogue data](../src/data/zcp-regional-availability.json).
+The availability reference renders that file and publishes the same data at
+`/data/regional-service-availability.v1.json`. The marketing site refreshes its regional comparison
+from this versioned data. Confirm that the rendered statuses and customer-facing notes match when
+reviewing changes across the sites.
+
+Set a regional status only when the current offer is confirmed. Use `null` when customers need to
+check the Console for availability. Keep proposed restrictions and provider capability separate from
+verified offers. Set `coming-soon` only for an approved commitment. The Console's live account
+catalogue determines which plans, prices and actions each customer can use.
+
 ## Two documentation experiences
 
 ZSoftly Cloud Platform has two documentation experiences. They describe the same platform and share

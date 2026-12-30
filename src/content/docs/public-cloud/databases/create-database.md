@@ -4,6 +4,10 @@ description: Create a PostgreSQL or MySQL database in the ZSoftly Cloud console,
 sidebar_position: 1
 ---
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/), then
+confirm the engine and plan in **Versions & plans**. A region listed in the header may offer other
+ZCP services without offering new database deployments.
+
 The console creates a database in the region selected in the header. To use another region, change
 it in the header before you start.
 

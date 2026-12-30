@@ -5,6 +5,11 @@ description:
   faites pointer le domaine vers la zone et gérez DNSSEC dans la console.
 ---
 
+La création de zones DNS hébergées est actuellement fermée dans la console. L’hébergement DNS est un
+service à l’échelle du compte. Consultez la
+[disponibilité des services](/fr/public-cloud/getting-started/regional-service-availability/) avant
+de créer une zone. Changer la région de calcul ne modifie pas la délégation du domaine.
+
 ZCP héberge le DNS de vos domaines. Une **zone** contient les jeux d’enregistrements d’un domaine ou
 d’un sous-domaine, comme `example.ca` ou `boutique.example.ca`. ZCP répond pour la zone dès que le
 domaine pointe vers les serveurs de noms de ZCP. Vous n’avez besoin ni d’un environnement

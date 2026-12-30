@@ -3,6 +3,10 @@ title: Storage
 description: Choose block or S3-compatible object storage for ZCP workloads.
 ---
 
+Compare block tiers, object storage classes and protection options in
+[regional availability](/public-cloud/getting-started/regional-service-availability/). Check the
+selected region before creating a volume or bucket.
+
 ZCP provides block storage for virtual machines and S3-compatible object storage for data accessed
 through buckets and an API. Choose the storage type based on how your application reads and writes
 data.

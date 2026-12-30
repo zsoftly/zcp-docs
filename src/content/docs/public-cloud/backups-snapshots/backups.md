@@ -7,6 +7,10 @@ A backup is a copy of an instance kept apart from it, made through a backup offe
 recover from accidental deletion, software failure, or security incidents. You can take a backup at
 any time or on a schedule.
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) for
+backup plans and restore targets. A restore that creates a new instance also needs an eligible
+compute plan in the destination region.
+
 ## Billing
 
 Each backup is billed for the storage it occupies, until you delete it or retention removes it. Cost

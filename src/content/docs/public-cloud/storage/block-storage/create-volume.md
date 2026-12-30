@@ -10,6 +10,9 @@ volumes and the volume page in the console.
 Before you start, choose a [storage type](/public-cloud/storage/block-storage/storage-types). Choose
 the region with the region switcher in the console header. The volume is created in that region.
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) for the
+storage type you need. Choose the VM's region if you plan to attach the volume.
+
 ## Create a Volume
 
 1. In the sidebar, open **Storage → Block storage → Volumes**.

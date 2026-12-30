@@ -3,6 +3,10 @@ title: Compute
 description: Deploy and manage virtual machines in ZCP.
 ---
 
+Compare [regional availability](/public-cloud/getting-started/regional-service-availability/) for VM
+families, images and storage. The account and region selected in the Console determine which plans
+you can order.
+
 Compute provides virtual machines for applications, development environments, and workloads that
 need dedicated resources. Launch an instance, choose its operating system and instance type, then
 connect through SSH, RDP, or the browser console.

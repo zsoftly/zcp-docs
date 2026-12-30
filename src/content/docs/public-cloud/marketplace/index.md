@@ -3,6 +3,10 @@ title: Marketplace
 tableOfContents: false
 ---
 
+Consult [regional availability](/public-cloud/getting-started/regional-service-availability/) before
+choosing a deployment region. You can browse the catalogue globally. Launching an application
+requires a compatible plan and image in the selected region.
+
 ZCP Marketplace images are pre-configured VM images that you deploy from the ZCP console. Most Linux
 marketplace images ship on **Ubuntu 24.04 LTS** with a first-boot service that completes setup
 automatically. OPNsense is the exception. It runs on FreeBSD, and you configure it from its console.

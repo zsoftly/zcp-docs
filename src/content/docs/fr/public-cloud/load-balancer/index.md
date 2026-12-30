@@ -2,6 +2,11 @@
 title: Équilibreur de charge
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) et les
+services pris en charge par le réseau sélectionné avant d’ajouter un répartiteur de charge. Gérez-le
+dans la région du réseau.
+
 Un équilibreur de charge réseau répartit le trafic reçu sur un port public entre plusieurs
 instances. Vous le créez sur une adresse IP publique d'un réseau isolé ou d'un VPC.
 

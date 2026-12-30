@@ -5,6 +5,11 @@ description:
   Cloud.
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) et
+**Versions et forfaits** dans la console pour la région sélectionnée. Les options de forfait, de
+sauvegarde et de reprise peuvent différer entre PostgreSQL et MySQL.
+
 Le service Bases de données gérées exploite pour vous des bases PostgreSQL et MySQL. ZCP applique
 les mises à jour mineures et chiffre les connexions. Vous choisissez le moteur, le forfait, le
 stockage et qui peut se connecter. Vous gérez tout à partir de la console, à

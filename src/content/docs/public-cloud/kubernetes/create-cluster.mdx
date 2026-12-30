@@ -10,12 +10,19 @@ operating the control plane yourself. ZSoftly Cloud builds the network and the n
 cluster running and replaces lost nodes. Connect with the `kubectl` and Helm workflows your team
 already uses.
 
+:::caution
+
+New Managed Kubernetes deployments are closed in Montréal and Ottawa. If an existing cluster needs a
+version change, contact ZSoftly support to discuss your options before starting a migration.
+
+:::
+
 ## Supported versions
 
 The console lists the Kubernetes versions offered in the current region when you create a cluster. A
 cluster stays on the version you chose and can't be upgraded in place. To move to a newer version,
-create a new cluster and move your workloads to it. ZCP announces each version's end of life in a
-lifecycle notice. Match your `kubectl` client to the cluster's minor version. See
+move your workloads to a replacement cluster when one is available. ZCP announces each version's end
+of life in a lifecycle notice. Match your `kubectl` client to the cluster's minor version. See
 [kubectl Access](/public-cloud/kubernetes/kubectl-access).
 
 <table>
@@ -64,8 +71,8 @@ maintenance period. See the Kubernetes
   </tbody>
 </table>
 
-Find your cluster's minor line in the table above. Before the line reaches its upstream end of life,
-create a cluster on a newer version and move your workloads to it. See the
+Find your cluster's minor line in the table above. Plan a move to a newer version before the line
+reaches its upstream end of life. See the
 [Kubernetes release history](https://kubernetes.io/releases/) for older minor lines.
 
 ## What you get
@@ -85,15 +92,19 @@ and the ones you install yourself.
 
 ## Create a cluster
 
-Only the account owner can create a cluster. Every member of the account can see the clusters.
+Follow these steps when the selected region offers Managed Kubernetes to your account. Only the
+account owner can create a cluster. Every member of the account can see the clusters.
 
-1. Choose the region in the page header. The cluster is created in that region.
+1. Choose the region in the page header. Check
+   [Regional Service Availability](/public-cloud/getting-started/regional-service-availability/)
+   before choosing a destination. The cluster stays in this region.
 2. Go to **Containers → Kubernetes → Clusters**.
-3. Click **Create cluster**. The **Create Kubernetes cluster** page opens.
+3. Click **Create cluster**. On **Create Kubernetes cluster**, use **Managed Kubernetes**. Existing
+   Classic Kubernetes clusters use a separate engine.
 4. In **Cluster name**, enter 1 to 40 lower-case letters, digits, or hyphens. Start and end with a
    letter or digit. For example, `web-cluster-1`.
-5. Choose a **Kubernetes version**. The list shows only the versions offered in the region. If the
-   region offers none, the page says so. Switch regions in the header.
+5. Choose a **Kubernetes version**. The list shows versions for the selected engine and region. If
+   the list is empty, creation is unavailable for that selection.
 6. In **Control plane nodes**, choose **1 node**, or **3 nodes (high availability)**.
 7. Choose the **Control plan** for the control plane nodes. Each plan shows its price.
 8. In **Worker nodes**, enter the number of workers, from 1 to the maximum the form shows.
@@ -111,8 +122,7 @@ The form has no billing-cycle choice. ZCP invoices the cluster's usage monthly i
 invoice covers the usage of the month before.
 
 If **Create cluster** stays off, the form says why. For example, it tells you when the account has
-reached its cluster limit. To create another, delete a cluster you no longer need. Deleting a
-cluster permanently removes it, its nodes and its network, and you cannot undo it.
+reached its cluster limit. Deleting a cluster permanently removes it, its nodes and its network.
 
 ## After you create
 

@@ -30,6 +30,7 @@ const frSidebarLabels = {
   'Profile Setup': 'Configuration du profil',
   'Product Names': 'Noms de produits',
   Regions: 'Régions',
+  'Regional Service Availability': 'Disponibilité des services par région',
   Projects: 'Projets',
   Overview: "Vue d'ensemble",
   Users: 'Utilisateurs',
@@ -347,6 +348,10 @@ export default defineConfig({
                 { label: 'Account Signup', slug: 'public-cloud/getting-started/account-signup' },
                 { label: 'Profile Setup', slug: 'public-cloud/getting-started/profile-setup' },
                 { label: 'Regions', slug: 'public-cloud/getting-started/regions' },
+                {
+                  label: 'Regional Service Availability',
+                  slug: 'public-cloud/getting-started/regional-service-availability',
+                },
                 { label: 'Product Names', slug: 'public-cloud/getting-started/product-names' },
                 { label: 'Quickstart', slug: 'public-cloud/getting-started/quickstart' },
               ],

@@ -3,6 +3,11 @@ title: Registre de conteneurs
 description: Stockez, analysez et exécutez vos propres images de conteneurs dans ZCP.
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) et
+vérifiez le point de terminaison du registre pour votre compte dans la région sélectionnée avant d’y
+pousser une image.
+
 Le registre de conteneurs stocke les images de conteneurs de votre compte dans la région choisie.
 Les tâches et les applications n’exécutent que des images de votre propre registre, dans la même
 région. Poussez donc une image ici avant de l’utiliser. Les tâches et les applications ne démarrent

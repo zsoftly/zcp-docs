@@ -6,6 +6,11 @@ description:
 sidebar_position: 5
 ---
 
+Consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) du
+moteur, des options de sauvegarde et des forfaits cibles avant la restauration. Une nouvelle base
+requiert un forfait admissible dans la région de destination.
+
 Les sauvegardes sont offertes seulement là où le catalogue régional les permet. **Versions et
 forfaits** l’indique sous **Sauvegardes**. Une restauration crée toujours une nouvelle base. La base
 source reste telle quelle.

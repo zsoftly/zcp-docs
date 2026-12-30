@@ -5,6 +5,11 @@ description:
   domaine enregistré ailleurs et servez-les depuis une zone DNS de ZCP.
 ---
 
+Les nouvelles commandes de domaines sont actuellement fermées dans la console. L’enregistrement et
+le transfert de domaines s’effectuent à l’échelle du compte. Consultez la
+[disponibilité des services](/fr/public-cloud/getting-started/regional-service-availability/) avant
+de planifier un achat. Changer la région de calcul n’active pas la commande de domaines.
+
 La page **Domaines** énumère les noms de domaine de votre compte, avec leur état, leur date
 d’expiration et leur réglage de renouvellement automatique. Vous pouvez y enregistrer un nouveau
 domaine, en transférer un ou le renouveler. Vous pouvez aussi y connecter à une

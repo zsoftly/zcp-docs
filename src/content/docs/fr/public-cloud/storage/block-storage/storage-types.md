@@ -9,6 +9,9 @@ criticité de la charge de travail.
 
 ## Disponibilité
 
+Comparez les options de stockage en mode bloc dans la
+[disponibilité des services par région](/fr/public-cloud/getting-started/regional-service-availability/).
+
 - **YUL-1** est la région de production principale pour le stockage local.
 - **YOW-1** est destiné au développement et aux tests. Ne l'utilisez pas comme cible de production
   pour cette offre de stockage.

@@ -8,6 +8,10 @@ Use it before a risky change or for testing. For a copy kept apart from the inst
 [backups](/public-cloud/backups-snapshots/backups). VM snapshots are billed by the hour while you
 keep them.
 
+Check [regional availability](/public-cloud/getting-started/regional-service-availability/) and the
+instance's console actions for snapshot support. A snapshot does not guarantee cross-region
+recovery.
+
 ## Take a VM Snapshot
 
 The instance must be running or stopped.

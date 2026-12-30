@@ -3,6 +3,11 @@ title: Instance de calcul
 sidebar_position: 1
 ---
 
+Avant de commencer, consultez la
+[disponibilité par région](/fr/public-cloud/getting-started/regional-service-availability/) de la
+famille de VM, de l’image et du stockage dont vous avez besoin. Choisissez parmi les forfaits
+offerts pour votre compte et votre région.
+
 Une **instance de calcul** est un serveur virtuel dans le nuage. Elle possède son propre CPU, sa
 mémoire et son stockage. Vous pouvez y installer des logiciels, exécuter des applications ou
 héberger des sites Web.

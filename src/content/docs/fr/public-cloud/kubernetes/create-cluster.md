@@ -8,13 +8,21 @@ publiée par le projet, sans avoir à exploiter vous-même le plan de contrôle.
 le réseau et les nœuds, garde la grappe en marche et remplace les nœuds perdus. Connectez-vous avec
 les outils `kubectl` et Helm que votre équipe utilise déjà.
 
+:::caution
+
+Vous ne pouvez pas créer de grappe Kubernetes gérée à Montréal ni à Ottawa. Si une grappe existante
+doit changer de version, communiquez avec le soutien de ZSoftly pour examiner vos options avant de
+commencer une migration.
+
+:::
+
 ## Versions prises en charge
 
 La console affiche les versions de Kubernetes offertes dans la région actuelle lorsque vous créez
 une grappe. Une grappe garde la version que vous avez choisie et ne peut pas être mise à niveau sur
-place. Pour passer à une version plus récente, créez une nouvelle grappe et déplacez-y vos charges
-de travail. ZCP annonce la fin de vie de chaque version dans un avis de cycle de vie. Utilisez un
-client `kubectl` de la même version mineure que la grappe. Voir
+place. Pour passer à une version plus récente, déplacez vos charges de travail vers une grappe de
+remplacement lorsqu’elle est disponible. ZCP annonce la fin de vie de chaque version dans un avis de
+cycle de vie. Utilisez un client `kubectl` de la même version mineure que la grappe. Voir
 [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access).
 
 | Élément      | Prise en charge                                                  |
@@ -39,15 +47,19 @@ inclus dans une nouvelle grappe et ceux que vous installez vous-même.
 
 ## Créer une grappe
 
-Seul le propriétaire du compte peut créer une grappe. Tous les membres du compte voient les grappes.
+Suivez ces étapes si la région sélectionnée offre Kubernetes géré à votre compte. Seul le
+propriétaire du compte peut créer une grappe. Tous les membres du compte voient les grappes.
 
-1. Choisissez la région dans l'en-tête de la page. La grappe est créée dans cette région.
+1. Choisissez la région dans l’en-tête. Consultez la
+   [disponibilité des services par région](/fr/public-cloud/getting-started/regional-service-availability/)
+   avant de choisir la destination. La grappe reste dans cette région.
 2. Allez à **Conteneurs → Kubernetes → Grappes**.
-3. Cliquez sur **Créer la grappe**. La page **Créer une grappe Kubernetes** s'ouvre.
+3. Cliquez sur **Créer la grappe**. Dans **Créer une grappe Kubernetes**, utilisez **Kubernetes
+   géré**. Les grappes classiques existantes utilisent un moteur distinct.
 4. Dans **Nom de la grappe**, entrez de 1 à 40 lettres minuscules, chiffres ou traits d'union.
    Commencez et finissez par une lettre ou un chiffre. Par exemple, `web-cluster-1`.
-5. Choisissez une **Version de Kubernetes**. La liste n'affiche que les versions offertes dans la
-   région. Si la région n'en offre aucune, la page l'indique. Changez de région dans l'en-tête.
+5. Choisissez une **Version de Kubernetes**. La liste affiche les versions du moteur et de la région
+   sélectionnés. Si la liste est vide, la création est indisponible pour cette sélection.
 6. Dans **Nœuds du plan de contrôle**, choisissez **1 nœud**, ou **3 nœuds (haute disponibilité)**.
 7. Choisissez le **Forfait de contrôle** des nœuds du plan de contrôle. Chaque forfait affiche son
    prix.
@@ -67,9 +79,8 @@ Le formulaire n'offre aucun choix de cycle de facturation. ZCP facture l'utilisa
 chaque mois, à terme échu : chaque facture couvre l'utilisation du mois précédent.
 
 Si **Créer la grappe** reste désactivé, le formulaire indique pourquoi. Il indique, par exemple, que
-le compte a atteint sa limite de grappes. Pour en créer une autre, supprimez une grappe dont vous
-n'avez plus besoin. La suppression retire définitivement la grappe, ses nœuds et son réseau, et elle
-est irréversible.
+le compte a atteint sa limite de grappes. La suppression retire définitivement la grappe, ses nœuds
+et son réseau.
 
 ## Après la création
 

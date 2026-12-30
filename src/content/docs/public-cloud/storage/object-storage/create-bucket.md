@@ -3,6 +3,10 @@ title: Create Bucket
 sidebar_position: 1
 ---
 
+Check the [region reference](/public-cloud/getting-started/regional-service-availability/) before
+creating a bucket. The Console shows the classes and prices offered for your account in the selected
+region. Changing the region selector does not move an existing bucket.
+
 ZSoftly Public Cloud object storage is S3-compatible. Use it for files, backups, static assets, or
 any unstructured data.
 

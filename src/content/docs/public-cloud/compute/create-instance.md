@@ -3,6 +3,10 @@ title: Compute Instance
 sidebar_position: 1
 ---
 
+Before you start, check
+[regional availability](/public-cloud/getting-started/regional-service-availability/) for the VM
+family, image and storage tier you need. Pick from the plans offered in your account and region.
+
 A **Compute Instance** is a virtual server in the cloud. It has its own CPU, memory, and storage, so
 you can install software, run applications, or host websites.
 
