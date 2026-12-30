@@ -11,28 +11,33 @@ const legacyHome = `${prefix}/v1/public-cloud/getting-started/introduction/`;
 
 {
   hasNoLegacyVersion ? (
-    <label>
-      <span class="sr-only">{Astro.locals.t('starlightVersions.select.accessibleLabel')}</span>
-      <select data-version-home autocomplete="off">
-        <option value={`${prefix}${guide}/`} selected>
-          {Astro.locals.t('zs.version.current')}
-        </option>
-        <option value={legacyHome}>{Astro.locals.t('zs.version.legacyHome')}</option>
-      </select>
-    </label>
+    <div class="regional-version-select">
+      <label>
+        <span class="sr-only">{Astro.locals.t('starlightVersions.select.accessibleLabel')}</span>
+        <select data-version-home autocomplete="off">
+          <option value={`${prefix}${guide}/`} selected>
+            {Astro.locals.t('zs.version.current')}
+          </option>
+          <option value={legacyHome}>{Astro.locals.t('zs.version.legacyHome')}</option>
+        </select>
+      </label>
+    </div>
   ) : (
     <ArchivedVersionSelect />
   )
 }
 
 <style>
-  select {
-    background: var(--sl-color-bg-nav);
-    color: var(--sl-color-gray-1);
-    border: 0;
-    cursor: pointer;
-    font-size: var(--sl-text-sm);
-    padding: 0.625rem 0.25rem;
+  @layer starlight.core {
+    select {
+      background: transparent;
+      color: inherit;
+      border: 0;
+      cursor: pointer;
+      font-size: var(--sl-text-sm);
+      max-width: 100%;
+      padding: 0.625rem 0.25rem;
+    }
   }
 </style>
 
