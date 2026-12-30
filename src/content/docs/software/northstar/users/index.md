@@ -5,7 +5,7 @@ title: 'Getting Started With NorthStar'
 description: 'Navigate NorthStar using the sidebar, Home, search and keyboard shortcuts.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-20
 ---
 
 ## What NorthStar Is
@@ -33,6 +33,12 @@ horizontal navigation bar to switch views.
 Select **Edit Sidebar** in the menu at the top of the sidebar to hide pages you do not use. Hidden
 pages are still one search away.
 
+Use **Collapse sidebar** beneath the account menu to switch to the icon rail. Choose **Expand
+sidebar** to restore the labels. On desktop, **⌘B** or **Ctrl+B** does the same. NorthStar and ITSM
+remember your choices separately in the Hub. On a standalone site, the choice stays in the current
+browser. On a narrow screen, select **Open navigation** to open the drawer and press **Esc** to
+close it.
+
 ## Home
 
 Home shows your day:
@@ -55,7 +61,7 @@ theme, density, and **Email me about NorthStar notifications**.
 | ---- | --------------------------------------- |
 | ⌘K   | Search                                  |
 | C    | New task                                |
-| ⌘B   | Show or hide the sidebar                |
+| ⌘B   | Collapse or expand the desktop sidebar  |
 | ]    | Show or hide the details on a task page |
 | /    | Jump to the filter bar                  |
 | ?    | List the shortcuts                      |

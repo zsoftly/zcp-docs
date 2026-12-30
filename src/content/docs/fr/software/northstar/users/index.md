@@ -7,7 +7,7 @@ description:
   les raccourcis clavier.'
 sidebar:
   order: 0
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-20
 ---
 
 ## À quoi sert NorthStar?
@@ -43,6 +43,12 @@ généralement **Overview**. Utilisez la barre horizontale pour changer de vue.
 Dans le menu en haut de la barre latérale, choisissez **Edit Sidebar** pour masquer les pages que
 vous utilisez peu. La recherche permet toujours de les retrouver.
 
+Choisissez **Réduire la barre latérale** sous le menu du compte pour n’afficher que les icônes.
+Choisissez **Développer la barre latérale** pour revoir les libellés. Sur ordinateur, utilisez aussi
+**⌘B** ou **Ctrl+B**. Dans le Hub, NorthStar et ITSM enregistrent vos choix séparément. Sur un site
+autonome, votre choix reste dans le navigateur actuel. Sur un écran étroit, choisissez **Ouvrir la
+navigation** pour ouvrir le volet et appuyez sur **Échap** pour le fermer.
+
 ## Accueil
 
 La page **Home** présente quatre indicateurs. Sélectionnez **My open tasks**, **Overdue**, **Waiting
@@ -60,15 +66,15 @@ d’envoi de notifications par courriel.
 
 ## Raccourcis clavier
 
-| Touches | Action                                      |
-| ------- | ------------------------------------------- |
-| ⌘K      | Lancer une recherche                        |
-| C       | Créer une tâche                             |
-| ⌘B      | Afficher ou masquer la barre latérale       |
-| ]       | Afficher ou masquer les détails d’une tâche |
-| /       | Placer le curseur dans la barre de filtres  |
-| ?       | Afficher les raccourcis                     |
-| Échap   | Fermer                                      |
+| Touches | Action                                                 |
+| ------- | ------------------------------------------------------ |
+| ⌘K      | Lancer une recherche                                   |
+| C       | Créer une tâche                                        |
+| ⌘B      | Réduire ou développer la barre latérale sur ordinateur |
+| ]       | Afficher ou masquer les détails d’une tâche            |
+| /       | Placer le curseur dans la barre de filtres             |
+| ?       | Afficher les raccourcis                                |
+| Échap   | Fermer                                                 |
 
 Dans un tableau, utilisez **j**, **k** ou les flèches pour changer de ligne, **Entrée** pour
 l’ouvrir et **x** pour la cocher.

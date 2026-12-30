@@ -196,6 +196,42 @@ test('NorthStar twins come from docs/fr-CA/guides and must match the English upd
   }
 });
 
+test('a held guide and its French twin stay out until the hold is lifted', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'software-guides-held-'));
+  try {
+    const fields = { product: 'northstar', audience: 'users', updated: '2026-12-01' };
+    for (const [rel, title, body] of [
+      ['docs/guides/users/10-create-an-issue.md', 'Create an issue', 'Open the board.'],
+      ['docs/guides/users/20-new-feature.md', 'Use the new feature', 'Open the feature.'],
+      [
+        'docs/fr-CA/guides/users/20-new-feature.md',
+        'Utiliser la nouveauté',
+        'Ouvrez la nouveauté.',
+      ],
+    ]) {
+      await mkdir(path.dirname(path.join(root, rel)), { recursive: true });
+      await writeFile(path.join(root, rel), guide({ title, ...fields }, body));
+    }
+    const key = 'zsoftly/zs-northstar:docs/guides/users/20-new-feature.md';
+    const usedHeld = new Set();
+    const options = { products: [PRODUCTS.find((p) => p.id === 'northstar')], log: quiet };
+    const [held] = await collect(
+      { northstar: root },
+      { ...options, held: new Set([key]), usedHeld }
+    );
+    assert.deepEqual(
+      held.guides.map((g) => g.rel),
+      ['users/10-create-an-issue.md']
+    );
+    assert.deepEqual([...usedHeld], [key]);
+    const [lifted] = await collect({ northstar: root }, options);
+    assert.equal(lifted.guides.length, 2);
+    assert.equal(lifted.guides[1].fr.data.title, 'Utiliser la nouveauté');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test('a sync writes English pages, French twins and markers, and --check catches a hand edit', async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'software-guides-test-'));
   try {
