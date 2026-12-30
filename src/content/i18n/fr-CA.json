@@ -137,5 +137,7 @@
   "starlightVersions.search.outdated.label": "Recherche limitée à {{label}}.",
   "starlightVersions.search.outdated.slug": "Recherche limitée à la version {{slug}}.",
   "starlightVersions.search.link.latest": "Passez à la <a href={{link}}>documentation de la nouvelle CMP</a> pour y chercher.",
-  "starlightVersions.select.accessibleLabel": "Choisir la version"
+  "starlightVersions.select.accessibleLabel": "Choisir la version",
+  "zs.version.current": "V2 Nouvelle console (Aperçu)",
+  "zs.version.legacyHome": "Page d’accueil de la documentation V1"
 }

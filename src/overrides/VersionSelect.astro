@@ -1,0 +1,51 @@
+---
+import ArchivedVersionSelect from 'starlight-versions/components/VersionSelect.astro';
+import { localePathPrefix } from '../data/site';
+
+const { id, locale } = Astro.locals.starlightRoute;
+const prefix = localePathPrefix(locale);
+const guide = '/public-cloud/getting-started/regional-service-availability';
+const hasNoLegacyVersion = `/${id}` === `${prefix}${guide}`;
+const legacyHome = `${prefix}/v1/public-cloud/getting-started/introduction/`;
+---
+
+{
+  hasNoLegacyVersion ? (
+    <div class="regional-version-select">
+      <label>
+        <span class="sr-only">{Astro.locals.t('starlightVersions.select.accessibleLabel')}</span>
+        <select data-version-home autocomplete="off">
+          <option value={`${prefix}${guide}/`} selected>
+            {Astro.locals.t('zs.version.current')}
+          </option>
+          <option value={legacyHome}>{Astro.locals.t('zs.version.legacyHome')}</option>
+        </select>
+      </label>
+    </div>
+  ) : (
+    <ArchivedVersionSelect />
+  )
+}
+
+<style>
+  @layer starlight.core {
+    select {
+      background: transparent;
+      color: inherit;
+      border: 0;
+      cursor: pointer;
+      font-size: var(--sl-text-sm);
+      max-width: 100%;
+      padding: 0.625rem 0.25rem;
+    }
+  }
+</style>
+
+<script>
+  for (const select of document.querySelectorAll<HTMLSelectElement>('[data-version-home]')) {
+    select.addEventListener('change', () => window.location.assign(select.value));
+    window.addEventListener('pageshow', ({ persisted }) => {
+      if (persisted) select.selectedIndex = 0;
+    });
+  }
+</script>
