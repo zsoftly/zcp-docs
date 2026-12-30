@@ -5,20 +5,19 @@ description:
 slug: v1/public-cloud/getting-started/new-console
 ---
 
-ZSoftly Cloud accounts are moving to a new console at `https://cloud.zsoftly.ca`. Your servers,
-volumes and networks keep running through the move. Nothing is deleted.
+ZSoftly Cloud accounts move to the new console at `https://cloud.zsoftly.ca` on December 30, 2026.
+Your servers, volumes and networks keep running through the move. Nothing is deleted.
 
-## Dates
+## Date
 
-| Date              | What happens                                                    |
-| ----------------- | --------------------------------------------------------------- |
-| December 24       | We send a reminder by email.                                    |
-| December 26 to 30 | Your account moves. We email the account owner when it is done. |
-| December 30       | The old portal at `cloud.zcp.zsoftly.ca` closes.                |
+| Date        | What happens                                                    |
+| ----------- | --------------------------------------------------------------- |
+| December 30 | Your account moves. We email the account owner when it is done. |
+| December 30 | The old portal at `cloud.zcp.zsoftly.ca` closes.                |
 
-The new address opens on December 26, and the new console opens for your account once it has moved.
-For some accounts, the team gets access after the owner signs in and accepts the current terms.
-Until then, keep using the old portal. Team members see the change the next time they sign in.
+The new console opens for your account once it has moved. For some accounts, the team gets access
+after the owner signs in and accepts the current terms. Team members see the change the next time
+they sign in.
 
 ## Before Your Account Moves
 
@@ -27,7 +26,7 @@ Until then, keep using the old portal. Team members see the change the next time
 - If you own an organization, or use two-factor sign-in today, install an authenticator app, such as
   Google Authenticator, Microsoft Authenticator or 1Password.
 - If you use the `zcp` command line tool, the ZSoftly Terraform provider or the old portal's API,
-  read [API, CLI and Terraform](#api-cli-and-terraform) and write to us before December 26.
+  read [API, CLI and Terraform](#api-cli-and-terraform) and write to us.
 
 ## Sign In for the First Time
 
@@ -53,8 +52,8 @@ The console shows the updated terms to the account owner at their next sign-in.
 | The ZSoftly Terraform provider, `zsoftly/zcp`                    | It stops working. It uses the old portal's API.                    |
 
 There is no version of the `zcp` tool or the Terraform provider for the new console yet. If you use
-either one, or call the old portal's API from your own scripts, write to <support@zsoftly.ca> before
-December 26. We will help you plan the change.
+either one, or call the old portal's API from your own scripts, write to <support@zsoftly.ca>. We
+will help you plan the change.
 
 The servers and networks you created with these tools keep running.
 
@@ -71,7 +70,7 @@ The servers and networks you created with these tools keep running.
 ### Do I Need to Do Anything Before the Move?
 
 Your servers need nothing from you. If you use the `zcp` tool, the Terraform provider or the old
-portal's API, write to us before December 26.
+portal's API, write to us.
 
 ### Can My Team Use the New Console Right Away?
 
@@ -82,8 +81,8 @@ your account.
 
 ### My Account Is Suspended. What Happens to It?
 
-Suspended accounts don't move with the others. Write to <support@zsoftly.ca> before December 30 to
-ask how to reactivate yours.
+Suspended accounts don't move with the others. Write to <support@zsoftly.ca> to ask how to
+reactivate yours.
 
 ### I Don't Receive the One-Time Code. What Do I Do?
 

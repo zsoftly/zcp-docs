@@ -6,21 +6,19 @@ description:
 slug: fr/v1/public-cloud/getting-started/new-console
 ---
 
-Les comptes ZSoftly Cloud passent à une nouvelle console, à l’adresse `https://cloud.zsoftly.ca`.
-Vos serveurs, volumes et réseaux continuent de fonctionner pendant le transfert. Rien n’est
-supprimé.
+Les comptes ZSoftly Cloud passent à la nouvelle console, à l’adresse `https://cloud.zsoftly.ca`, le
+30 décembre 2026. Vos serveurs, volumes et réseaux continuent de fonctionner pendant le transfert.
+Rien n’est supprimé.
 
-## Dates
+## Date
 
-| Date                 | Ce qui se passe                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------- |
-| 24 décembre          | Nous envoyons un rappel par courriel.                                                 |
-| Du 26 au 30 décembre | Votre compte est transféré. Nous écrivons au propriétaire du compte quand c’est fait. |
-| 30 décembre          | L’ancien portail, `cloud.zcp.zsoftly.ca`, ferme.                                      |
+| Date        | Ce qui se passe                                                                       |
+| ----------- | ------------------------------------------------------------------------------------- |
+| 30 décembre | Votre compte est transféré. Nous écrivons au propriétaire du compte quand c’est fait. |
+| 30 décembre | L’ancien portail, `cloud.zcp.zsoftly.ca`, ferme.                                      |
 
-La nouvelle adresse ouvre le 26 décembre, et la nouvelle console s’ouvre pour votre compte une fois
-le transfert terminé. Pour certains comptes, l’équipe y a accès après que le propriétaire s’est
-connecté et a accepté les conditions en vigueur. D’ici là, continuez d’utiliser l’ancien portail.
+La nouvelle console s’ouvre pour votre compte une fois le transfert terminé. Pour certains comptes,
+l’équipe y a accès après que le propriétaire s’est connecté et a accepté les conditions en vigueur.
 Les membres de l’équipe voient le changement à leur prochaine connexion.
 
 ## Avant le transfert de votre compte
@@ -32,7 +30,7 @@ Les membres de l’équipe voient le changement à leur prochaine connexion.
   Authenticator ou 1Password.
 - Si vous utilisez l’outil en ligne de commande `zcp`, le fournisseur Terraform de ZSoftly ou l’API
   de l’ancien portail, lisez la section [API, CLI et Terraform](#api-cli-et-terraform) et
-  écrivez-nous avant le 26 décembre.
+  écrivez-nous.
 
 ## Se connecter pour la première fois
 
@@ -62,7 +60,7 @@ La console présente les conditions mises à jour au propriétaire du compte à 
 
 Il n’existe pas encore de version de l’outil `zcp` ni du fournisseur Terraform pour la nouvelle
 console. Si vous utilisez l’un des deux, ou si vos scripts appellent l’API de l’ancien portail,
-écrivez à <support@zsoftly.ca> avant le 26 décembre. Nous vous aiderons à planifier le changement.
+écrivez à <support@zsoftly.ca>. Nous vous aiderons à planifier le changement.
 
 Les serveurs et les réseaux que vous avez créés avec ces outils continuent de fonctionner.
 
@@ -81,7 +79,7 @@ Les serveurs et les réseaux que vous avez créés avec ces outils continuent de
 ### Dois-je faire quelque chose avant le transfert?
 
 Vos serveurs ne demandent aucune action de votre part. Si vous utilisez l’outil `zcp`, le
-fournisseur Terraform ou l’API de l’ancien portail, écrivez-nous avant le 26 décembre.
+fournisseur Terraform ou l’API de l’ancien portail, écrivez-nous.
 
 ### Mon équipe peut-elle utiliser la nouvelle console tout de suite?
 
