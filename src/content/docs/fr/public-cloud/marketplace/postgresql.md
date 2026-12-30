@@ -18,14 +18,17 @@ ou 18 au moment du déploiement.
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de PostgreSQL depuis la marketplace. Laissez un
-champ vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
-| Variable            | Description                                         |
-| ------------------- | --------------------------------------------------- |
-| `POSTGRES_PASSWORD` | Mot de passe du superutilisateur `postgres`         |
-| `POSTGRES_DB`       | Nom de la base de données applicative à créer       |
-| `POSTGRES_USER`     | Nom d'utilisateur de la base de données applicative |
+| Variable        | Description                                         |
+| --------------- | --------------------------------------------------- |
+| `POSTGRES_DB`   | Nom de la base de données applicative à créer       |
+| `POSTGRES_USER` | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe du
+superutilisateur `postgres` au premier démarrage. Lisez-le avec
+`sudo cat /etc/postgresql/postgres-password.txt`.
 
 ## Bien démarrer
 
@@ -41,7 +44,7 @@ Au premier démarrage, un script de configuration s'exécute automatiquement. Il
 passe aléatoire pour le superutilisateur `postgres` et l'enregistre dans
 `/etc/postgresql/postgres-password.txt`. Cela prend moins de 30 secondes.
 
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 journalctl -u postgresql-first-boot.service -f
@@ -65,7 +68,7 @@ psql -U postgres -h 127.0.0.1 -p 5432 -W
 
 Entrez le mot de passe du fichier d'identifiants lorsqu'il est demandé.
 
-Pour éviter l'invite de mot de passe, définissez la variable d'environnement `PGPASSWORD`:
+Pour éviter l'invite de mot de passe, définissez la variable d'environnement `PGPASSWORD` :
 
 ```bash
 PGPASSWORD="$PG_PASS" psql -U postgres -h 127.0.0.1
@@ -84,12 +87,12 @@ sudo systemctl restart postgresql
 sudo journalctl -u postgresql -f
 ```
 
-Répertoire de configuration: `/etc/postgresql/<version-majeure>/main/`
+Répertoire de configuration : `/etc/postgresql/<version-majeure>/main/`
 
-Fichiers importants:
+Fichiers importants :
 
-- `postgresql.conf`: paramètres du serveur
-- `pg_hba.conf`: règles d'authentification des clients
+- `postgresql.conf` : paramètres du serveur
+- `pg_hba.conf` : règles d'authentification des clients
 
 Pour autoriser les connexions distantes, définissez `listen_addresses = '*'` dans `postgresql.conf`
 et ajoutez une entrée dans `pg_hba.conf`. Redémarrez PostgreSQL et ouvrez le pare-feu seulement pour
@@ -100,13 +103,13 @@ des adresses IP précises (voir [Sécurité](#sécurité)).
 Le port 5432 n'est **pas** ouvert vers l'extérieur par défaut. UFW est activé et n'autorise que SSH
 (port 22).
 
-**Pour autoriser l'accès depuis une adresse IP précise:**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 5432
 ```
 
-**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH:**
+**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local

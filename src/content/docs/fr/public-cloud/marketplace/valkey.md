@@ -15,12 +15,10 @@ réel, la messagerie pub/sub et les files de tâches.
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de Valkey depuis la marketplace. Laissez un
-champ vide pour générer automatiquement une valeur aléatoire sécurisée.
+Cette image n'accepte aucune variable au déploiement.
 
-| Variable          | Description                                    |
-| ----------------- | ---------------------------------------------- |
-| `VALKEY_PASSWORD` | Mot de passe requis pour se connecter à Valkey |
+L'image génère le mot de passe Valkey au premier démarrage. Lisez-le avec
+`sudo cat /etc/valkey/credentials.txt`.
 
 ## Bien démarrer
 
@@ -36,7 +34,7 @@ Au premier démarrage, un script de configuration s'exécute automatiquement. Il
 passe aléatoire et configure Valkey pour exiger l'authentification à chaque connexion. Cela prend
 moins de 30 secondes.
 
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 journalctl -u valkey-first-boot.service -f
@@ -58,7 +56,7 @@ VALKEY_PASS=$(sudo awk '/^Valkey password:/{print $NF}' /etc/valkey/credentials.
 valkey-cli -a "$VALKEY_PASS"
 ```
 
-Confirmez la connexion:
+Confirmez la connexion :
 
 ```
 127.0.0.1:6379> PING
@@ -78,14 +76,14 @@ sudo systemctl restart valkey
 sudo journalctl -u valkey -f
 ```
 
-Fichiers de configuration:
+Fichiers de configuration :
 
 | Fichier                      | Rôle                                   |
 | ---------------------------- | -------------------------------------- |
 | `/etc/valkey/valkey.conf`    | Configuration principale               |
 | `/etc/valkey/99-memory.conf` | Limite mémoire et politique d'éviction |
 
-**Pour définir une limite mémoire**, modifiez `/etc/valkey/99-memory.conf`:
+**Pour définir une limite mémoire**, modifiez `/etc/valkey/99-memory.conf` :
 
 ```
 maxmemory 512mb
@@ -100,13 +98,13 @@ lorsque la mémoire est pleine au lieu d'évincer silencieusement des données.
 Le port 6379 n'est **pas** ouvert vers l'extérieur par défaut. UFW est activé et n'autorise que SSH
 (port 22).
 
-**Pour autoriser l'accès depuis une adresse IP précise:**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 6379
 ```
 
-**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH:**
+**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local

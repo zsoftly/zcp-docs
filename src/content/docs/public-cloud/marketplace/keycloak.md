@@ -25,19 +25,20 @@ Keycloak runs in production mode (`start`) with a PostgreSQL database, as a Dock
 | RAM      | 2 GB    | 4 GB        |
 | Storage  | 20 GB   | 40 GB       |
 
-The storage figure is your root disk size. Choose it on the **OS Disk Offering** step when you
-create the instance. You pay for it per GB, separate from the plan.
+The storage figure is your root disk size. Choose its tier and size under **Configure storage** when
+you create the instance. You pay for it per GB, separate from the plan.
 
 ## Environment variables
 
-You can optionally set these when deploying Keycloak from the marketplace. Leave a password field
-blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable                  | Description                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------ |
-| `KEYCLOAK_ADMIN`          | Username for the initial admin account. Defaults to `admin`                    |
-| `KEYCLOAK_ADMIN_PASSWORD` | Password for the initial admin account                                         |
-| `KC_HOSTNAME`             | Public hostname or IP Keycloak is served from. Defaults to the VM's private IP |
+| Variable         | Description                                                                    |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `KEYCLOAK_ADMIN` | Username for the initial admin account. Defaults to `admin`                    |
+| `KC_HOSTNAME`    | Public hostname or IP Keycloak is served from. Defaults to the VM's private IP |
+
+Do not put passwords in deploy-time values. The image generates the admin password on first boot.
+Read it with `sudo cat /etc/keycloak/credentials.txt`.
 
 ## Getting started
 

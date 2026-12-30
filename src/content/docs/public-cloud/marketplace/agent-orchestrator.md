@@ -30,14 +30,16 @@ Windows, macOS, or Linux. SSH is also available.
 
 ## Environment variables
 
-If deployment variable fields are available in your launch flow, use them there. Otherwise, provide
-the same values through user data that writes `/etc/zmi/deploy.env`, or configure them after first
-boot instead. Both are optional.
+If the create flow shows an **Application setup** section, enter this value there. Otherwise, open
+**Advanced details** and add a script to **First-boot user data (optional)**. The script must write
+`/etc/zmi/deploy.env`. The value is optional. You can also configure it after first boot.
 
 | Variable                      | Description                             |
 | ----------------------------- | --------------------------------------- |
 | `AGENT_ORCHESTRATOR_USERNAME` | Desktop username. Defaults to `ubuntu`. |
-| `AGENT_ORCHESTRATOR_PASSWORD` | Desktop password. Generated if blank.   |
+
+Do not put passwords in deploy-time values. The image generates the desktop password on first boot.
+Read it with `sudo cat /etc/agent-orchestrator/credentials.env`.
 
 Signing in to GitHub, Claude Code, and Codex is a manual step you do inside the desktop session;
 none of it is pre-authenticated or baked into this image. Each tool keeps its own sign-in state in
@@ -79,7 +81,7 @@ Open your RDP client and connect to:
 <your-vm-ip>:3389
 ```
 
-Use the configured desktop username and password.
+Use the configured desktop username and the generated desktop password.
 
 ### 5. Open Agent Orchestrator
 

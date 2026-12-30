@@ -18,14 +18,15 @@ team wikis. The web interface runs on port 3000.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set these values there.
 
 | Variable  | Description              |
 | --------- | ------------------------ |
 | `DB_USER` | PostgreSQL username      |
-| `DB_PASS` | PostgreSQL password      |
 | `DB_NAME` | PostgreSQL database name |
+
+Do not put passwords in deploy-time values. The image generates the PostgreSQL password on first
+boot. Read it with `sudo cat /etc/wikijs/credentials.txt`.
 
 ## Getting started
 

@@ -18,15 +18,18 @@ logique de 8.4.
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de MySQL depuis la marketplace. Laissez un champ
-vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
-| Variable              | Description                                                     |
-| --------------------- | --------------------------------------------------------------- |
-| `MYSQL_ROOT_PASSWORD` | Mot de passe `root` de la base de données                       |
-| `MYSQL_DATABASE`      | Nom de la base de données applicative à créer                   |
-| `MYSQL_USER`          | Nom d'utilisateur de la base de données applicative             |
-| `MYSQL_PASSWORD`      | Mot de passe de l'utilisateur de la base de données applicative |
+| Variable         | Description                                         |
+| ---------------- | --------------------------------------------------- |
+| `MYSQL_DATABASE` | Nom de la base de données applicative à créer       |
+| `MYSQL_USER`     | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe root
+au premier démarrage. Lisez-le avec `sudo cat /etc/mysql/mysql-root-password.txt`. Si vous
+définissez `MYSQL_USER`, connectez-vous en tant que `root` et attribuez un mot de passe à cet
+utilisateur.
 
 ## Bien démarrer
 
@@ -42,7 +45,7 @@ Au premier démarrage, un script de configuration s'exécute automatiquement. Il
 passe `root` aléatoire et l'enregistre dans `/etc/mysql/mysql-root-password.txt`. Cela prend moins
 de 30 secondes.
 
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 journalctl -u mysql-first-boot.service -f
@@ -76,7 +79,7 @@ sudo systemctl restart mysql
 sudo journalctl -u mysql -f
 ```
 
-Répertoire de configuration: `/etc/mysql/mysql.conf.d/`
+Répertoire de configuration : `/etc/mysql/mysql.conf.d/`
 
 Pour autoriser les connexions distantes, modifiez `/etc/mysql/mysql.conf.d/mysqld.cnf` et changez
 `bind-address` de `127.0.0.1` à `0.0.0.0`, puis redémarrez MySQL. Ouvrez le pare-feu seulement pour
@@ -87,13 +90,13 @@ des adresses IP précises (voir [Sécurité](#sécurité)).
 Le port 3306 n'est **pas** ouvert vers l'extérieur par défaut. UFW est activé et n'autorise que SSH
 (port 22).
 
-**Pour autoriser l'accès depuis une adresse IP précise:**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 3306
 ```
 
-**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH:**
+**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local

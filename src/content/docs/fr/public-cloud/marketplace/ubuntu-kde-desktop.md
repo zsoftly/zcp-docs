@@ -24,17 +24,19 @@ standard depuis Windows, macOS ou Linux.
 
 ## Variables d'environnement
 
-Si des champs de variables de déploiement sont disponibles dans votre parcours de lancement,
-utilisez-les à cet endroit. Sinon, fournissez les mêmes valeurs via un user data qui écrit
-`/etc/zmi/deploy.env`, ou configurez-les après le premier démarrage pour créer ou mettre à jour le
+Si le parcours de création affiche une section **Configuration de l’application**, entrez-y ces
+valeurs. Sinon, ajoutez un script sous **Détails avancés**, dans **Données utilisateur au premier
+démarrage (facultatif)**. Ce script doit écrire les valeurs dans `/etc/zmi/deploy.env`. Vous pouvez
+aussi les configurer après le premier démarrage. Ces valeurs servent à créer ou à mettre à jour le
 compte de bureau.
 
-| Variable             | Description                                       |
-| -------------------- | ------------------------------------------------- |
-| `UBUNTUKDE_USERNAME` | Nom d'utilisateur du bureau. Par défaut: `ubuntu` |
-| `UBUNTUKDE_PASSWORD` | Mot de passe du bureau. Généré si vide            |
-| `DESKTOP_USERNAME`   | Alias générique de `UBUNTUKDE_USERNAME`           |
-| `DESKTOP_PASSWORD`   | Alias générique de `UBUNTUKDE_PASSWORD`           |
+| Variable             | Description                                        |
+| -------------------- | -------------------------------------------------- |
+| `UBUNTUKDE_USERNAME` | Nom d'utilisateur du bureau. Par défaut : `ubuntu` |
+| `DESKTOP_USERNAME`   | Alias générique de `UBUNTUKDE_USERNAME`            |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe du
+bureau au premier démarrage. Lisez-le avec `sudo cat /etc/ubuntukde/credentials.env`.
 
 ## Démarrage
 
@@ -50,7 +52,7 @@ Au premier démarrage, le service applique les métadonnées de la plateforme, r
 SSH, crée ou met à jour l'utilisateur de bureau, configure KDE Plasma comme session XRDP et démarre
 XRDP.
 
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 sudo journalctl -u ubuntukde-first-boot.service -f
@@ -66,13 +68,13 @@ Le fichier est lisible uniquement par l'utilisateur root.
 
 ### 4. Se connecter en RDP
 
-Ouvrez votre client RDP et connectez-vous à:
+Ouvrez votre client RDP et connectez-vous à :
 
 ```text
 <your-vm-ip>:3389
 ```
 
-Utilisez le nom d'utilisateur et le mot de passe de bureau configurés.
+Utilisez le nom d'utilisateur configuré et le mot de passe de bureau généré.
 
 ## Gérer Ubuntu KDE
 
@@ -88,7 +90,7 @@ sudo journalctl -u xrdp
 sudo journalctl -u xrdp-sesman
 ```
 
-Fichiers importants:
+Fichiers importants :
 
 | Fichier                                            | Rôle                                  |
 | -------------------------------------------------- | ------------------------------------- |
@@ -116,7 +118,7 @@ première connexion.
 Si le client RDP ne peut pas se connecter, vérifiez que la VM a une IP publique joignable et que
 `3389/tcp` est autorisé par le pare-feu ZCP ou la politique de sécurité.
 
-Si la connexion réussit mais que le bureau ne s'affiche pas, consultez les journaux XRDP:
+Si la connexion réussit mais que le bureau ne s'affiche pas, consultez les journaux XRDP :
 
 ```bash
 sudo journalctl -u xrdp
@@ -124,7 +126,7 @@ sudo journalctl -u xrdp-sesman
 cat ~/.xsession-errors
 ```
 
-Si le mot de passe est inconnu, récupérez-le en root:
+Si le mot de passe est inconnu, récupérez-le en root :
 
 ```bash
 sudo cat /etc/ubuntukde/credentials.env

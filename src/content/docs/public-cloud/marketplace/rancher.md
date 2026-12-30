@@ -17,13 +17,14 @@ the official single-node Rancher server in Docker.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable             | Description                |
-| -------------------- | -------------------------- |
-| `RANCHER_HOSTNAME`   | Public Rancher hostname    |
-| `BOOTSTRAP_PASSWORD` | Rancher bootstrap password |
+| Variable           | Description             |
+| ------------------ | ----------------------- |
+| `RANCHER_HOSTNAME` | Public Rancher hostname |
+
+Do not put passwords in deploy-time values. The image generates the bootstrap password on first
+boot. Read it with `sudo cat /etc/rancher/credentials.txt`.
 
 ## Getting started
 
@@ -57,10 +58,10 @@ The generated bootstrap password and setup details are stored in a root-only fil
 sudo cat /etc/rancher/credentials.txt
 ```
 
-| Field    | Value                                                              |
-| -------- | ------------------------------------------------------------------ |
-| Username | `admin`                                                            |
-| Password | Value of `BOOTSTRAP_PASSWORD`, or generated securely on first boot |
+| Field    | Value                                                        |
+| -------- | ------------------------------------------------------------ |
+| Username | `admin`                                                      |
+| Password | Generated on first boot, from `/etc/rancher/credentials.txt` |
 
 ### 4. Access the Rancher UI
 

@@ -43,7 +43,8 @@ before expecting the web GUI to be reachable.
 
 ### 1. Open the VM console
 
-In the ZCP console, open the VM and select **View Console**.
+In the ZCP console, open **Virtual machines** and open the VM. Select **Connect** to open its
+console in your browser.
 
 ### 2. Log in with the vendor defaults
 

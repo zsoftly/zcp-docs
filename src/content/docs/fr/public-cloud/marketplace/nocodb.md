@@ -16,13 +16,15 @@ avec une seule commande Docker.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
-| Variable            | Description                                 |
-| ------------------- | ------------------------------------------- |
-| `NC_ADMIN_EMAIL`    | Adresse courriel de l'administrateur NocoDB |
-| `NC_ADMIN_PASSWORD` | Mot de passe de l'administrateur NocoDB     |
+| Variable         | Description                                 |
+| ---------------- | ------------------------------------------- |
+| `NC_ADMIN_EMAIL` | Adresse courriel de l'administrateur NocoDB |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Créez le premier compte
+super-administrateur et son mot de passe dans le navigateur après le premier démarrage.
 
 ## Démarrage
 
@@ -35,13 +37,13 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 NocoDB démarre automatiquement depuis son image Docker préinstallée et conserve les données sous
-`/var/lib/nocodb`. Suivez la progression avec :
+`/var/lib/nocodb`. Suivez la progression avec :
 
 ```bash
 sudo journalctl -u nocodb-first-boot.service -f
 ```
 
-Vérifiez ensuite le conteneur :
+Vérifiez ensuite le conteneur :
 
 ```bash
 cd /opt/nocodb && docker compose ps
@@ -50,13 +52,13 @@ cd /opt/nocodb && docker compose ps
 ### 3. Créer le premier compte de superadministrateur
 
 NocoDB est lié à localhost, car le premier écran de configuration n'est pas authentifié. Depuis
-votre machine locale, ouvrez un tunnel SSH :
+votre machine locale, ouvrez un tunnel SSH :
 
 ```bash
 ssh -L 8080:127.0.0.1:8080 ubuntu@<your-vm-ip>
 ```
 
-Ouvrez ensuite :
+Ouvrez ensuite :
 
 ```text
 http://127.0.0.1:8080
@@ -95,7 +97,7 @@ superadministrateur.
 Utilisez le tunnel SSH des étapes de démarrage pour terminer la configuration. Pour autoriser
 l'accès depuis une adresse IP de confiance après la configuration, remplacez d'abord le mappage de
 port dans `/opt/nocodb/docker-compose.yml`, de `127.0.0.1:8080:8080` à `8080:8080`, redémarrez la
-pile et ajoutez une règle UFW limitée :
+pile et ajoutez une règle UFW limitée :
 
 ```bash
 cd /opt/nocodb && docker compose up -d

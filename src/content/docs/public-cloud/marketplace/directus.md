@@ -17,13 +17,14 @@ way to self-host it.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable         | Description                  |
-| ---------------- | ---------------------------- |
-| `ADMIN_EMAIL`    | Directus admin email address |
-| `ADMIN_PASSWORD` | Directus admin password      |
+| Variable      | Description                  |
+| ------------- | ---------------------------- |
+| `ADMIN_EMAIL` | Directus admin email address |
+
+Do not put passwords in deploy-time values. The image generates the administrator password on first
+boot. Read it with `sudo cat /etc/directus/credentials.txt`.
 
 ## Getting started
 

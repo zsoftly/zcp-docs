@@ -29,15 +29,17 @@ authentifié sur le port 587, ou consultez
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de LEMP depuis la marketplace. Laissez un champ
-vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
-| Variable                | Description                                         |
-| ----------------------- | --------------------------------------------------- |
-| `MARIADB_ROOT_PASSWORD` | Mot de passe root de la base de données             |
-| `MARIADB_DATABASE`      | Nom de la base de données applicative à créer       |
-| `MARIADB_USER`          | Nom d'utilisateur de la base de données applicative |
-| `MARIADB_PASSWORD`      | Mot de passe de l'utilisateur applicatif            |
+| Variable           | Description                                         |
+| ------------------ | --------------------------------------------------- |
+| `MARIADB_DATABASE` | Nom de la base de données applicative à créer       |
+| `MARIADB_USER`     | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Au premier démarrage, l'image génère
+les mots de passe du compte `root` de MariaDB et de l'utilisateur de l'application. Lisez-les avec
+`sudo cat /etc/lemp/credentials.txt`.
 
 ## Bien démarrer
 
@@ -49,14 +51,14 @@ ssh ubuntu@<your-vm-ip>
 
 ### 2. Attendez la configuration au premier démarrage
 
-Au premier démarrage, un script de configuration s'exécute automatiquement. Il:
+Au premier démarrage, un script de configuration s'exécute automatiquement. Il :
 
 - génère des mots de passe aléatoires pour l'utilisateur `root` MariaDB et l'utilisateur applicatif;
 - écrit la configuration d'environnement dans `/opt/lemp/.env`;
 - enregistre les identifiants dans `/etc/lemp/credentials.txt`;
 - démarre les conteneurs Nginx, PHP-FPM et MariaDB avec Docker Compose.
 
-Cela prend moins de 60 secondes. Suivez la progression:
+Cela prend moins de 60 secondes. Suivez la progression :
 
 ```bash
 journalctl -u lemp-first-boot.service -f
@@ -77,7 +79,7 @@ applicative. Il est lisible uniquement par `root`.
 cd /opt/lemp && docker compose ps
 ```
 
-Ouvrez un navigateur et accédez à:
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>
@@ -85,13 +87,13 @@ http://<your-vm-ip>
 
 ## Déployer votre application
 
-Placez les fichiers de votre application PHP dans la racine Web:
+Placez les fichiers de votre application PHP dans la racine Web :
 
 ```bash
 sudo cp -r my-app/* /opt/lemp/www/
 ```
 
-Connectez-vous à MariaDB depuis l'intérieur de la pile:
+Connectez-vous à MariaDB depuis l'intérieur de la pile :
 
 ```bash
 cd /opt/lemp && docker compose exec mariadb mariadb -u root -p
@@ -99,7 +101,7 @@ cd /opt/lemp && docker compose exec mariadb mariadb -u root -p
 
 ## Gérer la pile LEMP
 
-Toute la gestion se fait avec Docker Compose depuis `/opt/lemp`:
+Toute la gestion se fait avec Docker Compose depuis `/opt/lemp` :
 
 ```bash
 # Vérifier l'état
@@ -124,7 +126,7 @@ docker compose down
 docker compose up -d
 ```
 
-Chemins importants:
+Chemins importants :
 
 | Chemin                      | Rôle                                      |
 | --------------------------- | ----------------------------------------- |
@@ -137,7 +139,7 @@ Chemins importants:
 
 Le port 80 est ouvert par défaut. UFW est activé.
 
-Après avoir configuré HTTPS, limitez le trafic HTTP:
+Après avoir configuré HTTPS, limitez le trafic HTTP :
 
 ```bash
 sudo ufw allow 443/tcp

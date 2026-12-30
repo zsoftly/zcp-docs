@@ -34,8 +34,8 @@ provision more instances from this template and join them as Raft peers.
 
 ## Environment variables
 
-You can optionally set these when deploying OpenBao from the marketplace. Leave them blank to use
-the VM's own address and receive the generated secrets in plain text.
+If the create flow shows an **Application setup** section, you can set these values there. Leave
+them blank to use the VM's own address and receive the generated secrets in plain text.
 
 | Variable                     | Description                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------------- |

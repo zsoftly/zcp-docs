@@ -29,14 +29,16 @@ le port 3000 et Git via SSH sur le port 2222, ce qui laisse le démon SSH de la 
 
 ## Variables d'environnement
 
-Vous pouvez définir ces variables au moment du déploiement depuis la marketplace. Laissez un champ
-de mot de passe vide pour qu'une valeur aléatoire sûre soit générée automatiquement.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir `FORGEJO_DOMAIN`. Cette valeur est facultative.
 
-| Variable                 | Description                                                        |
-| ------------------------ | ------------------------------------------------------------------ |
-| `FORGEJO_ADMIN_PASSWORD` | Mot de passe du compte initial `zadmin`                            |
-| `FORGEJO_DB_PASSWORD`    | Mot de passe de l'utilisateur PostgreSQL `forgejo`                 |
-| `FORGEJO_DOMAIN`         | Nom d'hôte public utilisé dans les URL de clonage, par défaut l'IP |
+| Variable         | Description                                                        |
+| ---------------- | ------------------------------------------------------------------ |
+| `FORGEJO_DOMAIN` | Nom d'hôte public utilisé dans les URL de clonage, par défaut l'IP |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère les mots de passe de
+l'administrateur et de la base de données au premier démarrage. Lisez les identifiants de
+l'administrateur avec `sudo cat /etc/forgejo/credentials.txt`.
 
 ## Démarrage
 
@@ -50,7 +52,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script génère le mot de passe de la base de données, démarre Forgejo et
 PostgreSQL avec Docker Compose, puis crée le compte administrateur. Comptez 1 à 2 minutes. Suivez la
-progression:
+progression :
 
 ```bash
 journalctl -u forgejo-first-boot.service -f
@@ -61,7 +63,7 @@ d'administration.
 
 ### 3. Récupérez les identifiants d'administration
 
-Les identifiants sont aussi écrits dans un fichier réservé à root:
+Les identifiants sont aussi écrits dans un fichier réservé à root :
 
 ```bash
 sudo cat /etc/forgejo/credentials.txt
@@ -69,7 +71,7 @@ sudo cat /etc/forgejo/credentials.txt
 
 ### 4. Accédez à l'interface web
 
-Ouvrez un navigateur à l'adresse:
+Ouvrez un navigateur à l'adresse :
 
 ```text
 http://<your-vm-ip>:3000
@@ -87,7 +89,7 @@ l'instance est donc configurée dès son démarrage.
 
 ### 5. Clonez via SSH
 
-Ajoutez votre clé publique dans **Paramètres → Clés SSH / GPG**, puis clonez sur le port 2222:
+Ajoutez votre clé publique dans **Paramètres → Clés SSH / GPG**, puis clonez sur le port 2222 :
 
 ```bash
 git clone ssh://git@<your-vm-ip>:2222/<owner>/<repo>.git
@@ -128,7 +130,7 @@ de double authentification et les identifiants stockés deviendraient impossible
 
 :::
 
-**Pour restreindre l'accès à une adresse IP précise:**
+**Pour restreindre l'accès à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 3000/tcp

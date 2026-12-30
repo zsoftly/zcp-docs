@@ -27,7 +27,7 @@ Coolify also runs the applications you deploy, so size the instance for those wo
 
 ## Environment variables
 
-You can optionally set this value when deploying Coolify from the marketplace:
+If the create flow shows an **Application setup** section, you can set this value there:
 
 | Variable       | Description                                                                         |
 | -------------- | ----------------------------------------------------------------------------------- |

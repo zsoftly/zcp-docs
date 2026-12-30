@@ -16,14 +16,14 @@ ready to join your network.
 
 ## Environment variables
 
-You can optionally provide a NetBird setup key when deploying from the marketplace. If set, the VM
-joins your NetBird network automatically at first boot; if left blank, connect manually with
-`netbird up` after deploy.
+If the create flow shows an **Application setup** section, you can set this value there.
 
 | Variable            | Description                                                    |
 | ------------------- | -------------------------------------------------------------- |
-| `NB_SETUP_KEY`      | NetBird setup key used to join your network on boot.           |
 | `NB_MANAGEMENT_URL` | Self-hosted NetBird management server. Omit for NetBird cloud. |
+
+Do not put the NetBird setup key in deploy-time values. Join your network after deployment with
+`netbird up`, as shown below.
 
 ## Getting started
 

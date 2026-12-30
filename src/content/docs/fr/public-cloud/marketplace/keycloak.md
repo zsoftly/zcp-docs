@@ -28,14 +28,16 @@ Compose.
 
 ## Variables d'environnement
 
-Vous pouvez les définir au déploiement de Keycloak depuis la Marketplace. Laissez un champ de mot de
-passe vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
-| Variable                  | Description                                                                                               |
-| ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `KEYCLOAK_ADMIN`          | Nom d'utilisateur du compte administrateur initial. Par défaut: `admin`                                   |
-| `KEYCLOAK_ADMIN_PASSWORD` | Mot de passe du compte administrateur initial                                                             |
-| `KC_HOSTNAME`             | Nom d'hôte public ou IP depuis lequel Keycloak est servi. Par défaut: l'IP privée de la machine virtuelle |
+| Variable         | Description                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| `KEYCLOAK_ADMIN` | Nom d'utilisateur du compte administrateur initial. Par défaut : `admin`                                   |
+| `KC_HOSTNAME`    | Nom d'hôte public ou IP depuis lequel Keycloak est servi. Par défaut : l'IP privée de la machine virtuelle |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/keycloak/credentials.txt`.
 
 ## Démarrage
 
@@ -49,7 +51,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script génère les mots de passe administrateur et base de données, écrit le
 fichier d'environnement, puis démarre la pile avec Docker Compose. Cela prend 1 à 2 minutes. Suivez
-la progression:
+la progression :
 
 ```bash
 journalctl -u keycloak-first-boot.service -f
@@ -60,7 +62,7 @@ administrateur.
 
 ### 3. Récupérer les identifiants administrateur
 
-Les identifiants sont aussi écrits dans un fichier réservé à root:
+Les identifiants sont aussi écrits dans un fichier réservé à root :
 
 ```bash
 sudo cat /etc/keycloak/credentials.txt
@@ -68,7 +70,7 @@ sudo cat /etc/keycloak/credentials.txt
 
 ### 4. Accéder à la console d'administration
 
-Ouvrez un navigateur et allez à:
+Ouvrez un navigateur et allez à :
 
 ```text
 http://<your-vm-ip>:8080
@@ -96,7 +98,7 @@ cd /opt/keycloak && docker compose restart
 cd /opt/keycloak && docker compose logs -f
 ```
 
-Configuration d'environnement: `/opt/keycloak/.env`. Les données PostgreSQL sont stockées sous
+Configuration d'environnement : `/opt/keycloak/.env`. Les données PostgreSQL sont stockées sous
 `/opt/keycloak/data/postgres` et ne sont pas exposées hors du réseau Docker.
 
 ## Sécurité
@@ -116,7 +118,7 @@ adresse.
 
 **En production**, placez Keycloak derrière un proxy inverse (Caddy, nginx ou Traefik) qui termine
 TLS sur le port 443 et relaie vers le port 8080, puis définissez `KC_PROXY_HEADERS=xforwarded` dans
-`/opt/keycloak/.env`. Limitez l'accès direct au port 8080:
+`/opt/keycloak/.env`. Limitez l'accès direct au port 8080 :
 
 ```bash
 sudo ufw delete allow 8080/tcp

@@ -16,13 +16,15 @@ sur les ports 80 et 443.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
-| Variable                | Description                        |
-| ----------------------- | ---------------------------------- |
-| `HARBOR_HOSTNAME`       | Nom d'hôte public de Harbor        |
-| `HARBOR_ADMIN_PASSWORD` | Mot de passe administrateur Harbor |
+| Variable          | Description                 |
+| ----------------- | --------------------------- |
+| `HARBOR_HOSTNAME` | Nom d'hôte public de Harbor |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /root/.credentials/harbor.txt`.
 
 ## Démarrage
 
@@ -35,13 +37,13 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Harbor génère des identifiants uniques, prépare sa pile Docker Compose et démarre automatiquement.
-Cette opération peut prendre plusieurs minutes. Suivez la progression avec :
+Cette opération peut prendre plusieurs minutes. Suivez la progression avec :
 
 ```bash
 sudo journalctl -u harbor-first-boot.service -f
 ```
 
-Vérifiez ensuite la pile :
+Vérifiez ensuite la pile :
 
 ```bash
 cd /opt/harbor/harbor && docker compose ps
@@ -49,13 +51,13 @@ cd /opt/harbor/harbor && docker compose ps
 
 ### 3. Accéder à l'interface Harbor
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>
 ```
 
-Consultez les informations de connexion générées :
+Consultez les informations de connexion générées :
 
 ```bash
 sudo cat /root/.credentials/harbor.txt
@@ -97,7 +99,7 @@ Harbor écoute par défaut sur le port 80. UFW est activé et autorise HTTP (por
 et SSH (port 22). Le port 443 est réservé à Harbor HTTPS et ne fournit aucun service TLS tant que
 vous ne l'avez pas activé.
 
-**Pour limiter Harbor à une adresse IP précise :**
+**Pour limiter Harbor à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 80/tcp
@@ -106,9 +108,9 @@ sudo ufw allow from <trusted-ip> to any port 80
 sudo ufw allow from <trusted-ip> to any port 443
 ```
 
-**Pour accéder à l'interface sans laisser le port 80 ouvert, utilisez un tunnel SSH :**
+**Pour accéder à l'interface sans laisser le port 80 ouvert, utilisez un tunnel SSH :**
 
-Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
+Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
 
 ```bash
 sudo ufw delete allow 80/tcp

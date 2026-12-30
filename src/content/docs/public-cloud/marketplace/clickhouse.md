@@ -17,13 +17,14 @@ interface runs on port 8123 and the native protocol on port 9000.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable              | Description         |
-| --------------------- | ------------------- |
-| `CLICKHOUSE_USER`     | ClickHouse username |
-| `CLICKHOUSE_PASSWORD` | ClickHouse password |
+| Variable          | Description         |
+| ----------------- | ------------------- |
+| `CLICKHOUSE_USER` | ClickHouse username |
+
+Do not put passwords in deploy-time values. The image generates the ClickHouse password on first
+boot. Read it with `sudo cat /etc/clickhouse/credentials.txt`.
 
 ## Getting started
 

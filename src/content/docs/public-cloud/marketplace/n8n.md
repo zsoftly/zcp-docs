@@ -17,7 +17,7 @@ logic inside workflows.
 
 ## Environment variables
 
-You can optionally set this when deploying n8n from the marketplace.
+If the create flow shows an **Application setup** section, you can set this value there.
 
 | Variable   | Description                   |
 | ---------- | ----------------------------- |
@@ -61,7 +61,8 @@ choice). This account is stored locally on the VM.
 If n8n will be accessible via a domain name, provide the URL at deploy time using cloud-init
 userdata. This allows webhooks to use your domain instead of the VM's IP.
 
-Add this to your VM's userdata at deploy time:
+If the create flow has no **Application setup** section, add this to **First-boot user data
+(optional)** under **Advanced details** when you deploy:
 
 ```yaml
 #cloud-config

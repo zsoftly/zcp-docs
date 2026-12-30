@@ -30,13 +30,14 @@ Vaultwarden is resource-light.
 
 ## Environment variables
 
-You can optionally set these when deploying Vaultwarden from the marketplace. Leave `ADMIN_TOKEN`
-blank to have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set this value there.
 
 | Variable             | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
 | `VAULTWARDEN_DOMAIN` | Full public URL clients use, for example `https://vault.example.com` |
-| `ADMIN_TOKEN`        | Token for the `/admin` panel                                         |
+
+Do not put the admin token in deploy-time values. The image generates it on first boot. Read it with
+`sudo cat /root/.credentials/vaultwarden.txt`.
 
 ## Getting started
 

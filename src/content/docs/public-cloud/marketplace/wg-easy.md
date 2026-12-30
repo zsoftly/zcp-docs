@@ -16,13 +16,14 @@ and the VPN itself on port 51820/udp.
 
 ## Environment variables
 
-Set these optionally when you deploy from the marketplace. Leave a field blank to have a secure
-value generated.
+If the create flow shows an **Application setup** section, you can set this value there.
 
-| Variable             | Description              |
-| -------------------- | ------------------------ |
-| `WIREGUARD_HOST`     | Public WireGuard host    |
-| `WIREGUARD_PASSWORD` | WireGuard admin password |
+| Variable         | Description           |
+| ---------------- | --------------------- |
+| `WIREGUARD_HOST` | Public WireGuard host |
+
+Do not put passwords in deploy-time values. Create the administrator account and its password on
+your first visit to the web interface.
 
 ## Getting started
 

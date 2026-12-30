@@ -30,14 +30,16 @@ postgres-meta, le tout sur PostgreSQL 17.
 
 ## Variables d'environnement
 
-Vous pouvez les définir au déploiement de Supabase depuis la Marketplace. Laissez un champ de mot de
-passe vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
-| Variable             | Description                                                      |
-| -------------------- | ---------------------------------------------------------------- |
-| `SITE_URL`           | URL publique de l'instance Supabase et du tableau de bord Studio |
-| `POSTGRES_PASSWORD`  | Mot de passe de la base PostgreSQL                               |
-| `DASHBOARD_PASSWORD` | Mot de passe de connexion au tableau de bord Studio              |
+| Variable   | Description                                                      |
+| ---------- | ---------------------------------------------------------------- |
+| `SITE_URL` | URL publique de l'instance Supabase et du tableau de bord Studio |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère les mots de passe de
+la base de données et de Studio au premier démarrage. Lisez les identifiants de Studio avec
+`sudo cat /root/.credentials/supabase.txt`.
 
 Ce sont les seules variables à définir au déploiement. `SUPABASE_PUBLIC_URL` et `API_EXTERNAL_URL`,
 mentionnées dans [Sécurité](#sécurité), se modifient dans `/data/supabase/.env` sur la VM en marche.
@@ -54,7 +56,7 @@ ssh ubuntu@<your-vm-ip>
 
 Au premier démarrage, un script génère le mot de passe de base de données, le secret JWT, les clés
 API et les identifiants Studio, puis télécharge les images de conteneurs et démarre la pile. Le
-téléchargement est volumineux. Cela prend environ 15 à 20 minutes. Suivez la progression:
+téléchargement est volumineux. Cela prend environ 15 à 20 minutes. Suivez la progression :
 
 ```bash
 journalctl -u supabase-first-boot.service -f
@@ -65,7 +67,7 @@ Le message de connexion (MOTD) confirme quand Supabase est prêt.
 ### 3. Récupérer les identifiants du tableau de bord et les clés API
 
 Le nom d'utilisateur et le mot de passe Studio, ainsi que les clés API `anon` et `service_role`,
-sont écrits dans un fichier réservé à root:
+sont écrits dans un fichier réservé à root :
 
 ```bash
 sudo cat /root/.credentials/supabase.txt
@@ -73,7 +75,7 @@ sudo cat /root/.credentials/supabase.txt
 
 ### 4. Accéder au tableau de bord Studio
 
-Ouvrez un navigateur et allez à:
+Ouvrez un navigateur et allez à :
 
 ```text
 http://<your-vm-ip>:8000
@@ -98,7 +100,7 @@ cd /data/supabase && docker compose restart
 cd /data/supabase && docker compose logs -f
 ```
 
-Configuration d'environnement: `/data/supabase/.env`. Les données de base de données et de stockage
+Configuration d'environnement : `/data/supabase/.env`. Les données de base de données et de stockage
 sont stockées sous `/data/supabase/volumes`.
 
 ## Sécurité

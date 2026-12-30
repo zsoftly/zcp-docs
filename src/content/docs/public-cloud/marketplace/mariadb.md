@@ -15,15 +15,15 @@ storage.
 
 ## Environment variables
 
-You can optionally set these when deploying MariaDB from the marketplace. Leave any field blank to
-have a secure random value generated automatically.
+If the create flow shows an **Application setup** section, you can set these values there.
 
-| Variable              | Description                                |
-| --------------------- | ------------------------------------------ |
-| `MYSQL_ROOT_PASSWORD` | Database root password                     |
-| `MYSQL_DATABASE`      | Name of the application database to create |
-| `MYSQL_USER`          | Application database username              |
-| `MYSQL_PASSWORD`      | Application database user password         |
+| Variable         | Description                                |
+| ---------------- | ------------------------------------------ |
+| `MYSQL_DATABASE` | Name of the application database to create |
+| `MYSQL_USER`     | Application database username              |
+
+Do not put passwords in deploy-time values. The image generates the root and application user
+passwords on first boot. Read them with `sudo cat /etc/mariadb/credentials.txt`.
 
 ## Getting started
 

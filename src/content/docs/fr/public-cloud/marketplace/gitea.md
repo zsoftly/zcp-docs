@@ -17,14 +17,16 @@ L'interface web fonctionne sur le port 3000 et Git via SSH sur le port 22.
 
 ## Variables d'environnement
 
-Définissez-les facultativement lors du déploiement depuis la marketplace. Laissez un champ vide pour
-qu'une valeur sécurisée soit générée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
-| Variable               | Description                            |
-| ---------------------- | -------------------------------------- |
-| `GITEA_DOMAIN`         | Domaine public de Gitea                |
-| `GITEA_ADMIN_USER`     | Nom d'utilisateur administrateur Gitea |
-| `GITEA_ADMIN_PASSWORD` | Mot de passe administrateur Gitea      |
+| Variable           | Description                            |
+| ------------------ | -------------------------------------- |
+| `GITEA_DOMAIN`     | Domaine public de Gitea                |
+| `GITEA_ADMIN_USER` | Nom d'utilisateur administrateur Gitea |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+administrateur au premier démarrage. Lisez-le avec `sudo cat /etc/gitea/credentials.txt`.
 
 ## Démarrage
 
@@ -37,7 +39,7 @@ ssh ubuntu@<your-vm-ip>
 ### 2. Attendre la configuration du premier démarrage
 
 Au premier démarrage, un script de configuration génère les secrets de l'application, configure
-Gitea avec SQLite, démarre le service et crée le compte administrateur. Suivez la progression :
+Gitea avec SQLite, démarre le service et crée le compte administrateur. Suivez la progression :
 
 ```bash
 journalctl -u gitea-first-boot.service -f
@@ -54,13 +56,13 @@ curl -fsS http://127.0.0.1:3000/api/healthz
 
 ### 4. Accéder à l'interface Gitea
 
-Ouvrez un navigateur et accédez à :
+Ouvrez un navigateur et accédez à :
 
 ```text
 http://<your-vm-ip>:3000
 ```
 
-Récupérez les identifiants générés :
+Récupérez les identifiants générés :
 
 ```bash
 sudo cat /etc/gitea/credentials.txt
@@ -97,16 +99,16 @@ sudo journalctl -u gitea -f
 Le port 3000 est accessible sur l'interface réseau de la VM. UFW est activé et autorise par défaut
 SSH (port 22) et Gitea (port 3000).
 
-**Pour limiter l'interface à une adresse IP précise :**
+**Pour limiter l'interface à une adresse IP précise :**
 
 ```bash
 sudo ufw delete allow 3000/tcp
 sudo ufw allow from <trusted-ip> to any port 3000
 ```
 
-**Pour accéder à l'interface sans exposer le port 3000, utilisez un tunnel SSH :**
+**Pour accéder à l'interface sans exposer le port 3000, utilisez un tunnel SSH :**
 
-Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
+Fermez d'abord le port public sur la VM, puisqu'il est ouvert par défaut :
 
 ```bash
 sudo ufw delete allow 3000/tcp

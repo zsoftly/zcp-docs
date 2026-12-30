@@ -15,13 +15,15 @@ conteneurs et plus encore. L'ensemble s'exécute sur votre propre infrastructure
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de GitLab depuis la marketplace. Laissez un
-champ vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir cette valeur.
 
-| Variable               | Description                                       |
-| ---------------------- | ------------------------------------------------- |
-| `GITLAB_ROOT_PASSWORD` | Mot de passe initial du compte `root` de GitLab   |
-| `GITLAB_EXTERNAL_URL`  | URL externe à partir de laquelle GitLab est servi |
+| Variable              | Description                                       |
+| --------------------- | ------------------------------------------------- |
+| `GITLAB_EXTERNAL_URL` | URL externe à partir de laquelle GitLab est servi |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. L'image génère le mot de passe
+initial de `root` au premier démarrage. Lisez-le avec `sudo cat /etc/gitlab/initial_root_password`.
 
 ## Bien démarrer
 
@@ -37,7 +39,7 @@ Au premier démarrage, un script de configuration s'exécute automatiquement. Il
 externe et exécute `gitlab-ctl reconfigure` pour initialiser tous les services GitLab. Cela prend
 **3 à 5 minutes**.
 
-Suivez la progression:
+Suivez la progression :
 
 ```bash
 journalctl -u gitlab-first-boot.service -f
@@ -60,13 +62,13 @@ changez le mot de passe `root` avant son expiration.
 
 ### 4. Accédez à l'interface GitLab
 
-Ouvrez un navigateur et accédez à l'adresse IP ou au nom d'hôte de votre VM:
+Ouvrez un navigateur et accédez à l'adresse IP ou au nom d'hôte de votre VM :
 
 ```text
 http://<your-vm-ip>
 ```
 
-Connectez-vous avec:
+Connectez-vous avec :
 
 | Champ             | Valeur                                     |
 | ----------------- | ------------------------------------------ |
@@ -75,12 +77,14 @@ Connectez-vous avec:
 
 Changez votre mot de passe immédiatement après la première connexion.
 
-## Facultatif : définir une URL externe personnalisée
+## Facultatif : définir une URL externe personnalisée
 
 Si GitLab doit être servi à partir d'un nom de domaine, fournissez l'URL au déploiement avec les
 userdata cloud-init. Sans cette valeur, GitLab utilise `http://<hostname>` par défaut.
 
-Ajoutez ceci aux userdata de votre VM au moment du déploiement:
+Si le parcours de création n’a pas de section **Configuration de l’application**, il affiche
+**Données utilisateur au premier démarrage (facultatif)** sous **Détails avancés**. Ajoutez-y ceci
+au déploiement :
 
 ```yaml
 #cloud-config
@@ -91,13 +95,13 @@ write_files:
     owner: root:root
 ```
 
-Pour modifier l'URL après le déploiement, modifiez `/etc/gitlab/gitlab.rb`:
+Pour modifier l'URL après le déploiement, modifiez `/etc/gitlab/gitlab.rb` :
 
 ```ruby
 external_url 'https://gitlab.example.com'
 ```
 
-Exécutez ensuite:
+Exécutez ensuite :
 
 ```bash
 sudo gitlab-ctl reconfigure
@@ -120,7 +124,7 @@ sudo gitlab-ctl tail nginx
 sudo gitlab-ctl tail puma
 ```
 
-Fichier de configuration: `/etc/gitlab/gitlab.rb`
+Fichier de configuration : `/etc/gitlab/gitlab.rb`
 
 Après avoir modifié `gitlab.rb`, exécutez toujours `sudo gitlab-ctl reconfigure` pour appliquer les
 changements.
@@ -129,7 +133,7 @@ changements.
 
 Le port 80 est ouvert par défaut. UFW est activé.
 
-**Pour activer HTTPS avec Let's Encrypt**, modifiez `/etc/gitlab/gitlab.rb`:
+**Pour activer HTTPS avec Let's Encrypt**, modifiez `/etc/gitlab/gitlab.rb` :
 
 ```ruby
 external_url 'https://gitlab.example.com'
@@ -137,7 +141,7 @@ letsencrypt['enable'] = true
 letsencrypt['contact_emails'] = ['admin@example.com']
 ```
 
-Exécutez ensuite:
+Exécutez ensuite :
 
 ```bash
 sudo gitlab-ctl reconfigure

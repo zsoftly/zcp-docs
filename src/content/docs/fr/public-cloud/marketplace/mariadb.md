@@ -15,15 +15,17 @@ le stockage de données généraliste.
 
 ## Variables d'environnement
 
-Vous pouvez définir ces valeurs lors du déploiement de MariaDB depuis la marketplace. Laissez un
-champ vide pour générer automatiquement une valeur aléatoire sécurisée.
+Si le parcours de création affiche une section **Configuration de l’application**, vous pouvez y
+définir ces valeurs.
 
-| Variable              | Description                                                     |
-| --------------------- | --------------------------------------------------------------- |
-| `MYSQL_ROOT_PASSWORD` | Mot de passe `root` de la base de données                       |
-| `MYSQL_DATABASE`      | Nom de la base de données applicative à créer                   |
-| `MYSQL_USER`          | Nom d'utilisateur de la base de données applicative             |
-| `MYSQL_PASSWORD`      | Mot de passe de l'utilisateur de la base de données applicative |
+| Variable         | Description                                         |
+| ---------------- | --------------------------------------------------- |
+| `MYSQL_DATABASE` | Nom de la base de données applicative à créer       |
+| `MYSQL_USER`     | Nom d'utilisateur de la base de données applicative |
+
+N'indiquez aucun mot de passe dans les valeurs de déploiement. Au premier démarrage, l'image génère
+les mots de passe du compte `root` et de l'utilisateur de l'application. Lisez-les avec
+`sudo cat /etc/mariadb/credentials.txt`.
 
 ## Bien démarrer
 
@@ -35,7 +37,7 @@ ssh ubuntu@<your-vm-ip>
 
 ### 2. Attendez la configuration au premier démarrage
 
-Au premier démarrage, un script de configuration s'exécute automatiquement. Il:
+Au premier démarrage, un script de configuration s'exécute automatiquement. Il :
 
 - définit un mot de passe `root` aléatoire;
 - supprime les utilisateurs anonymes et la base de données de test;
@@ -43,7 +45,7 @@ Au premier démarrage, un script de configuration s'exécute automatiquement. Il
 - écrit tous les identifiants dans `/etc/mariadb/credentials.txt`;
 - configure `/root/.my.cnf` afin que `root` puisse se connecter sans saisir de mot de passe.
 
-Cela prend moins de 30 secondes. Suivez la progression:
+Cela prend moins de 30 secondes. Suivez la progression :
 
 ```bash
 journalctl -u mariadb-first-boot.service -f
@@ -60,13 +62,13 @@ applicatif et son mot de passe. Il est lisible uniquement par `root`.
 
 ### 4. Connectez-vous à MariaDB
 
-**Comme `root` (sans invite de mot de passe):**
+**Comme `root` (sans invite de mot de passe) :**
 
 ```bash
 sudo mariadb
 ```
 
-**Comme utilisateur applicatif:**
+**Comme utilisateur applicatif :**
 
 ```bash
 APP_PASS=$(sudo awk '/^Application password:/{print $NF}' /etc/mariadb/credentials.txt)
@@ -86,7 +88,7 @@ sudo systemctl restart mariadb
 sudo journalctl -u mariadb -f
 ```
 
-Répertoire de configuration: `/etc/mysql/mariadb.conf.d/`
+Répertoire de configuration : `/etc/mysql/mariadb.conf.d/`
 
 Pour autoriser les connexions distantes, modifiez `/etc/mysql/mariadb.conf.d/50-server.cnf` et
 changez `bind-address` de `127.0.0.1` à `0.0.0.0`, puis redémarrez MariaDB. Ouvrez le pare-feu
@@ -97,13 +99,13 @@ seulement pour des adresses IP précises (voir [Sécurité](#sécurité)).
 Le port 3306 n'est **pas** ouvert vers l'extérieur par défaut. UFW est activé et n'autorise que SSH
 (port 22).
 
-**Pour autoriser l'accès depuis une adresse IP précise:**
+**Pour autoriser l'accès depuis une adresse IP précise :**
 
 ```bash
 sudo ufw allow from <trusted-ip> to any port 3306
 ```
 
-**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH:**
+**Pour vous connecter sans ouvrir le pare-feu (recommandé), utilisez un tunnel SSH :**
 
 ```bash
 # Exécutez ceci sur votre poste local
