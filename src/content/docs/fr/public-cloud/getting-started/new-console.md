@@ -58,9 +58,9 @@ La console présente les conditions mises à jour au propriétaire du compte à 
 | Fournisseur Terraform de ZSoftly, `zsoftly/zcp`                           | Il cesse de fonctionner. Il utilise l’API de l’ancien portail.                                 |
 
 Il n’existe pas encore de version de l’outil `zcp` ni du fournisseur Terraform pour la nouvelle
-console. Si vous utilisez l’un des deux, ou si vos scripts appellent l’API de l’ancien portail,
-écrivez à [support@zsoftly.ca](mailto:support@zsoftly.ca). Nous vous aiderons à planifier le
-changement.
+console. Nous vous informerons quand ils fonctionneront avec la nouvelle console. Si vous utilisez
+l’un des deux, ou si vos scripts appellent l’API de l’ancien portail, écrivez à
+[support@zsoftly.ca](mailto:support@zsoftly.ca). Nous vous aiderons à planifier le changement.
 
 Les serveurs et les réseaux que vous avez créés avec ces outils continuent de fonctionner.
 

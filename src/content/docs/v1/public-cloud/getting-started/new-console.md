@@ -51,9 +51,9 @@ The console shows the updated terms to the account owner at their next sign-in.
 | The `zcp` command line tool                                      | It stops working. It uses the old portal's API.                    |
 | The ZSoftly Terraform provider, `zsoftly/zcp`                    | It stops working. It uses the old portal's API.                    |
 
-There is no version of the `zcp` tool or the Terraform provider for the new console yet. If you use
-either one, or call the old portal's API from your own scripts, write to <support@zsoftly.ca>. We
-will help you plan the change.
+There is no version of the `zcp` tool or the Terraform provider for the new console yet. We'll tell
+you when they work with the new console. If you use either one, or call the old portal's API from
+your own scripts, write to <support@zsoftly.ca>. We will help you plan the change.
 
 The servers and networks you created with these tools keep running.
 
