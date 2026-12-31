@@ -13,7 +13,7 @@ fail() {
 }
 
 # The release artifact carries the source revision's pin as data.
-unset CORE_DOCS_IMAGE CORE_DOCS_DIGEST CORE_DOCS_RELEASE CORE_DOCS_CONSOLE_URL
+CORE_DOCS_IMAGE="" CORE_DOCS_DIGEST="" CORE_DOCS_RELEASE="" CORE_DOCS_CONSOLE_URL=""
 while IFS= read -r line || [[ -n "$line" ]]; do
   case "$line" in
     '' | \#*) continue ;;
@@ -21,16 +21,19 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   key="${line%%=*}"
   case "$key" in
     CORE_DOCS_IMAGE | CORE_DOCS_DIGEST | CORE_DOCS_RELEASE | CORE_DOCS_CONSOLE_URL)
-      printf -v "$key" '%s' "${line#*=}"
+      [[ -z "${!key}" ]] || fail 'Duplicate setting in the Core docs pin'
+      value="${line#*=}"
+      [[ -n "$value" && "$value" != "$line" ]] || fail 'Empty setting in the Core docs pin'
+      printf -v "$key" '%s' "$value"
       ;;
     *) fail 'Unexpected setting in the Core docs pin' ;;
   esac
 done <"$PIN_FILE"
 
-[[ "${CORE_DOCS_IMAGE:-}" =~ ^ghcr\.io/zsoftly/[a-z0-9-]+$ ]] || fail "CORE_DOCS_IMAGE is not a zsoftly GHCR image"
+[[ "$CORE_DOCS_IMAGE" == ghcr.io/zsoftly/zcp-core-docs ]] || fail "CORE_DOCS_IMAGE must point to the Core docs package"
 [[ "${CORE_DOCS_DIGEST:-}" =~ ^sha256:[0-9a-f]{64}$ ]] || fail "CORE_DOCS_DIGEST is not a sha256 digest"
 [[ "${CORE_DOCS_RELEASE:-}" =~ ^[0-9a-f]{40}$ ]] || fail "CORE_DOCS_RELEASE is not a full commit SHA"
-[[ "${CORE_DOCS_CONSOLE_URL:-}" =~ ^https://[a-z0-9.-]+/$ ]] || fail "CORE_DOCS_CONSOLE_URL must be https://host/"
+[[ "$CORE_DOCS_CONSOLE_URL" == https://console.zcp.zsoftly.ca/ ]] || fail "CORE_DOCS_CONSOLE_URL must be the approved console address"
 [[ -f "$TARBALL" ]] || fail "release tarball not found at $TARBALL"
 : "${REGISTRY_TOKEN:?REGISTRY_TOKEN is required}"
 

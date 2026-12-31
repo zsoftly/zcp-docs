@@ -114,6 +114,13 @@ jobs:
             echo '[ERROR] The release artifact is from a different source commit.'
             exit 1
           fi
+          # Fetch the exact commit as data. Keep the checked-out main scripts in place.
+          git fetch --quiet --no-tags --depth=1 origin "$SOURCE_SHA"
+          git --no-replace-objects show "$SOURCE_SHA:core-docs.env" > "$RUNNER_TEMP/source-core-docs.env"
+          if ! cmp -s "$RUNNER_TEMP/source-core-docs.env" "$RUNNER_TEMP/site-artifact/core-docs.env"; then
+            echo '[ERROR] The artifact Core docs pin differs from the source commit.'
+            exit 1
+          fi
 
       # Core's docs-only image is read with this job's token (ZCP-1804).
       - name: '01b: Add the Core docs under /docs'
@@ -122,7 +129,7 @@ jobs:
         run: |
           bash .github/scripts/add-core-docs.sh \
             "$RUNNER_TEMP/site-artifact/zcp-docs-release.tar.gz" \
-            "$RUNNER_TEMP/site-artifact/core-docs.env"
+            "$RUNNER_TEMP/source-core-docs.env"
 
       - name: '02: Build and push the image'
         uses: ./.github/actions/push-image

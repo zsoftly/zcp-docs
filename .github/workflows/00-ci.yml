@@ -128,13 +128,37 @@ jobs:
       - name: '01: Inspect the pinned manifest'
         env:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
         run: |
-          source core-docs.env
+          set -euo pipefail
+          pin="$RUNNER_TEMP/core-docs.env"
+          git --no-replace-objects show "$SOURCE_SHA:core-docs.env" > "$pin"
+          core_image="" core_digest="" core_release="" console_url=""
+          while IFS= read -r line || [[ -n "$line" ]]; do
+            case "$line" in
+              '' | \#*) continue ;;
+            esac
+            key="${line%%=*}"
+            value="${line#*=}"
+            [[ -n "$value" && "$value" != "$line" ]]
+            case "$key" in
+              CORE_DOCS_IMAGE) [[ -z "$core_image" ]]; core_image="$value" ;;
+              CORE_DOCS_DIGEST) [[ -z "$core_digest" ]]; core_digest="$value" ;;
+              CORE_DOCS_RELEASE) [[ -z "$core_release" ]]; core_release="$value" ;;
+              CORE_DOCS_CONSOLE_URL) [[ -z "$console_url" ]]; console_url="$value" ;;
+              *) echo '[ERROR] Unexpected setting in the Core docs pin.'; exit 1 ;;
+            esac
+          done < "$pin"
+          [[ "$core_image" == ghcr.io/zsoftly/zcp-core-docs ]]
+          [[ "$core_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          [[ "$core_release" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$console_url" == https://console.zcp.zsoftly.ca/ ]]
+
           export DOCKER_CONFIG="$RUNNER_TEMP/docker-config"
           trap 'docker logout ghcr.io >/dev/null' EXIT
           printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
-          docker manifest inspect "$CORE_DOCS_IMAGE@$CORE_DOCS_DIGEST" >/dev/null
-          echo "[OK] read $CORE_DOCS_IMAGE@$CORE_DOCS_DIGEST (Core ${CORE_DOCS_RELEASE:0:8})"
+          docker manifest inspect "$core_image@$core_digest" >/dev/null
+          echo "[OK] read $core_image@$core_digest (Core ${core_release:0:8})"
 
   build:
     name: Build
@@ -196,13 +220,15 @@ jobs:
       # A release packages the checked site and the Core pin from the same checkout.
       - name: '09a: Package the release build'
         if: inputs.source_sha != ''
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
         run: |
           release="$RUNNER_TEMP/docs-release"
           mkdir -p "$release"
           git rev-parse HEAD > dist/source-sha.txt
           git rev-parse --short HEAD > dist/build-id.txt
           tar -czf "$release/zcp-docs-release.tar.gz" -C dist .
-          cp core-docs.env "$release/core-docs.env"
+          git --no-replace-objects show "$SOURCE_SHA:core-docs.env" > "$release/core-docs.env"
 
       - name: '09b: Keep the release build for the image job'
         if: inputs.source_sha != ''
