@@ -14,38 +14,84 @@ on:
       - 'CONTRIBUTING.md'
       - 'README.md'
       - '.vscode/**'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Source branch (main or hotfix/*)'
+        required: true
+        type: string
 
 concurrency:
-  group: deploy-dev
+  group: ${{ github.event_name == 'workflow_dispatch' && format('docs-image-dispatch-{0}', github.run_id) || 'deploy-dev' }}
   cancel-in-progress: true
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  source:
+    name: Resolve source revision
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+    steps:
+      - name: Resolve the branch once
+        id: resolve
+        shell: bash
+        env:
+          SOURCE_REF: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo '[ERROR] Run the image workflow from main.'
+            exit 1
+          fi
+
+          if [[ "$GITHUB_EVENT_NAME" == push || "$SOURCE_REF" == main ]]; then
+            sha="$GITHUB_SHA"
+          elif [[ "$SOURCE_REF" == hotfix/* ]]; then
+            branch="refs/heads/$SOURCE_REF"
+            git check-ref-format "$branch"
+            match="$(git ls-remote --exit-code --refs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$branch")"
+            IFS=$'\t' read -r sha resolved_branch <<< "$match"
+            [[ "$resolved_branch" == "$branch" ]]
+          else
+            echo '[ERROR] Choose main or a hotfix/* branch.'
+            exit 1
+          fi
+
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "[OK] Resolved source $sha"
+
   ci:
     name: CI
+    needs: [source]
     uses: ./.github/workflows/00-ci.yml
-    secrets: inherit
+    with:
+      source_sha: ${{ needs.source.outputs.sha }}
     # The Core docs pin check reads a private package.
     permissions:
       contents: read
       packages: read
 
-  # The image is the checked CI build with the prd site URL. GitOps promotes the
-  # same digest from dev to stg and prd (zs-website #202). It does not wait for
-  # the Compose deploy, and a registry problem never fails that deploy.
+  # The trusted main checkout assembles the validated release artifact.
   image:
     name: Push image
-    needs: [ci]
+    needs: [source, ci]
     runs-on: zsoftly-yow-arc
+    concurrency:
+      group: docs-image-publish-${{ needs.source.outputs.sha }}
+      cancel-in-progress: false
     permissions:
       contents: read
       packages: write
     steps:
-      - name: '00: Checkout'
+      - name: '00: Checkout trusted main scripts'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: '01: Fetch the checked release build'
@@ -54,16 +100,35 @@ jobs:
           name: zcp-docs-release
           path: ${{ runner.temp }}/site-artifact
 
+      - name: '01a: Verify the release artifact'
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ needs.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/site-artifact/zcp-docs-release.tar.gz"
+          # A static site archive only contains files and directories under dist.
+          tar -tzf "$archive" | awk '$0 !~ /^\.\// || /(^|\/)\.\.(\/|$)/ { invalid = 1 } END { exit invalid }'
+          tar -tvzf "$archive" | awk '$0 !~ /^[-d]/ { invalid = 1 } END { exit invalid }'
+          if [[ "$(tar -xOzf "$archive" ./source-sha.txt)" != "$SOURCE_SHA" ]]; then
+            echo '[ERROR] The release artifact is from a different source commit.'
+            exit 1
+          fi
+
       # Core's docs-only image is read with this job's token (ZCP-1804).
-      - name: '01a: Add the Core docs under /docs'
+      - name: '01b: Add the Core docs under /docs'
         env:
           REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/scripts/add-core-docs.sh "$RUNNER_TEMP/site-artifact/zcp-docs-release.tar.gz"
+        run: |
+          bash .github/scripts/add-core-docs.sh \
+            "$RUNNER_TEMP/site-artifact/zcp-docs-release.tar.gz" \
+            "$RUNNER_TEMP/site-artifact/core-docs.env"
 
       - name: '02: Build and push the image'
         uses: ./.github/actions/push-image
         with:
           image: ghcr.io/zsoftly/zcp-docs
-          tag: sha-${{ github.sha }}
+          tag: sha-${{ needs.source.outputs.sha }}
+          source-sha: ${{ needs.source.outputs.sha }}
           artifact-path: ${{ runner.temp }}/site-artifact/zcp-docs-release.tar.gz
           token: ${{ secrets.GITHUB_TOKEN }}

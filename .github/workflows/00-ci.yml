@@ -12,9 +12,13 @@ on:
       - 'README.md'
       - '.vscode/**'
   workflow_call:
+    inputs:
+      source_sha:
+        description: 'Resolved source commit for a release image'
+        type: string
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.event_name == 'workflow_dispatch' && format('docs-ci-dispatch-{0}', github.run_id) || format('{0}-{1}', github.workflow, github.ref) }}
   cancel-in-progress: true
 
 # Least privilege — these jobs only read the repo to lint/typecheck/audit/build.
@@ -33,6 +37,7 @@ jobs:
       - name: '00: Checkout'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
 
       - name: '01: Setup Node.js'
@@ -51,6 +56,7 @@ jobs:
       - name: '00: Checkout'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
 
       - name: '01: Setup Node.js'
@@ -70,6 +76,7 @@ jobs:
       - name: '00: Checkout'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
 
       - name: '01: Setup Node.js'
@@ -88,6 +95,7 @@ jobs:
       - name: '00: Checkout'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
 
       - name: '01: Setup Node.js'
@@ -114,6 +122,7 @@ jobs:
       - name: '00: Checkout'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
 
       - name: '01: Inspect the pinned manifest'
@@ -136,6 +145,7 @@ jobs:
       - name: '00: Checkout'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
 
       - name: '01: Setup Node.js'
@@ -183,20 +193,22 @@ jobs:
       - name: '09: Verify robots host'
         run: bash .github/scripts/verify-robots.sh https://docs.zcp.zsoftly.ca
 
-      # On main this checked build, made with the prd site URL, becomes the image
-      # that GitOps promotes from dev to stg and prd.
+      # A release packages the checked site and the Core pin from the same checkout.
       - name: '09a: Package the release build'
-        if: github.event_name == 'push'
+        if: inputs.source_sha != ''
         run: |
+          release="$RUNNER_TEMP/docs-release"
+          mkdir -p "$release"
           git rev-parse HEAD > dist/source-sha.txt
           git rev-parse --short HEAD > dist/build-id.txt
-          tar -czf "$RUNNER_TEMP/zcp-docs-release.tar.gz" -C dist .
+          tar -czf "$release/zcp-docs-release.tar.gz" -C dist .
+          cp core-docs.env "$release/core-docs.env"
 
       - name: '09b: Keep the release build for the image job'
-        if: github.event_name == 'push'
+        if: inputs.source_sha != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: zcp-docs-release
-          path: ${{ runner.temp }}/zcp-docs-release.tar.gz
+          path: ${{ runner.temp }}/docs-release/
           if-no-files-found: error
           retention-days: 1

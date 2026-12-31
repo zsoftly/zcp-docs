@@ -12,8 +12,20 @@ fail() {
   exit 1
 }
 
-# shellcheck source=core-docs.env
-source "$PIN_FILE"
+# The release artifact carries the source revision's pin as data.
+unset CORE_DOCS_IMAGE CORE_DOCS_DIGEST CORE_DOCS_RELEASE CORE_DOCS_CONSOLE_URL
+while IFS= read -r line || [[ -n "$line" ]]; do
+  case "$line" in
+    '' | \#*) continue ;;
+  esac
+  key="${line%%=*}"
+  case "$key" in
+    CORE_DOCS_IMAGE | CORE_DOCS_DIGEST | CORE_DOCS_RELEASE | CORE_DOCS_CONSOLE_URL)
+      printf -v "$key" '%s' "${line#*=}"
+      ;;
+    *) fail 'Unexpected setting in the Core docs pin' ;;
+  esac
+done <"$PIN_FILE"
 
 [[ "${CORE_DOCS_IMAGE:-}" =~ ^ghcr\.io/zsoftly/[a-z0-9-]+$ ]] || fail "CORE_DOCS_IMAGE is not a zsoftly GHCR image"
 [[ "${CORE_DOCS_DIGEST:-}" =~ ^sha256:[0-9a-f]{64}$ ]] || fail "CORE_DOCS_DIGEST is not a sha256 digest"
