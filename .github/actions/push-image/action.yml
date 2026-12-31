@@ -8,6 +8,9 @@ inputs:
   tag:
     description: 'Image tag'
     required: true
+  source-sha:
+    description: 'Commit that produced the release artifact'
+    required: true
   artifact-path:
     description: 'Path to the tarball of the built site'
     required: true
@@ -29,6 +32,7 @@ runs:
       env:
         IMAGE: ${{ inputs.image }}
         TAG: ${{ inputs.tag }}
+        SOURCE_SHA: ${{ inputs.source-sha }}
         ARTIFACT: ${{ inputs.artifact-path }}
         TOKEN: ${{ inputs.token }}
       run: |
@@ -41,11 +45,23 @@ runs:
         registry="${IMAGE%%/*}"
         printf '%s' "$TOKEN" | docker login "$registry" -u "$GITHUB_ACTOR" --password-stdin
         ref="$IMAGE:$TAG"
-        docker build \
-          --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-          --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-          -t "$ref" "$work/context"
-        docker push "$ref"
+        if docker manifest inspect "$ref" >/dev/null 2> "$work/manifest.log"; then
+          docker pull --quiet "$ref"
+          published_sha="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref")"
+          if [[ "$published_sha" != "$SOURCE_SHA" ]]; then
+            echo "[ERROR] The existing image tag has a different source revision."
+            exit 1
+          fi
+        elif grep -Eiq 'manifest unknown|no such manifest' "$work/manifest.log"; then
+          docker build \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$SOURCE_SHA" \
+            -t "$ref" "$work/context"
+          docker push "$ref"
+        else
+          cat "$work/manifest.log" >&2
+          exit 1
+        fi
         digest="$(docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$ref" \
           | awk -F@ -v image="$IMAGE" '$1 == image { print $2; exit }')"
         if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
@@ -58,7 +74,7 @@ runs:
           echo "- Image: \`$ref\`"
           echo "- Digest: \`$digest\`"
         } >> "$GITHUB_STEP_SUMMARY"
-        echo "[OK] pushed $ref@$digest"
+        echo "[OK] published $ref@$digest"
 
     - name: Remove the local image, login and work directory
       if: always()
