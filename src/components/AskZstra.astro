@@ -755,7 +755,7 @@ const copy = isFr
   document.addEventListener('astro:page-load', initAskZstra);
 </script>
 
-<style>
+<style is:global>
   .zstra-sr-only {
     position: absolute;
     width: 1px;
@@ -1017,32 +1017,32 @@ const copy = isFr
     color: var(--zi-ink);
   }
 
-  .zstra-bubble--assistant :global(a) {
+  .zstra-bubble--assistant a {
     color: var(--zi-accent);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
-  .zstra-bubble--assistant :global(.zstra-md-p) {
+  .zstra-bubble--assistant .zstra-md-p {
     margin: 0 0 var(--zi-space-2);
   }
 
-  .zstra-bubble--assistant :global(.zstra-md-p:last-child) {
+  .zstra-bubble--assistant .zstra-md-p:last-child {
     margin-bottom: 0;
   }
 
-  .zstra-bubble--assistant :global(.zstra-md-heading) {
+  .zstra-bubble--assistant .zstra-md-heading {
     margin: var(--zi-space-3) 0 var(--zi-space-1);
     font: 600 0.875rem/1.35 var(--zi-font-sans);
     color: var(--zi-ink);
   }
 
-  .zstra-bubble--assistant :global(.zstra-md-list) {
+  .zstra-bubble--assistant .zstra-md-list {
     margin: 0 0 var(--zi-space-2);
     padding-inline-start: 1.25rem;
   }
 
-  .zstra-bubble--assistant :global(.zstra-md-quote) {
+  .zstra-bubble--assistant .zstra-md-quote {
     margin: 0 0 var(--zi-space-2);
     padding: var(--zi-space-1) var(--zi-space-3);
     border-inline-start: 2px solid var(--zi-accent);
@@ -1050,7 +1050,7 @@ const copy = isFr
     font-size: 0.8125rem;
   }
 
-  .zstra-bubble--assistant :global(.zstra-inline-code) {
+  .zstra-bubble--assistant .zstra-inline-code {
     padding: 1px 4px;
     border-radius: var(--zi-radius-sm);
     background: var(--zi-surface-sunken);
@@ -1058,7 +1058,7 @@ const copy = isFr
     font: 400 0.8125rem/1.4 var(--zi-font-mono);
   }
 
-  .zstra-bubble--assistant :global(.zstra-code) {
+  .zstra-bubble--assistant .zstra-code {
     margin: var(--zi-space-2) 0;
     border: 1px solid var(--zi-line);
     border-radius: var(--zi-radius-md);
@@ -1066,7 +1066,7 @@ const copy = isFr
     overflow: hidden;
   }
 
-  .zstra-bubble--assistant :global(.zstra-code__bar) {
+  .zstra-bubble--assistant .zstra-code__bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1075,13 +1075,13 @@ const copy = isFr
     background: var(--zi-surface);
   }
 
-  .zstra-bubble--assistant :global(.zstra-code__lang) {
+  .zstra-bubble--assistant .zstra-code__lang {
     font: 500 0.6875rem/1 var(--zi-font-mono);
     text-transform: uppercase;
     color: var(--zi-ink-faint);
   }
 
-  .zstra-bubble--assistant :global(.zstra-code__copy) {
+  .zstra-bubble--assistant .zstra-code__copy {
     padding: 2px 8px;
     border: 1px solid var(--zi-line-strong);
     border-radius: var(--zi-radius-sm);
@@ -1091,12 +1091,12 @@ const copy = isFr
     cursor: pointer;
   }
 
-  .zstra-bubble--assistant :global(.zstra-code__copy:hover) {
+  .zstra-bubble--assistant .zstra-code__copy:hover {
     border-color: var(--zi-accent);
     color: var(--zi-accent);
   }
 
-  .zstra-bubble--assistant :global(.zstra-code pre) {
+  .zstra-bubble--assistant .zstra-code pre {
     margin: 0;
     padding: var(--zi-space-2) var(--zi-space-3);
     overflow-x: auto;
@@ -1300,7 +1300,7 @@ const copy = isFr
       border-radius: var(--zi-radius-lg) var(--zi-radius-lg) 0 0;
     }
 
-    :global(body:has(#zsoftly-privacy-choices:not([hidden]))) .zstra-trigger {
+    body:has(#zsoftly-privacy-choices:not([hidden])) .zstra-trigger {
       display: none;
     }
   }

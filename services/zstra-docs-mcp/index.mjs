@@ -143,6 +143,15 @@ const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'
  * @param {string} text
  * @returns {string[]}
  */
+function lightStem(word) {
+  if (word.length < 6 || !/^[a-z]+$/.test(word)) return null;
+  const stem = word.replace(
+    /(ications|ication|icating|icated|icates|icate|ations|ation|ating|ments|ment|ities|ity|ising|izing|ised|ized|ates|ate|ing|ies|ers|er|ed|es|s)$/,
+    ''
+  );
+  return stem.length >= 4 && stem !== word ? stem : null;
+}
+
 export function tokenize(text) {
   if (typeof text !== 'string' || !text) return [];
   const normalized = text
@@ -156,6 +165,8 @@ export function tokenize(text) {
   for (const raw of rawTokens) {
     if (!STOPWORDS.has(raw)) {
       tokens.push(raw);
+      const stem = lightStem(raw);
+      if (stem && !STOPWORDS.has(stem)) tokens.push(stem);
     }
     // Also split compound identifiers (e.g. `zcp_pat`, `/v1/instances`, `object-storage`)
     if (/[._:/-]/.test(raw)) {
@@ -163,6 +174,8 @@ export function tokenize(text) {
       for (const part of parts) {
         if (part.length >= 2 && !STOPWORDS.has(part)) {
           tokens.push(part);
+          const stem = lightStem(part);
+          if (stem && !STOPWORDS.has(stem)) tokens.push(stem);
         }
       }
     }
@@ -290,9 +303,9 @@ export class DocsKnowledgeIndex {
     this.docIndex = buildBm25Corpus(
       this.docs.map((doc) => ({
         item: doc,
-        titleTokens: tokenize(`${doc.title} ${doc.section}`),
+        titleTokens: tokenize(`${doc.title} ${doc.route} ${doc.section}`),
         headingTokens: tokenize(doc.headings.join(' ')),
-        descTokens: tokenize(`${doc.description} ${doc.route}`),
+        descTokens: tokenize(doc.description),
         bodyTokens: tokenize(doc.chunks.map((c) => `${c.heading} ${c.text}`).join(' ')),
         codeTokens: tokenize(doc.chunks.flatMap((c) => c.codeBlocks).join(' ')),
       }))
@@ -868,7 +881,7 @@ function scoreBm25Entry(entry, queryTokens, corpus) {
     const tfCode = entry.codeTf.get(term) || 0;
 
     const weightedTf =
-      tfTitle * 3.2 + tfHeading * 2.1 + tfDesc * 1.6 + tfBody * 1.0 + tfCode * 1.25;
+      tfTitle * 5.2 + tfHeading * 2.4 + tfDesc * 2.2 + tfBody * 1.0 + tfCode * 1.25;
 
     if (weightedTf <= 0) continue;
     matchedTerms += 1;

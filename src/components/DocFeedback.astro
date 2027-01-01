@@ -217,6 +217,11 @@ const version = isV1 ? 'v1' : 'current';
     outline-offset: 2px;
   }
 
+  .zs-feedback__form[hidden],
+  .zs-feedback__status[hidden] {
+    display: none;
+  }
+
   .zs-feedback__form {
     display: grid;
     gap: var(--zi-space-2);
