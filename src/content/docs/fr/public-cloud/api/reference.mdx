@@ -1,0 +1,162 @@
+---
+title: Référence de l’API ZSoftly Cloud
+description:
+  Référence interactive OpenAPI 3.1 de l’API client ZSoftly Cloud Platform (ZCP) à
+  https://api.zcp.zsoftly.ca (/v1/*).
+sidebar_position: 3
+tableOfContents: false
+---
+
+import ConsoleDeepLink from '../../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../../components/ProductAccessStrip.astro';
+import ScalarApiReference from '../../../../../components/ScalarApiReference.astro';
+
+L’API ZSoftly Cloud est une API JSON versionnée sur HTTPS. Utilisez `https://api.zcp.zsoftly.ca`
+comme serveur API principal, sans barre oblique finale. Chaque route client commence par `/v1` et
+demeure stable indépendamment des numéros de version de la plateforme ZCP.
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/profile?section=tokens"
+  label="Gérer les jetons API dans la console"
+  note="Créez ou révoquez des jetons zcp_pat_* en lecture seule sous Mon profil."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/profile?section=tokens"
+  consoleLabel="Jetons API"
+  cliPath="/public-cloud/cli/quickstart/"
+  apiPath="/public-cloud/api/authentication/"
+  terraformPath="/public-cloud/api/terraform-opentofu/"
+  sdkStatus="api-generated"
+  zstraPrompt="Montre comment s’authentifier avec un jeton d’API personnel et lister mes comptes sur /v1/accounts."
+/>
+
+## Explorateur interactif
+
+Parcourez toutes les opérations clients `/v1/*` regroupées par service, inspectez les schémas et
+copiez des exemples de requêtes. L’explorateur exécute Scalar en auto-hébergement sur le contrat
+OpenAPI 3.1.0 publié ([contrat JSON en direct](https://api.zcp.zsoftly.ca/v1/openapi.json)).
+
+<ScalarApiReference lang="fr" />
+
+## Contrat, SDK et MCP
+
+- **Serveur API principal** : `https://api.zcp.zsoftly.ca` (chemins sous `/v1/*`)
+- **Contrat OpenAPI 3.1** : `https://api.zcp.zsoftly.ca/v1/openapi.json`
+- **MCP de documentation en lecture seule** : `https://docs.zcp.zsoftly.ca/mcp` (aucun identifiant
+  requis)
+- **SDK générés et MCP d’API client** : générés à partir du contrat OpenAPI 3.1 client publié afin
+  que les types, points de terminaison et guides restent synchronisés.
+- **Frontière publique** : les routes du personnel, d’administration, internes, de webhooks et de
+  charges privilégiées sont exclues du contrat OpenAPI client et de tous les outils clients.
+
+## Résumé de l’authentification
+
+<table>
+  <thead>
+    <tr>
+      <th>Catégorie de route</th>
+      <th>Mécanisme</th>
+      <th>Niveau d’accès</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Routes publiques (<code>/v1/public/*</code>)
+      </td>
+      <td>Aucun</td>
+      <td>Catalogue et métadonnées publiques sans identifiant</td>
+    </tr>
+    <tr>
+      <td>
+        Jetons d’API personnels (<code>zcp_pat_*</code>)
+      </td>
+      <td>
+        <code>Authorization: Bearer &lt;jeton&gt;</code>
+      </td>
+      <td>
+        Lecture seule (<code>GET</code>) sur un compte et les routes autorisées
+      </td>
+    </tr>
+    <tr>
+      <td>Sessions interactives de la console</td>
+      <td>Session OIDC Keycloak</td>
+      <td>Lecture et écriture selon le rôle RBAC du compte</td>
+    </tr>
+    <tr>
+      <td>Actions sensibles</td>
+      <td>Validation MFA récente (15 min)</td>
+      <td>Exigée pour les jetons, DNSSEC, suppression de zone, IAM et transferts</td>
+    </tr>
+  </tbody>
+</table>
+
+Consultez [Authentification de l’API](/fr/public-cloud/api/authentication/) pour les droits des
+jetons, les limites de débit et la révocation.
+
+## Organisation des routes, versions et pagination
+
+- `/v1/accounts` liste les comptes dont vous êtes membre.
+- `/v1/accounts/{id}/...` regroupe les ressources d’un compte identifié par `GET /v1/accounts`.
+- `/v1/me/...` contient vos paramètres personnels interactifs (non accessibles avec `zcp_pat_*`).
+- `/v1/public/...` fournit les métadonnées publiques sans authentification.
+- **Versions** : les chemins restent sous `/v1/*`. De nouveaux champs facultatifs apparaissent de
+  façon additive; ignorez les champs inconnus.
+- **Pagination** : l’utilisation accepte `limit` et `cursor` (`nextCursor` vaut `null` à la dernière
+  page). Les listes de ressources renvoient au plus 25 éléments par page; suivez `nextPage`.
+
+## Codes d’erreur
+
+<table>
+  <thead>
+    <tr>
+      <th>État</th>
+      <th>Signification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>400</code>
+      </td>
+      <td>Paramètre ou charge utile invalide.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>401</code>
+      </td>
+      <td>Identifiant manquant, invalide, expiré ou révoqué.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>403</code>
+      </td>
+      <td>
+        <code>token_not_permitted</code> : route ou méthode HTTP non autorisée pour cet identifiant.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>404</code>
+      </td>
+      <td>Le compte ou la ressource n’existe pas, ou votre rôle ne permet pas la lecture.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>502</code>
+      </td>
+      <td>Un service en amont n’a pas répondu. Réessayez plus tard.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>503</code>
+      </td>
+      <td>Service temporairement indisponible. Réessayez avec un délai progressif.</td>
+    </tr>
+  </tbody>
+</table>
+
+Voir aussi : [Authentification de l’API](/fr/public-cloud/api/authentication/),
+[Démarrage rapide de l’API](/fr/public-cloud/api/quickstart/),
+[Architecture de sécurité et d’authentification](/fr/architecture/security-and-auth/).

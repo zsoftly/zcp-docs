@@ -33,6 +33,8 @@ ci-dessous est son propre journal : **plateforme et services**, la **place de ma
 
 ## Versions récentes
 
+- [ZCP Core v2.0.0 : portail de documentation unifié, référence API Scalar et Zstra](/fr/changelog/#zcp-core-v2.0.0)
+  (1er janvier 2027)
 - [CLI v1.3.0 : sécurité de la sélection des profils et prix d’abonnement](/fr/changelog/#cli-v1.3.0)
   (5 novembre 2026)
 - [Fournisseur Terraform v1.3.0 : authentification par un profil CLI](/fr/changelog/#terraform-v1.3.0)
@@ -86,6 +88,17 @@ pour l'historique complet au niveau des commits.
 ## Plateforme et services <!-- changelog-id: platform-services -->
 
 Mises à jour de la plateforme Public Cloud et des services gérés.
+
+### ZCP Core v2.0.0 (1er janvier 2027) <!-- changelog-id: zcp-core-v2.0.0 -->
+
+ZCP Core v2.0.0 unifie le portail de documentation et l’expérience développeur sur
+`docs.zcp.zsoftly.ca`, remplace Swagger UI par la **Référence de l’API ZSoftly Cloud** auto-hébergée
+et propulsée par Scalar sur [/fr/public-cloud/api/reference/](/fr/public-cloud/api/reference/),
+lance **Demander à Zstra** et le serveur MCP de documentation en lecture seule sur
+`https://docs.zcp.zsoftly.ca/mcp`, et regroupe les 377 opérations clients `/v1/*` OpenAPI 3.1 en 34
+catégories de services sans aucune exposition interne ou du personnel. L’ancienne documentation V1
+reste archivée sous `/fr/v1/` et exclue de la recherche par défaut et de l’indexation IA. Lisez les
+[notes de version complètes de ZCP Core v2.0.0](/fr/changelog/zcp-core-v2-0-0/).
 
 ### ZCP Store (11 octobre 2026) <!-- changelog-id: zcp-store -->
 

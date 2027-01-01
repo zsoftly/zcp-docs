@@ -1,0 +1,257 @@
+---
+const t = Astro.locals.t;
+const pathname = Astro.url.pathname;
+const locale = Astro.locals.starlightRoute?.locale === 'fr' ? 'fr' : 'en';
+const isV1 = pathname.startsWith('/v1/') || pathname.startsWith('/fr/v1/');
+const version = isV1 ? 'v1' : 'current';
+---
+
+<section
+  class="zs-feedback not-content"
+  data-ai-ignore="true"
+  data-zs-feedback
+  data-route={pathname}
+  data-lang={locale}
+  data-version={version}
+  aria-labelledby="zs-feedback-title"
+>
+  <div class="zs-feedback__row">
+    <p class="zs-feedback__title" id="zs-feedback-title">{t('zs.feedback.question')}</p>
+    <div class="zs-feedback__votes" role="group" aria-labelledby="zs-feedback-title">
+      <button type="button" class="zs-feedback__vote" data-feedback-vote="yes" aria-pressed="false">
+        {t('zs.feedback.yes')}
+      </button>
+      <button type="button" class="zs-feedback__vote" data-feedback-vote="no" aria-pressed="false">
+        {t('zs.feedback.no')}
+      </button>
+    </div>
+  </div>
+
+  <form class="zs-feedback__form" data-feedback-form hidden>
+    <label class="zs-feedback__label" for="zs-feedback-comment">
+      {t('zs.feedback.commentLabel')}
+    </label>
+    <textarea
+      id="zs-feedback-comment"
+      class="zs-feedback__textarea"
+      name="comment"
+      rows="3"
+      maxlength="500"
+      placeholder={t('zs.feedback.commentPlaceholder')}></textarea>
+    <div class="zs-feedback__actions">
+      <button type="submit" class="zs-feedback__submit">{t('zs.feedback.submit')}</button>
+      <button type="button" class="zs-feedback__skip" data-feedback-skip>
+        {t('zs.feedback.skip')}
+      </button>
+    </div>
+  </form>
+
+  <p
+    class="zs-feedback__status"
+    data-feedback-status
+    data-thanks={t('zs.feedback.thanks')}
+    data-saved-local={t('zs.feedback.savedLocal')}
+    role="status"
+    aria-live="polite"
+    hidden
+  >
+  </p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-zs-feedback]').forEach((root) => {
+    if (root.dataset.bound === '1') return;
+    root.dataset.bound = '1';
+
+    const voteButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-feedback-vote]')
+    );
+    const form = root.querySelector<HTMLFormElement>('[data-feedback-form]');
+    const textarea = root.querySelector<HTMLTextAreaElement>('textarea[name="comment"]');
+    const skipBtn = root.querySelector<HTMLButtonElement>('[data-feedback-skip]');
+    const status = root.querySelector<HTMLElement>('[data-feedback-status]');
+
+    let selectedVote: 'yes' | 'no' | null = null;
+    let submitted = false;
+
+    const sendFeedback = async (helpful: boolean, comment: string) => {
+      const payload = {
+        path: root.dataset.route ?? window.location.pathname,
+        lang: root.dataset.lang === 'fr' ? 'fr' : 'en',
+        helpful,
+        comment: comment.trim().slice(0, 500),
+      };
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 5000);
+      try {
+        const response = await fetch('/api/zstra/feedback', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        return response.ok;
+      } catch {
+        return false;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    };
+
+    const finish = (ok: boolean) => {
+      submitted = true;
+      if (form) form.hidden = true;
+      if (status) {
+        status.textContent = ok
+          ? (status.dataset.thanks ?? 'Thanks for your feedback.')
+          : (status.dataset.savedLocal ?? 'Feedback recorded.');
+        status.hidden = false;
+      }
+    };
+
+    for (const button of voteButtons) {
+      button.addEventListener('click', () => {
+        if (submitted) return;
+        const vote = button.dataset.feedbackVote === 'yes' ? 'yes' : 'no';
+        selectedVote = vote;
+        for (const other of voteButtons) {
+          other.setAttribute('aria-pressed', String(other === button));
+        }
+        if (form) {
+          form.hidden = false;
+          textarea?.focus();
+        }
+      });
+    }
+
+    skipBtn?.addEventListener('click', async () => {
+      if (!selectedVote || submitted) return;
+      const ok = await sendFeedback(selectedVote === 'yes', '');
+      finish(ok);
+    });
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!selectedVote || submitted) return;
+      const ok = await sendFeedback(selectedVote === 'yes', textarea?.value ?? '');
+      finish(ok);
+    });
+  });
+</script>
+
+<style>
+  .zs-feedback {
+    margin-top: var(--zi-space-8);
+    padding: var(--zi-space-4);
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-lg);
+    background-color: var(--zi-surface-raised);
+  }
+
+  .zs-feedback__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zi-space-3);
+  }
+
+  .zs-feedback__title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--zi-ink);
+  }
+
+  .zs-feedback__votes {
+    display: flex;
+    gap: var(--zi-space-2);
+  }
+
+  .zs-feedback__vote,
+  .zs-feedback__submit,
+  .zs-feedback__skip {
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--zi-radius-md);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--zi-transition),
+      border-color var(--zi-transition),
+      color var(--zi-transition);
+  }
+
+  .zs-feedback__vote,
+  .zs-feedback__skip {
+    border: 1px solid var(--zi-line-strong);
+    background-color: var(--zi-surface);
+    color: var(--zi-ink);
+  }
+
+  .zs-feedback__vote:hover,
+  .zs-feedback__skip:hover {
+    border-color: var(--zi-accent);
+    color: var(--zi-accent);
+  }
+
+  .zs-feedback__vote[aria-pressed='true'],
+  .zs-feedback__submit {
+    border: 1px solid var(--zi-accent);
+    background-color: var(--zi-accent);
+    color: var(--zi-on-accent);
+  }
+
+  .zs-feedback__submit:hover {
+    background-color: var(--zi-accent-hover);
+    border-color: var(--zi-accent-hover);
+  }
+
+  .zs-feedback__vote:focus-visible,
+  .zs-feedback__submit:focus-visible,
+  .zs-feedback__skip:focus-visible,
+  .zs-feedback__textarea:focus-visible {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
+  }
+
+  .zs-feedback__form {
+    display: grid;
+    gap: var(--zi-space-2);
+    margin-top: var(--zi-space-3);
+    padding-top: var(--zi-space-3);
+    border-top: 1px solid var(--zi-line);
+  }
+
+  .zs-feedback__label {
+    font-size: 0.8125rem;
+    color: var(--zi-ink-muted);
+  }
+
+  .zs-feedback__textarea {
+    width: 100%;
+    padding: var(--zi-space-2) var(--zi-space-3);
+    border: 1px solid var(--zi-line-control);
+    border-radius: var(--zi-radius-md);
+    background-color: var(--zi-surface);
+    color: var(--zi-ink);
+    font-family: inherit;
+    font-size: 0.875rem;
+    resize: vertical;
+  }
+
+  .zs-feedback__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--zi-space-2);
+  }
+
+  .zs-feedback__status {
+    margin: var(--zi-space-3) 0 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--zi-success);
+  }
+</style>

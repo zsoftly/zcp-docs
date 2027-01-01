@@ -14,6 +14,11 @@ import { tutorialCatalog, tutorialCategories } from './src/data/tutorials.ts';
 /** @type {Record<string, string>} */
 const frSidebarLabels = {
   Changelog: 'Journal des modifications',
+  'All Releases': 'Toutes les versions',
+  'ZCP Core v2.0.0': 'ZCP Core v2.0.0',
+  Architecture: 'Architecture',
+  'DNS & Edge': 'DNS et périphérie',
+  'Security & Auth': 'Sécurité et authentification',
   Community: 'Communauté',
   'Join the ZCP Community': 'Rejoindre la communauté ZCP',
   Tutorials: 'Tutoriels',
@@ -178,12 +183,98 @@ export default defineConfig({
   // the built output against the host the build was meant for.
   site: process.env.PUBLIC_SITE_URL ?? 'https://docs.zcp.zsoftly.ca',
   // OS image pages moved from /compute/ to /operating-systems/; keep old URLs alive.
+  // Console /docs/en/* and /docs/fr/* routes redirect to their canonical Starlight pages.
   redirects: {
     '/public-cloud/compute/windows-11': '/public-cloud/operating-systems/windows-11',
     '/public-cloud/compute/windows-server': '/public-cloud/operating-systems/windows-server',
     '/public-cloud/kubernetes/dashboard-access': '/v1/public-cloud/kubernetes/dashboard-access/',
     '/fr/public-cloud/kubernetes/dashboard-access':
       '/fr/v1/public-cloud/kubernetes/dashboard-access/',
+
+    // Consolidated Console /docs/* redirects (EN & FR + legacy flat routes)
+    '/docs': '/',
+    '/docs/en': '/',
+    '/docs/fr': '/fr/',
+
+    // English console docs
+    '/docs/en/start/getting-started': '/public-cloud/getting-started/quickstart/',
+    '/docs/en/start/agents': '/public-cloud/api/reference/',
+    '/docs/en/start/getting-help': '/troubleshooting/',
+    '/docs/en/compute/instances': '/public-cloud/compute/',
+    '/docs/en/compute/images': '/public-cloud/operating-systems/',
+    '/docs/en/containers/kubernetes': '/public-cloud/kubernetes/',
+    '/docs/en/databases/managed-databases': '/public-cloud/databases/',
+    '/docs/en/storage/storage': '/public-cloud/storage/',
+    '/docs/en/storage/object-storage': '/public-cloud/storage/object-storage/create-bucket/',
+    '/docs/en/networking/networking': '/public-cloud/networking/',
+    '/docs/en/domains/domains': '/public-cloud/dns/domains/',
+    '/docs/en/domains/dns': '/public-cloud/dns/overview/',
+    '/docs/en/dns/dns': '/public-cloud/dns/overview/',
+    '/docs/en/backup/backups': '/public-cloud/backups-snapshots/backups/',
+    '/docs/en/security/ssh-keys': '/public-cloud/compute/settings/ssh-keys/',
+    '/docs/en/security/certificates': '/public-cloud/api/reference/',
+    '/docs/en/account/billing-and-usage': '/public-cloud/billing/',
+    '/docs/en/account/account-lifecycle': '/public-cloud/getting-started/account-signup/',
+    '/docs/en/account/authentication-policy': '/public-cloud/iam/security/',
+    '/docs/en/account/activity-and-limits': '/public-cloud/compute/activity-logs/',
+    '/docs/en/account/team': '/public-cloud/iam/overview/',
+    '/docs/en/account/tags': '/public-cloud/projects/',
+
+    // French console docs
+    '/docs/fr/start/getting-started': '/fr/public-cloud/getting-started/quickstart/',
+    '/docs/fr/start/agents': '/fr/public-cloud/api/reference/',
+    '/docs/fr/start/getting-help': '/fr/troubleshooting/',
+    '/docs/fr/compute/instances': '/fr/public-cloud/compute/',
+    '/docs/fr/compute/images': '/fr/public-cloud/operating-systems/',
+    '/docs/fr/containers/kubernetes': '/fr/public-cloud/kubernetes/',
+    '/docs/fr/databases/managed-databases': '/fr/public-cloud/databases/',
+    '/docs/fr/storage/storage': '/fr/public-cloud/storage/',
+    '/docs/fr/storage/object-storage': '/fr/public-cloud/storage/object-storage/create-bucket/',
+    '/docs/fr/networking/networking': '/fr/public-cloud/networking/',
+    '/docs/fr/domains/domains': '/fr/public-cloud/dns/domains/',
+    '/docs/fr/domains/dns': '/fr/public-cloud/dns/overview/',
+    '/docs/fr/dns/dns': '/fr/public-cloud/dns/overview/',
+    '/docs/fr/backup/backups': '/fr/public-cloud/backups-snapshots/backups/',
+    '/docs/fr/security/ssh-keys': '/fr/public-cloud/compute/settings/ssh-keys/',
+    '/docs/fr/security/certificates': '/fr/public-cloud/api/reference/',
+    '/docs/fr/account/billing-and-usage': '/fr/public-cloud/billing/',
+    '/docs/fr/account/account-lifecycle': '/fr/public-cloud/getting-started/account-signup/',
+    '/docs/fr/account/authentication-policy': '/fr/public-cloud/iam/security/',
+    '/docs/fr/account/activity-and-limits': '/fr/public-cloud/compute/activity-logs/',
+    '/docs/fr/account/team': '/fr/public-cloud/iam/overview/',
+    '/docs/fr/account/tags': '/fr/public-cloud/projects/',
+
+    // Legacy pre-category flat console doc routes
+    '/docs/instances': '/public-cloud/compute/',
+    '/docs/images': '/public-cloud/operating-systems/',
+    '/docs/kubernetes': '/public-cloud/kubernetes/',
+    '/docs/managed-databases': '/public-cloud/databases/',
+    '/docs/storage': '/public-cloud/storage/',
+    '/docs/object-storage': '/public-cloud/storage/object-storage/create-bucket/',
+    '/docs/networking': '/public-cloud/networking/',
+    '/docs/domains': '/public-cloud/dns/domains/',
+    '/docs/dns': '/public-cloud/dns/overview/',
+    '/docs/backups': '/public-cloud/backups-snapshots/backups/',
+    '/docs/ssh-keys': '/public-cloud/compute/settings/ssh-keys/',
+    '/docs/billing-and-usage': '/public-cloud/billing/',
+    '/docs/team': '/public-cloud/iam/overview/',
+    '/docs/getting-started': '/public-cloud/getting-started/quickstart/',
+    '/docs/agents': '/public-cloud/api/reference/',
+    '/docs/fr/instances': '/fr/public-cloud/compute/',
+    '/docs/fr/images': '/fr/public-cloud/operating-systems/',
+    '/docs/fr/kubernetes': '/fr/public-cloud/kubernetes/',
+    '/docs/fr/managed-databases': '/fr/public-cloud/databases/',
+    '/docs/fr/storage': '/fr/public-cloud/storage/',
+    '/docs/fr/object-storage': '/fr/public-cloud/storage/object-storage/create-bucket/',
+    '/docs/fr/networking': '/fr/public-cloud/networking/',
+    '/docs/fr/domains': '/fr/public-cloud/dns/domains/',
+    '/docs/fr/dns': '/fr/public-cloud/dns/overview/',
+    '/docs/fr/backups': '/fr/public-cloud/backups-snapshots/backups/',
+    '/docs/fr/ssh-keys': '/fr/public-cloud/compute/settings/ssh-keys/',
+    '/docs/fr/billing-and-usage': '/fr/public-cloud/billing/',
+    '/docs/fr/team': '/fr/public-cloud/iam/overview/',
+    '/docs/fr/getting-started': '/fr/public-cloud/getting-started/quickstart/',
+    '/docs/fr/agents': '/fr/public-cloud/api/reference/',
   },
   // Screenshots in src/assets are already optimized .webp exported at display
   // size, so skip Sharp's build-time re-encoding — it produced near-identical
@@ -223,12 +314,13 @@ export default defineConfig({
       // unprefixed URLs describe the new CMP, so existing links keep resolving.
       plugins: [
         starlightVersions({
-          current: { label: 'V2 New CMP' },
+          current: { label: 'Latest stable (V2)' },
           // Pages that are the same for both CMPs stay unversioned.
           exclude: ['', 'fr/'].flatMap((locale) =>
             [
               'index.mdx',
               'sitemap.mdx',
+              'architecture/**',
               'changelog/**',
               'community/**',
               'private-cloud/**',
@@ -236,7 +328,7 @@ export default defineConfig({
               'software/**',
             ].map((pattern) => `${locale}${pattern}`)
           ),
-          versions: [{ slug: 'v1', label: 'V1 Legacy CMP' }],
+          versions: [{ slug: 'v1', label: 'V1 Legacy Archive' }],
         }),
         starlightLinksValidator({ errorOnRelativeLinks: false }),
       ],
@@ -275,8 +367,26 @@ export default defineConfig({
         Search: './src/overrides/Search.astro',
       },
       sidebar: translateSidebar([
-        // ── Changelog ──────────────────────────────────────────
-        { label: 'Changelog', slug: 'changelog' },
+        // ── Release Notes ──────────────────────────────────────
+        {
+          label: 'Release Notes',
+          collapsed: true,
+          items: [
+            { label: 'All Releases', slug: 'changelog' },
+            { label: 'ZCP Core v2.0.0', slug: 'changelog/zcp-core-v2-0-0' },
+          ],
+        },
+
+        // ── Architecture ───────────────────────────────────────
+        {
+          label: 'Architecture',
+          collapsed: false,
+          items: [
+            { label: 'Overview', slug: 'architecture/overview' },
+            { label: 'DNS & Edge', slug: 'architecture/dns-and-edge' },
+            { label: 'Security & Auth', slug: 'architecture/security-and-auth' },
+          ],
+        },
 
         // ── Community ──────────────────────────────────────────
         {

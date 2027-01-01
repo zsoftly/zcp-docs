@@ -20,7 +20,7 @@ You'll be prompted for:
 
 - **Profile name** (e.g., `default`)
 - **Bearer token**: get this from the portal under **Profile → API Tokens**
-- **API URL**: `https://api.zcp.zsoftly.ca/api`
+- **API URL**: `https://api.zcp.zsoftly.ca` (routes use `/v1` paths)
 - **Default region** (e.g., `yow-1`) and **default project** (e.g., `default-9`)
 
 The default region and project are saved to the profile and used by every region/project-scoped
@@ -125,7 +125,7 @@ zcp instance list -o json | jq '.[].name'
 ```bash
 # Use environment variables with no config file
 export ZCP_BEARER_TOKEN="your-token"
-export ZCP_API_URL="https://api.zcp.zsoftly.ca/api"
+export ZCP_API_URL="https://api.zcp.zsoftly.ca"
 export ZCP_PROJECT="default"
 
 zcp instance list -o json

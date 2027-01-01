@@ -195,7 +195,7 @@ const releases = latestChangelogEntries(HOME_RELEASE_COUNT, lang).map((entry) =>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-zs-home-ask]').forEach((button) => {
     button.addEventListener('click', () => {
-      document.querySelector<HTMLButtonElement>('[data-ask-docs-open]')?.click();
+      window.dispatchEvent(new CustomEvent('zcp:open-zstra'));
     });
   });
 </script>

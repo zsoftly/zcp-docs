@@ -19,7 +19,9 @@
     "test:tracking": "node --test src/overrides/tracking-script.test.mjs",
     "test:software-guides": "node --test scripts/sync-software-guides.test.mjs",
     "sync:software-guides": "node scripts/sync-software-guides.mjs",
-    "check:software-guides": "node scripts/sync-software-guides.mjs --check"
+    "check:software-guides": "node scripts/sync-software-guides.mjs --check",
+    "sync:openapi": "node scripts/sync-openapi.mjs",
+    "check:openapi": "node scripts/sync-openapi.mjs --check --strict-tags"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -313,6 +313,15 @@ export const homeProducts: HomeLink[] = [
 
 export const homeTools: HomeTool[] = [
   {
+    glyph: '{ }',
+    title: { en: 'ZSoftly Cloud API Reference', fr: 'Référence de l’API ZSoftly Cloud' },
+    desc: {
+      en: 'Interactive OpenAPI 3.1 reference powered by self-hosted Scalar.',
+      fr: 'Référence interactive OpenAPI 3.1 propulsée par Scalar auto-hébergé.',
+    },
+    path: 'public-cloud/api/reference/',
+  },
+  {
     glyph: '>_',
     title: { en: 'ZCP CLI', fr: 'CLI ZCP' },
     desc: {
@@ -328,24 +337,23 @@ export const homeTools: HomeTool[] = [
       en: 'zsoftly/zcp on the Terraform and OpenTofu registries.',
       fr: 'zsoftly/zcp dans les registres Terraform et OpenTofu.',
     },
-    // English only for now, so the French page links to the English tutorial.
-    path: '/tutorials/manage-infrastructure-terraform/',
+    path: 'public-cloud/api/terraform-opentofu/',
   },
   {
-    glyph: '{ }',
-    title: { en: 'REST API', fr: 'API REST' },
+    glyph: 'ARC',
+    title: { en: 'Platform architecture', fr: 'Architecture de la plateforme' },
     desc: {
-      en: 'Browse the reference in Swagger UI.',
-      fr: 'Référence avec Swagger UI interactif.',
+      en: 'Regions, canonical domains, DNS planes, and security boundaries.',
+      fr: 'Régions, domaines canoniques, plans DNS et frontières de sécurité.',
     },
-    path: 'public-cloud/api/reference/',
+    path: 'architecture/overview/',
   },
   {
     glyph: 'AI',
-    title: { en: 'Ask Docs', fr: 'Demander aux docs' },
+    title: { en: 'Ask Zstra', fr: 'Demander à Zstra' },
     desc: {
-      en: 'Open a question in ChatGPT, Claude or Cursor.',
-      fr: 'Ouvrez une question dans ChatGPT, Claude ou Cursor.',
+      en: 'Get grounded answers with citations from current ZCP docs, or connect via MCP.',
+      fr: 'Obtenez des réponses sourcées de la documentation ZCP courante ou connectez-vous via MCP.',
     },
   },
 ];

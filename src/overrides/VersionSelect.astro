@@ -1,51 +1,66 @@
 ---
-import ArchivedVersionSelect from 'starlight-versions/components/VersionSelect.astro';
-import { localePathPrefix } from '../data/site';
+import { resolveVersionTargets } from '../lib/doc-versions';
 
-const { id, locale } = Astro.locals.starlightRoute;
-const prefix = localePathPrefix(locale);
-const guide = '/public-cloud/getting-started/regional-service-availability';
-const hasNoLegacyVersion = `/${id}` === `${prefix}${guide}`;
-const legacyHome = `${prefix}/v1/public-cloud/getting-started/introduction/`;
+const { locale } = Astro.locals.starlightRoute;
+const targets = await resolveVersionTargets(Astro.url.pathname, locale);
+const t = Astro.locals.t;
+
+const latestLabel = targets.latestIsFallback ? t('zs.version.latestHome') : t('zs.version.current');
+const legacyLabel = targets.legacyIsFallback ? t('zs.version.legacyHome') : t('zs.version.legacy');
 ---
 
-{
-  hasNoLegacyVersion ? (
-    <div class="regional-version-select">
-      <label>
-        <span class="sr-only">{Astro.locals.t('starlightVersions.select.accessibleLabel')}</span>
-        <select data-version-home autocomplete="off">
-          <option value={`${prefix}${guide}/`} selected>
-            {Astro.locals.t('zs.version.current')}
-          </option>
-          <option value={legacyHome}>{Astro.locals.t('zs.version.legacyHome')}</option>
-        </select>
-      </label>
-    </div>
-  ) : (
-    <ArchivedVersionSelect />
-  )
-}
+<div class="regional-version-select zs-version-select">
+  <label>
+    <span class="sr-only">{t('starlightVersions.select.accessibleLabel')}</span>
+    <select
+      data-version-home
+      autocomplete="off"
+      aria-label={t('starlightVersions.select.accessibleLabel')}
+    >
+      <option value={targets.latestHref} selected={!targets.isV1}>
+        {latestLabel}
+      </option>
+      <option value={targets.legacyHref} selected={targets.isV1}>
+        {legacyLabel}
+      </option>
+    </select>
+  </label>
+</div>
 
 <style>
   @layer starlight.core {
-    select {
+    .zs-version-select select {
       background: transparent;
       color: inherit;
       border: 0;
       cursor: pointer;
       font-size: var(--sl-text-sm);
+      font-weight: 500;
       max-width: 100%;
-      padding: 0.625rem 0.25rem;
+      padding: 0.4rem 0.25rem;
+    }
+
+    .zs-version-select select:focus-visible {
+      outline: 2px solid var(--zi-focus);
+      outline-offset: 2px;
+      border-radius: var(--zi-radius-sm);
+    }
+
+    .zs-version-select option {
+      background-color: var(--zi-surface);
+      color: var(--zi-ink);
     }
   }
 </style>
 
 <script>
   for (const select of document.querySelectorAll<HTMLSelectElement>('[data-version-home]')) {
+    if (select.dataset.versionBound === '1') continue;
+    select.dataset.versionBound = '1';
+    const initialIndex = select.selectedIndex;
     select.addEventListener('change', () => window.location.assign(select.value));
     window.addEventListener('pageshow', ({ persisted }) => {
-      if (persisted) select.selectedIndex = 0;
+      if (persisted) select.selectedIndex = initialIndex;
     });
   }
 </script>

@@ -22,12 +22,12 @@ active_profile: default
 profiles:
   - name: default
     bearer_token: 'your-token-here'
-    api_url: 'https://api.zcp.zsoftly.ca/api'
+    api_url: 'https://api.zcp.zsoftly.ca'
     region: 'yow-1'
     project: 'default-9'
   - name: staging
     bearer_token: 'staging-token-here'
-    api_url: 'https://api.staging.zcp.zsoftly.ca/api'
+    api_url: 'https://api.stg.zcp.zsoftly.ca'
     region: 'yul-1'
     project: 'default-9'
 ```

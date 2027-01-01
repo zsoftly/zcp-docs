@@ -1,0 +1,87 @@
+---
+import { CONSOLE_URL } from '../data/site';
+
+interface Props {
+  /** Full console URL or hash route (for example `#/compute` or `https://console.zcp.zsoftly.ca/console/#/compute`). */
+  href: string;
+  /** Visible button label. Defaults to localized "Open in Console". */
+  label?: string;
+  /** Optional concise note displayed beside the button. */
+  note?: string;
+}
+
+const { href, label, note } = Astro.props;
+const isFrench = Astro.locals.starlightRoute?.locale === 'fr';
+const resolvedHref = href.startsWith('http')
+  ? href
+  : href.startsWith('#/')
+    ? `${CONSOLE_URL}${href}`
+    : `${CONSOLE_URL}#/${href.replace(/^\/+/, '')}`;
+const resolvedLabel = label ?? (isFrench ? 'Ouvrir dans la console' : 'Open in Console');
+---
+
+<div class="zs-console-deeplink not-content" data-ai-ignore="true">
+  <a class="zs-console-deeplink__btn" href={resolvedHref} target="_blank" rel="noopener noreferrer">
+    <span>{resolvedLabel}</span>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7"></path>
+      <path d="M7 7h10v10"></path>
+    </svg>
+  </a>
+  {note && <span class="zs-console-deeplink__note">{note}</span>}
+</div>
+
+<style>
+  .zs-console-deeplink {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zi-space-3);
+    margin-block: var(--zi-space-4);
+  }
+
+  .zs-console-deeplink__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--zi-space-2);
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--zi-accent);
+    border-radius: var(--zi-radius-md);
+    background-color: var(--zi-accent);
+    color: var(--zi-on-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    text-decoration: none;
+    transition:
+      background-color var(--zi-transition),
+      border-color var(--zi-transition);
+  }
+
+  .zs-console-deeplink__btn:hover {
+    background-color: var(--zi-accent-hover);
+    border-color: var(--zi-accent-hover);
+    color: var(--zi-on-accent);
+  }
+
+  .zs-console-deeplink__btn:focus-visible {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
+  }
+
+  .zs-console-deeplink__note {
+    font-size: 0.8125rem;
+    color: var(--zi-ink-muted);
+  }
+</style>

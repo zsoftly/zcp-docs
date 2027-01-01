@@ -17,7 +17,7 @@ Vous serez invité à fournir :
 
 - **Nom du profil** (par exemple, `default`)
 - **Jeton Bearer** : obtenez-le dans le portail sous **Profile → API Tokens**
-- **API URL**: `https://api.zcp.zsoftly.ca/api`
+- **URL de l’API** : `https://api.zcp.zsoftly.ca` (les routes utilisent les chemins `/v1`)
 - **Région par défaut** (par exemple, `yow-1`) et **projet par défaut** (par exemple, `default-9`)
 
 La région et le projet par défaut sont enregistrés dans le profil et utilisés par toutes les
@@ -124,7 +124,7 @@ zcp instance list -o json | jq '.[].name'
 ```bash
 # Use environment variables — no config file needed
 export ZCP_BEARER_TOKEN="your-token"
-export ZCP_API_URL="https://api.zcp.zsoftly.ca/api"
+export ZCP_API_URL="https://api.zcp.zsoftly.ca"
 export ZCP_PROJECT="default"
 
 zcp instance list -o json

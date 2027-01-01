@@ -18,6 +18,14 @@ export const publicationDateAtUtcNoon = (date: string) => new Date(`${date}T12:0
 
 export const changelogFeedEntries: ChangelogFeedEntry[] = [
   {
+    title: 'ZCP Core v2.0.0: unified docs portal, Scalar API Reference, and Zstra',
+    titleFr: 'ZCP Core v2.0.0 : portail de documentation unifié, référence API Scalar et Zstra',
+    description:
+      'Unified customer documentation portal at docs.zcp.zsoftly.ca with self-hosted Scalar API Reference, Ask Zstra AI assistant, read-only documentation MCP, and service-grouped OpenAPI 3.1 contract.',
+    pubDate: '2027-01-01',
+    slug: 'zcp-core-v2.0.0',
+  },
+  {
     title: 'CLI v1.3.0: profile-selection safety and subscription prices',
     titleFr: "CLI v1.3.0 : sécurité de la sélection des profils et prix d'abonnement",
     description:

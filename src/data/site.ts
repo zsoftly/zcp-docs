@@ -55,16 +55,54 @@ export interface DocsNavExternalLink extends DocsNavLinkBase {
 export type DocsNavLink = DocsNavPathLink | DocsNavExternalLink;
 
 export const docsNavLinks: DocsNavLink[] = [
-  { labelKey: 'zs.header.getStarted', path: '/public-cloud/getting-started/quickstart/' },
-  { labelKey: 'zs.header.products', path: '/public-cloud/getting-started/introduction/' },
+  {
+    labelKey: 'zs.header.getStarted',
+    path: '/public-cloud/getting-started/quickstart/',
+    sections: ['/public-cloud/getting-started/'],
+  },
+  {
+    labelKey: 'zs.header.products',
+    path: '/public-cloud/getting-started/introduction/',
+    sections: [
+      '/public-cloud/compute/',
+      '/public-cloud/networking/',
+      '/public-cloud/storage/',
+      '/public-cloud/kubernetes/',
+      '/public-cloud/databases/',
+      '/public-cloud/dns/',
+      '/public-cloud/iam/',
+      '/public-cloud/billing/',
+      '/public-cloud/marketplace/',
+      '/public-cloud/registry/',
+      '/public-cloud/projects/',
+      '/public-cloud/operating-systems/',
+      '/public-cloud/load-balancer/',
+      '/public-cloud/affinity-groups/',
+      '/public-cloud/auto-scaling/',
+      '/public-cloud/backups-snapshots/',
+      '/public-cloud/store/',
+      '/private-cloud/',
+      '/cloud-storage/',
+      '/software/',
+    ],
+  },
+  {
+    labelKey: 'zs.header.developers',
+    path: '/public-cloud/api/reference/',
+    sections: ['/public-cloud/api/', '/public-cloud/cli/'],
+  },
+  {
+    labelKey: 'zs.header.architecture',
+    path: '/architecture/overview/',
+    sections: ['/architecture/'],
+  },
   { labelKey: 'zs.header.tutorials', path: '/tutorials/', sections: ['/tutorials/'] },
   {
-    labelKey: 'zs.header.cliApi',
-    path: '/public-cloud/cli/quickstart/',
-    sections: ['/public-cloud/cli/', '/public-cloud/api/'],
+    labelKey: 'zs.header.troubleshooting',
+    path: '/troubleshooting/',
+    sections: ['/troubleshooting/'],
   },
   { labelKey: 'zs.header.releaseNotes', path: '/changelog/', sections: ['/changelog/'] },
-  { labelKey: 'zs.header.fde', menuLabelKey: 'zs.nav.fde', href: FDE_PAGE_URL },
 ];
 
 export function isExternalNavLink(link: DocsNavLink): link is DocsNavExternalLink {

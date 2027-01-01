@@ -101,6 +101,7 @@ export const renderMarkdown = (content, baseUrl) => {
     if (
       ignored.has(tag) ||
       element.getAttribute('aria-hidden') === 'true' ||
+      element.getAttribute('data-ai-ignore') === 'true' ||
       element.getAttribute('role') === 'tablist' ||
       element.classList.contains('sl-anchor-link')
     ) {

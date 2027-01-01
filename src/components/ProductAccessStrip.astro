@@ -1,0 +1,247 @@
+---
+import { CONSOLE_URL, localePathPrefix } from '../data/site';
+
+interface AccessItem {
+  label: string;
+  href?: string;
+  external?: boolean;
+  status?: string;
+  zstraPrompt?: string;
+}
+
+interface Props {
+  /** Console hash route (for example `#/compute`). */
+  consoleRoute: string;
+  /** Label for the Console CTA. */
+  consoleLabel?: string;
+  /** Relative CLI guide path without locale prefix, or null if unsupported. */
+  cliPath?: string | null;
+  /** Relative API guide or reference anchor without locale prefix. */
+  apiPath?: string;
+  /** Relative Terraform guide path without locale prefix, or null if unsupported. */
+  terraformPath?: string | null;
+  /** SDK availability status or guide path. */
+  sdkStatus?: 'available' | 'api-generated' | 'console-only';
+  /** Suggested prompt when clicking Ask Zstra on this product hub. */
+  zstraPrompt?: string;
+}
+
+const {
+  consoleRoute,
+  consoleLabel,
+  cliPath = '/public-cloud/cli/quickstart/',
+  apiPath = '/public-cloud/api/reference/',
+  terraformPath = '/public-cloud/api/terraform-opentofu/',
+  sdkStatus = 'api-generated',
+  zstraPrompt,
+} = Astro.props;
+
+const locale = Astro.locals.starlightRoute?.locale;
+const isFrench = locale === 'fr';
+const prefix = localePathPrefix(locale);
+
+const consoleHref = consoleRoute.startsWith('http')
+  ? consoleRoute
+  : consoleRoute.startsWith('#/')
+    ? `${CONSOLE_URL}${consoleRoute}`
+    : `${CONSOLE_URL}#/${consoleRoute.replace(/^\/+/, '')}`;
+
+const localized = (p: string) => `${prefix}${p.startsWith('/') ? p : `/${p}`}`;
+
+const items: AccessItem[] = [
+  {
+    label: isFrench ? 'Console' : 'Console',
+    href: consoleHref,
+    external: true,
+    status: consoleLabel ?? (isFrench ? 'Ouvrir' : 'Open'),
+  },
+  cliPath
+    ? {
+        label: 'CLI',
+        href: localized(cliPath),
+        status: 'zcp',
+      }
+    : {
+        label: 'CLI',
+        status: isFrench ? 'Console seulement' : 'Console only',
+      },
+  {
+    label: 'API',
+    href: localized(apiPath),
+    status: 'OpenAPI 3.1',
+  },
+  terraformPath
+    ? {
+        label: 'Terraform',
+        href: localized(terraformPath),
+        status: 'zsoftly/zcp',
+      }
+    : {
+        label: 'Terraform',
+        status: isFrench ? 'Console seulement' : 'Console only',
+      },
+  sdkStatus === 'console-only'
+    ? {
+        label: 'SDK',
+        status: isFrench ? 'Console seulement' : 'Console only',
+      }
+    : {
+        label: 'SDK',
+        href: localized('/public-cloud/api/reference/'),
+        status: 'Forge / OpenAPI',
+      },
+  {
+    label: isFrench ? 'IA (Zstra et MCP)' : 'AI (Zstra & MCP)',
+    status: isFrench ? 'Demander à Zstra' : 'Ask Zstra',
+    zstraPrompt:
+      zstraPrompt ??
+      (isFrench
+        ? `Explique comment démarrer avec cette page de la documentation ZCP.`
+        : `Explain how to get started with this ZCP service.`),
+  },
+];
+---
+
+<section
+  class="zs-access-strip not-content"
+  data-ai-ignore="true"
+  aria-label={isFrench ? 'Méthodes d’accès au produit' : 'Product access methods'}
+>
+  <div class="zs-access-strip__grid">
+    {
+      items.map((item) =>
+        item.zstraPrompt ? (
+          <button
+            type="button"
+            class="zs-access-strip__item zs-access-strip__item--interactive"
+            data-access-ask-zstra
+            data-zstra-prompt={item.zstraPrompt}
+          >
+            <span class="zs-access-strip__label">{item.label}</span>
+            <span class="zs-access-strip__value">{item.status}</span>
+          </button>
+        ) : item.href ? (
+          <a
+            class="zs-access-strip__item zs-access-strip__item--interactive"
+            href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+          >
+            <span class="zs-access-strip__label">{item.label}</span>
+            <span class="zs-access-strip__value">
+              {item.status}
+              {item.external && (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              )}
+            </span>
+          </a>
+        ) : (
+          <div class="zs-access-strip__item zs-access-strip__item--muted">
+            <span class="zs-access-strip__label">{item.label}</span>
+            <span class="zs-access-strip__value">{item.status}</span>
+          </div>
+        )
+      )
+    }
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-access-ask-zstra]').forEach((btn) => {
+    if (btn.dataset.zstraBound === '1') return;
+    btn.dataset.zstraBound = '1';
+    btn.addEventListener('click', () => {
+      const prompt = btn.dataset.zstraPrompt;
+      window.dispatchEvent(
+        new CustomEvent('zcp:open-zstra', {
+          detail: prompt ? { prompt } : {},
+        })
+      );
+    });
+  });
+</script>
+
+<style>
+  .zs-access-strip {
+    margin-block: var(--zi-space-4) var(--zi-space-6);
+  }
+
+  .zs-access-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--zi-space-2);
+  }
+
+  .zs-access-strip__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: var(--zi-space-3);
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-md);
+    background-color: var(--zi-surface-raised);
+    color: var(--zi-ink);
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    transition:
+      border-color var(--zi-transition),
+      background-color var(--zi-transition);
+  }
+
+  .zs-access-strip__item--interactive {
+    cursor: pointer;
+  }
+
+  .zs-access-strip__item--interactive:hover {
+    border-color: var(--zi-accent);
+    background-color: var(--zi-surface);
+  }
+
+  .zs-access-strip__item--interactive:focus-visible {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
+  }
+
+  .zs-access-strip__item--muted {
+    opacity: 0.72;
+  }
+
+  .zs-access-strip__label {
+    font-family: var(--zi-font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zi-ink-faint);
+  }
+
+  .zs-access-strip__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--zi-accent);
+  }
+
+  .zs-access-strip__item--muted .zs-access-strip__value {
+    color: var(--zi-ink-muted);
+    font-weight: 500;
+  }
+</style>

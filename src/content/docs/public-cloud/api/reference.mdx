@@ -1,0 +1,161 @@
+---
+title: ZSoftly Cloud API Reference
+description:
+  Interactive OpenAPI 3.1 reference for the ZSoftly Cloud Platform (ZCP) customer API at
+  https://api.zcp.zsoftly.ca (/v1/*).
+sidebar_position: 3
+tableOfContents: false
+---
+
+import ConsoleDeepLink from '../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro';
+import ScalarApiReference from '../../../../components/ScalarApiReference.astro';
+
+The ZSoftly Cloud API is a versioned JSON API over HTTPS. Use `https://api.zcp.zsoftly.ca` as the
+primary API server without a trailing slash. Every customer route starts with `/v1` and remains
+path-stable independently of ZCP platform release numbers.
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/profile?section=tokens"
+  label="Manage API Tokens in Console"
+  note="Create or revoke zcp_pat_* read-only tokens under My Profile."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/profile?section=tokens"
+  consoleLabel="API Tokens"
+  cliPath="/public-cloud/cli/quickstart/"
+  apiPath="/public-cloud/api/authentication/"
+  terraformPath="/public-cloud/api/terraform-opentofu/"
+  sdkStatus="api-generated"
+  zstraPrompt="Show me how to authenticate with a personal API token and list my accounts in /v1/accounts."
+/>
+
+## Interactive Explorer
+
+Browse all `/v1/*` customer operations grouped by service, inspect schemas, and copy request
+examples. The explorer runs self-hosted Scalar against the published OpenAPI 3.1.0 contract
+([live contract JSON](https://api.zcp.zsoftly.ca/v1/openapi.json)).
+
+<ScalarApiReference lang="en" />
+
+## Contract, SDKs, and MCP
+
+- **Primary API server**: `https://api.zcp.zsoftly.ca` (paths under `/v1/*`)
+- **OpenAPI 3.1 contract**: `https://api.zcp.zsoftly.ca/v1/openapi.json`
+- **Read-only Documentation MCP**: `https://docs.zcp.zsoftly.ca/mcp` (no credentials required)
+- **Generated SDKs and Customer API MCP**: generated from the published customer OpenAPI 3.1
+  contract so types, endpoints, and docs remain synchronized.
+- **Public contract boundary**: staff, administrative, internal, webhook, and privileged workload
+  routes are excluded from the customer OpenAPI contract and all customer tooling.
+
+## Authentication Summary
+
+<table>
+  <thead>
+    <tr>
+      <th>Endpoint Class</th>
+      <th>Mechanism</th>
+      <th>Access Level</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Public endpoints (<code>/v1/public/*</code>)
+      </td>
+      <td>None</td>
+      <td>Public catalog and metadata, no credentials required</td>
+    </tr>
+    <tr>
+      <td>
+        Personal API tokens (<code>zcp_pat_*</code>)
+      </td>
+      <td>
+        <code>Authorization: Bearer &lt;token&gt;</code>
+      </td>
+      <td>
+        Single-account, read-only <code>GET</code> on approved routes
+      </td>
+    </tr>
+    <tr>
+      <td>Interactive console sessions</td>
+      <td>Keycloak OIDC bearer session</td>
+      <td>Full read/write access governed by account RBAC role</td>
+    </tr>
+    <tr>
+      <td>Sensitive actions</td>
+      <td>Recent MFA step-up (15 min)</td>
+      <td>Required for token creation, DNSSEC/zone deletion, IAM, and domain transfers</td>
+    </tr>
+  </tbody>
+</table>
+
+See [API Authentication](/public-cloud/api/authentication/) for full token permissions, rate limits,
+and revocation steps.
+
+## Route Organization, Versioning, and Pagination
+
+- `/v1/accounts` lists accounts you belong to.
+- `/v1/accounts/{id}/...` scopes resources to one account ID returned by `GET /v1/accounts`.
+- `/v1/me/...` holds interactive user settings (not accessible with `zcp_pat_*` tokens).
+- `/v1/public/...` serves unauthenticated public configuration and catalog metadata.
+- **Versioning**: paths stay under `/v1/*`. New optional fields appear additively; ignore unknown
+  fields.
+- **Pagination**: usage endpoints accept `limit` and `cursor` (`nextCursor` is `null` on the final
+  page). Resource lists return up to 25 items per page; follow `nextPage`.
+
+## Error Codes
+
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>400</code>
+      </td>
+      <td>Invalid request parameter or payload.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>401</code>
+      </td>
+      <td>Missing, invalid, expired, or revoked credential.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>403</code>
+      </td>
+      <td>
+        <code>token_not_permitted</code>: route or HTTP method is not permitted for this credential.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>404</code>
+      </td>
+      <td>Account or resource does not exist, or your role does not allow reading it.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>502</code>
+      </td>
+      <td>Upstream service did not respond. Retry later.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>503</code>
+      </td>
+      <td>Service temporarily unavailable. Retry with exponential backoff.</td>
+    </tr>
+  </tbody>
+</table>
+
+See also: [API Authentication](/public-cloud/api/authentication/),
+[API Quickstart](/public-cloud/api/quickstart/),
+[Security and Authentication Architecture](/architecture/security-and-auth/).

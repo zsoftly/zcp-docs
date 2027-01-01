@@ -107,59 +107,6 @@ jobs:
       - name: '03: Regenerate and compare the V1 snapshot'
         run: .github/scripts/check-v1-snapshot.sh
 
-  # The deploy adds Core's private docs-only image under /docs (ZCP-1804). Prove
-  # this repo can still read the pinned digest before merge. Fork PRs skip it so
-  # their code never gets a token that reads the package.
-  core-docs-pin:
-    name: Core docs pin
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      packages: read
-    steps:
-      - name: '00: Checkout'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.source_sha }}
-          persist-credentials: false
-
-      - name: '01: Inspect the pinned manifest'
-        env:
-          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
-        run: |
-          set -euo pipefail
-          pin="$RUNNER_TEMP/core-docs.env"
-          git --no-replace-objects show "$SOURCE_SHA:core-docs.env" > "$pin"
-          core_image="" core_digest="" core_release="" console_url=""
-          while IFS= read -r line || [[ -n "$line" ]]; do
-            case "$line" in
-              '' | \#*) continue ;;
-            esac
-            key="${line%%=*}"
-            value="${line#*=}"
-            [[ -n "$value" && "$value" != "$line" ]]
-            case "$key" in
-              CORE_DOCS_IMAGE) [[ -z "$core_image" ]]; core_image="$value" ;;
-              CORE_DOCS_DIGEST) [[ -z "$core_digest" ]]; core_digest="$value" ;;
-              CORE_DOCS_RELEASE) [[ -z "$core_release" ]]; core_release="$value" ;;
-              CORE_DOCS_CONSOLE_URL) [[ -z "$console_url" ]]; console_url="$value" ;;
-              *) echo '[ERROR] Unexpected setting in the Core docs pin.'; exit 1 ;;
-            esac
-          done < "$pin"
-          [[ "$core_image" == ghcr.io/zsoftly/zcp-core-docs ]]
-          [[ "$core_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
-          [[ "$core_release" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$console_url" == https://console.zcp.zsoftly.ca/ ]]
-
-          export DOCKER_CONFIG="$RUNNER_TEMP/docker-config"
-          trap 'docker logout ghcr.io >/dev/null' EXIT
-          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
-          docker manifest inspect "$core_image@$core_digest" >/dev/null
-          echo "[OK] read $core_image@$core_digest (Core ${core_release:0:8})"
-
   build:
     name: Build
     needs: [lint, typecheck, security-audit]
@@ -193,6 +140,14 @@ jobs:
       - name: '05b: Test the Software guides sync'
         run: pnpm test:software-guides
 
+      - name: '05c: Test Zstra and Read-Only Docs MCP server'
+        id: zstra-mcp-test
+        run: node --test services/zstra-docs-mcp/test/*.test.mjs
+
+      - name: '05d: Verify customer OpenAPI contract sync'
+        id: openapi-check
+        run: node scripts/sync-openapi.mjs --check
+
       - name: '06: Build'
         run: pnpm build
 
@@ -217,18 +172,15 @@ jobs:
       - name: '09: Verify robots host'
         run: bash .github/scripts/verify-robots.sh https://docs.zcp.zsoftly.ca
 
-      # A release packages the checked site and the Core pin from the same checkout.
+      # A release packages the checked site from the same checkout.
       - name: '09a: Package the release build'
         if: inputs.source_sha != ''
-        env:
-          SOURCE_SHA: ${{ inputs.source_sha }}
         run: |
           release="$RUNNER_TEMP/docs-release"
           mkdir -p "$release"
           git rev-parse HEAD > dist/source-sha.txt
           git rev-parse --short HEAD > dist/build-id.txt
           tar -czf "$release/zcp-docs-release.tar.gz" -C dist .
-          git --no-replace-objects show "$SOURCE_SHA:core-docs.env" > "$release/core-docs.env"
 
       - name: '09b: Keep the release build for the image job'
         if: inputs.source_sha != ''

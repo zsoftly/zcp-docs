@@ -81,7 +81,7 @@ zcp profile add default
 Vous êtes invité à saisir :
 
 - **Jeton Bearer** : le jeton copié depuis le portail
-- **URL de l'API** : `https://api.zcp.zsoftly.ca/api`
+- **URL de l'API** : `https://api.zcp.zsoftly.ca`
 - **Région par défaut** (p. ex. `yow-1`) et **projet par défaut** (p. ex. `default-9`)
 
 Vérifiez les identifiants et laissez le CLI détecter votre fournisseur infonuagique :

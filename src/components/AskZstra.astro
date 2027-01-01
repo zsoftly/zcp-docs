@@ -1,0 +1,1315 @@
+---
+/**
+ * Ask Zstra: First-party ZSoftly Cloud Platform documentation assistant drawer.
+ *
+ * Streams grounded answers from `/api/zstra/ask`, displays clickable source citations,
+ * renders Markdown via safe DOM construction (never raw innerHTML), provides one-click
+ * code copy, contextual follow-ups, and keyboard shortcuts (`Cmd/Ctrl+I`, `Escape`).
+ * Listens for `zcp:open-zstra` CustomEvent dispatched from Header or TableOfContents.
+ */
+
+const lang = Astro.locals.starlightRoute?.lang?.startsWith('fr') ? 'fr' : 'en';
+const isFr = lang === 'fr';
+const rawPath = Astro.url.pathname.replace(/\/$/, '');
+const isHome = rawPath === '' || rawPath === '/fr';
+const pageMarkdownPath = isHome ? '' : `${rawPath}.md`;
+
+const copy = isFr
+  ? {
+      trigger: 'Demander à Zstra',
+      shortcut: '⌘I',
+      title: 'Zstra',
+      subtitle: 'Assistant de documentation ZCP',
+      close: 'Fermer Zstra',
+      clear: 'Effacer',
+      stop: 'Arrêter',
+      send: 'Envoyer',
+      placeholder: 'Posez une question sur ZCP, le CLI ou l’API...',
+      privacy:
+        'Les réponses proviennent de la documentation ZCP vérifiée. Ne collez jamais de jetons API, mots de passe ou clés privées.',
+      emptyTitle: 'Comment puis-je vous aider ?',
+      emptyHint: 'Zstra répond à partir de la page active et de la documentation ZCP officielle.',
+      sourcesLabel: 'Sources',
+      followupsLabel: 'Questions suggérées',
+      thinking: 'Recherche dans la documentation ZCP...',
+      copyCode: 'Copier',
+      copied: 'Copié',
+      copyPageMd: 'Copier la page en Markdown',
+      copiedPageMd: 'Markdown copié',
+      copyPageMdError: 'Indisponible sur cette page',
+      mcpLabel: 'MCP : /mcp',
+      llmsLabel: 'llms.txt',
+      examples: [
+        'Comment déployer ma première machine virtuelle ?',
+        'Comment authentifier mes requêtes API avec un jeton PAT ?',
+        'Comment utiliser des outils S3 avec le stockage objet ZCP ?',
+      ],
+    }
+  : {
+      trigger: 'Ask Zstra',
+      shortcut: '⌘I',
+      title: 'Zstra',
+      subtitle: 'ZCP Documentation Assistant',
+      close: 'Close Zstra',
+      clear: 'Clear',
+      stop: 'Stop',
+      send: 'Send',
+      placeholder: 'Ask about ZCP guides, CLI commands, or API endpoints...',
+      privacy:
+        'Answers come from verified ZCP documentation. Do not paste API tokens, passwords, or private keys.',
+      emptyTitle: 'How can Zstra help?',
+      emptyHint: 'Grounded in the current page and official ZCP documentation.',
+      sourcesLabel: 'Sources',
+      followupsLabel: 'Suggested follow-ups',
+      thinking: 'Searching ZCP documentation...',
+      copyCode: 'Copy',
+      copied: 'Copied',
+      copyPageMd: 'Copy page as Markdown',
+      copiedPageMd: 'Markdown copied',
+      copyPageMdError: 'Unavailable on this page',
+      mcpLabel: 'MCP: /mcp',
+      llmsLabel: 'llms.txt',
+      examples: [
+        'How do I deploy my first virtual machine?',
+        'How do I authenticate API requests with a Personal API Token?',
+        'How do I configure S3 tools for ZCP object storage?',
+      ],
+    };
+---
+
+<button
+  type="button"
+  class="zstra-trigger"
+  data-zstra-trigger
+  aria-haspopup="dialog"
+  aria-controls="zstra-drawer"
+  aria-expanded="false"
+>
+  <svg
+    class="zstra-trigger__icon"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"></path>
+    <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
+  </svg>
+  <span>{copy.trigger}</span>
+  <kbd class="zstra-trigger__kbd" data-zstra-kbd>{copy.shortcut}</kbd>
+</button>
+
+<div class="zstra-backdrop" data-zstra-backdrop hidden></div>
+
+<aside
+  id="zstra-drawer"
+  class="zstra-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="zstra-drawer-title"
+  data-zstra-drawer
+  data-lang={lang}
+  data-page-md={pageMarkdownPath}
+  data-sources-label={copy.sourcesLabel}
+  data-followups-label={copy.followupsLabel}
+  data-thinking-label={copy.thinking}
+  data-copy-code={copy.copyCode}
+  data-copied={copy.copied}
+  data-copied-md={copy.copiedPageMd}
+  data-copy-md={copy.copyPageMd}
+  data-copy-md-error={copy.copyPageMdError}
+  hidden
+>
+  <header class="zstra-header">
+    <div class="zstra-header__brand">
+      <span class="zstra-header__mark" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"></path>
+        </svg>
+      </span>
+      <div>
+        <h2 id="zstra-drawer-title" class="zstra-header__title">{copy.title}</h2>
+        <p class="zstra-header__sub">{copy.subtitle}</p>
+      </div>
+    </div>
+    <div class="zstra-header__actions">
+      <button type="button" class="zstra-icon-btn" data-zstra-clear hidden>
+        {copy.clear}
+      </button>
+      <button
+        type="button"
+        class="zstra-icon-btn zstra-icon-btn--close"
+        data-zstra-close
+        aria-label={copy.close}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="zstra-notice" role="note">
+    {copy.privacy}
+  </div>
+
+  <div class="zstra-body" data-zstra-body>
+    <div class="zstra-empty" data-zstra-empty>
+      <p class="zstra-empty__title">{copy.emptyTitle}</p>
+      <p class="zstra-empty__hint">{copy.emptyHint}</p>
+      <div class="zstra-starters">
+        {
+          copy.examples.map((example) => (
+            <button type="button" class="zstra-starter" data-zstra-starter>
+              {example}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div
+      class="zstra-messages"
+      data-zstra-messages
+      aria-live="polite"
+      aria-relevant="additions text"
+    >
+    </div>
+  </div>
+
+  <form class="zstra-composer" data-zstra-form>
+    <div class="zstra-composer__box">
+      <label class="zstra-sr-only" for="zstra-input">{copy.placeholder}</label>
+      <textarea
+        id="zstra-input"
+        class="zstra-composer__input"
+        rows="2"
+        maxlength="2000"
+        placeholder={copy.placeholder}
+        data-zstra-input></textarea>
+      <div class="zstra-composer__controls">
+        <button type="button" class="zstra-btn zstra-btn--stop" data-zstra-stop hidden>
+          {copy.stop}
+        </button>
+        <button type="submit" class="zstra-btn zstra-btn--send" data-zstra-send>
+          {copy.send}
+        </button>
+      </div>
+    </div>
+
+    <footer class="zstra-footer">
+      <button type="button" class="zstra-footer__link" data-zstra-copy-md>
+        {copy.copyPageMd}
+      </button>
+      <span class="zstra-footer__sep" aria-hidden="true">·</span>
+      <a class="zstra-footer__link" href="/mcp" target="_blank" rel="noopener noreferrer">
+        {copy.mcpLabel}
+      </a>
+      <span class="zstra-footer__sep" aria-hidden="true">·</span>
+      <a class="zstra-footer__link" href="/llms.txt" target="_blank" rel="noopener noreferrer">
+        {copy.llmsLabel}
+      </a>
+    </footer>
+  </form>
+</aside>
+
+<script>
+  import {
+    askZstra,
+    safeCitationUrl,
+    type ZstraCitation,
+    type ZstraHistoryTurn,
+    type ZstraLang,
+    type ZstraVersion,
+  } from '../lib/zstra-client';
+
+  function initAskZstra() {
+    const drawer = document.querySelector<HTMLElement>('[data-zstra-drawer]');
+    const trigger = document.querySelector<HTMLButtonElement>('[data-zstra-trigger]');
+    const backdrop = document.querySelector<HTMLElement>('[data-zstra-backdrop]');
+    if (!drawer || !trigger || !backdrop || drawer.dataset.zstraBound === '1') return;
+    drawer.dataset.zstraBound = '1';
+
+    const closeBtn = drawer.querySelector<HTMLButtonElement>('[data-zstra-close]')!;
+    const clearBtn = drawer.querySelector<HTMLButtonElement>('[data-zstra-clear]')!;
+    const bodyEl = drawer.querySelector<HTMLElement>('[data-zstra-body]')!;
+    const emptyEl = drawer.querySelector<HTMLElement>('[data-zstra-empty]')!;
+    const messagesEl = drawer.querySelector<HTMLElement>('[data-zstra-messages]')!;
+    const formEl = drawer.querySelector<HTMLFormElement>('[data-zstra-form]')!;
+    const inputEl = drawer.querySelector<HTMLTextAreaElement>('[data-zstra-input]')!;
+    const sendBtn = drawer.querySelector<HTMLButtonElement>('[data-zstra-send]')!;
+    const stopBtn = drawer.querySelector<HTMLButtonElement>('[data-zstra-stop]')!;
+    const copyMdBtn = drawer.querySelector<HTMLButtonElement>('[data-zstra-copy-md]')!;
+    const kbdEl = trigger.querySelector<HTMLElement>('[data-zstra-kbd]');
+
+    if (kbdEl && !/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
+      kbdEl.textContent = 'Ctrl+I';
+    }
+
+    const labels = {
+      sources: drawer.dataset.sourcesLabel || 'Sources',
+      followups: drawer.dataset.followupsLabel || 'Suggested follow-ups',
+      thinking: drawer.dataset.thinkingLabel || 'Searching ZCP documentation...',
+      copyCode: drawer.dataset.copyCode || 'Copy',
+      copied: drawer.dataset.copied || 'Copied',
+      copyMd: drawer.dataset.copyMd || 'Copy page as Markdown',
+      copiedMd: drawer.dataset.copiedMd || 'Markdown copied',
+      copyMdError: drawer.dataset.copyMdError || 'Unavailable on this page',
+    };
+
+    let history: ZstraHistoryTurn[] = [];
+    let activeController: AbortController | null = null;
+    let lastFocused: HTMLElement | null = null;
+
+    const detectLang = (): ZstraLang => {
+      if (drawer.dataset.lang === 'fr') return 'fr';
+      if (document.documentElement.lang?.toLowerCase().startsWith('fr')) return 'fr';
+      if (window.location.pathname.startsWith('/fr/')) return 'fr';
+      return 'en';
+    };
+
+    const detectVersion = (): ZstraVersion => {
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="zcp-doc-version"]');
+      const metaVal = meta?.content?.trim().toLowerCase();
+      if (metaVal === 'v1') return 'v1';
+      if (metaVal === 'current') return 'current';
+      const path = window.location.pathname;
+      if (path.startsWith('/v1/') || path.startsWith('/fr/v1/')) return 'v1';
+      return 'current';
+    };
+
+    const setStreamingState = (streaming: boolean) => {
+      stopBtn.hidden = !streaming;
+      sendBtn.hidden = streaming;
+      sendBtn.disabled = streaming;
+      inputEl.disabled = streaming;
+    };
+
+    const openDrawer = (prefill?: string, autoSubmit = false) => {
+      if (drawer.hidden) {
+        lastFocused = document.activeElement as HTMLElement | null;
+      }
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      document.documentElement.setAttribute('data-zstra-open', 'true');
+
+      if (typeof prefill === 'string' && prefill.trim()) {
+        inputEl.value = prefill.trim();
+        if (autoSubmit) {
+          void submitQuestion(prefill.trim());
+          return;
+        }
+      }
+      requestAnimationFrame(() => inputEl.focus());
+    };
+
+    const closeDrawer = () => {
+      drawer.hidden = true;
+      backdrop.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      document.documentElement.removeAttribute('data-zstra-open');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+    };
+
+    const appendInlineNodes = (parent: HTMLElement, text: string) => {
+      const tokenPattern = /(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*)/g;
+      let cursor = 0;
+      let match: RegExpExecArray | null;
+
+      while ((match = tokenPattern.exec(text)) !== null) {
+        if (match.index > cursor) {
+          parent.appendChild(document.createTextNode(text.slice(cursor, match.index)));
+        }
+        const token = match[0];
+        if (token.startsWith('[')) {
+          const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
+          if (linkMatch) {
+            const safeUrl = safeCitationUrl(linkMatch[2]);
+            if (safeUrl) {
+              const a = document.createElement('a');
+              a.href = safeUrl;
+              a.textContent = linkMatch[1];
+              if (safeUrl.startsWith('https://')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+              }
+              parent.appendChild(a);
+            } else {
+              parent.appendChild(document.createTextNode(linkMatch[1]));
+            }
+          }
+        } else if (token.startsWith('`')) {
+          const code = document.createElement('code');
+          code.className = 'zstra-inline-code';
+          code.textContent = token.slice(1, -1);
+          parent.appendChild(code);
+        } else if (token.startsWith('**')) {
+          const strong = document.createElement('strong');
+          strong.textContent = token.slice(2, -2);
+          parent.appendChild(strong);
+        }
+        cursor = match.index + token.length;
+      }
+
+      if (cursor < text.length) {
+        parent.appendChild(document.createTextNode(text.slice(cursor)));
+      }
+    };
+
+    const renderSafeMarkdown = (container: HTMLElement, markdown: string) => {
+      container.replaceChildren();
+      const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // Fenced code block
+        const fenceMatch = /^```([a-zA-Z0-9_-]*)\s*$/.exec(line.trim());
+        if (fenceMatch) {
+          const codeLang = fenceMatch[1] || 'code';
+          const codeLines: string[] = [];
+          i += 1;
+          while (i < lines.length && !lines[i].trim().startsWith('```')) {
+            codeLines.push(lines[i]);
+            i += 1;
+          }
+          i += 1; // skip closing fence if present
+
+          const codeText = codeLines.join('\n');
+          const wrap = document.createElement('div');
+          wrap.className = 'zstra-code';
+
+          const bar = document.createElement('div');
+          bar.className = 'zstra-code__bar';
+
+          const langTag = document.createElement('span');
+          langTag.className = 'zstra-code__lang';
+          langTag.textContent = codeLang;
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'zstra-code__copy';
+          copyBtn.textContent = labels.copyCode;
+          copyBtn.addEventListener('click', () => {
+            navigator.clipboard?.writeText(codeText).then(
+              () => {
+                copyBtn.textContent = labels.copied;
+                setTimeout(() => {
+                  copyBtn.textContent = labels.copyCode;
+                }, 1600);
+              },
+              () => {
+                /* clipboard blocked */
+              }
+            );
+          });
+
+          bar.append(langTag, copyBtn);
+          const pre = document.createElement('pre');
+          const codeEl = document.createElement('code');
+          codeEl.textContent = codeText;
+          pre.appendChild(codeEl);
+          wrap.append(bar, pre);
+          container.appendChild(wrap);
+          continue;
+        }
+
+        if (!line.trim()) {
+          i += 1;
+          continue;
+        }
+
+        // Heading
+        const headingMatch = /^(#{1,4})\s+(.+)$/.exec(line.trim());
+        if (headingMatch) {
+          const h = document.createElement('p');
+          h.className = 'zstra-md-heading';
+          appendInlineNodes(h, headingMatch[2].trim());
+          container.appendChild(h);
+          i += 1;
+          continue;
+        }
+
+        // Blockquote
+        if (line.trim().startsWith('> ')) {
+          const bq = document.createElement('blockquote');
+          bq.className = 'zstra-md-quote';
+          appendInlineNodes(bq, line.trim().slice(2));
+          container.appendChild(bq);
+          i += 1;
+          continue;
+        }
+
+        // Unordered list
+        if (/^[-*]\s+/.test(line.trim())) {
+          const ul = document.createElement('ul');
+          ul.className = 'zstra-md-list';
+          while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+            const li = document.createElement('li');
+            appendInlineNodes(li, lines[i].trim().replace(/^[-*]\s+/, ''));
+            ul.appendChild(li);
+            i += 1;
+          }
+          container.appendChild(ul);
+          continue;
+        }
+
+        // Ordered list
+        if (/^\d+\.\s+/.test(line.trim())) {
+          const ol = document.createElement('ol');
+          ol.className = 'zstra-md-list';
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            const li = document.createElement('li');
+            appendInlineNodes(li, lines[i].trim().replace(/^\d+\.\s+/, ''));
+            ol.appendChild(li);
+            i += 1;
+          }
+          container.appendChild(ol);
+          continue;
+        }
+
+        // Paragraph
+        const paraLines: string[] = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() &&
+          !lines[i].trim().startsWith('```') &&
+          !/^(#{1,4}|[-*]|\d+\.|>)\s+/.test(lines[i].trim())
+        ) {
+          paraLines.push(lines[i].trim());
+          i += 1;
+        }
+        const p = document.createElement('p');
+        p.className = 'zstra-md-p';
+        appendInlineNodes(p, paraLines.join(' '));
+        container.appendChild(p);
+      }
+    };
+
+    const scrollToBottom = () => {
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+    };
+
+    const submitQuestion = async (rawQuestion: string) => {
+      const question = rawQuestion.trim();
+      if (!question || activeController) return;
+
+      emptyEl.hidden = true;
+      clearBtn.hidden = false;
+      inputEl.value = '';
+
+      // User message bubble
+      const userTurn = document.createElement('article');
+      userTurn.className = 'zstra-turn zstra-turn--user';
+      const userBubble = document.createElement('div');
+      userBubble.className = 'zstra-bubble zstra-bubble--user';
+      userBubble.textContent = question;
+      userTurn.appendChild(userBubble);
+      messagesEl.appendChild(userTurn);
+
+      // Assistant message container
+      const assistantTurn = document.createElement('article');
+      assistantTurn.className = 'zstra-turn zstra-turn--assistant';
+
+      const contentEl = document.createElement('div');
+      contentEl.className = 'zstra-bubble zstra-bubble--assistant';
+      const statusP = document.createElement('p');
+      statusP.className = 'zstra-thinking';
+      statusP.textContent = labels.thinking;
+      contentEl.appendChild(statusP);
+
+      const sourcesWrap = document.createElement('div');
+      sourcesWrap.className = 'zstra-sources';
+      sourcesWrap.hidden = true;
+
+      const followupsWrap = document.createElement('div');
+      followupsWrap.className = 'zstra-followups';
+      followupsWrap.hidden = true;
+
+      assistantTurn.append(contentEl, sourcesWrap, followupsWrap);
+      messagesEl.appendChild(assistantTurn);
+      scrollToBottom();
+
+      const controller = new AbortController();
+      activeController = controller;
+      setStreamingState(true);
+
+      const citations: ZstraCitation[] = [];
+      let answerText = '';
+
+      const renderCitations = () => {
+        if (citations.length === 0) return;
+        sourcesWrap.hidden = false;
+        sourcesWrap.replaceChildren();
+
+        const heading = document.createElement('span');
+        heading.className = 'zstra-meta-label';
+        heading.textContent = labels.sources;
+        sourcesWrap.appendChild(heading);
+
+        const list = document.createElement('div');
+        list.className = 'zstra-chip-list';
+        for (const c of citations) {
+          const safeUrl = safeCitationUrl(c.url);
+          if (!safeUrl) continue;
+          const link = document.createElement('a');
+          link.className = 'zstra-source-chip';
+          link.href = safeUrl;
+          link.textContent = c.title;
+          if (safeUrl.startsWith('https://')) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
+          list.appendChild(link);
+        }
+        sourcesWrap.appendChild(list);
+      };
+
+      const renderFollowups = (questions: string[]) => {
+        if (questions.length === 0) return;
+        followupsWrap.hidden = false;
+        followupsWrap.replaceChildren();
+
+        const heading = document.createElement('span');
+        heading.className = 'zstra-meta-label';
+        heading.textContent = labels.followups;
+        followupsWrap.appendChild(heading);
+
+        const list = document.createElement('div');
+        list.className = 'zstra-followup-list';
+        for (const q of questions) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'zstra-followup-btn';
+          btn.textContent = q;
+          btn.addEventListener('click', () => {
+            void submitQuestion(q);
+          });
+          list.appendChild(btn);
+        }
+        followupsWrap.appendChild(list);
+      };
+
+      const requestHistory = history.slice(-6);
+
+      try {
+        await askZstra(
+          {
+            question,
+            pagePath: window.location.pathname,
+            lang: detectLang(),
+            version: detectVersion(),
+            history: requestHistory,
+          },
+          {
+            onCitation(citation) {
+              citations.push(citation);
+              renderCitations();
+            },
+            onDelta(delta) {
+              answerText += delta;
+              renderSafeMarkdown(contentEl, answerText);
+              scrollToBottom();
+            },
+            onFollowups(questions) {
+              renderFollowups(questions);
+              scrollToBottom();
+            },
+            onDone() {
+              if (answerText.trim()) {
+                history.push({ role: 'user', content: question });
+                history.push({ role: 'assistant', content: answerText.trim().slice(0, 1800) });
+                history = history.slice(-6);
+              }
+            },
+            onError(error) {
+              contentEl.replaceChildren();
+              const errEl = document.createElement('p');
+              errEl.className = 'zstra-error';
+              errEl.textContent = error.message;
+              contentEl.appendChild(errEl);
+              scrollToBottom();
+            },
+          },
+          controller.signal
+        );
+      } finally {
+        activeController = null;
+        setStreamingState(false);
+        inputEl.focus();
+      }
+    };
+
+    trigger.addEventListener('click', () => openDrawer());
+    closeBtn.addEventListener('click', () => closeDrawer());
+    backdrop.addEventListener('click', () => closeDrawer());
+
+    stopBtn.addEventListener('click', () => {
+      activeController?.abort();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      activeController?.abort();
+      history = [];
+      messagesEl.replaceChildren();
+      emptyEl.hidden = false;
+      clearBtn.hidden = true;
+      inputEl.focus();
+    });
+
+    drawer.querySelectorAll<HTMLButtonElement>('[data-zstra-starter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.textContent?.trim();
+        if (text) void submitQuestion(text);
+      });
+    });
+
+    formEl.addEventListener('submit', (event) => {
+      event.preventDefault();
+      void submitQuestion(inputEl.value);
+    });
+
+    inputEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        void submitQuestion(inputEl.value);
+      }
+    });
+
+    copyMdBtn.addEventListener('click', async () => {
+      const mdPath = drawer.dataset.pageMd || '';
+      if (!mdPath) {
+        copyMdBtn.textContent = labels.copyMdError;
+        setTimeout(() => {
+          copyMdBtn.textContent = labels.copyMd;
+        }, 1800);
+        return;
+      }
+      try {
+        const res = await fetch(mdPath);
+        if (!res.ok) throw new Error('not_found');
+        const text = await res.text();
+        await navigator.clipboard.writeText(text);
+        copyMdBtn.textContent = labels.copiedMd;
+      } catch {
+        copyMdBtn.textContent = labels.copyMdError;
+      } finally {
+        setTimeout(() => {
+          copyMdBtn.textContent = labels.copyMd;
+        }, 1800);
+      }
+    });
+
+    // Global keyboard shortcuts: Cmd/Ctrl+I toggles Zstra; Escape closes when open
+    document.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'i' && !event.altKey) {
+        event.preventDefault();
+        if (drawer.hidden) openDrawer();
+        else closeDrawer();
+        return;
+      }
+      if (event.key === 'Escape' && !drawer.hidden) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
+
+    // Listen for CustomEvent dispatched by Header or TableOfContents
+    window.addEventListener('zcp:open-zstra', (event) => {
+      const detail = (
+        event as CustomEvent<{ question?: string; prompt?: string; submit?: boolean }>
+      ).detail;
+      const prefill = detail?.question || detail?.prompt;
+      openDrawer(prefill, Boolean(detail?.submit && prefill));
+    });
+  }
+
+  initAskZstra();
+  document.addEventListener('astro:page-load', initAskZstra);
+</script>
+
+<style>
+  .zstra-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .zstra-trigger {
+    position: fixed;
+    inset-block-end: calc(
+      max(var(--zi-space-6), env(safe-area-inset-bottom, 0px)) + var(--zs-footbar-offset, 0px)
+    );
+    inset-inline-end: var(--zi-space-6);
+    z-index: calc(var(--zi-layer-float) - 1);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--zi-space-2);
+    height: 2.75rem;
+    padding: 0 var(--zi-space-4);
+    border: 1px solid var(--zi-accent);
+    border-radius: 999px;
+    background: var(--zi-accent);
+    color: var(--zi-on-accent);
+    font: 600 0.875rem/1 var(--zi-font-sans);
+    box-shadow: var(--zi-shadow-pop);
+    cursor: pointer;
+    transition:
+      background-color var(--zi-transition),
+      border-color var(--zi-transition),
+      transform var(--zi-transition);
+  }
+
+  .zstra-trigger:hover {
+    background: var(--zi-accent-hover);
+    border-color: var(--zi-accent-hover);
+  }
+
+  .zstra-trigger:focus-visible,
+  .zstra-drawer :focus-visible {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
+  }
+
+  .zstra-trigger__kbd {
+    padding: 2px 6px;
+    border-radius: var(--zi-radius-sm);
+    border: 1px solid color-mix(in srgb, var(--zi-on-accent) 32%, transparent);
+    background: color-mix(in srgb, var(--zi-on-accent) 12%, transparent);
+    color: var(--zi-on-accent);
+    font: 500 0.6875rem/1 var(--zi-font-mono);
+  }
+
+  .zstra-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--zi-layer-float) + 10);
+    background: color-mix(in srgb, var(--zi-ink) 38%, transparent);
+  }
+
+  .zstra-drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: calc(var(--zi-layer-float) + 20);
+    display: flex;
+    flex-direction: column;
+    width: min(30rem, 100vw);
+    height: 100dvh;
+    background: var(--zi-surface);
+    color: var(--zi-ink);
+    border-inline-start: 1px solid var(--zi-line);
+    box-shadow: var(--zi-shadow-pop);
+    font-family: var(--zi-font-sans);
+  }
+
+  .zstra-drawer[hidden],
+  .zstra-backdrop[hidden] {
+    display: none;
+  }
+
+  .zstra-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zi-space-3);
+    padding: var(--zi-space-4);
+    border-bottom: 1px solid var(--zi-line);
+    background: var(--zi-surface-raised);
+  }
+
+  .zstra-header__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--zi-space-3);
+  }
+
+  .zstra-header__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--zi-radius-md);
+    background: var(--zi-accent-soft);
+    color: var(--zi-accent);
+  }
+
+  .zstra-header__title {
+    margin: 0;
+    font: 600 1rem/1.25 var(--zi-font-sans);
+    color: var(--zi-ink);
+  }
+
+  .zstra-header__sub {
+    margin: 2px 0 0;
+    font-size: 0.75rem;
+    color: var(--zi-ink-muted);
+  }
+
+  .zstra-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--zi-space-2);
+  }
+
+  .zstra-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding: 0 var(--zi-space-2);
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-md);
+    background: var(--zi-surface);
+    color: var(--zi-ink-muted);
+    font: 500 0.75rem/1 var(--zi-font-sans);
+    cursor: pointer;
+    transition:
+      background-color var(--zi-transition),
+      color var(--zi-transition);
+  }
+
+  .zstra-icon-btn--close {
+    width: 2rem;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .zstra-icon-btn:hover {
+    background: var(--zi-surface-sunken);
+    color: var(--zi-ink);
+  }
+
+  .zstra-notice {
+    padding: var(--zi-space-2) var(--zi-space-4);
+    border-bottom: 1px solid var(--zi-line);
+    background: var(--zi-surface-sunken);
+    color: var(--zi-ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .zstra-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--zi-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--zi-space-4);
+  }
+
+  .zstra-empty {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zi-space-3);
+    margin-block: auto;
+    padding-block: var(--zi-space-4);
+  }
+
+  .zstra-empty__title {
+    margin: 0;
+    font: 600 1.0625rem/1.35 var(--zi-font-sans);
+    color: var(--zi-ink);
+  }
+
+  .zstra-empty__hint {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--zi-ink-muted);
+    line-height: 1.5;
+  }
+
+  .zstra-starters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zi-space-2);
+    margin-top: var(--zi-space-2);
+  }
+
+  .zstra-starter {
+    padding: var(--zi-space-3);
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-md);
+    background: var(--zi-surface-raised);
+    color: var(--zi-ink);
+    font: 400 0.875rem/1.4 var(--zi-font-sans);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color var(--zi-transition),
+      background-color var(--zi-transition);
+  }
+
+  .zstra-starter:hover {
+    border-color: var(--zi-accent);
+    background: var(--zi-accent-soft);
+  }
+
+  .zstra-messages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zi-space-4);
+  }
+
+  .zstra-turn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zi-space-2);
+  }
+
+  .zstra-turn--user {
+    align-items: flex-end;
+  }
+
+  .zstra-bubble {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    word-break: break-word;
+  }
+
+  .zstra-bubble--user {
+    max-width: 88%;
+    padding: var(--zi-space-2) var(--zi-space-3);
+    border-radius: var(--zi-radius-lg);
+    background: var(--zi-accent);
+    color: var(--zi-on-accent);
+  }
+
+  .zstra-bubble--assistant {
+    padding: var(--zi-space-3);
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-lg);
+    background: var(--zi-surface-raised);
+    color: var(--zi-ink);
+  }
+
+  .zstra-bubble--assistant :global(a) {
+    color: var(--zi-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .zstra-bubble--assistant :global(.zstra-md-p) {
+    margin: 0 0 var(--zi-space-2);
+  }
+
+  .zstra-bubble--assistant :global(.zstra-md-p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .zstra-bubble--assistant :global(.zstra-md-heading) {
+    margin: var(--zi-space-3) 0 var(--zi-space-1);
+    font: 600 0.875rem/1.35 var(--zi-font-sans);
+    color: var(--zi-ink);
+  }
+
+  .zstra-bubble--assistant :global(.zstra-md-list) {
+    margin: 0 0 var(--zi-space-2);
+    padding-inline-start: 1.25rem;
+  }
+
+  .zstra-bubble--assistant :global(.zstra-md-quote) {
+    margin: 0 0 var(--zi-space-2);
+    padding: var(--zi-space-1) var(--zi-space-3);
+    border-inline-start: 2px solid var(--zi-accent);
+    color: var(--zi-ink-muted);
+    font-size: 0.8125rem;
+  }
+
+  .zstra-bubble--assistant :global(.zstra-inline-code) {
+    padding: 1px 4px;
+    border-radius: var(--zi-radius-sm);
+    background: var(--zi-surface-sunken);
+    border: 1px solid var(--zi-line);
+    font: 400 0.8125rem/1.4 var(--zi-font-mono);
+  }
+
+  .zstra-bubble--assistant :global(.zstra-code) {
+    margin: var(--zi-space-2) 0;
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-md);
+    background: var(--zi-surface-sunken);
+    overflow: hidden;
+  }
+
+  .zstra-bubble--assistant :global(.zstra-code__bar) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px var(--zi-space-2);
+    border-bottom: 1px solid var(--zi-line);
+    background: var(--zi-surface);
+  }
+
+  .zstra-bubble--assistant :global(.zstra-code__lang) {
+    font: 500 0.6875rem/1 var(--zi-font-mono);
+    text-transform: uppercase;
+    color: var(--zi-ink-faint);
+  }
+
+  .zstra-bubble--assistant :global(.zstra-code__copy) {
+    padding: 2px 8px;
+    border: 1px solid var(--zi-line-strong);
+    border-radius: var(--zi-radius-sm);
+    background: var(--zi-surface-raised);
+    color: var(--zi-ink);
+    font: 500 0.6875rem/1.2 var(--zi-font-sans);
+    cursor: pointer;
+  }
+
+  .zstra-bubble--assistant :global(.zstra-code__copy:hover) {
+    border-color: var(--zi-accent);
+    color: var(--zi-accent);
+  }
+
+  .zstra-bubble--assistant :global(.zstra-code pre) {
+    margin: 0;
+    padding: var(--zi-space-2) var(--zi-space-3);
+    overflow-x: auto;
+    font: 400 0.78125rem/1.5 var(--zi-font-mono);
+    color: var(--zi-ink);
+  }
+
+  .zstra-thinking {
+    margin: 0;
+    color: var(--zi-ink-muted);
+    font-size: 0.8125rem;
+  }
+
+  .zstra-error {
+    margin: 0;
+    color: var(--zi-danger);
+    font-size: 0.875rem;
+  }
+
+  .zstra-sources,
+  .zstra-followups {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .zstra-meta-label {
+    font: 500 0.6875rem/1 var(--zi-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zi-ink-faint);
+  }
+
+  .zstra-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .zstra-source-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--zi-line-strong);
+    border-radius: 999px;
+    background: var(--zi-surface);
+    color: var(--zi-accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color var(--zi-transition),
+      border-color var(--zi-transition);
+  }
+
+  .zstra-source-chip:hover {
+    border-color: var(--zi-accent);
+    background: var(--zi-accent-soft);
+  }
+
+  .zstra-followup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .zstra-followup-btn {
+    padding: 6px 10px;
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-md);
+    background: var(--zi-surface);
+    color: var(--zi-ink);
+    font: 400 0.8125rem/1.35 var(--zi-font-sans);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color var(--zi-transition),
+      background-color var(--zi-transition);
+  }
+
+  .zstra-followup-btn:hover {
+    border-color: var(--zi-accent);
+    background: var(--zi-accent-soft);
+  }
+
+  .zstra-composer {
+    padding: var(--zi-space-3) var(--zi-space-4);
+    border-top: 1px solid var(--zi-line);
+    background: var(--zi-surface);
+    display: flex;
+    flex-direction: column;
+    gap: var(--zi-space-2);
+  }
+
+  .zstra-composer__box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zi-space-2);
+    padding: var(--zi-space-2);
+    border: 1px solid var(--zi-line-control);
+    border-radius: var(--zi-radius-md);
+    background: var(--zi-surface);
+  }
+
+  .zstra-composer__box:focus-within {
+    border-color: var(--zi-accent);
+  }
+
+  .zstra-composer__input {
+    width: 100%;
+    min-height: 2.75rem;
+    max-height: 8rem;
+    padding: var(--zi-space-1);
+    border: 0;
+    background: transparent;
+    color: var(--zi-ink);
+    font: 400 0.9375rem/1.45 var(--zi-font-sans);
+    resize: none;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .zstra-composer__input::placeholder {
+    color: var(--zi-ink-faint);
+  }
+
+  .zstra-composer__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--zi-space-2);
+  }
+
+  .zstra-btn {
+    height: 2rem;
+    padding: 0 var(--zi-space-3);
+    border-radius: var(--zi-radius-md);
+    font: 600 0.8125rem/1 var(--zi-font-sans);
+    cursor: pointer;
+    transition:
+      background-color var(--zi-transition),
+      border-color var(--zi-transition);
+  }
+
+  .zstra-btn--send {
+    border: 1px solid var(--zi-accent);
+    background: var(--zi-accent);
+    color: var(--zi-on-accent);
+  }
+
+  .zstra-btn--send:hover {
+    background: var(--zi-accent-hover);
+    border-color: var(--zi-accent-hover);
+  }
+
+  .zstra-btn--stop {
+    border: 1px solid var(--zi-danger);
+    background: var(--zi-surface);
+    color: var(--zi-danger);
+  }
+
+  .zstra-btn--stop:hover {
+    background: var(--zi-surface-raised);
+  }
+
+  .zstra-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zi-space-2);
+    font-size: 0.75rem;
+    color: var(--zi-ink-faint);
+  }
+
+  .zstra-footer__link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--zi-ink-muted);
+    font: 500 0.75rem/1.4 var(--zi-font-sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .zstra-footer__link:hover {
+    color: var(--zi-accent);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 48rem) {
+    .zstra-trigger__kbd {
+      display: none;
+    }
+
+    .zstra-drawer {
+      inset-block-start: auto;
+      inset-inline: 0;
+      width: 100vw;
+      height: min(86dvh, 42rem);
+      border-inline-start: 0;
+      border-top: 1px solid var(--zi-line);
+      border-radius: var(--zi-radius-lg) var(--zi-radius-lg) 0 0;
+    }
+
+    :global(body:has(#zsoftly-privacy-choices:not([hidden]))) .zstra-trigger {
+      display: none;
+    }
+  }
+
+  @media print {
+    .zstra-trigger,
+    .zstra-drawer,
+    .zstra-backdrop {
+      display: none;
+    }
+  }
+</style>

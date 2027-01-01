@@ -1,0 +1,28 @@
+# Companion sidecar image for Zstra Docs Assistant + Read-Only Docs MCP server.
+# Runs as non-root (65532:65532) with read-only rootfs on 127.0.0.1:8081 behind Caddy.
+FROM node:22.22.0-alpine@sha256:e4bf2a82ad0a4037d28035ae71529873c069b13eb0455466ae0bc13363826e34
+
+WORKDIR /app
+
+COPY services/zstra-docs-mcp/governance.mjs \
+     services/zstra-docs-mcp/index.mjs \
+     services/zstra-docs-mcp/mcp.mjs \
+     services/zstra-docs-mcp/privacy.mjs \
+     services/zstra-docs-mcp/providers.mjs \
+     services/zstra-docs-mcp/rag.mjs \
+     services/zstra-docs-mcp/server.mjs \
+     /app/
+
+COPY dist/zstra-index.json /srv-index/zstra-index.json
+COPY public/openapi/customer.openapi.json /srv-index/customer.openapi.json
+
+ENV NODE_ENV=production \
+    ZSTRA_HOST=127.0.0.1 \
+    ZSTRA_PORT=8081 \
+    ZSTRA_INDEX_PATH=/srv-index/zstra-index.json \
+    ZSTRA_OPENAPI_PATH=/srv-index/customer.openapi.json
+
+USER 65532:65532
+EXPOSE 8081
+
+CMD ["node", "/app/server.mjs"]
