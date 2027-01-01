@@ -35,13 +35,23 @@ export function holdsCurrent(item: TreeItem): boolean {
  * sidebar config is not carried over on purpose: as in the console, a branch starts open only when
  * it holds the current page, and Starlight's persister then restores what the reader opened.
  */
-export function sidebarToTree(entry: SidebarEntry, icon?: NavIconName): TreeItem {
+export function sidebarToTree(
+  entry: SidebarEntry,
+  icon?: NavIconName,
+  localePrefix = ''
+): TreeItem {
   if (entry.type === 'link') {
+    const isExternal = /^https?:\/\//.test(entry.href);
+    const href =
+      localePrefix === '/fr' && entry.href === 'https://api.zcp.zsoftly.ca/v1/docs'
+        ? 'https://api.zcp.zsoftly.ca/v1/docs?lang=fr'
+        : entry.href;
     return {
       label: entry.label,
-      href: entry.href,
+      href,
       current: entry.isCurrent ? 'page' : undefined,
       icon,
+      external: isExternal || undefined,
       badge: entry.badge,
       attrs: entry.attrs,
     };
@@ -50,7 +60,7 @@ export function sidebarToTree(entry: SidebarEntry, icon?: NavIconName): TreeItem
     label: entry.label,
     icon,
     badge: entry.badge,
-    children: entry.entries.map((child) => sidebarToTree(child)),
+    children: entry.entries.map((child) => sidebarToTree(child, undefined, localePrefix)),
   };
 }
 

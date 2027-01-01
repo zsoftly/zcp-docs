@@ -1,15 +1,23 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
+import { isV1Path } from '../lib/doc-versions';
 
 const changelogPath = Astro.url.pathname.replace(/\/$/, '');
 const isChangelog = changelogPath === '/changelog' || changelogPath === '/fr/changelog';
 const changelogRssUrl = new URL('/changelog/rss.xml', Astro.site ?? Astro.url).href;
 const markdownPath = `${Astro.url.pathname.replace(/\/$/, '')}.md`;
 const markdownUrl = new URL(markdownPath, Astro.site ?? Astro.url).href;
-const isSplashPage = Astro.locals.starlightRoute.entry?.data.template === 'splash';
+const entryData = Astro.locals.starlightRoute.entry?.data;
+const isSplashPage = entryData?.template === 'splash';
+const isPagefindDisabled = entryData?.pagefind === false;
+const isV1 = isV1Path(Astro.url.pathname);
 ---
 
 <Default {...Astro.props} />
+
+<meta name="zcp-doc-version" content={isV1 ? 'v1' : 'current'} />
+{isPagefindDisabled && <meta name="zcp-pagefind" content="false" />}
+{isV1 && <meta name="robots" content="noindex, follow" />}
 
 <!-- Body text faces, self-hosted (font-src 'self'). Mono loads on demand. -->
 <link
@@ -29,7 +37,7 @@ const isSplashPage = Astro.locals.starlightRoute.entry?.data.template === 'splas
 
 <link rel="describedby" type="text/markdown" href="/llms.txt" />
 
-{!isSplashPage && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+{!isSplashPage && !isV1 && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
 
 <!-- Per-host runtime config: sets window.__ZCP_ENV. Served by the reverse proxy, not built in. -->
 <script is:inline src="/config.js"></script>

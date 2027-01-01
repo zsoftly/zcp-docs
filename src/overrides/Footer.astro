@@ -1,11 +1,13 @@
 ---
 import type { Props } from '@astrojs/starlight/props';
 import Default from '@astrojs/starlight/components/Footer.astro';
+import DocFeedback from '../components/DocFeedback.astro';
 import { footerColumns } from '../data/footer';
 import { localePathPrefix } from '../data/site';
 
 const locale = Astro.locals.starlightRoute.locale;
 const localePrefix = localePathPrefix(locale);
+const isSplashPage = Astro.locals.starlightRoute.entry?.data.template === 'splash';
 
 const columns = footerColumns.map((column, index) => ({
   id: `site-footer-col-${index}`,
@@ -17,6 +19,8 @@ const columns = footerColumns.map((column, index) => ({
   })),
 }));
 ---
+
+{!isSplashPage && <DocFeedback />}
 
 <Default {...Astro.props} />
 

@@ -1,0 +1,161 @@
+---
+import { API_OPENAPI_URL, API_URL, DOCS_MCP_URL, apiExplorerUrl } from '../data/site';
+
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+const isFr = lang === 'fr';
+const explorerHref = apiExplorerUrl(lang);
+---
+
+<section
+  class="zs-api-hero not-content"
+  aria-label={isFr
+    ? "Explorateur d'API interactif ZSoftly Cloud"
+    : 'ZSoftly Cloud Interactive API Explorer'}
+>
+  <div class="zs-api-hero__head">
+    <span class="zs-api-hero__eyebrow"
+      >OpenAPI 3.1.0 · /v1/* · 34 {isFr ? 'services' : 'services'}</span
+    >
+    <span class="zs-api-hero__server">{API_URL}</span>
+  </div>
+  <h2 class="zs-api-hero__title">
+    {isFr ? "Explorateur d'API interactif" : 'Interactive API Explorer'}
+  </h2>
+  <p class="zs-api-hero__desc">
+    {
+      isFr
+        ? 'Inspectez les 377 opérations client /v1/*, les schémas de requête et de réponse, les exigences d’authentification et les exemples cURL directement dans Scalar.'
+        : 'Inspect all 377 customer /v1/* operations, request and response schemas, authentication requirements, and copyable request examples directly in Scalar.'
+    }
+  </p>
+  <div class="zs-api-hero__actions">
+    <a class="zs-api-hero__primary" href={explorerHref} target="_blank" rel="noopener noreferrer">
+      <span>
+        {isFr ? "Ouvrir l'explorateur d'API interactif →" : 'Open Interactive API Explorer →'}
+      </span>
+    </a>
+    <a
+      class="zs-api-hero__secondary"
+      href={API_OPENAPI_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {isFr ? 'Spécification OpenAPI JSON' : 'OpenAPI JSON'} ↗
+    </a>
+    <a class="zs-api-hero__secondary" href={DOCS_MCP_URL} target="_blank" rel="noopener noreferrer">
+      {isFr ? 'MCP de documentation' : 'Docs MCP'} ↗
+    </a>
+  </div>
+</section>
+
+<style>
+  .zs-api-hero {
+    display: grid;
+    gap: var(--zi-space-3);
+    margin-block: var(--zi-space-4) var(--zi-space-6);
+    padding: var(--zi-space-6);
+    border: 1px solid var(--zi-line-strong);
+    border-radius: var(--zi-radius-lg);
+    background-color: var(--zi-surface-raised);
+  }
+
+  .zs-api-hero__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zi-space-2);
+  }
+
+  .zs-api-hero__eyebrow {
+    font-family: var(--zi-font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zi-ink-faint);
+  }
+
+  .zs-api-hero__server {
+    font-family: var(--zi-font-mono);
+    font-size: 0.8125rem;
+    color: var(--zi-ink);
+    padding: 2px 8px;
+    border: 1px solid var(--zi-line);
+    border-radius: var(--zi-radius-sm);
+    background-color: var(--zi-surface);
+  }
+
+  .zs-api-hero__title {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--zi-ink);
+  }
+
+  .zs-api-hero__desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--zi-ink-muted);
+    max-inline-size: 46rem;
+  }
+
+  .zs-api-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zi-space-2);
+    margin-top: var(--zi-space-1);
+  }
+
+  .zs-api-hero__primary,
+  .zs-api-hero__secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.55rem 1rem;
+    border-radius: var(--zi-radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color var(--zi-transition),
+      border-color var(--zi-transition),
+      color var(--zi-transition);
+  }
+
+  .zs-api-hero__primary {
+    border: 1px solid var(--zi-accent);
+    background-color: var(--zi-accent);
+    color: var(--zi-on-accent);
+  }
+
+  .zs-api-hero__primary:hover {
+    background-color: var(--zi-accent-hover);
+    border-color: var(--zi-accent-hover);
+    color: var(--zi-on-accent);
+  }
+
+  .zs-api-hero__secondary {
+    border: 1px solid var(--zi-line-strong);
+    background-color: var(--zi-surface);
+    color: var(--zi-ink);
+  }
+
+  .zs-api-hero__secondary:hover {
+    border-color: var(--zi-accent);
+    color: var(--zi-accent);
+  }
+
+  .zs-api-hero__primary:focus-visible,
+  .zs-api-hero__secondary:focus-visible {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
+  }
+</style>

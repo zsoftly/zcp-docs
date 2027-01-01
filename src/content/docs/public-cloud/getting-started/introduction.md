@@ -31,11 +31,13 @@ Throughout these docs:
 
 ## Access methods
 
-| Method  | Use case                                                                                                                           |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Console | Web UI at [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca)                                                                 |
-| CLI     | [`zcp`](/public-cloud/cli/installation): scriptable, cross-platform CLI tool                                                       |
-| API     | REST API: [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Object Storage](https://api.zcp.zsoftly.ca/api/docs/ceph) |
+| Method    | Use case                                                                                           |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Console   | Web UI at [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca)                                 |
+| CLI       | [`zcp`](/public-cloud/cli/installation/): scriptable, cross-platform CLI tool                      |
+| API       | Interactive [ZSoftly Cloud API Reference](/public-cloud/api/reference/) (OpenAPI 3.1 on `/v1/*`)   |
+| Terraform | [Terraform and OpenTofu provider](/public-cloud/api/terraform-opentofu/) (`zsoftly/zcp`)           |
+| AI / MCP  | Ask **Zxtra** in the portal or connect the read-only docs MCP at `https://docs.zcp.zsoftly.ca/mcp` |
 
 ## Get started
 

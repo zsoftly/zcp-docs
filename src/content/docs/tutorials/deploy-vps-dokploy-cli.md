@@ -79,7 +79,7 @@ zcp profile add default
 You are prompted for:
 
 - **Bearer token**: the token you copied from the portal
-- **API URL**: `https://api.zcp.zsoftly.ca/api`
+- **API URL**: `https://api.zcp.zsoftly.ca`
 
 Verify the credentials and let the CLI detect your cloud provider:
 

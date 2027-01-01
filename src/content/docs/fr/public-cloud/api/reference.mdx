@@ -1,0 +1,150 @@
+---
+title: Référence de l’API ZSoftly Cloud
+description:
+  Hub de l’API client ZSoftly Cloud Platform (ZCP) sur https://api.zcp.zsoftly.ca (/v1/*), relié à
+  l’explorateur d’API interactif autonome, au contrat OpenAPI 3.1 et au MCP de documentation.
+sidebar_position: 3
+---
+
+import ApiExplorerCta from '../../../../../components/ApiExplorerCta.astro';
+import ConsoleDeepLink from '../../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../../components/ProductAccessStrip.astro';
+
+<ApiExplorerCta lang="fr" />
+
+L’API ZSoftly Cloud est une API JSON versionnée sur HTTPS. Utilisez `https://api.zcp.zsoftly.ca`
+comme serveur API principal, sans barre oblique finale. Chaque route client commence par `/v1` et
+demeure stable indépendamment des numéros de version de la plateforme ZCP.
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/profile?section=tokens"
+  label="Gérer les jetons API dans la console"
+  note="Créez ou révoquez des jetons zcp_pat_* en lecture seule sous Mon profil."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/profile?section=tokens"
+  consoleLabel="Jetons API"
+  cliPath="/public-cloud/cli/quickstart/"
+  apiPath="/public-cloud/api/reference/"
+  terraformPath="/public-cloud/api/terraform-opentofu/"
+  sdkStatus="api-generated"
+  zxtraPrompt="Montre comment s’authentifier avec un jeton d’API personnel et lister mes comptes sur /v1/accounts."
+/>
+
+## Répertoire des services
+
+Accédez directement à l’un des 34 groupes de services dans l’explorateur d’API interactif autonome
+sur [`https://api.zcp.zsoftly.ca/v1/docs?lang=fr`](https://api.zcp.zsoftly.ca/v1/docs?lang=fr).
+
+### Compte, identité et accès
+
+| Service                                                                       | Opérations | Portée                                                                              |
+| ----------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------- |
+| [Accounts](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/accounts)           | 23         | Comptes personnels et d’organisation, activation, disponibilité régionale et cycle  |
+| [Members](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/members)             | 14         | Adhésions d’organisation, invitations, rôles IAM personnalisés, politiques et SSO   |
+| [API Tokens](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/api-tokens)       | 6          | Jetons d’API personnels en lecture seule (`zcp_pat_*`) et gestion des jetons        |
+| [Profile](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/profile)             | 8          | Préférences utilisateur, conditions, statut d’accueil et consentements de transfert |
+| [Native Access](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/native-access) | 8          | Provisionnement de locataire CloudStack natif et paires de clés API natives         |
+| [Audit](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/audit)                 | 3          | Journaux d’activité fusionnés, requêtes d’événements et exports d’audit             |
+| [Notifications](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/notifications) | 5          | Notifications intégrées, état de lecture et préférences de notification             |
+| [Operations](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/operations)       | 1          | État opérationnel transversal en cours pour un compte                               |
+
+### Infrastructure, conteneurs et données
+
+| Service                                                                         | Opérations | Portée                                                                                |
+| ------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| [Compute](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/compute)               | 14         | Machines virtuelles, réinstallation, suppression définitive, forfaits et actions      |
+| [Networking](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/networking)         | 5          | Cartes de relations réseau et suppressions différées de réseaux isolés                |
+| [Object Storage](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/object-storage) | 9          | Classes de stockage objet S3, clés de compte et identités S3 à portée limitée         |
+| [Kubernetes](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/kubernetes)         | 12         | Grappes Kubernetes gérées, pools de nœuds, kubeconfig et mises à niveau               |
+| [Containers](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/containers)         | 33         | Container Apps, Container Jobs, planifications, journaux, métriques et registre privé |
+| [Databases](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/databases)           | 21         | Bases de données gérées, sauvegardes, récupération PITR, métriques et rotation        |
+| [DNS](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/dns)                       | 41         | Zones DNS publiques, privées et de transfert, enregistrements, DNSSEC et PTR          |
+| [Domains](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/domains)               | 35         | Recherche, devis, enregistrement, transferts, renouvellements, WHOIS et verrous       |
+| [Tags](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/tags)                     | 6          | Étiquetage des ressources, recherche par étiquette, mises à jour en lot et politiques |
+
+### Sécurité, clés et configuration
+
+| Service                                                                     | Opérations | Portée                                                                                |
+| --------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| [Certificates](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/certificates) | 12         | Certificats TLS gérés (ACME) et importés, et liaisons aux services                    |
+| [KMS](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/kms)                   | 13         | Clés de chiffrement en transit KMS, chiffrement/déchiffrement, rotation et politiques |
+| [Secrets](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/secrets)           | 13         | Stockage de secrets, versions, lecture déchiffrée, accès et rotation automatique      |
+| [Parameters](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/parameters)     | 7          | Paramètres hiérarchiques, chaînes sécurisées, versions et politiques d’accès          |
+
+### Facturation, commerce et catalogues
+
+| Service                                                                   | Opérations | Portée                                                                                |
+| ------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
+| [Billing](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/billing)         | 25         | Factures, moyens de paiement, portefeuille prépayé, coupons, taxes et forfait gratuit |
+| [Usage](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/usage)             | 4          | Relevés d’utilisation, résumés tarifés regroupés et exports CSV ou JSON               |
+| [Costs](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/costs)             | 4          | Ventilations temporelles Cost Explorer, filtres et consolidations d’organisation      |
+| [Budgets](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/budgets)         | 7          | Budgets de dépenses mensuels et historique des alertes                                |
+| [Pricing](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/pricing)         | 9          | Catalogues tarifaires, admissibilité, capacité des zones et estimations enregistrées  |
+| [Savings](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/savings)         | 4          | Recommandations automatisées d’optimisation et d’économies                            |
+| [Orders](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/orders)           | 5          | Commandes de services, suivi du lancement d’instances et annulation                   |
+| [Requests](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/requests)       | 3          | Demandes de quota, d’annulation et de changement de forfait de soutien                |
+| [Marketplace](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/marketplace) | 4          | Catalogue authentifié de la place de marché et fiches d’applications                  |
+| [Store](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/store)             | 4          | Catalogue authentifié de la boutique et offres de services                            |
+| [Publisher](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/publisher)     | 8          | Inscription d’éditeur, catégories et soumission de fiches pour révision               |
+| [Support](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/support)         | 5          | Services de soutien, billets de soutien et réponses                                   |
+| [Public](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/public)           | 12         | Paramètres publics sans authentification, recherche de domaines et catalogues publics |
+
+## Contrat, SDK et MCP
+
+- **Explorateur d’API interactif** :
+  [`https://api.zcp.zsoftly.ca/v1/docs?lang=fr`](https://api.zcp.zsoftly.ca/v1/docs?lang=fr)
+- **Serveur API principal** : `https://api.zcp.zsoftly.ca` (chemins sous `/v1/*`)
+- **Contrat OpenAPI 3.1** :
+  [`https://api.zcp.zsoftly.ca/v1/openapi.json`](https://api.zcp.zsoftly.ca/v1/openapi.json)
+- **MCP de documentation en lecture seule** :
+  [`https://docs.zcp.zsoftly.ca/mcp`](https://docs.zcp.zsoftly.ca/mcp) (aucun identifiant requis)
+- **SDK générés et MCP d’API client** : générés à partir du contrat OpenAPI 3.1 client publié afin
+  que les types, points de terminaison et guides restent synchronisés.
+- **Frontière publique** : les routes du personnel, d’administration, internes, de webhooks et de
+  charges privilégiées sont exclues du contrat OpenAPI client et de tous les outils clients.
+
+```bash
+# Vérification rapide contre l'API avec un jeton d'API personnel
+curl -H "Authorization: Bearer $ZCP_API_TOKEN" \
+  https://api.zcp.zsoftly.ca/v1/accounts
+```
+
+## Matrice d’authentification et MFA
+
+| Catégorie de route                    | Mécanisme                       | Niveau d’accès                                                         |
+| ------------------------------------- | ------------------------------- | ---------------------------------------------------------------------- |
+| Routes publiques (`/v1/public/*`)     | Aucun                           | Catalogue et métadonnées publiques sans identifiant                    |
+| Jetons d’API personnels (`zcp_pat_*`) | `Authorization: Bearer <jeton>` | Lecture seule (`GET`) sur un compte et les routes autorisées           |
+| Sessions interactives de la console   | Session OIDC Keycloak           | Lecture et écriture selon le rôle RBAC du compte                       |
+| Actions sensibles                     | Validation MFA récente (15 min) | Exigée pour les jetons, DNSSEC, suppression de zone, IAM et transferts |
+
+Consultez [Authentification de l’API](/fr/public-cloud/api/authentication/) pour les droits des
+jetons, les limites de débit et la révocation.
+
+## Organisation des routes, versions et pagination
+
+- `/v1/accounts` liste les comptes dont vous êtes membre.
+- `/v1/accounts/{id}/...` regroupe les ressources d’un compte identifié par `GET /v1/accounts`.
+- `/v1/me/...` contient vos paramètres personnels interactifs (non accessibles avec `zcp_pat_*`).
+- `/v1/public/...` fournit les métadonnées publiques sans authentification.
+- **Versions** : les chemins restent sous `/v1/*`. De nouveaux champs facultatifs apparaissent de
+  façon additive; ignorez les champs inconnus.
+- **Pagination** : l’utilisation accepte `limit` et `cursor` (`nextCursor` vaut `null` à la dernière
+  page). Les listes de ressources renvoient au plus 25 éléments par page; suivez `nextPage`.
+
+## Codes d’erreur
+
+| État  | Signification                                                                     |
+| ----- | --------------------------------------------------------------------------------- |
+| `400` | Paramètre ou charge utile invalide.                                               |
+| `401` | Identifiant manquant, invalide, expiré ou révoqué.                                |
+| `403` | `token_not_permitted` : route ou méthode HTTP non autorisée pour cet identifiant. |
+| `404` | Le compte ou la ressource n’existe pas, ou votre rôle ne permet pas la lecture.   |
+| `502` | Un service en amont n’a pas répondu. Réessayez plus tard.                         |
+| `503` | Service temporairement indisponible. Réessayez avec un délai progressif.          |
+
+Voir aussi : [Authentification de l’API](/fr/public-cloud/api/authentication/),
+[Démarrage rapide de l’API](/fr/public-cloud/api/quickstart/),
+[Architecture de sécurité et d’authentification](/fr/architecture/security-and-auth/).

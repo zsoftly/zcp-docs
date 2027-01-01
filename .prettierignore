@@ -1,5 +1,7 @@
 node_modules
 build
+dist
 .docusaurus
 .cache-loader
 tmp
+public/openapi

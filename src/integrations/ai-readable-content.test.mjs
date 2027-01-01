@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
 import { chromium } from 'playwright';
-import { markdownFile, outputFileForRequest } from './ai-readable-content.mjs';
+import {
+  chunkMarkdownForZxtra,
+  isExcludedFromAiIndex,
+  markdownFile,
+  outputFileForRequest,
+  sectionFor,
+} from './ai-readable-content.mjs';
 import { renderMarkdown } from './ai-readable-renderer.mjs';
 
 const browser = await chromium.launch({ headless: true });
@@ -124,4 +130,58 @@ test('keeps Markdown output and routed files within the build directory', () => 
   );
   assert.equal(outputFileForRequest(output, 'http://export.invalid/%2e%2e/secret'), undefined);
   assert.equal(outputFileForRequest(output, 'https://example.test/legal/privacy/'), undefined);
+});
+
+test('excludes V1 archives, pagefind-disabled stubs, and Hub changelogs from AI index', () => {
+  assert.equal(isExcludedFromAiIndex('/v1/public-cloud/compute/', ''), true);
+  assert.equal(isExcludedFromAiIndex('/fr/v1/public-cloud/compute/', ''), true);
+  assert.equal(isExcludedFromAiIndex('/changelog/hub-v0-10-38/', ''), true);
+  assert.equal(isExcludedFromAiIndex('/fr/changelog/hub-v0-10-38/', ''), true);
+  assert.equal(
+    isExcludedFromAiIndex(
+      '/fr/software/chat/users/',
+      '<meta name="zcp-pagefind" content="false" />'
+    ),
+    true
+  );
+  assert.equal(
+    isExcludedFromAiIndex(
+      '/public-cloud/compute/',
+      '<meta name="robots" content="noindex, follow">'
+    ),
+    true
+  );
+  assert.equal(isExcludedFromAiIndex('/public-cloud/compute/', '<main></main>'), false);
+  assert.equal(isExcludedFromAiIndex('/architecture/dns-and-edge/', '<main></main>'), false);
+  assert.equal(isExcludedFromAiIndex('/changelog/zcp-core-v2-0-0/', '<main></main>'), false);
+});
+
+test('classifies routes into canonical IA pillars and chunks Markdown for Zxtra', () => {
+  assert.equal(sectionFor('/public-cloud/getting-started/quickstart/'), 'Getting Started');
+  assert.equal(sectionFor('/public-cloud/compute/'), 'Products');
+  assert.equal(sectionFor('/public-cloud/api/reference/'), 'Developers & API');
+  assert.equal(sectionFor('/fr/architecture/overview/'), 'Architecture');
+  assert.equal(sectionFor('/tutorials/deploy-vps-dokploy-cli/'), 'Tutorials');
+  assert.equal(sectionFor('/troubleshooting/'), 'Troubleshooting');
+  assert.equal(sectionFor('/changelog/zcp-core-v2-0-0/'), 'Release Notes');
+
+  const md = [
+    '# Compute',
+    '',
+    'Launch VMs in Ottawa and Montreal.',
+    '',
+    '## Create Instance',
+    '',
+    'Use the CLI:',
+    '',
+    '```bash',
+    'zcp instance list',
+    '```',
+  ].join('\n');
+  const parsed = chunkMarkdownForZxtra(md, 'Compute');
+  assert.deepEqual(parsed.headings, ['Create Instance']);
+  assert.equal(parsed.chunks.length, 2);
+  assert.equal(parsed.chunks[0].heading, 'Compute');
+  assert.equal(parsed.chunks[1].heading, 'Create Instance');
+  assert.deepEqual(parsed.chunks[1].codeBlocks, ['```bash\nzcp instance list\n```']);
 });

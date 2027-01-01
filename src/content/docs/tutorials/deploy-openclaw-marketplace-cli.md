@@ -68,8 +68,8 @@ The CLI talks to the platform with a bearer token tied to your account.
 zcp profile add default
 ```
 
-You are prompted for the **Bearer token** and the **API URL** (`https://api.zcp.zsoftly.ca/api`).
-Then verify and let the CLI detect your cloud provider:
+You are prompted for the **Bearer token** and the **API URL** (`https://api.zcp.zsoftly.ca`). Then
+verify and let the CLI detect your cloud provider:
 
 ```bash
 zcp auth validate

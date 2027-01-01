@@ -5,20 +5,17 @@ inputs:
   node-version:
     description: 'Node.js version to use'
     required: false
-    default: '22'
+    default: '24'
 
 runs:
   using: 'composite'
   steps:
-    # No version pin — pnpm version comes from the "packageManager" field in
-    # package.json. pnpm/action-setup still targets Node 20, which emits a
-    # cosmetic deprecation warning; the workflow's FORCE_JAVASCRIPT_ACTIONS_TO_NODE24
-    # env makes it run on Node 24. (corepack-on-runner was tried and is flaky.)
+    # pnpm version comes from the "packageManager" field in package.json.
     - name: Setup pnpm
-      uses: pnpm/action-setup@v4
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
     - name: Setup Node.js
-      uses: actions/setup-node@v5
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
         cache: 'pnpm'

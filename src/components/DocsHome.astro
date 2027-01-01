@@ -148,7 +148,20 @@ const releases = latestChangelogEntries(HOME_RELEASE_COUNT, lang).map((entry) =>
         {
           homeTools.map((tool) => (
             <li>
-              {tool.path ? (
+              {tool.href ? (
+                <a
+                  class="zs-home__row"
+                  href={tool.href[lang]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="zs-home__glyph" aria-hidden="true">
+                    {tool.glyph}
+                  </span>
+                  <span class="zs-home__card-title">{tool.title[lang]} ↗</span>
+                  <span class="zs-home__desc">{tool.desc[lang]}</span>
+                </a>
+              ) : tool.path ? (
                 <a class="zs-home__row" href={href(tool.path)}>
                   <span class="zs-home__glyph" aria-hidden="true">
                     {tool.glyph}
@@ -195,7 +208,7 @@ const releases = latestChangelogEntries(HOME_RELEASE_COUNT, lang).map((entry) =>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-zs-home-ask]').forEach((button) => {
     button.addEventListener('click', () => {
-      document.querySelector<HTMLButtonElement>('[data-ask-docs-open]')?.click();
+      window.dispatchEvent(new CustomEvent('zcp:open-zxtra'));
     });
   });
 </script>

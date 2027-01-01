@@ -1,0 +1,152 @@
+---
+title: IAM Overview
+description: >-
+  How identity and access management works in the ZSoftly Cloud console: accounts, members, roles
+  and policies.
+---
+
+import ConsoleDeepLink from '../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro';
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/team"
+  label="Open Team & Access in Console"
+  note="Manage organization members, roles, policies, and audit logs."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/team"
+  consoleLabel="Team & Access"
+  cliPath={null}
+  apiPath="/public-cloud/api/reference/"
+  apiTag="members"
+  terraformPath={null}
+  sdkStatus="api-generated"
+  zxtraPrompt="Explain ZCP IAM roles, managed policies, and MFA step-up requirements."
+/>
+
+**Identity and access management (IAM)** decides who can use an account in the ZSoftly Cloud console
+and what each person can do there. You manage it in the console at `https://console.zcp.zsoftly.ca`.
+
+## Accounts
+
+Everything in the console belongs to an account. Each account has its own resources, access and
+billing. Access to one account gives no access to another.
+
+- A **personal account** belongs to one person. It has no team.
+- A team shares an **organization** account. Each member has a role in it, and the role decides what
+  they can do.
+
+After you sign in, the **Accounts** page lists every account you can use. If you belong to more than
+one account, choose one in the **Switch account** list at the top of the console, then select
+**Switch**.
+
+A person can have a different role in each account. When you manage access, choose the account
+first.
+
+## The model
+
+<table>
+  <thead>
+    <tr>
+      <th>Concept</th>
+      <th>What it is</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Owner</strong>
+      </td>
+      <td>
+        Manages the team, uses cloud resources and manages billing. Only existing owners have this
+        role.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Member</strong>
+      </td>
+      <td>A person who belongs to an organization. Each membership has one role.</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Role</strong>
+      </td>
+      <td>
+        A fixed set of permissions: <strong>Owner</strong>, <strong>Member</strong>,{' '}
+        <strong>Billing administrator</strong> or <strong>Custom</strong>.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Permission</strong>
+      </td>
+      <td>
+        One action on one service, such as <code>compute.read</code> or <code>dns.update</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Policy</strong>
+      </td>
+      <td>A named set of permissions. ZCP provides managed policies, and owners can copy them.</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Group</strong>
+      </td>
+      <td>A list of the active members who share a role. A group gives no additional access.</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Audit</strong>
+      </td>
+      <td>
+        Up to 100 recent team events, such as invitations, role changes and removals, with the
+        reasons.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+See [Roles & Permissions](/public-cloud/iam/roles) for what each role and policy allows.
+
+## Where to manage IAM
+
+For an organization, open **Team & access** in the navigation. The page has these tabs:
+
+- **Users**: the members, their roles and their access. See [Users](/public-cloud/iam/users).
+- **Groups**: the active members, listed by role.
+- **Roles**: the roles and the permissions each one includes.
+- **Policies**: the ZCP managed policies and your customer managed policies.
+- **Audit**: recent team changes, who made them and why.
+
+Only an owner invites, suspends and removes members, changes roles and edits policies.
+
+Your own sign-in settings and API tokens are under **My Profile**. See
+[Account Security](/public-cloud/iam/security).
+
+## Second factor for changes
+
+To change access, you need a recent second factor. For example, removing a member needs a second
+factor from the last 15 minutes. If the console asks, sign in again with your second factor, then
+review and submit the change again.
+
+:::tip
+
+Give each person the smallest role that lets them do their job. If someone only needs to see
+resources, grant read access. Add actions only for the resources they operate.
+
+:::
+
+## API, CLI and Terraform
+
+A personal API token is read-only. It can read the members and the open invitations of an
+organization you own. It cannot invite, change or remove anyone. These changes need a person signed
+in to the console.
+
+The ZCP CLI and the ZSoftly Terraform provider do not work with the new console. See
+[Move to the New Console](/public-cloud/getting-started/new-console/#api-cli-and-terraform).
+
+For full API details, see the [ZSoftly Cloud API Reference](/public-cloud/api/reference/).

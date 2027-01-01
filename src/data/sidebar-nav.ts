@@ -13,13 +13,14 @@ import { sidebarToTree, type SidebarEntry, type TreeItem } from '../lib/nav-tree
  */
 
 export type NavGroupId =
-  'start' | 'learn' | 'developer' | 'zcp' | 'zpcp' | 'zcs' | 'software' | 'help';
+  'start' | 'zcp' | 'developer' | 'architecture' | 'learn' | 'zpcp' | 'zcs' | 'software' | 'help';
 
 export const NAV_GROUP_ORDER: NavGroupId[] = [
   'start',
-  'learn',
-  'developer',
   'zcp',
+  'developer',
+  'architecture',
+  'learn',
   'zpcp',
   'zcs',
   'software',
@@ -30,6 +31,7 @@ export const NAV_GROUP_ORDER: NavGroupId[] = [
 export const NAV_GROUP_LABEL_KEYS: Partial<Record<NavGroupId, string>> = {
   learn: 'zs.sidebar.group.learn',
   developer: 'zs.sidebar.group.developer',
+  architecture: 'zs.sidebar.group.architecture',
   zcp: 'zs.sidebar.group.zcp',
   zpcp: 'zs.sidebar.group.zpcp',
   zcs: 'zs.sidebar.group.zcs',
@@ -47,6 +49,7 @@ interface TopLevelRule {
 // First match wins, so specific paths come before the product folders that contain them.
 const TOP_LEVEL_RULES: TopLevelRule[] = [
   { prefix: '/changelog', group: 'start' },
+  { prefix: '/architecture', group: 'architecture' },
   { prefix: '/community', group: 'learn' },
   { prefix: '/tutorials', group: 'learn' },
   { prefix: '/public-cloud/cli', group: 'developer' },
@@ -62,6 +65,7 @@ const TOP_LEVEL_RULES: TopLevelRule[] = [
 // Section icons, longest prefix first. Same icons as the console where the area matches.
 const ICON_RULES: [string, NavIconName][] = [
   ['/changelog', 'changelog'],
+  ['/architecture', 'cloud'],
   ['/community', 'community'],
   ['/tutorials', 'tutorials'],
   ['/public-cloud/cli', 'cli'],
@@ -78,6 +82,7 @@ const ICON_RULES: [string, NavIconName][] = [
   ['/public-cloud/object-storage', 'storage'],
   ['/public-cloud/databases', 'database'],
   ['/public-cloud/kubernetes', 'kubernetes'],
+  ['/public-cloud/registry', 'kubernetes'],
   ['/public-cloud/dns', 'dns'],
   ['/public-cloud/marketplace', 'marketplace'],
   ['/public-cloud/store', 'marketplace'],
@@ -147,7 +152,7 @@ export function buildNavGroups(sidebar: SidebarEntry[], localePrefix: string): N
   const add = (id: NavGroupId, entry: SidebarEntry) => {
     const items = groups.get(id) ?? [];
     const flat = flatten(entry);
-    items.push(sidebarToTree(flat, iconFor(flat, localePrefix)));
+    items.push(sidebarToTree(flat, iconFor(flat, localePrefix), localePrefix));
     groups.set(id, items);
   };
 

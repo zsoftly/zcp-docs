@@ -1,0 +1,930 @@
+import { describe, it, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { DocsKnowledgeIndex } from '../index.mjs';
+import { createProvider, validateProviderBaseUrl } from '../providers.mjs';
+import { detectSensitiveInput, maskFreeText } from '../privacy.mjs';
+import { DailyBudgetGuard, SlidingWindowRateLimiter } from '../governance.mjs';
+import { createAppServer } from '../server.mjs';
+
+const FIXTURE_DOCS = [
+  {
+    route: '/public-cloud/compute/vms/',
+    url: '/public-cloud/compute/vms/',
+    lang: 'en',
+    version: 'current',
+    section: 'Products',
+    title: 'Virtual Machines',
+    description: 'Deploy and manage virtual machines on ZSoftly Cloud Platform.',
+    headings: ['Deploy a VM', 'Choose a root disk size', 'SSH access'],
+    chunks: [
+      {
+        heading: 'Deploy a VM',
+        text: 'Create a virtual machine in YUL or YOW using the ZCP console, CLI, or API. Select an image, flavor, and SSH keypair before launching.',
+        codeBlocks: [
+          '```bash\nzcp vm create --name web-01 --region yul --flavor c2.medium --image ubuntu-24.04\n```',
+        ],
+      },
+      {
+        heading: 'Choose a root disk size',
+        text: 'Root disk sizes start at 20 GB and can be expanded up to 2000 GB during provisioning.',
+        codeBlocks: [],
+      },
+    ],
+  },
+  {
+    route: '/public-cloud/storage/object-storage/',
+    url: '/public-cloud/storage/object-storage/',
+    lang: 'en',
+    version: 'current',
+    section: 'Products',
+    title: 'Object Storage (S3)',
+    description: 'S3-compatible object storage buckets and credentials on ZCP.',
+    headings: ['Create a bucket', 'Configure AWS CLI'],
+    chunks: [
+      {
+        heading: 'Configure AWS CLI',
+        text: 'Use any S3-compatible client such as awscli or rclone with the ZCP object storage endpoint https://s3.yul.zcp.zsoftly.ca.',
+        codeBlocks: ['```bash\naws s3 ls --endpoint-url https://s3.yul.zcp.zsoftly.ca\n```'],
+      },
+    ],
+  },
+  {
+    route: '/public-cloud/api/authentication/',
+    url: '/public-cloud/api/authentication/',
+    lang: 'en',
+    version: 'current',
+    section: 'Developers',
+    title: 'API Authentication',
+    description: 'Authenticate requests with Personal API Tokens (PAT) using Bearer authorization.',
+    headings: ['Personal API Tokens', 'Bearer header'],
+    chunks: [
+      {
+        heading: 'Personal API Tokens',
+        text: 'Generate a Personal API Token in the ZCP console and send it in the Authorization Bearer header against https://api.zcp.zsoftly.ca.',
+        codeBlocks: [
+          '```bash\ncurl -H "Authorization: Bearer $ZCP_API_TOKEN" https://api.zcp.zsoftly.ca/v1/instances\n```',
+        ],
+      },
+    ],
+  },
+  {
+    route: '/fr/public-cloud/compute/vms/',
+    url: '/fr/public-cloud/compute/vms/',
+    lang: 'fr',
+    version: 'current',
+    section: 'Produits',
+    title: 'Machines virtuelles',
+    description: 'Déployez et gérez vos machines virtuelles sur ZSoftly Cloud Platform.',
+    headings: ['Déployer une VM', 'Taille du disque racine'],
+    chunks: [
+      {
+        heading: 'Déployer une VM',
+        text: 'Créez une machine virtuelle dans les régions YUL ou YOW via la console ZCP, le CLI ou l’API. Choisissez une image et un gabarit.',
+        codeBlocks: ['```bash\nzcp vm create --name web-01 --region yul --flavor c2.medium\n```'],
+      },
+    ],
+  },
+  {
+    route: '/v1/legacy-cmp/instances/',
+    url: '/v1/legacy-cmp/instances/',
+    lang: 'en',
+    version: 'v1',
+    section: 'Legacy Archive',
+    title: 'Legacy CMP Instances (V1)',
+    description: 'Deprecated V1 cloud management portal virtual machine guide.',
+    headings: ['Legacy V1 Portal'],
+    chunks: [
+      {
+        heading: 'Legacy V1 Portal',
+        text: 'Legacy V1 CMP provisioning wizard for archived customers only.',
+        codeBlocks: [],
+      },
+    ],
+  },
+];
+
+const FIXTURE_OPENAPI = {
+  openapi: '3.1.0',
+  info: { title: 'ZSoftly Cloud API', version: '1.0.0' },
+  servers: [{ url: 'https://api.zcp.zsoftly.ca' }],
+  paths: {
+    '/v1/instances': {
+      get: {
+        operationId: 'listInstances',
+        tags: ['Compute'],
+        summary: 'List virtual machine instances',
+        description: 'Returns all virtual machines in the selected project.',
+        security: [{ PersonalApiToken: [] }],
+        responses: { 200: { description: 'List of instances' } },
+      },
+      post: {
+        operationId: 'createInstance',
+        tags: ['Compute'],
+        summary: 'Create a virtual machine instance',
+        description:
+          'Provisions a new virtual machine in YUL or YOW. Interactive Customer Session (`session`) with MFA step-up required.',
+        security: [{ PersonalApiToken: [] }],
+        parameters: [
+          {
+            name: 'accountId',
+            in: 'path',
+            required: true,
+            description: 'Target account identifier.',
+          },
+          {
+            name: 'region',
+            in: 'query',
+            required: false,
+            description: 'Target region code (yul or yow).',
+          },
+        ],
+        requestBody: { required: true },
+        responses: {
+          201: { description: 'Instance created' },
+          403: { description: 'Not permitted' },
+        },
+      },
+    },
+    '/v1/status': {
+      get: {
+        operationId: 'getPublicStatus',
+        tags: ['Platform'],
+        summary: 'Get public platform status',
+        description: 'Unauthenticated health and region availability endpoint.',
+        security: [],
+        responses: { 200: { description: 'Platform status' } },
+      },
+    },
+    '/v1/staff/tenants': {
+      get: {
+        operationId: 'staffListTenants',
+        tags: ['Staff'],
+        summary: 'Internal staff tenant listing',
+        description: 'Privileged staff endpoint — must NEVER be exposed.',
+        security: [{ StaffSession: [] }],
+        responses: { 200: { description: 'Tenants' } },
+      },
+    },
+    '/v1/internal/billing-sync': {
+      post: {
+        operationId: 'internalBillingSync',
+        tags: ['Internal'],
+        summary: 'Internal billing sync webhook',
+        description: 'Internal workload endpoint — must NEVER be exposed.',
+        responses: { 200: { description: 'Synced' } },
+      },
+    },
+  },
+};
+
+function parseSseEvents(rawText) {
+  const events = [];
+  for (const block of rawText.split(/\r?\n\r?\n/)) {
+    if (!block.trim()) continue;
+    let event = 'message';
+    const dataLines = [];
+    for (const line of block.split(/\r?\n/)) {
+      if (line.startsWith('event:')) event = line.slice(6).trim();
+      else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+    }
+    if (dataLines.length > 0) {
+      events.push({ event, data: JSON.parse(dataLines.join('\n')) });
+    }
+  }
+  return events;
+}
+
+describe('BM25 retrieval, V1 isolation, and OpenAPI filtering', () => {
+  const index = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI });
+
+  it('retrieves relevant EN docs and excludes V1 archive by default', () => {
+    const hits = index.searchDocs({ query: 'deploy virtual machine vm', lang: 'en' });
+    assert.ok(hits.length > 0);
+    assert.equal(hits[0].route, '/public-cloud/compute/vms/');
+    assert.ok(hits.every((hit) => hit.version !== 'v1'));
+
+    const legacyDefault = index.searchDocs({ query: 'legacy cmp wizard', lang: 'en' });
+    assert.equal(legacyDefault.length, 0);
+
+    const legacyExplicit = index.searchDocs({
+      query: 'legacy cmp wizard',
+      lang: 'en',
+      version: 'v1',
+    });
+    assert.equal(legacyExplicit.length, 1);
+    assert.equal(legacyExplicit[0].route, '/v1/legacy-cmp/instances/');
+  });
+
+  it('retrieves French docs with accent-insensitive tokenization and supports cross-locale fallback', () => {
+    const frHits = index.searchDocs({ query: 'deployer machine virtuelle yul', lang: 'fr' });
+    assert.ok(frHits.length > 0);
+    assert.equal(frHits[0].route, '/fr/public-cloud/compute/vms/');
+    assert.equal(frHits[0].lang, 'fr');
+
+    // Technical EN-only topic queried from FR still finds S3 guide via cross-locale fallback
+    const fallbackHits = index.searchDocs({ query: 'awscli rclone s3 bucket', lang: 'fr' });
+    assert.ok(fallbackHits.some((hit) => hit.route === '/public-cloud/storage/object-storage/'));
+  });
+
+  it('applies page-context boost when current page matches query terms', () => {
+    const withoutContext = index.searchDocs({ query: 'zcp console', lang: 'en' });
+    const withContext = index.searchDocs({
+      query: 'zcp console',
+      lang: 'en',
+      pagePath: '/public-cloud/api/authentication/',
+    });
+    const authWithout = withoutContext.find((h) => h.route === '/public-cloud/api/authentication/');
+    const authWith = withContext.find((h) => h.route === '/public-cloud/api/authentication/');
+    assert.ok(authWithout && authWith);
+    assert.ok(authWith.score > authWithout.score);
+  });
+
+  it('strictly strips /v1/staff and /v1/internal operations from search, lookup, and resource JSON', () => {
+    assert.equal(index.apiOperations.length, 3);
+    assert.equal(index.getApiOperation('staffListTenants'), null);
+    assert.equal(index.getApiOperation('internalBillingSync'), null);
+
+    const staffSearch = index.searchApiOperations({ query: 'staff tenants internal billing' });
+    assert.equal(staffSearch.length, 0);
+
+    const sanitizedSpec = JSON.parse(index.getSanitizedOpenApiJson());
+    assert.ok(sanitizedSpec.paths['/v1/instances']);
+    assert.equal(sanitizedSpec.paths['/v1/staff/tenants'], undefined);
+    assert.equal(sanitizedSpec.paths['/v1/internal/billing-sync'], undefined);
+  });
+});
+
+describe('Privacy, rate limiting, budget guard, and SSRF validation', () => {
+  it('detects ZCP tokens, private keys, Bearer tokens, AWS keys, GitHub tokens, and sk- keys', () => {
+    assert.equal(detectSensitiveInput('my token is zcp_pat_abc123456789').blocked, true);
+    assert.equal(detectSensitiveInput('zcp_sat_9876543210').blocked, true);
+    assert.equal(detectSensitiveInput('-----BEGIN RSA PRIVATE KEY-----\nabc').blocked, true);
+    assert.equal(
+      detectSensitiveInput('Authorization: Bearer eyJhbGciOiJIUzI1NiJ9abc').blocked,
+      true
+    );
+    assert.equal(detectSensitiveInput('AKIAIOSFODNN7EXAMPLE').blocked, true);
+    assert.equal(detectSensitiveInput('ghp_1234567890abcdef').blocked, true);
+    assert.equal(detectSensitiveInput('sk-live-secret12345678').blocked, true);
+
+    // Normal documentation questions about auth concepts must NOT be blocked
+    assert.equal(detectSensitiveInput('How do I send a Bearer token in curl?').blocked, false);
+    assert.equal(detectSensitiveInput('How do I deploy a virtual machine?').blocked, false);
+  });
+
+  it('masks free-text emails and IP addresses before external forwarding', () => {
+    const masked = maskFreeText(
+      'Reach ops@example.com from 203.0.113.42 or 2001:db8:85a3::8a2e:370:7334'
+    );
+    assert.ok(!masked.includes('ops@example.com'));
+    assert.ok(!masked.includes('203.0.113.42'));
+    assert.ok(!masked.includes('2001:db8'));
+    assert.ok(masked.includes('[REDACTED_EMAIL]'));
+    assert.ok(masked.includes('[REDACTED_IP]'));
+  });
+
+  it('enforces per-IP sliding-window RPM and RPH limits', () => {
+    const limiter = new SlidingWindowRateLimiter({ rpmLimit: 2, rphLimit: 3 });
+    const t0 = 1_700_000_000_000;
+    assert.equal(limiter.consume('198.51.100.1', t0).allowed, true);
+    assert.equal(limiter.consume('198.51.100.1', t0 + 1000).allowed, true);
+    const blockedRpm = limiter.consume('198.51.100.1', t0 + 2000);
+    assert.equal(blockedRpm.allowed, false);
+    assert.ok(blockedRpm.retryAfterSeconds >= 1);
+
+    // Next minute succeeds, then 4th request in same hour hits RPH limit
+    assert.equal(limiter.consume('198.51.100.1', t0 + 61_000).allowed, true);
+    const blockedRph = limiter.consume('198.51.100.1', t0 + 62_000);
+    assert.equal(blockedRph.allowed, false);
+  });
+
+  it('enforces daily USD budget cap and fail-closed unmetered circuit breaker for external providers', () => {
+    const guard = new DailyBudgetGuard({ dailyBudgetUsd: 0.01, maxUnmeteredBeforeTrip: 1 });
+    assert.equal(guard.check('grounded').allowed, true);
+    assert.equal(guard.check('openai_compatible').allowed, true);
+
+    // Unmetered external response trips fail-closed breaker
+    guard.record('openai_compatible', { inputTokens: 0, outputTokens: 0, metered: false });
+    const afterTrip = guard.check('openai_compatible');
+    assert.equal(afterTrip.allowed, false);
+    assert.equal(afterTrip.code, 'budget_circuit_open');
+
+    // Grounded provider remains unaffected
+    assert.equal(guard.check('grounded').allowed, true);
+  });
+
+  it('blocks SSRF targets on public providers and allows explicit cluster-internal URLs only when enabled', () => {
+    assert.equal(validateProviderBaseUrl('https://api.openai.com/v1').ok, true);
+    assert.equal(validateProviderBaseUrl('http://api.openai.com/v1').ok, false);
+    assert.equal(validateProviderBaseUrl('https://localhost:8000/v1').ok, false);
+    assert.equal(validateProviderBaseUrl('https://127.0.0.1/v1').ok, false);
+    assert.equal(validateProviderBaseUrl('https://10.0.0.5/v1').ok, false);
+    assert.equal(validateProviderBaseUrl('https://169.254.169.254/latest').ok, false);
+    assert.equal(validateProviderBaseUrl('https://vllm.ai.svc.cluster.local/v1').ok, false);
+
+    // Explicit cluster-internal opt-in allows vLLM/Ollama but STILL blocks cloud metadata
+    assert.equal(
+      validateProviderBaseUrl('http://vllm.ai.svc.cluster.local:8000/v1', { allowInternal: true })
+        .ok,
+      true
+    );
+    assert.equal(
+      validateProviderBaseUrl('http://169.254.169.254/latest', { allowInternal: true }).ok,
+      false
+    );
+  });
+
+  it('rejects unsupported providers with no silent fallback', () => {
+    assert.throws(() => createProvider({ provider: 'unknown_llm' }), /Unsupported ZXTRA_PROVIDER/);
+  });
+});
+
+describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () => {
+  let server;
+  let baseUrl;
+  /** @type {string[]} */
+  const auditLines = [];
+
+  before(async () => {
+    const index = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI });
+    const provider = createProvider({ provider: 'grounded' });
+    server = createAppServer({
+      index,
+      provider,
+      rateLimiter: new SlidingWindowRateLimiter({ rpmLimit: 50, rphLimit: 500 }),
+      auditLog: (line) => auditLines.push(line),
+    });
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const addr = server.address();
+    baseUrl = `http://127.0.0.1:${addr.port}`;
+  });
+
+  after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+  });
+
+  it('serves /healthz and /api/zxtra/status', async () => {
+    const healthRes = await fetch(`${baseUrl}/healthz`);
+    assert.equal(healthRes.status, 200);
+    const health = await healthRes.json();
+    assert.equal(health.status, 'ok');
+    assert.equal(health.docsLoaded, FIXTURE_DOCS.length);
+    assert.equal(health.apiOpsLoaded, 3);
+    assert.equal(health.provider, 'grounded');
+
+    const statusRes = await fetch(`${baseUrl}/api/zxtra/status`);
+    assert.equal(statusRes.status, 200);
+    const status = await statusRes.json();
+    assert.equal(status.name, 'Zxtra');
+    assert.equal(status.enabled, true);
+    assert.deepEqual(status.languages, ['en', 'fr']);
+    assert.equal(status.mcpEndpoint, '/mcp');
+  });
+
+  it('enforces strict CORS allowlist and 204 OPTIONS preflight on /api/zxtra/*', async () => {
+    // Allowed ZSoftly production API Reference origin
+    const allowedPreflight = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://api.zcp.zsoftly.ca',
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.equal(allowedPreflight.status, 204);
+    assert.equal(
+      allowedPreflight.headers.get('access-control-allow-origin'),
+      'https://api.zcp.zsoftly.ca'
+    );
+    assert.equal(allowedPreflight.headers.get('vary'), 'Origin');
+    assert.equal(
+      allowedPreflight.headers.get('access-control-allow-methods'),
+      'GET, POST, OPTIONS'
+    );
+    assert.equal(allowedPreflight.headers.get('access-control-allow-headers'), 'Content-Type');
+
+    // Allowed local preview origin
+    const localRes = await fetch(`${baseUrl}/api/zxtra/status`, {
+      headers: { Origin: 'http://localhost:4321' },
+    });
+    assert.equal(localRes.status, 200);
+    assert.equal(localRes.headers.get('access-control-allow-origin'), 'http://localhost:4321');
+    assert.equal(localRes.headers.get('vary'), 'Origin');
+
+    // Disallowed third-party origin on preflight & GET must NEVER get ACAO or * wildcard
+    const blockedPreflight = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://evil.example.com',
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.equal(blockedPreflight.status, 204);
+    assert.equal(blockedPreflight.headers.get('access-control-allow-origin'), null);
+    assert.equal(blockedPreflight.headers.get('vary'), 'Origin');
+
+    const spoofedLocal = await fetch(`${baseUrl}/api/zxtra/status`, {
+      headers: { Origin: 'http://localhost.evil.com' },
+    });
+    assert.equal(spoofedLocal.status, 200);
+    assert.equal(spoofedLocal.headers.get('access-control-allow-origin'), null);
+    assert.equal(spoofedLocal.headers.get('vary'), 'Origin');
+  });
+
+  it('streams endpoint-context-aware grounded answers via operationId and method+path', async () => {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://api.zcp.zsoftly.ca',
+      },
+      body: JSON.stringify({
+        question: 'How do I call this endpoint and what parameters does it require?',
+        lang: 'en',
+        endpointContext: {
+          operationId: 'createInstance',
+          method: 'POST',
+          path: '/v1/instances',
+          tag: 'Compute',
+        },
+      }),
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('access-control-allow-origin'), 'https://api.zcp.zsoftly.ca');
+
+    const events = parseSseEvents(await res.text());
+    assert.equal(events[0].event, 'start');
+    assert.equal(events[0].data.endpoint.operationId, 'createInstance');
+
+    const citations = events.filter((e) => e.event === 'citation');
+    assert.ok(citations.length >= 2);
+    assert.equal(citations[0].data.section, 'API Reference');
+    assert.ok(citations[0].data.url.startsWith('https://api.zcp.zsoftly.ca/v1/docs#tag/compute/'));
+    assert.ok(citations.some((c) => c.data.url === '/public-cloud/compute/vms/'));
+
+    const answer = events
+      .filter((e) => e.event === 'delta')
+      .map((e) => e.data.text)
+      .join('');
+    assert.ok(answer.includes('POST /v1/instances'));
+    assert.ok(answer.includes('createInstance'));
+    assert.ok(answer.includes('MFA'));
+    assert.ok(answer.includes('accountId'));
+    assert.ok(answer.includes('curl -X POST "https://api.zcp.zsoftly.ca/v1/instances"'));
+
+    const followups = events.find((e) => e.event === 'followups');
+    assert.ok(followups && followups.data.questions.some((q) => q.includes('POST /v1/instances')));
+
+    const done = events.find((e) => e.event === 'done');
+    assert.equal(done.data.grounded, true);
+
+    // Match by method + path in French without operationId
+    const frRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'Comment appeler cette route ?',
+        lang: 'fr',
+        endpointContext: { method: 'get', path: '/v1/instances' },
+      }),
+    });
+    assert.equal(frRes.status, 200);
+    const frEvents = parseSseEvents(await frRes.text());
+    assert.equal(frEvents[0].data.endpoint.operationId, 'listInstances');
+    const frAnswer = frEvents
+      .filter((e) => e.event === 'delta')
+      .map((e) => e.data.text)
+      .join('');
+    assert.ok(frAnswer.includes('GET /v1/instances'));
+    assert.ok(frAnswer.includes('Authentification et MFA'));
+
+    // Staff/internal endpointContext must never resolve or expose staff operations
+    const staffRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'Explain quantum orbital lasers',
+        lang: 'en',
+        endpointContext: {
+          operationId: 'staffListTenants',
+          method: 'GET',
+          path: '/v1/staff/tenants',
+        },
+      }),
+    });
+    assert.equal(staffRes.status, 200);
+    const staffEvents = parseSseEvents(await staffRes.text());
+    assert.equal(staffEvents[0].data.endpoint, undefined);
+    assert.equal(staffEvents.find((e) => e.event === 'done').data.grounded, false);
+
+    // Invalid endpointContext returns HTTP 400
+    const badCtx = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'Help',
+        endpointContext: { method: 'INVALID', path: 'no-leading-slash' },
+      }),
+    });
+    assert.equal(badCtx.status, 400);
+    assert.equal((await badCtx.json()).code, 'invalid_endpoint_context');
+  });
+
+  it('streams grounded SSE answer with citations, code snippet, and follow-ups', async () => {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'How do I deploy a virtual machine on ZCP?',
+        pagePath: '/public-cloud/compute/vms/',
+        lang: 'en',
+        version: 'current',
+      }),
+    });
+
+    assert.equal(res.status, 200);
+    assert.ok(res.headers.get('content-type')?.includes('text/event-stream'));
+    assert.equal(res.headers.get('x-accel-buffering'), 'no');
+    assert.equal(res.headers.get('set-cookie'), null);
+
+    const events = parseSseEvents(await res.text());
+    assert.equal(events[0].event, 'start');
+    assert.equal(events[0].data.provider, 'grounded');
+
+    const citations = events.filter((e) => e.event === 'citation');
+    assert.ok(citations.length >= 1);
+    assert.equal(citations[0].data.url, '/public-cloud/compute/vms/');
+
+    const answer = events
+      .filter((e) => e.event === 'delta')
+      .map((e) => e.data.text)
+      .join('');
+    assert.ok(answer.includes('Virtual Machines'));
+    assert.ok(answer.includes('zcp vm create'));
+
+    const followups = events.find((e) => e.event === 'followups');
+    assert.ok(
+      followups && Array.isArray(followups.data.questions) && followups.data.questions.length >= 2
+    );
+
+    const done = events.find((e) => e.event === 'done');
+    assert.ok(done && done.data.grounded === true);
+  });
+
+  it('returns honest grounded=false refusal for out-of-scope questions without inventing features', async () => {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'How do I launch a quantum satellite orbital laser on Mars?',
+        lang: 'en',
+      }),
+    });
+    assert.equal(res.status, 200);
+    const events = parseSseEvents(await res.text());
+    const citations = events.filter((e) => e.event === 'citation');
+    assert.equal(citations.length, 0);
+
+    const answer = events
+      .filter((e) => e.event === 'delta')
+      .map((e) => e.data.text)
+      .join('');
+    assert.match(answer, /does not cover/i);
+
+    const done = events.find((e) => e.event === 'done');
+    assert.equal(done.data.grounded, false);
+  });
+
+  it('returns HTTP 422 sensitive_content before processing secrets', async () => {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'My token zcp_pat_secret999999 fails on /v1/instances',
+        lang: 'en',
+      }),
+    });
+    assert.equal(res.status, 422);
+    const body = await res.json();
+    assert.equal(body.code, 'sensitive_content');
+    assert.ok(!JSON.stringify(body).includes('zcp_pat_secret999999'));
+  });
+
+  it('validates /api/zxtra/feedback, blocks secrets, and emits zero-PII audit log', async () => {
+    const badRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: '/public-cloud/compute/vms/',
+        lang: 'en',
+        helpful: false,
+        comment: 'Token zcp_pat_leak123456 failed',
+      }),
+    });
+    assert.equal(badRes.status, 422);
+
+    const tooLongRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: '/public-cloud/compute/vms/',
+        lang: 'en',
+        helpful: true,
+        comment: 'x'.repeat(501),
+      }),
+    });
+    assert.equal(tooLongRes.status, 400);
+
+    const beforeCount = auditLines.length;
+    const okRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.77' },
+      body: JSON.stringify({
+        path: '/public-cloud/compute/vms/',
+        lang: 'en',
+        helpful: true,
+        comment: 'Very clear guide! Email me at user@example.com from 198.51.100.77',
+      }),
+    });
+    assert.equal(okRes.status, 200);
+    assert.deepEqual(await okRes.json(), { ok: true });
+    assert.equal(auditLines.length, beforeCount + 1);
+    const logged = JSON.parse(auditLines.at(-1));
+    assert.equal(logged.event, 'zxtra_feedback');
+    assert.equal(logged.helpful, true);
+    assert.ok(!JSON.stringify(logged).includes('user@example.com'));
+    assert.ok(!JSON.stringify(logged).includes('198.51.100.77'));
+  });
+
+  it('implements full Streamable HTTP Read-Only Docs MCP flow', async () => {
+    // 1. GET /mcp discovery
+    const discRes = await fetch(`${baseUrl}/mcp`);
+    assert.equal(discRes.status, 200);
+    const disc = await discRes.json();
+    assert.equal(disc.name, 'zcp-docs-mcp');
+    assert.equal(disc.readOnly, true);
+    assert.equal(disc.authentication, 'none');
+    assert.equal(disc.endpoint, 'https://docs.zcp.zsoftly.ca/mcp');
+    assert.equal(disc.tools.length, 5);
+
+    const rpc = async (method, params = {}, id = 1) => {
+      const response = await fetch(`${baseUrl}/mcp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
+      });
+      return {
+        status: response.status,
+        json: response.status === 202 ? null : await response.json(),
+      };
+    };
+
+    // 2. initialize + notifications/initialized + ping
+    const init = await rpc('initialize', { protocolVersion: '2025-03-26' }, 1);
+    assert.equal(init.status, 200);
+    assert.equal(init.json.result.protocolVersion, '2025-03-26');
+    assert.equal(init.json.result.serverInfo.name, 'zcp-docs-mcp');
+
+    const notif = await rpc('notifications/initialized', {}, 2);
+    assert.equal(notif.status, 202);
+
+    const ping = await rpc('ping', {}, 3);
+    assert.deepEqual(ping.json.result, {});
+
+    // 3. tools/list verifies all 5 tools have strictly read-only annotations
+    const toolsList = await rpc('tools/list', {}, 4);
+    assert.equal(toolsList.json.result.tools.length, 5);
+    for (const tool of toolsList.json.result.tools) {
+      assert.deepEqual(tool.annotations, {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      });
+    }
+
+    // 4. tools/call for all 5 tools
+    const t1 = await rpc(
+      'tools/call',
+      { name: 'search_docs', arguments: { query: 'S3 bucket' } },
+      5
+    );
+    assert.equal(
+      t1.json.result.structuredContent.results[0].route,
+      '/public-cloud/storage/object-storage/'
+    );
+
+    const t2 = await rpc(
+      'tools/call',
+      { name: 'get_doc_page', arguments: { path: '/public-cloud/compute/vms/', lang: 'en' } },
+      6
+    );
+    assert.equal(t2.json.result.structuredContent.title, 'Virtual Machines');
+    assert.ok(t2.json.result.structuredContent.markdown.includes('zcp vm create'));
+
+    const t3 = await rpc('tools/call', { name: 'list_doc_sections', arguments: { lang: 'en' } }, 7);
+    assert.ok(t3.json.result.structuredContent.sections.length >= 2);
+    assert.ok(
+      t3.json.result.structuredContent.sections.every((s) => s.section !== 'Legacy Archive')
+    );
+
+    const t4 = await rpc(
+      'tools/call',
+      {
+        name: 'search_api_operations',
+        arguments: { query: 'virtual machine', service: 'Compute' },
+      },
+      8
+    );
+    assert.ok(
+      t4.json.result.structuredContent.operations.some((op) => op.operationId === 'listInstances')
+    );
+
+    const t5 = await rpc(
+      'tools/call',
+      { name: 'get_api_operation', arguments: { operationId: 'createInstance' } },
+      9
+    );
+    assert.equal(t5.json.result.structuredContent.method, 'POST');
+    assert.equal(t5.json.result.structuredContent.path, '/v1/instances');
+
+    // 5. resources/list & resources/read
+    const resList = await rpc('resources/list', {}, 10);
+    assert.ok(resList.json.result.resources.some((r) => r.uri === 'zcp-docs://llms.txt'));
+    assert.ok(resList.json.result.resources.some((r) => r.uri === 'zcp-docs://openapi.json'));
+
+    const llms = await rpc('resources/read', { uri: 'zcp-docs://llms.txt' }, 11);
+    assert.ok(llms.json.result.contents[0].text.includes('Virtual Machines'));
+
+    const openapi = await rpc('resources/read', { uri: 'zcp-docs://openapi.json' }, 12);
+    assert.ok(!openapi.json.result.contents[0].text.includes('/v1/staff'));
+    assert.ok(!openapi.json.result.contents[0].text.includes('/v1/internal'));
+
+    const pageRes = await rpc(
+      'resources/read',
+      { uri: 'zcp-docs://page/public-cloud/compute/vms' },
+      13
+    );
+    assert.ok(pageRes.json.result.contents[0].text.includes('# Virtual Machines'));
+
+    // 6. Read-only enforcement: unknown / mutating tool or method rejected
+    const badTool = await rpc('tools/call', { name: 'delete_instance', arguments: {} }, 14);
+    assert.equal(badTool.json.error.code, -32602);
+
+    const badMethod = await rpc('resources/subscribe', {}, 15);
+    assert.equal(badMethod.json.error.code, -32601);
+
+    const delRes = await fetch(`${baseUrl}/mcp`, { method: 'DELETE' });
+    assert.equal(delRes.status, 405);
+  });
+
+  it('refuses secrets in conversation history with 422 and enforces HTTP 429 rate limits', async () => {
+    const historySecretRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'How do I deploy a VM?',
+        lang: 'fr',
+        history: [{ role: 'user', content: '-----BEGIN OPENSSH PRIVATE KEY-----\nabc' }],
+      }),
+    });
+    assert.equal(historySecretRes.status, 422);
+    const errJson = await historySecretRes.json();
+    assert.equal(errJson.code, 'sensitive_content');
+    assert.match(errJson.message, /clé privée/i);
+
+    // Dedicated strict rate-limited server to verify HTTP 429 + Retry-After
+    const limitedIndex = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI });
+    const limitedServer = createAppServer({
+      index: limitedIndex,
+      provider: createProvider({ provider: 'grounded' }),
+      rateLimiter: new SlidingWindowRateLimiter({ rpmLimit: 1, rphLimit: 5 }),
+    });
+    await new Promise((resolve) => limitedServer.listen(0, '127.0.0.1', resolve));
+    const limitedPort = limitedServer.address().port;
+    try {
+      const first = await fetch(`http://127.0.0.1:${limitedPort}/api/zxtra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),
+      });
+      assert.equal(first.status, 200);
+      await first.text();
+
+      const second = await fetch(`http://127.0.0.1:${limitedPort}/api/zxtra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),
+      });
+      assert.equal(second.status, 429);
+      assert.ok(Number(second.headers.get('retry-after')) >= 1);
+    } finally {
+      await new Promise((resolve) => limitedServer.close(resolve));
+    }
+  });
+
+  it('streams through openai_compatible adapter with PII masking, untrusted-data framing, and sanitized errors', async () => {
+    /** @type {Array<{ url: string, body: Record<string, unknown> }>} */
+    const captured = [];
+    const mockFetch = async (url, init) => {
+      captured.push({ url: String(url), body: JSON.parse(String(init.body)) });
+      const ssePayload = [
+        'data: {"choices":[{"delta":{"content":"Use [Virtual Machines](/public-cloud/compute/vms/)."}}]}\n\n',
+        'data: {"choices":[],"usage":{"prompt_tokens":120,"completion_tokens":24}}\n\n',
+        'data: [DONE]\n\n',
+      ].join('');
+      return new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.enqueue(new TextEncoder().encode(ssePayload));
+            controller.close();
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'text/event-stream' } }
+      );
+    };
+
+    const provider = createProvider({
+      provider: 'openai_compatible',
+      model: 'local-qwen',
+      baseUrl: 'http://vllm.ai.svc.cluster.local:8000/v1',
+      apiKey: 'secret-provider-key-xyz',
+      allowInternalUrl: true,
+      fetchImpl: mockFetch,
+    });
+    const budgetGuard = new DailyBudgetGuard({ dailyBudgetUsd: 1.0 });
+    const mockServer = createAppServer({
+      index: new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI }),
+      provider,
+      budgetGuard,
+    });
+    await new Promise((resolve) => mockServer.listen(0, '127.0.0.1', resolve));
+    const port = mockServer.address().port;
+
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/api/zxtra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question: 'How do I deploy a VM for alice@example.com from 203.0.113.5?',
+          lang: 'en',
+        }),
+      });
+      assert.equal(res.status, 200);
+      const events = parseSseEvents(await res.text());
+      const answer = events
+        .filter((e) => e.event === 'delta')
+        .map((e) => e.data.text)
+        .join('');
+      assert.ok(answer.includes('Virtual Machines'));
+
+      const done = events.find((e) => e.event === 'done');
+      assert.equal(done.data.usage.inputTokens, 120);
+      assert.equal(done.data.usage.outputTokens, 24);
+
+      // Verify PII masking & untrusted-data delimiters sent to upstream provider
+      assert.equal(captured.length, 1);
+      const userMsg = captured[0].body.messages.at(-1).content;
+      assert.ok(userMsg.includes('<zcp_documentation_context>'));
+      assert.ok(userMsg.includes('<user_question>'));
+      assert.ok(!userMsg.includes('alice@example.com'));
+      assert.ok(!userMsg.includes('203.0.113.5'));
+      assert.ok(userMsg.includes('[REDACTED_EMAIL]'));
+      assert.ok(userMsg.includes('[REDACTED_IP]'));
+    } finally {
+      await new Promise((resolve) => mockServer.close(resolve));
+    }
+
+    // Verify failing upstream returns sanitized error without leaking API key or upstream body
+    const failingProvider = createProvider({
+      provider: 'openai_compatible',
+      model: 'local-qwen',
+      baseUrl: 'http://vllm.ai.svc.cluster.local:8000/v1',
+      apiKey: 'super-secret-upstream-key',
+      allowInternalUrl: true,
+      fetchImpl: async () =>
+        new Response('internal stack trace super-secret-upstream-key', { status: 502 }),
+    });
+    const failServer = createAppServer({
+      index: new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI }),
+      provider: failingProvider,
+    });
+    await new Promise((resolve) => failServer.listen(0, '127.0.0.1', resolve));
+    const failPort = failServer.address().port;
+    try {
+      const res = await fetch(`http://127.0.0.1:${failPort}/api/zxtra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),
+      });
+      assert.equal(res.status, 200);
+      const raw = await res.text();
+      assert.ok(!raw.includes('super-secret-upstream-key'));
+      assert.ok(!raw.includes('internal stack trace'));
+      const events = parseSseEvents(raw);
+      const errEvent = events.find((e) => e.event === 'error');
+      assert.ok(errEvent && errEvent.data.code === 'provider_error');
+    } finally {
+      await new Promise((resolve) => failServer.close(resolve));
+    }
+  });
+});

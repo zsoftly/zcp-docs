@@ -33,11 +33,13 @@ Dans cette documentation :
 
 ## Méthodes d'accès
 
-| Méthode | Utilisation                                                                                                                         |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Console | Interface Web à [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca)                                                            |
-| CLI     | [`zcp`](/fr/public-cloud/cli/installation) : outil CLI multiplateforme scriptable                                                   |
-| API     | API REST : [Cloud Platform](https://api.zcp.zsoftly.ca/api/docs/nimbo) · [Stockage objet](https://api.zcp.zsoftly.ca/api/docs/ceph) |
+| Méthode   | Utilisation                                                                                                     |
+| --------- | --------------------------------------------------------------------------------------------------------------- |
+| Console   | Interface Web à [console.zcp.zsoftly.ca](https://console.zcp.zsoftly.ca)                                        |
+| CLI       | [`zcp`](/fr/public-cloud/cli/installation/) : outil CLI multiplateforme scriptable                              |
+| API       | [Référence de l’API ZSoftly Cloud](/fr/public-cloud/api/reference/) (OpenAPI 3.1 sur `/v1/*`)                   |
+| Terraform | [Fournisseur Terraform et OpenTofu](/fr/public-cloud/api/terraform-opentofu/) (`zsoftly/zcp`)                   |
+| IA / MCP  | Interrogez **Zxtra** dans le portail ou connectez le MCP de documentation sur `https://docs.zcp.zsoftly.ca/mcp` |
 
 ## Commencer
 

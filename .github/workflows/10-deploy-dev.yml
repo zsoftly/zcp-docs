@@ -71,10 +71,8 @@ jobs:
     uses: ./.github/workflows/00-ci.yml
     with:
       source_sha: ${{ needs.source.outputs.sha }}
-    # The Core docs pin check reads a private package.
     permissions:
       contents: read
-      packages: read
 
   # The trusted main checkout assembles the validated release artifact.
   image:
@@ -114,24 +112,10 @@ jobs:
             echo '[ERROR] The release artifact is from a different source commit.'
             exit 1
           fi
-          # Fetch the exact commit as data. Keep the checked-out main scripts in place.
+          # Fetch the exact commit as data so the Zxtra sidecar image matches SOURCE_SHA.
           git fetch --quiet --no-tags --depth=1 origin "$SOURCE_SHA"
-          git --no-replace-objects show "$SOURCE_SHA:core-docs.env" > "$RUNNER_TEMP/source-core-docs.env"
-          if ! cmp -s "$RUNNER_TEMP/source-core-docs.env" "$RUNNER_TEMP/site-artifact/core-docs.env"; then
-            echo '[ERROR] The artifact Core docs pin differs from the source commit.'
-            exit 1
-          fi
 
-      # Core's docs-only image is read with this job's token (ZCP-1804).
-      - name: '01b: Add the Core docs under /docs'
-        env:
-          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          bash .github/scripts/add-core-docs.sh \
-            "$RUNNER_TEMP/site-artifact/zcp-docs-release.tar.gz" \
-            "$RUNNER_TEMP/source-core-docs.env"
-
-      - name: '02: Build and push the image'
+      - name: '02: Build and push the static site image'
         uses: ./.github/actions/push-image
         with:
           image: ghcr.io/zsoftly/zcp-docs
@@ -139,3 +123,69 @@ jobs:
           source-sha: ${{ needs.source.outputs.sha }}
           artifact-path: ${{ runner.temp }}/site-artifact/zcp-docs-release.tar.gz
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: '03: Build and push the Zxtra + Docs MCP sidecar image'
+        shell: bash
+        env:
+          IMAGE: ghcr.io/zsoftly/zcp-docs-zxtra
+          TAG: sha-${{ needs.source.outputs.sha }}
+          SOURCE_SHA: ${{ needs.source.outputs.sha }}
+          ARTIFACT: ${{ runner.temp }}/site-artifact/zcp-docs-release.tar.gz
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/zxtra-image-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cleanup() {
+            docker rmi -f "$IMAGE:$TAG" >/dev/null 2>&1 || true
+            rm -rf "$work"
+          }
+          trap cleanup EXIT
+
+          mkdir -p "$work/context/dist" "$work/context/public/openapi" "$work/docker"
+          tar -xzf "$ARTIFACT" -C "$work/context/dist"
+          git archive "$SOURCE_SHA" services/zxtra-docs-mcp | tar -x -C "$work/context"
+          if [[ -f "$work/context/dist/openapi/customer.openapi.json" ]]; then
+            cp "$work/context/dist/openapi/customer.openapi.json" \
+              "$work/context/public/openapi/customer.openapi.json"
+          else
+            git --no-replace-objects show "$SOURCE_SHA:public/openapi/customer.openapi.json" \
+              > "$work/context/public/openapi/customer.openapi.json"
+          fi
+          cp deploy/image/Dockerfile.zxtra "$work/context/Dockerfile.zxtra"
+
+          export DOCKER_CONFIG="$work/docker"
+          registry="${IMAGE%%/*}"
+          printf '%s' "$TOKEN" | docker login "$registry" -u "$GITHUB_ACTOR" --password-stdin
+
+          ref="$IMAGE:$TAG"
+          if docker manifest inspect "$ref" >/dev/null 2> "$work/manifest.log"; then
+            docker pull --quiet "$ref"
+            published_sha="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref")"
+            if [[ "$published_sha" != "$SOURCE_SHA" ]]; then
+              echo '[ERROR] The existing Zxtra image tag has a different source revision.'
+              exit 1
+            fi
+          elif grep -Eiq 'manifest unknown|no such manifest' "$work/manifest.log"; then
+            docker build \
+              -f "$work/context/Dockerfile.zxtra" \
+              --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              --label "org.opencontainers.image.revision=$SOURCE_SHA" \
+              -t "$ref" "$work/context"
+            docker push "$ref"
+          else
+            cat "$work/manifest.log" >&2
+            exit 1
+          fi
+
+          digest="$(docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$ref" \
+            | awk -F@ -v image="$IMAGE" '$1 == image { print $2; exit }')"
+          if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "[ERROR] no pushed digest found for $IMAGE"
+            exit 1
+          fi
+          {
+            echo "### Zxtra + Docs MCP image"
+            echo "- Image: \`$ref\`"
+            echo "- Digest: \`$digest\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "[OK] published $ref@$digest"

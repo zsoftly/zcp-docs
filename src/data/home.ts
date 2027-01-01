@@ -45,8 +45,10 @@ export interface HomeTool {
   glyph: string;
   title: Localized;
   desc: Localized;
-  /** Omit for Ask Docs, which opens the dialog instead of a page. */
+  /** Site-relative path for internal docs pages. */
   path?: string;
+  /** Localized absolute URL for external tools (opens in a new tab). */
+  href?: Localized;
 }
 
 export const homePlatforms: HomePlatform[] = [
@@ -313,6 +315,27 @@ export const homeProducts: HomeLink[] = [
 
 export const homeTools: HomeTool[] = [
   {
+    glyph: '{ }',
+    title: { en: 'Interactive API Explorer', fr: "Explorateur d'API interactif" },
+    desc: {
+      en: 'Explore all /v1/* customer operations live in Scalar at api.zcp.zsoftly.ca/v1/docs.',
+      fr: 'Explorez en direct toutes les opérations clients /v1/* dans Scalar sur api.zcp.zsoftly.ca/v1/docs.',
+    },
+    href: {
+      en: 'https://api.zcp.zsoftly.ca/v1/docs',
+      fr: 'https://api.zcp.zsoftly.ca/v1/docs?lang=fr',
+    },
+  },
+  {
+    glyph: 'API',
+    title: { en: 'ZSoftly Cloud API Reference', fr: 'Référence de l’API ZSoftly Cloud' },
+    desc: {
+      en: 'Authentication matrix, pagination, error codes, MCP, and service directory.',
+      fr: 'Matrice d’authentification, pagination, codes d’erreur, MCP et répertoire des services.',
+    },
+    path: 'public-cloud/api/reference/',
+  },
+  {
     glyph: '>_',
     title: { en: 'ZCP CLI', fr: 'CLI ZCP' },
     desc: {
@@ -328,24 +351,23 @@ export const homeTools: HomeTool[] = [
       en: 'zsoftly/zcp on the Terraform and OpenTofu registries.',
       fr: 'zsoftly/zcp dans les registres Terraform et OpenTofu.',
     },
-    // English only for now, so the French page links to the English tutorial.
-    path: '/tutorials/manage-infrastructure-terraform/',
+    path: 'public-cloud/api/terraform-opentofu/',
   },
   {
-    glyph: '{ }',
-    title: { en: 'REST API', fr: 'API REST' },
+    glyph: 'ARC',
+    title: { en: 'Platform architecture', fr: 'Architecture de la plateforme' },
     desc: {
-      en: 'Browse the reference in Swagger UI.',
-      fr: 'Référence avec Swagger UI interactif.',
+      en: 'Regions, canonical domains, DNS planes, and security boundaries.',
+      fr: 'Régions, domaines canoniques, plans DNS et frontières de sécurité.',
     },
-    path: 'public-cloud/api/reference/',
+    path: 'architecture/overview/',
   },
   {
     glyph: 'AI',
-    title: { en: 'Ask Docs', fr: 'Demander aux docs' },
+    title: { en: 'Ask Zxtra', fr: 'Demander à Zxtra' },
     desc: {
-      en: 'Open a question in ChatGPT, Claude or Cursor.',
-      fr: 'Ouvrez une question dans ChatGPT, Claude ou Cursor.',
+      en: 'Get grounded answers with citations from current ZCP docs, or connect via MCP.',
+      fr: 'Obtenez des réponses sourcées de la documentation ZCP courante ou connectez-vous via MCP.',
     },
   },
 ];

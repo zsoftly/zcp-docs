@@ -51,10 +51,29 @@ const docsLinks = docsNavLinks.map((link) => ({
     </div>
   </div>
 
+  <button
+    type="button"
+    class="mobile-zxtra"
+    data-mobile-ask-zxtra
+    aria-label={Astro.locals.t('zs.zxtra.askAria')}
+  >
+    {Astro.locals.t('zs.zxtra.askButton')}
+  </button>
+
   <a class="mobile-console" href={CONSOLE_URL} target="_blank" rel="noopener noreferrer">
     {Astro.locals.t('zs.header.openConsole')}
   </a>
 </div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-mobile-ask-zxtra]').forEach((btn) => {
+    if (btn.dataset.zxtraBound === '1') return;
+    btn.dataset.zxtraBound = '1';
+    btn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('zcp:open-zxtra'));
+    });
+  });
+</script>
 
 <style>
   @layer starlight.core {
@@ -205,6 +224,33 @@ const docsLinks = docsNavLinks.map((link) => ({
     background-color: var(--zi-accent-soft);
     border-inline-start-color: var(--zi-accent);
     border-radius: 0 var(--zi-radius-md) var(--zi-radius-md) 0;
+    color: var(--zi-accent);
+  }
+
+  .mobile-menu-footer button.mobile-zxtra {
+    align-items: center;
+    background-color: var(--zi-surface);
+    border: 1px solid var(--zi-line-control);
+    border-radius: var(--zi-radius-md);
+    color: var(--zi-ink);
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    justify-content: center;
+    min-height: var(--zs-menu-control-height);
+    padding: 0 1rem;
+    transition:
+      background-color var(--zi-transition),
+      border-color var(--zi-transition),
+      color var(--zi-transition);
+  }
+
+  .mobile-menu-footer button.mobile-zxtra:hover,
+  .mobile-menu-footer button.mobile-zxtra:focus-visible {
+    background-color: var(--zi-surface-raised);
+    border-color: var(--zi-accent);
     color: var(--zi-accent);
   }
 

@@ -19,6 +19,23 @@ export const CONSOLE_URL = `${cloudUrl}/console/`;
 // the plans and how to get an account.
 export const CONSOLE_START_URL = `${CONSOLE_URL}#/welcome`;
 
+export const API_URL = (import.meta.env.PUBLIC_API_URL ?? 'https://api.zcp.zsoftly.ca').replace(
+  /\/+$/,
+  ''
+);
+export const API_EXPLORER_URL = `${API_URL}/v1/docs`;
+export const API_OPENAPI_URL = `${API_URL}/v1/openapi.json`;
+export const DOCS_MCP_URL = 'https://docs.zcp.zsoftly.ca/mcp';
+
+/**
+ * Returns the standalone Scalar Interactive API Explorer URL for a locale and optional tag slug.
+ */
+export function apiExplorerUrl(locale?: string, tagSlug?: string): string {
+  const query = locale === 'fr' ? '?lang=fr' : '';
+  const hash = tagSlug ? `#tag/${tagSlug}` : '';
+  return `${API_EXPLORER_URL}${query}${hash}`;
+}
+
 export const COMMUNITY_SLACK_URL =
   'https://join.slack.com/t/zsoftlycloudp-exg5502/shared_invite/zt-469b56b2b-lG5HB2WnuntgwFG4UwfMew';
 
@@ -50,21 +67,61 @@ export interface DocsNavPathLink extends DocsNavLinkBase {
 
 export interface DocsNavExternalLink extends DocsNavLinkBase {
   href: string;
+  /** Optional French URL when the external destination supports a locale parameter. */
+  frHref?: string;
 }
 
 export type DocsNavLink = DocsNavPathLink | DocsNavExternalLink;
 
 export const docsNavLinks: DocsNavLink[] = [
-  { labelKey: 'zs.header.getStarted', path: '/public-cloud/getting-started/quickstart/' },
-  { labelKey: 'zs.header.products', path: '/public-cloud/getting-started/introduction/' },
+  {
+    labelKey: 'zs.header.getStarted',
+    path: '/public-cloud/getting-started/quickstart/',
+    sections: ['/public-cloud/getting-started/'],
+  },
+  {
+    labelKey: 'zs.header.products',
+    path: '/public-cloud/getting-started/introduction/',
+    sections: [
+      '/public-cloud/compute/',
+      '/public-cloud/networking/',
+      '/public-cloud/storage/',
+      '/public-cloud/kubernetes/',
+      '/public-cloud/databases/',
+      '/public-cloud/dns/',
+      '/public-cloud/iam/',
+      '/public-cloud/billing/',
+      '/public-cloud/marketplace/',
+      '/public-cloud/registry/',
+      '/public-cloud/projects/',
+      '/public-cloud/operating-systems/',
+      '/public-cloud/load-balancer/',
+      '/public-cloud/affinity-groups/',
+      '/public-cloud/auto-scaling/',
+      '/public-cloud/backups-snapshots/',
+      '/public-cloud/store/',
+      '/private-cloud/',
+      '/cloud-storage/',
+      '/software/',
+    ],
+  },
+  {
+    labelKey: 'zs.header.developers',
+    path: '/public-cloud/api/reference/',
+    sections: ['/public-cloud/api/', '/public-cloud/cli/'],
+  },
+  {
+    labelKey: 'zs.header.architecture',
+    path: '/architecture/overview/',
+    sections: ['/architecture/'],
+  },
   { labelKey: 'zs.header.tutorials', path: '/tutorials/', sections: ['/tutorials/'] },
   {
-    labelKey: 'zs.header.cliApi',
-    path: '/public-cloud/cli/quickstart/',
-    sections: ['/public-cloud/cli/', '/public-cloud/api/'],
+    labelKey: 'zs.header.troubleshooting',
+    path: '/troubleshooting/',
+    sections: ['/troubleshooting/'],
   },
   { labelKey: 'zs.header.releaseNotes', path: '/changelog/', sections: ['/changelog/'] },
-  { labelKey: 'zs.header.fde', menuLabelKey: 'zs.nav.fde', href: FDE_PAGE_URL },
 ];
 
 export function isExternalNavLink(link: DocsNavLink): link is DocsNavExternalLink {
@@ -73,7 +130,10 @@ export function isExternalNavLink(link: DocsNavLink): link is DocsNavExternalLin
 
 /** The href for a header link, with the locale prefix on docs links only. */
 export function docsNavHref(link: DocsNavLink, localePrefix: string): string {
-  return isExternalNavLink(link) ? link.href : `${localePrefix}${link.path}`;
+  if (isExternalNavLink(link)) {
+    return localePrefix === '/fr' && link.frHref ? link.frHref : link.href;
+  }
+  return `${localePrefix}${link.path}`;
 }
 
 /**

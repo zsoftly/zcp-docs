@@ -1,13 +1,44 @@
 ---
 title: Authentification
 sidebar_position: 1
+description:
+  Comprenez les routes publiques, les jetons d’API personnels (zcp_pat_*), les sessions interactives
+  Keycloak OIDC et les exigences MFA de l’API ZSoftly Cloud.
 ---
 
-L’API de ZSoftly Cloud accepte un jeton d’API personnel comme jeton au porteur (_bearer_). Vous
-créez le jeton dans la console, dans **Mon profil**. Un jeton est en lecture seule et couvre un seul
-compte.
+L’API ZSoftly Cloud (`https://api.zcp.zsoftly.ca`) sépare les routes publiques sans
+authentification, les jetons d’API personnels en lecture seule, les sessions interactives de la
+console et les vérifications MFA renforcées.
 
-## Avant de commencer
+## Modes d’authentification
+
+| Mode                         | Identifiant                                 | Accès autorisé                                                                  |
+| ---------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Routes publiques**         | Aucun                                       | Lectures sans authentification sous `/v1/public/*` (disponibilité, métadonnées) |
+| **Jetons d’API personnels**  | `Authorization: Bearer zcp_pat_...`         | Requêtes `GET` en lecture seule sur un compte et les routes clients autorisées  |
+| **Session OIDC interactive** | Session Keycloak OIDC (`id.zcp.zsoftly.ca`) | Lecture et écriture dans la console selon votre rôle RBAC dans le compte        |
+| **Validation MFA renforcée** | Second facteur dans les 15 dernières min    | Exigée pour les actions sensibles (jetons, DNSSEC, IAM, transferts de domaine)  |
+
+Les jetons du personnel (`zcp_sat_*`) sont des identifiants opérateurs protégés par VPN et isolés
+des flux clients publics. Consultez
+[Architecture de sécurité et d’authentification](/fr/architecture/security-and-auth/) pour le modèle
+complet.
+
+## Routes publiques
+
+Les routes sous `/v1/public/*` n’exigent aucun identifiant et peuvent être appelées directement en
+HTTPS :
+
+```bash
+curl -sS "https://api.zcp.zsoftly.ca/v1/openapi.json"
+```
+
+## Jetons d’API personnels (`zcp_pat_*`)
+
+Vous créez les jetons d’API personnels dans la console, sous **Mon profil → Jetons d’API**. Chaque
+jeton est en lecture seule et couvre un seul compte.
+
+### Avant de commencer
 
 - Un compte ZSoftly Cloud dont vous êtes propriétaire ou membre. Un jeton lit uniquement un compte
   dont le propriétaire du jeton est membre.
@@ -98,6 +129,16 @@ bases de données gérées. Pour faire une modification, connectez-vous à la co
 - **Départ du propriétaire :** un jeton cesse de fonctionner peu après la désactivation de la
   connexion de son propriétaire. Quand le propriétaire quitte un compte, le jeton ne lit plus ce
   compte.
+
+## Sessions interactives et exigences MFA
+
+Les opérations d’écriture (création d’instances, modification d’enregistrements DNS, invitation de
+membres, enregistrement de domaines ou gestion de bases de données) exigent une session interactive
+Keycloak OIDC dans la console Web à `https://console.zcp.zsoftly.ca`.
+
+Les opérations sensibles appliquent une fenêtre de validation MFA de 15 minutes. Si votre dernière
+vérification par second facteur remonte à plus de 15 minutes, la console vous demande de vous
+reconnecter avec votre second facteur avant d’appliquer le changement.
 
 ## Garder les jetons secrets
 

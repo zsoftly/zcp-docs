@@ -1,12 +1,41 @@
 ---
 title: Authentication
 sidebar_position: 1
+description:
+  Understand public endpoints, personal API tokens (zcp_pat_*), interactive Keycloak OIDC sessions,
+  and MFA step-up requirements in the ZSoftly Cloud API.
 ---
 
-The ZSoftly Cloud API takes a personal API token as a bearer token. You create the token in the
-console, under **My Profile**. A token is read-only and covers one account.
+The ZSoftly Cloud API (`https://api.zcp.zsoftly.ca`) separates unauthenticated public routes,
+read-only personal API tokens, interactive console sessions, and step-up MFA checks.
 
-## Before You Start
+## Authentication Modes
+
+| Mode                         | Credential                                  | What It Allows                                                                      |
+| ---------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **Public endpoints**         | None                                        | Unauthenticated reads under `/v1/public/*` (regional availability, public metadata) |
+| **Personal API tokens**      | `Authorization: Bearer zcp_pat_...`         | Single-account, read-only `GET` requests on approved customer routes                |
+| **Interactive OIDC session** | Keycloak OIDC session (`id.zcp.zsoftly.ca`) | Full read and write console actions governed by your account RBAC role              |
+| **MFA step-up**              | Second factor within 15 minutes             | Required for sensitive actions such as creating tokens, DNSSEC, IAM, or transfers   |
+
+Staff tokens (`zcp_sat_*`) are VPN-gated operator credentials and are isolated from public customer
+workflows. See [Security and Authentication Architecture](/architecture/security-and-auth/) for the
+full boundary model.
+
+## Public Endpoints
+
+Routes under `/v1/public/*` require no credentials and can be called directly over HTTPS:
+
+```bash
+curl -sS "https://api.zcp.zsoftly.ca/v1/openapi.json"
+```
+
+## Personal API Tokens (`zcp_pat_*`)
+
+You create personal API tokens in the console under **My Profile → API tokens**. Each token is
+read-only and covers one account.
+
+### Before You Start
 
 - A ZSoftly Cloud account that you own or belong to. A token reads only an account its owner belongs
   to.
@@ -90,6 +119,16 @@ to the console.
   **Expires** and when it was **Last used**.
 - **Owner leaves:** a token stops working soon after its owner's sign-in is disabled. When the owner
   leaves an account, the token no longer reads that account.
+
+## Interactive Sessions and MFA Requirements
+
+Write operations (creating instances, modifying DNS records, inviting team members, registering
+domains, or managing databases) require an interactive Keycloak OIDC session in the web console at
+`https://console.zcp.zsoftly.ca`.
+
+Sensitive operations enforce a 15-minute MFA step-up window. If your second-factor check is older
+than 15 minutes, the console prompts you to sign in again with your second factor before applying
+the change.
 
 ## Keep Tokens Secret
 

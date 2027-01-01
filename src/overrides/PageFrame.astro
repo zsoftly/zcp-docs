@@ -1,18 +1,24 @@
 ---
 // PageFrame override: adds the site-wide promo bar (while src/data/promo.ts has it active)
-// and the notice bar above Starlight's fixed nav header, plus the Privacy choices panel and Ask Docs.
+// and the notice bar above Starlight's fixed nav header, persistent V1 archive banner,
+// Privacy choices panel, and Ask Zxtra.
 import Default from '@astrojs/starlight/components/PageFrame.astro';
 import type { Props } from '@astrojs/starlight/props';
 import { CONSOLE_START_URL, localePathPrefix } from '../data/site';
 import { getActiveNotice } from '../data/notices';
 import { promoBar } from '../data/promo';
+import { resolveVersionTargets } from '../lib/doc-versions';
 import PrivacyChoices from './PrivacyChoices.astro';
-import AskDocs from './AskDocs.astro';
+import AskZxtra from '../components/AskZxtra.astro';
 import FootBar from '../components/FootBar.astro';
 
 const notice = getActiveNotice();
 const localePrefix = localePathPrefix(Astro.locals.starlightRoute.locale);
 const noticeHref = notice?.path ? `${localePrefix}/${notice.path}` : undefined;
+const versionTargets = await resolveVersionTargets(
+  Astro.url.pathname,
+  Astro.locals.starlightRoute.locale
+);
 ---
 
 {
@@ -165,6 +171,19 @@ const noticeHref = notice?.path ? `${localePrefix}/${notice.path}` : undefined;
 <Default {...Astro.props}>
   <slot name="header" slot="header" />
   <slot name="sidebar" slot="sidebar" />
+  {
+    versionTargets.isV1 && (
+      <aside class="zs-v1-banner" role="region" aria-label={Astro.locals.t('zs.v1Banner.label')}>
+        <div class="zs-v1-banner__inner">
+          <span class="zs-v1-banner__badge">{Astro.locals.t('zs.v1Banner.label')}</span>
+          <span class="zs-v1-banner__text">{Astro.locals.t('zs.v1Banner.text')}</span>
+          <a class="zs-v1-banner__link" href={versionTargets.latestHref}>
+            {Astro.locals.t('zs.v1Banner.cta')} →
+          </a>
+        </div>
+      </aside>
+    )
+  }
   <slot />
 </Default>
 
@@ -174,7 +193,7 @@ const noticeHref = notice?.path ? `${localePrefix}/${notice.path}` : undefined;
      sidebar or header, whatever its z-index. */
 }
 <PrivacyChoices />
-<AskDocs />
+<AskZxtra />
 <FootBar />
 
 <div
@@ -564,6 +583,53 @@ const noticeHref = notice?.path ? `${localePrefix}/${notice.path}` : undefined;
     border-radius: 3px;
     background-color: var(--zi-success);
     flex-shrink: 0;
+  }
+
+  .zs-v1-banner {
+    background-color: var(--zi-surface-raised);
+    border-bottom: 1px solid var(--zi-warning);
+    padding: var(--zi-space-3) var(--sl-content-pad-x, 1.5rem);
+  }
+
+  .zs-v1-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--zi-space-2) var(--zi-space-3);
+    max-inline-size: var(--zi-content-max);
+    margin-inline: auto;
+    font-size: 0.875rem;
+    line-height: 1.35rem;
+  }
+
+  .zs-v1-banner__badge {
+    font-family: var(--zi-font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zi-warning);
+    border: 1px solid var(--zi-warning);
+    border-radius: var(--zi-radius-sm);
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+
+  .zs-v1-banner__text {
+    color: var(--zi-ink);
+  }
+
+  .zs-v1-banner__link {
+    color: var(--zi-accent);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .zs-v1-banner__link:hover {
+    color: var(--zi-accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   @media (max-width: 640px) {
