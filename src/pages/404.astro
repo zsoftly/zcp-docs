@@ -26,8 +26,10 @@ const links = [
       name="description"
       content="The documentation page you were looking for does not exist."
     />
-    <link rel="icon" href="/favicon.svg" />
-    <title>Page not found | ZSoftly Docs</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/zcp-favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/zcp-favicon-180.png" />
+    <title>Page not found | ZCP Docs</title>
     <script is:inline>
       // Follow the theme the visitor picked in the docs (Starlight stores it
       // under starlight-theme), falling back to the system preference.
@@ -45,10 +47,23 @@ const links = [
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="ZSoftly Docs home">
-        <img class="brand-logo brand-logo--light" src="/logo.svg" alt="ZSoftly Cloud Platform" />
-        <img class="brand-logo brand-logo--dark" src="/logo-dark.svg" alt="" />
-        <span>ZSoftly Docs</span>
+      <a class="brand" href="/" aria-label="ZCP Docs home">
+        <img
+          class="brand-logo brand-logo--light"
+          src="/zcp-wordmark-color.svg"
+          alt="ZCP"
+          width="68"
+          height="24"
+        />
+        <img
+          class="brand-logo brand-logo--dark"
+          src="/zcp-wordmark-reversed-alt.svg"
+          alt=""
+          width="68"
+          height="24"
+        />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-label">Docs</span>
       </a>
       <nav aria-label="Site navigation">
         <a href="/public-cloud/getting-started/introduction">Public cloud</a>
@@ -135,17 +150,30 @@ const links = [
   }
 
   .brand {
-    gap: var(--zi-space-3);
+    gap: 0.625rem;
     color: var(--zi-ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
     text-decoration: none;
   }
 
   .brand-logo {
     display: block;
     width: auto;
-    height: 1.75rem;
+    height: 1.5rem;
+  }
+
+  .brand-divider {
+    display: block;
+    width: 1px;
+    height: 1rem;
+    background: var(--zi-line-strong);
+  }
+
+  .brand-label {
+    font-family: var(--zi-font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--zi-ink-muted);
+    letter-spacing: 0.02em;
   }
 
   .brand-logo--dark,

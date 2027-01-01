@@ -1,5 +1,5 @@
 /**
- * Hardened zero-dependency Node 22 HTTP server for Zxtra Docs Assistant + Read-Only Docs MCP.
+ * Hardened zero-dependency Node 22 HTTP server for Zstra Docs Assistant + Read-Only Docs MCP.
  *
  * Designed to run as a non-root (65532:65532), read-only rootfs sidecar bound to 127.0.0.1:8081
  * behind Caddy on docs.zcp.zsoftly.ca. Zero cookies, zero persistent anonymous user storage.
@@ -9,7 +9,7 @@ import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { loadIndexFromDisk } from './index.mjs';
 import { createProvider } from './providers.mjs';
-import { runZxtraAsk } from './rag.mjs';
+import { runZstraAsk } from './rag.mjs';
 import { getMcpDiscoveryMetadata, handleMcpJsonRpc } from './mcp.mjs';
 import {
   detectSensitiveConversation,
@@ -79,7 +79,7 @@ export function isAllowedCorsOrigin(rawOrigin) {
 }
 
 /**
- * Builds strict CORS headers for `/api/zxtra/*` routes.
+ * Builds strict CORS headers for `/api/zstra/*` routes.
  * Never emits `*` wildcard; omits `Access-Control-Allow-Origin` for disallowed origins.
  *
  * @param {import('node:http').IncomingMessage} req
@@ -101,7 +101,7 @@ function buildCorsHeaders(req) {
 }
 
 /**
- * Creates the Zxtra + Read-Only Docs MCP HTTP server.
+ * Creates the Zstra + Read-Only Docs MCP HTTP server.
  *
  * @param {{
  *   index?: import('./index.mjs').DocsKnowledgeIndex,
@@ -118,30 +118,30 @@ export function createAppServer(options = {}) {
   const rateLimiter =
     options.rateLimiter ||
     new SlidingWindowRateLimiter({
-      rpmLimit: Number(process.env.ZXTRA_RPM_LIMIT || 15),
-      rphLimit: Number(process.env.ZXTRA_RPH_LIMIT || 120),
+      rpmLimit: Number(process.env.ZSTRA_RPM_LIMIT || 15),
+      rphLimit: Number(process.env.ZSTRA_RPH_LIMIT || 120),
     });
   const mcpRateLimiter =
     options.mcpRateLimiter ||
     new SlidingWindowRateLimiter({
-      rpmLimit: Number(process.env.ZXTRA_MCP_RPM_LIMIT || 60),
-      rphLimit: Number(process.env.ZXTRA_MCP_RPH_LIMIT || 600),
+      rpmLimit: Number(process.env.ZSTRA_MCP_RPM_LIMIT || 60),
+      rphLimit: Number(process.env.ZSTRA_MCP_RPH_LIMIT || 600),
     });
   const budgetGuard =
     options.budgetGuard ||
     new DailyBudgetGuard({
-      dailyBudgetUsd: Number(process.env.ZXTRA_DAILY_BUDGET_USD ?? 5.0),
+      dailyBudgetUsd: Number(process.env.ZSTRA_DAILY_BUDGET_USD ?? 5.0),
     });
   const auditLog = options.auditLog || ((line) => process.stdout.write(`${line}\n`));
 
   const server = http.createServer(async (req, res) => {
     const method = (req.method || 'GET').toUpperCase();
     const pathname = parsePathname(req.url || '/');
-    const isZxtraApi = pathname.startsWith('/api/zxtra/');
-    const corsHeaders = isZxtraApi ? buildCorsHeaders(req) : {};
+    const isZstraApi = pathname.startsWith('/api/zstra/');
+    const corsHeaders = isZstraApi ? buildCorsHeaders(req) : {};
 
     try {
-      if (isZxtraApi && method === 'OPTIONS') {
+      if (isZstraApi && method === 'OPTIONS') {
         res.writeHead(204, {
           ...BASE_SECURITY_HEADERS,
           ...corsHeaders,
@@ -160,10 +160,12 @@ export function createAppServer(options = {}) {
           docsLoaded: index.docs.length,
           apiOpsLoaded: index.apiOperations.length,
           provider: provider.name,
+          mode: provider.mode,
+          llmConnected: Boolean(provider.llmConnected),
         });
       }
 
-      if (pathname === '/api/zxtra/status') {
+      if (pathname === '/api/zstra/status') {
         if (method !== 'GET') {
           return sendJson(
             res,
@@ -176,20 +178,22 @@ export function createAppServer(options = {}) {
           res,
           200,
           {
-            name: 'Zxtra',
+            name: 'Zstra',
             enabled: true,
             mode: provider.mode,
+            llmConnected: Boolean(provider.llmConnected),
             provider: provider.name,
             languages: ['en', 'fr'],
             mcpEndpoint: '/mcp',
-            notice:
-              'Answers come from verified ZCP documentation. Do not paste API tokens, passwords, or private keys.',
+            notice: provider.llmConnected
+              ? 'Answers come from verified ZCP documentation. Do not paste API tokens, passwords, or private keys.'
+              : 'Grounded documentation lookup (no AI model connected). Do not paste secrets.',
           },
           corsHeaders
         );
       }
 
-      if (pathname === '/api/zxtra/feedback') {
+      if (pathname === '/api/zstra/feedback') {
         if (method !== 'POST') {
           return sendJson(
             res,
@@ -254,7 +258,7 @@ export function createAppServer(options = {}) {
         // Emit structured JSON audit line to stdout with zero PII (no IP, no user-agent, masked comment)
         const auditRecord = {
           ts: new Date().toISOString(),
-          event: 'zxtra_feedback',
+          event: 'zstra_feedback',
           path: docPath,
           lang,
           helpful,
@@ -267,7 +271,7 @@ export function createAppServer(options = {}) {
         return sendJson(res, 200, { ok: true }, corsHeaders);
       }
 
-      if (pathname === '/api/zxtra/ask') {
+      if (pathname === '/api/zstra/ask') {
         if (method !== 'POST') {
           return sendJson(
             res,
@@ -368,7 +372,7 @@ export function createAppServer(options = {}) {
           res.write(`event: ${eventName}\ndata: ${JSON.stringify(data)}\n\n`);
         };
 
-        await runZxtraAsk({
+        await runZstraAsk({
           index,
           provider,
           budgetGuard,
@@ -529,25 +533,25 @@ const isDirectExecution =
   process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isDirectExecution) {
-  const host = process.env.ZXTRA_HOST || process.env.HOST || '127.0.0.1';
-  const port = Number(process.env.ZXTRA_PORT || process.env.PORT || 8081);
+  const host = process.env.ZSTRA_HOST || process.env.HOST || '127.0.0.1';
+  const port = Number(process.env.ZSTRA_PORT || process.env.PORT || 8081);
   const server = createAppServer();
 
   server.listen(port, host, () => {
     process.stdout.write(
       `${JSON.stringify({
         ts: new Date().toISOString(),
-        event: 'zxtra_server_started',
+        event: 'zstra_server_started',
         host,
         port,
-        provider: process.env.ZXTRA_PROVIDER || 'grounded',
+        provider: process.env.ZSTRA_PROVIDER || 'retrieval',
       })}\n`
     );
   });
 
   const shutdown = (signal) => {
     process.stdout.write(
-      `${JSON.stringify({ ts: new Date().toISOString(), event: 'zxtra_server_stopping', signal })}\n`
+      `${JSON.stringify({ ts: new Date().toISOString(), event: 'zstra_server_stopping', signal })}\n`
     );
     server.close(() => process.exit(0));
     setTimeout(() => process.exit(1), 5000).unref();

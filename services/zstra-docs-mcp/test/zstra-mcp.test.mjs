@@ -60,7 +60,14 @@ const FIXTURE_DOCS = [
     chunks: [
       {
         heading: 'Personal API Tokens',
-        text: 'Generate a Personal API Token in the ZCP console and send it in the Authorization Bearer header against https://api.zcp.zsoftly.ca.',
+        text: [
+          'Generate a Personal API Token in the ZCP console and send it in the Authorization Bearer header against https://api.zcp.zsoftly.ca.',
+          '',
+          '| Mode | Credential | Access |',
+          '| --- | --- | --- |',
+          '| Public | None | Public catalog |',
+          '| Personal API token | Bearer token | Single-account read-only |',
+        ].join('\n'),
         codeBlocks: [
           '```bash\ncurl -H "Authorization: Bearer $ZCP_API_TOKEN" https://api.zcp.zsoftly.ca/v1/instances\n```',
         ],
@@ -143,6 +150,16 @@ const FIXTURE_OPENAPI = {
           201: { description: 'Instance created' },
           403: { description: 'Not permitted' },
         },
+      },
+    },
+    '/v1/container-apps': {
+      post: {
+        operationId: 'createContainerApp',
+        tags: ['Containers'],
+        summary: 'Deploy a container app',
+        description: 'Creates a managed container app.',
+        security: [{ Session: [] }],
+        responses: { 201: { description: 'Container app deployed' } },
       },
     },
     '/v1/status': {
@@ -240,7 +257,7 @@ describe('BM25 retrieval, V1 isolation, and OpenAPI filtering', () => {
   });
 
   it('strictly strips /v1/staff and /v1/internal operations from search, lookup, and resource JSON', () => {
-    assert.equal(index.apiOperations.length, 3);
+    assert.equal(index.apiOperations.length, 4);
     assert.equal(index.getApiOperation('staffListTenants'), null);
     assert.equal(index.getApiOperation('internalBillingSync'), null);
 
@@ -269,6 +286,15 @@ describe('Privacy, rate limiting, budget guard, and SSRF validation', () => {
 
     // Normal documentation questions about auth concepts must NOT be blocked
     assert.equal(detectSensitiveInput('How do I send a Bearer token in curl?').blocked, false);
+    assert.equal(
+      detectSensitiveInput('How do I authenticate with a Personal API Token or API key?').blocked,
+      false
+    );
+    assert.equal(detectSensitiveInput('What is the zcp_pat_ prefix used for?').blocked, false);
+    assert.equal(
+      detectSensitiveInput('Use Authorization: Bearer $ZCP_API_TOKEN in curl').blocked,
+      false
+    );
     assert.equal(detectSensitiveInput('How do I deploy a virtual machine?').blocked, false);
   });
 
@@ -300,6 +326,7 @@ describe('Privacy, rate limiting, budget guard, and SSRF validation', () => {
 
   it('enforces daily USD budget cap and fail-closed unmetered circuit breaker for external providers', () => {
     const guard = new DailyBudgetGuard({ dailyBudgetUsd: 0.01, maxUnmeteredBeforeTrip: 1 });
+    assert.equal(guard.check('retrieval').allowed, true);
     assert.equal(guard.check('grounded').allowed, true);
     assert.equal(guard.check('openai_compatible').allowed, true);
 
@@ -309,8 +336,8 @@ describe('Privacy, rate limiting, budget guard, and SSRF validation', () => {
     assert.equal(afterTrip.allowed, false);
     assert.equal(afterTrip.code, 'budget_circuit_open');
 
-    // Grounded provider remains unaffected
-    assert.equal(guard.check('grounded').allowed, true);
+    // Retrieval provider remains unaffected
+    assert.equal(guard.check('retrieval').allowed, true);
   });
 
   it('blocks SSRF targets on public providers and allows explicit cluster-internal URLs only when enabled', () => {
@@ -334,8 +361,18 @@ describe('Privacy, rate limiting, budget guard, and SSRF validation', () => {
     );
   });
 
-  it('rejects unsupported providers with no silent fallback', () => {
-    assert.throws(() => createProvider({ provider: 'unknown_llm' }), /Unsupported ZXTRA_PROVIDER/);
+  it('supports retrieval default, grounded backward-compatible alias, and rejects unsupported providers', () => {
+    const defaultProvider = createProvider();
+    assert.equal(defaultProvider.name, 'retrieval');
+    assert.equal(defaultProvider.mode, 'retrieval');
+    assert.equal(defaultProvider.llmConnected, false);
+
+    const aliasProvider = createProvider({ provider: 'grounded' });
+    assert.equal(aliasProvider.name, 'retrieval');
+    assert.equal(aliasProvider.mode, 'retrieval');
+    assert.equal(aliasProvider.llmConnected, false);
+
+    assert.throws(() => createProvider({ provider: 'unknown_llm' }), /Unsupported ZSTRA_PROVIDER/);
   });
 });
 
@@ -347,7 +384,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
 
   before(async () => {
     const index = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI });
-    const provider = createProvider({ provider: 'grounded' });
+    const provider = createProvider({ provider: 'retrieval' });
     server = createAppServer({
       index,
       provider,
@@ -363,27 +400,31 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     await new Promise((resolve) => server.close(resolve));
   });
 
-  it('serves /healthz and /api/zxtra/status', async () => {
+  it('serves /healthz and /api/zstra/status with honest retrieval mode metadata', async () => {
     const healthRes = await fetch(`${baseUrl}/healthz`);
     assert.equal(healthRes.status, 200);
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
     assert.equal(health.docsLoaded, FIXTURE_DOCS.length);
-    assert.equal(health.apiOpsLoaded, 3);
-    assert.equal(health.provider, 'grounded');
+    assert.equal(health.apiOpsLoaded, 4);
+    assert.equal(health.provider, 'retrieval');
+    assert.equal(health.mode, 'retrieval');
+    assert.equal(health.llmConnected, false);
 
-    const statusRes = await fetch(`${baseUrl}/api/zxtra/status`);
+    const statusRes = await fetch(`${baseUrl}/api/zstra/status`);
     assert.equal(statusRes.status, 200);
     const status = await statusRes.json();
-    assert.equal(status.name, 'Zxtra');
+    assert.equal(status.name, 'Zstra');
     assert.equal(status.enabled, true);
+    assert.equal(status.mode, 'retrieval');
+    assert.equal(status.llmConnected, false);
     assert.deepEqual(status.languages, ['en', 'fr']);
     assert.equal(status.mcpEndpoint, '/mcp');
   });
 
-  it('enforces strict CORS allowlist and 204 OPTIONS preflight on /api/zxtra/*', async () => {
+  it('enforces strict CORS allowlist and 204 OPTIONS preflight on /api/zstra/*', async () => {
     // Allowed ZSoftly production API Reference origin
-    const allowedPreflight = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const allowedPreflight = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'OPTIONS',
       headers: {
         Origin: 'https://api.zcp.zsoftly.ca',
@@ -403,7 +444,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(allowedPreflight.headers.get('access-control-allow-headers'), 'Content-Type');
 
     // Allowed local preview origin
-    const localRes = await fetch(`${baseUrl}/api/zxtra/status`, {
+    const localRes = await fetch(`${baseUrl}/api/zstra/status`, {
       headers: { Origin: 'http://localhost:4321' },
     });
     assert.equal(localRes.status, 200);
@@ -411,7 +452,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(localRes.headers.get('vary'), 'Origin');
 
     // Disallowed third-party origin on preflight & GET must NEVER get ACAO or * wildcard
-    const blockedPreflight = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const blockedPreflight = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'OPTIONS',
       headers: {
         Origin: 'https://evil.example.com',
@@ -422,7 +463,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(blockedPreflight.headers.get('access-control-allow-origin'), null);
     assert.equal(blockedPreflight.headers.get('vary'), 'Origin');
 
-    const spoofedLocal = await fetch(`${baseUrl}/api/zxtra/status`, {
+    const spoofedLocal = await fetch(`${baseUrl}/api/zstra/status`, {
       headers: { Origin: 'http://localhost.evil.com' },
     });
     assert.equal(spoofedLocal.status, 200);
@@ -431,7 +472,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
   });
 
   it('streams endpoint-context-aware grounded answers via operationId and method+path', async () => {
-    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const res = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -453,6 +494,8 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
 
     const events = parseSseEvents(await res.text());
     assert.equal(events[0].event, 'start');
+    assert.equal(events[0].data.mode, 'retrieval');
+    assert.equal(events[0].data.llmConnected, false);
     assert.equal(events[0].data.endpoint.operationId, 'createInstance');
 
     const citations = events.filter((e) => e.event === 'citation');
@@ -461,10 +504,13 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.ok(citations[0].data.url.startsWith('https://api.zcp.zsoftly.ca/v1/docs#tag/compute/'));
     assert.ok(citations.some((c) => c.data.url === '/public-cloud/compute/vms/'));
 
-    const answer = events
-      .filter((e) => e.event === 'delta')
-      .map((e) => e.data.text)
-      .join('');
+    const deltas = events.filter((e) => e.event === 'delta');
+    assert.equal(
+      deltas.length,
+      1,
+      'retrieval mode emits a single fast delta without fake streaming'
+    );
+    const answer = deltas[0].data.text;
     assert.ok(answer.includes('POST /v1/instances'));
     assert.ok(answer.includes('createInstance'));
     assert.ok(answer.includes('MFA'));
@@ -478,7 +524,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(done.data.grounded, true);
 
     // Match by method + path in French without operationId
-    const frRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const frRes = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -498,7 +544,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.ok(frAnswer.includes('Authentification et MFA'));
 
     // Staff/internal endpointContext must never resolve or expose staff operations
-    const staffRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const staffRes = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -517,7 +563,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(staffEvents.find((e) => e.event === 'done').data.grounded, false);
 
     // Invalid endpointContext returns HTTP 400
-    const badCtx = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const badCtx = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -529,12 +575,13 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal((await badCtx.json()).code, 'invalid_endpoint_context');
   });
 
-  it('streams grounded SSE answer with citations, code snippet, and follow-ups', async () => {
-    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+  it('emits single fast delta in retrieval mode, preserves Markdown tables, and gates unrelated API endpoints', async () => {
+    // 1. VM deployment question must NOT attach unrelated container-apps API endpoint
+    const res = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        question: 'How do I deploy a virtual machine on ZCP?',
+        question: 'How do I deploy my first virtual machine on ZCP?',
         pagePath: '/public-cloud/compute/vms/',
         lang: 'en',
         version: 'current',
@@ -548,30 +595,52 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
 
     const events = parseSseEvents(await res.text());
     assert.equal(events[0].event, 'start');
-    assert.equal(events[0].data.provider, 'grounded');
+    assert.equal(events[0].data.provider, 'retrieval');
+    assert.equal(events[0].data.mode, 'retrieval');
+    assert.equal(events[0].data.llmConnected, false);
 
     const citations = events.filter((e) => e.event === 'citation');
     assert.ok(citations.length >= 1);
     assert.equal(citations[0].data.url, '/public-cloud/compute/vms/');
 
-    const answer = events
-      .filter((e) => e.event === 'delta')
-      .map((e) => e.data.text)
-      .join('');
+    const deltas = events.filter((e) => e.event === 'delta');
+    assert.equal(deltas.length, 1);
+    const answer = deltas[0].data.text;
     assert.ok(answer.includes('Virtual Machines'));
     assert.ok(answer.includes('zcp vm create'));
-
-    const followups = events.find((e) => e.event === 'followups');
     assert.ok(
-      followups && Array.isArray(followups.data.questions) && followups.data.questions.length >= 2
+      !answer.includes('container-apps') && !answer.includes('createContainerApp'),
+      'VM deployment answer must never attach unrelated container-apps endpoints'
+    );
+    assert.ok(
+      !answer.includes('Matching API operations'),
+      'General VM question should not append API operations section'
     );
 
     const done = events.find((e) => e.event === 'done');
     assert.ok(done && done.data.grounded === true);
+
+    // 2. Authentication question preserves intact Markdown table with real newlines
+    const authRes = await fetch(`${baseUrl}/api/zstra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'How do I authenticate API requests with a Personal API Token?',
+        lang: 'en',
+      }),
+    });
+    assert.equal(authRes.status, 200);
+    const authEvents = parseSseEvents(await authRes.text());
+    const authDeltas = authEvents.filter((e) => e.event === 'delta');
+    assert.equal(authDeltas.length, 1);
+    assert.match(
+      authDeltas[0].data.text,
+      /\| Mode \| Credential \| Access \|\n\| --- \| --- \| --- \|\n\| Public \| None \| Public catalog \|/
+    );
   });
 
   it('returns honest grounded=false refusal for out-of-scope questions without inventing features', async () => {
-    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const res = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -595,7 +664,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
   });
 
   it('returns HTTP 422 sensitive_content before processing secrets', async () => {
-    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const res = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -609,8 +678,8 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.ok(!JSON.stringify(body).includes('zcp_pat_secret999999'));
   });
 
-  it('validates /api/zxtra/feedback, blocks secrets, and emits zero-PII audit log', async () => {
-    const badRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
+  it('validates /api/zstra/feedback, blocks secrets, and emits zero-PII audit log', async () => {
+    const badRes = await fetch(`${baseUrl}/api/zstra/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -622,7 +691,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     });
     assert.equal(badRes.status, 422);
 
-    const tooLongRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
+    const tooLongRes = await fetch(`${baseUrl}/api/zstra/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -635,7 +704,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(tooLongRes.status, 400);
 
     const beforeCount = auditLines.length;
-    const okRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
+    const okRes = await fetch(`${baseUrl}/api/zstra/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.77' },
       body: JSON.stringify({
@@ -649,7 +718,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.deepEqual(await okRes.json(), { ok: true });
     assert.equal(auditLines.length, beforeCount + 1);
     const logged = JSON.parse(auditLines.at(-1));
-    assert.equal(logged.event, 'zxtra_feedback');
+    assert.equal(logged.event, 'zstra_feedback');
     assert.equal(logged.helpful, true);
     assert.ok(!JSON.stringify(logged).includes('user@example.com'));
     assert.ok(!JSON.stringify(logged).includes('198.51.100.77'));
@@ -778,7 +847,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
   });
 
   it('refuses secrets in conversation history with 422 and enforces HTTP 429 rate limits', async () => {
-    const historySecretRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+    const historySecretRes = await fetch(`${baseUrl}/api/zstra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -796,13 +865,13 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     const limitedIndex = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI });
     const limitedServer = createAppServer({
       index: limitedIndex,
-      provider: createProvider({ provider: 'grounded' }),
+      provider: createProvider({ provider: 'retrieval' }),
       rateLimiter: new SlidingWindowRateLimiter({ rpmLimit: 1, rphLimit: 5 }),
     });
     await new Promise((resolve) => limitedServer.listen(0, '127.0.0.1', resolve));
     const limitedPort = limitedServer.address().port;
     try {
-      const first = await fetch(`http://127.0.0.1:${limitedPort}/api/zxtra/ask`, {
+      const first = await fetch(`http://127.0.0.1:${limitedPort}/api/zstra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),
@@ -810,7 +879,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
       assert.equal(first.status, 200);
       await first.text();
 
-      const second = await fetch(`http://127.0.0.1:${limitedPort}/api/zxtra/ask`, {
+      const second = await fetch(`http://127.0.0.1:${limitedPort}/api/zstra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),
@@ -822,7 +891,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     }
   });
 
-  it('streams through openai_compatible adapter with PII masking, untrusted-data framing, and sanitized errors', async () => {
+  it('streams through openai_compatible adapter with llmConnected=true, PII masking, untrusted-data framing, and sanitized errors', async () => {
     /** @type {Array<{ url: string, body: Record<string, unknown> }>} */
     const captured = [];
     const mockFetch = async (url, init) => {
@@ -851,6 +920,9 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
       allowInternalUrl: true,
       fetchImpl: mockFetch,
     });
+    assert.equal(provider.mode, 'llm');
+    assert.equal(provider.llmConnected, true);
+
     const budgetGuard = new DailyBudgetGuard({ dailyBudgetUsd: 1.0 });
     const mockServer = createAppServer({
       index: new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI }),
@@ -861,7 +933,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     const port = mockServer.address().port;
 
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/api/zxtra/ask`, {
+      const res = await fetch(`http://127.0.0.1:${port}/api/zstra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -871,6 +943,9 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
       });
       assert.equal(res.status, 200);
       const events = parseSseEvents(await res.text());
+      assert.equal(events[0].data.mode, 'llm');
+      assert.equal(events[0].data.llmConnected, true);
+
       const answer = events
         .filter((e) => e.event === 'delta')
         .map((e) => e.data.text)
@@ -911,7 +986,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     await new Promise((resolve) => failServer.listen(0, '127.0.0.1', resolve));
     const failPort = failServer.address().port;
     try {
-      const res = await fetch(`http://127.0.0.1:${failPort}/api/zxtra/ask`, {
+      const res = await fetch(`http://127.0.0.1:${failPort}/api/zstra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),

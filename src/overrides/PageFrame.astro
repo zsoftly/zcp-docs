@@ -1,7 +1,7 @@
 ---
 // PageFrame override: adds the site-wide promo bar (while src/data/promo.ts has it active)
 // and the notice bar above Starlight's fixed nav header, persistent V1 archive banner,
-// Privacy choices panel, and Ask Zxtra.
+// Privacy choices panel, and Ask Zstra.
 import Default from '@astrojs/starlight/components/PageFrame.astro';
 import type { Props } from '@astrojs/starlight/props';
 import { CONSOLE_START_URL, localePathPrefix } from '../data/site';
@@ -9,7 +9,7 @@ import { getActiveNotice } from '../data/notices';
 import { promoBar } from '../data/promo';
 import { resolveVersionTargets } from '../lib/doc-versions';
 import PrivacyChoices from './PrivacyChoices.astro';
-import AskZxtra from '../components/AskZxtra.astro';
+import AskZstra from '../components/AskZstra.astro';
 import FootBar from '../components/FootBar.astro';
 
 const notice = getActiveNotice();
@@ -193,7 +193,7 @@ const versionTargets = await resolveVersionTargets(
      sidebar or header, whatever its z-index. */
 }
 <PrivacyChoices />
-<AskZxtra />
+<AskZstra />
 <FootBar />
 
 <div

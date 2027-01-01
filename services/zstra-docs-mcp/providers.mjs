@@ -1,12 +1,13 @@
 /**
- * Provider-agnostic AI adapter layer for Zxtra.
+ * Provider-agnostic AI adapter layer for Zstra.
  *
- * Default provider is `grounded`: deterministic, zero-cost RAG synthesis directly from
- * verified ZCP documentation chunks and OpenAPI operations.
+ * Default provider is `retrieval` (with `grounded` accepted as a backward-compatible alias):
+ * deterministic, zero-cost documentation lookup returning intact Markdown directly from verified
+ * ZCP documentation chunks and OpenAPI operations (`mode: "retrieval"`, `llmConnected: false`).
  *
- * Optional live LLM providers (`openai_compatible`, `anthropic`, `gemini`) enforce strict
- * SSRF validation, untrusted-data prompt framing, sanitized error handling, and zero silent
- * provider fallback.
+ * Optional live LLM providers (`openai_compatible`, `anthropic`, `gemini`) report
+ * `mode: "llm"`, `llmConnected: true`, and enforce strict SSRF validation, untrusted-data
+ * prompt framing, sanitized error handling, and zero silent provider fallback.
  */
 
 import dns from 'node:dns/promises';
@@ -14,6 +15,7 @@ import net from 'node:net';
 import { maskFreeText } from './privacy.mjs';
 
 export const SUPPORTED_PROVIDERS = new Set([
+  'retrieval',
   'grounded',
   'openai_compatible',
   'anthropic',
@@ -183,7 +185,7 @@ export function buildGroundedPrompt(params) {
       : 'Respond in clear, direct English. Keep technical identifiers, CLI commands, and API paths exact.';
 
   const systemPrompt = [
-    'You are Zxtra, the ZSoftly Cloud Platform (ZCP) documentation assistant.',
+    'You are Zstra, the ZSoftly Cloud Platform (ZCP) documentation assistant.',
     'Answer ONLY using the verified documentation excerpts inside <zcp_documentation_context>.',
     'Never invent endpoints, CLI flags, limits, regions, pricing, or unsupported product features.',
     'If the provided documentation context does not answer the question, explicitly state that the ZCP documentation does not cover it.',
@@ -264,29 +266,31 @@ export function buildGroundedPrompt(params) {
  * }} [config]
  */
 export function createProvider(config = {}) {
-  const name = String(config.provider || process.env.ZXTRA_PROVIDER || 'grounded')
+  const rawName = String(config.provider || process.env.ZSTRA_PROVIDER || 'retrieval')
     .trim()
     .toLowerCase();
 
-  if (!SUPPORTED_PROVIDERS.has(name)) {
-    throw new Error(`Unsupported ZXTRA_PROVIDER: ${name}`);
+  if (!SUPPORTED_PROVIDERS.has(rawName)) {
+    throw new Error(`Unsupported ZSTRA_PROVIDER: ${rawName}`);
   }
 
-  if (name === 'grounded') {
+  if (rawName === 'retrieval' || rawName === 'grounded') {
     return {
-      name: 'grounded',
-      mode: 'grounded',
-      streamAnswer: streamGroundedAnswer,
+      name: 'retrieval',
+      mode: 'retrieval',
+      llmConnected: false,
+      streamAnswer: streamRetrievalAnswer,
     };
   }
 
-  const model = String(config.model || process.env.ZXTRA_MODEL || '').trim();
+  const name = rawName;
+  const model = String(config.model || process.env.ZSTRA_MODEL || '').trim();
   const rawBaseUrl = String(
-    config.baseUrl || process.env.ZXTRA_BASE_URL || DEFAULT_BASE_URLS[name] || ''
+    config.baseUrl || process.env.ZSTRA_BASE_URL || DEFAULT_BASE_URLS[name] || ''
   ).trim();
-  const apiKey = String(config.apiKey || process.env.ZXTRA_API_KEY || '').trim();
+  const apiKey = String(config.apiKey || process.env.ZSTRA_API_KEY || '').trim();
   const allowInternal =
-    config.allowInternalUrl === true || process.env.ZXTRA_ALLOW_INTERNAL_URL === 'true';
+    config.allowInternalUrl === true || process.env.ZSTRA_ALLOW_INTERNAL_URL === 'true';
   const timeoutMs = Number(config.timeoutMs) > 0 ? Number(config.timeoutMs) : 30_000;
   const fetchImpl = config.fetchImpl || globalThis.fetch;
 
@@ -295,10 +299,10 @@ export function createProvider(config = {}) {
     throw new Error(`Invalid provider base URL for ${name}: ${urlCheck.reason}`);
   }
   if (!model) {
-    throw new Error(`ZXTRA_MODEL is required when ZXTRA_PROVIDER=${name}.`);
+    throw new Error(`ZSTRA_MODEL is required when ZSTRA_PROVIDER=${name}.`);
   }
   if (!apiKey && !allowInternal) {
-    throw new Error(`ZXTRA_API_KEY is required for external provider ${name}.`);
+    throw new Error(`ZSTRA_API_KEY is required for external provider ${name}.`);
   }
 
   const baseUrl = urlCheck.url.toString().replace(/\/$/, '');
@@ -306,6 +310,7 @@ export function createProvider(config = {}) {
   return {
     name,
     mode: 'llm',
+    llmConnected: true,
     model,
     baseUrl,
     allowInternal,
@@ -350,7 +355,9 @@ export function createProvider(config = {}) {
 }
 
 /**
- * Deterministic grounded RAG synthesizer (default zero-cost provider).
+ * Deterministic retrieval synthesizer (default zero-cost provider).
+ * Emits the complete verified Markdown answer in a single fast SSE delta event
+ * without simulating fake token streaming.
  *
  * @param {{
  *   question: string,
@@ -361,12 +368,10 @@ export function createProvider(config = {}) {
  *   apiHits: Array<Record<string, unknown>>,
  * }} ctx
  */
-async function* streamGroundedAnswer(ctx) {
+async function* streamRetrievalAnswer(ctx) {
   const text = synthesizeGroundedMarkdown(ctx);
-  // Emit natural streaming chunks so the SSE client renders progressively
-  const chunks = splitIntoStreamChunks(text, 72);
-  for (const piece of chunks) {
-    yield { type: 'delta', text: piece };
+  if (text) {
+    yield { type: 'delta', text };
   }
   yield {
     type: 'usage',
@@ -375,7 +380,8 @@ async function* streamGroundedAnswer(ctx) {
 }
 
 /**
- * Builds a concise, citation-backed Markdown answer or honest refusal directly from retrieved sources.
+ * Builds a crisp, intact Markdown answer or honest refusal directly from retrieved sources.
+ * Preserves paragraphs, lists, Markdown tables with real newlines, and fenced code blocks.
  *
  * @param {{
  *   lang: 'en' | 'fr',
@@ -393,21 +399,21 @@ export function synthesizeGroundedMarkdown(ctx) {
   if (!grounded) {
     if (isFr) {
       return [
-        'La documentation actuelle de ZSoftly Cloud Platform (ZCP) ne couvre pas cette question ou cette fonctionnalité.',
+        'La documentation actuelle de ZSoftly Cloud Platform (ZCP) ne couvre pas cette question.',
         '',
-        'Je ne peux pas confirmer de capacité qui n’est pas documentée dans les guides officiels ZCP. Essayez de :',
-        '- Reformuler avec le nom du service ZCP (Compute, Réseau, Stockage objet, Kubernetes, DNS, IAM ou API).',
-        '- Consulter la [Référence API ZSoftly Cloud](/fr/public-cloud/api/reference/) ou l’[Explorateur d’API interactif](https://api.zcp.zsoftly.ca/v1/docs?lang=fr) pour les opérations disponibles.',
-        '- Parcourir la [documentation complète](/fr/) ou contacter le support ZSoftly si vous avez besoin d’une fonctionnalité précise.',
+        'Essayez de :',
+        '- Préciser le nom du service ZCP (Compute, Réseau, Stockage objet, Kubernetes, DNS, IAM ou API).',
+        '- Consulter la [Référence API ZCP](/fr/public-cloud/api/reference/) ou l’[Explorateur d’API interactif](https://api.zcp.zsoftly.ca/v1/docs?lang=fr).',
+        '- Parcourir la [documentation complète](/fr/).',
       ].join('\n');
     }
     return [
-      'The current ZSoftly Cloud Platform (ZCP) documentation does not cover this topic or feature.',
+      'The current ZSoftly Cloud Platform (ZCP) documentation does not cover this topic.',
       '',
-      'I cannot confirm capabilities that are not documented in the verified ZCP guides. You can:',
+      'You can:',
       '- Rephrase with a specific ZCP service name (Compute, Networking, Object Storage, Kubernetes, DNS, IAM, or API).',
-      '- Check the [ZSoftly Cloud API Reference](/public-cloud/api/reference/) or [Interactive API Explorer](https://api.zcp.zsoftly.ca/v1/docs) for supported customer endpoints.',
-      '- Browse the [ZCP documentation](/) or contact ZSoftly support if you need confirmation on a roadmap capability.',
+      '- Check the [ZCP API Reference](/public-cloud/api/reference/) or [Interactive API Explorer](https://api.zcp.zsoftly.ca/v1/docs).',
+      '- Browse the [ZCP documentation](/).',
     ].join('\n');
   }
 
@@ -432,11 +438,21 @@ export function synthesizeGroundedMarkdown(ctx) {
   }
 
   if (primaryDoc) {
+    const headingContext =
+      primaryDoc.heading && primaryDoc.heading !== primaryDoc.title
+        ? ` — ${primaryDoc.heading}`
+        : '';
     const lead = isFr
-      ? `D’après [${primaryDoc.title}](${primaryDoc.url}) (${primaryDoc.section}) :`
-      : `Based on [${primaryDoc.title}](${primaryDoc.url}) (${primaryDoc.section}):`;
+      ? `Selon [${primaryDoc.title}](${primaryDoc.url})${headingContext} :`
+      : `From [${primaryDoc.title}](${primaryDoc.url})${headingContext}:`;
     sections.push(lead);
-    sections.push(String(primaryDoc.excerpt || primaryDoc.description || ''));
+
+    const body = String(
+      primaryDoc.markdownBody || primaryDoc.excerpt || primaryDoc.description || ''
+    ).trim();
+    if (body) {
+      sections.push(body);
+    }
 
     if (Array.isArray(primaryDoc.codeBlocks) && primaryDoc.codeBlocks.length > 0) {
       const snippet = String(primaryDoc.codeBlocks[0]).trim();
@@ -445,11 +461,13 @@ export function synthesizeGroundedMarkdown(ctx) {
 
     const secondaryDocs = docHits.slice(1, 3);
     if (secondaryDocs.length > 0) {
-      sections.push(isFr ? '### Détails connexes' : '### Related guidance');
-      const bullets = secondaryDocs.map(
-        (hit) =>
-          `- [${hit.title}](${hit.url}): ${truncateSentence(String(hit.excerpt || hit.description || ''), 180)}`
-      );
+      sections.push(isFr ? '### Guides connexes' : '### Related guides');
+      const bullets = secondaryDocs.map((hit) => {
+        const summary = cleanBulletSummary(String(hit.description || hit.excerpt || ''), 160);
+        return summary
+          ? `- [${hit.title}](${hit.url}): ${summary}`
+          : `- [${hit.title}](${hit.url})`;
+      });
       sections.push(bullets.join('\n'));
     }
   }
@@ -566,10 +584,12 @@ function synthesizeEndpointMarkdown({ op, docHits, lang }) {
     sections.push(
       docHits
         .slice(0, 3)
-        .map(
-          (hit) =>
-            `- [${hit.title}](${hit.url}): ${truncateSentence(String(hit.excerpt || hit.description || ''), 180)}`
-        )
+        .map((hit) => {
+          const summary = cleanBulletSummary(String(hit.description || hit.excerpt || ''), 160);
+          return summary
+            ? `- [${hit.title}](${hit.url}): ${summary}`
+            : `- [${hit.title}](${hit.url})`;
+        })
         .join('\n')
     );
   }
@@ -800,28 +820,20 @@ function parseSseBlock(block) {
   return { event: eventName, data: dataLines.join('\n') };
 }
 
-function splitIntoStreamChunks(text, chunkSize) {
-  if (!text) return [];
-  const chunks = [];
-  let i = 0;
-  while (i < text.length) {
-    let end = Math.min(text.length, i + chunkSize);
-    if (end < text.length) {
-      const space = text.lastIndexOf(' ', end);
-      if (space > i + Math.floor(chunkSize / 2)) {
-        end = space + 1;
-      }
-    }
-    chunks.push(text.slice(i, end));
-    i = end;
-  }
-  return chunks;
-}
-
-function truncateSentence(text, maxLen) {
-  const cleaned = text.replace(/\s+/g, ' ').trim();
+function cleanBulletSummary(text, maxLen) {
+  const cleaned = String(text || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
   if (cleaned.length <= maxLen) return cleaned;
-  return `${cleaned.slice(0, maxLen - 3).trim()}...`;
+  const slice = cleaned.slice(0, maxLen);
+  const sentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('? '));
+  if (sentenceEnd >= Math.floor(maxLen * 0.55)) {
+    return slice.slice(0, sentenceEnd + 1).trim();
+  }
+  const wordEnd = slice.lastIndexOf(' ');
+  const cut = wordEnd >= Math.floor(maxLen * 0.5) ? slice.slice(0, wordEnd) : slice;
+  return `${cut.replace(/[,;:\s-]+$/, '').trim()}…`;
 }
 
 function safeJsonParse(raw) {

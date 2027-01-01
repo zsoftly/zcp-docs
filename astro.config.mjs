@@ -301,8 +301,8 @@ export default defineConfig({
     aiReadableContent(),
     starlight({
       title: {
-        en: 'ZSoftly Docs',
-        fr: 'Documentation ZSoftly',
+        en: 'ZCP Docs',
+        fr: 'Documentation ZCP',
       },
       locales: {
         root: { label: 'English', lang: 'en' },
@@ -334,8 +334,8 @@ export default defineConfig({
         starlightLinksValidator({ errorOnRelativeLinks: false }),
       ],
       logo: {
-        light: './public/logo.svg',
-        dark: './public/logo-dark.svg',
+        light: './public/zcp-wordmark-color.svg',
+        dark: './public/zcp-wordmark-reversed-alt.svg',
         replacesTitle: true,
       },
       favicon: '/favicon.svg',

@@ -144,8 +144,8 @@ export const sectionFor = (route) => {
   return 'Products';
 };
 
-export function chunkMarkdownForZxtra(markdown, fallbackHeading) {
-  const lines = markdown.split('\n');
+export function chunkMarkdownForZstra(markdown, fallbackHeading) {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
   const headings = [];
   const chunks = [];
 
@@ -157,8 +157,10 @@ export function chunkMarkdownForZxtra(markdown, fallbackHeading) {
   let currentCode = [];
 
   const flushChunk = () => {
+    // Preserve intact Markdown blocks (paragraphs, lists, pipe tables with real newlines)
     const text = textLines
       .join('\n')
+      .replace(/[ \t]+\n/g, '\n')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
     if (text || codeBlocks.length > 0) {
@@ -358,11 +360,11 @@ export default function aiReadableContent() {
               .join('\n\n---\n\n')}\n`
           );
 
-          const zxtraPages = pages
+          const zstraPages = pages
             .slice()
             .sort((a, b) => a.route.localeCompare(b.route))
             .map((item) => {
-              const { headings, chunks } = chunkMarkdownForZxtra(item.markdown, item.title);
+              const { headings, chunks } = chunkMarkdownForZstra(item.markdown, item.title);
               return {
                 route: item.route,
                 url: `${site}${item.route}`,
@@ -377,14 +379,14 @@ export default function aiReadableContent() {
             });
 
           await writeFile(
-            path.join(output, 'zxtra-index.json'),
+            path.join(output, 'zstra-index.json'),
             `${JSON.stringify(
               {
                 generatedAt: new Date().toISOString(),
                 site,
                 version: 'current',
-                pageCount: zxtraPages.length,
-                pages: zxtraPages,
+                pageCount: zstraPages.length,
+                pages: zstraPages,
               },
               null,
               2

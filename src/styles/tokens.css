@@ -56,7 +56,8 @@
   --zi-line-control: #7d8491;
   --zi-ink: #0b0d12;
   --zi-ink-muted: #4f5663;
-  --zi-ink-faint: #666d7a;
+  /* WCAG AA 4.5:1 across all Paper grounds (matches Console AffectUI Pro tokens.css). */
+  --zi-ink-faint: #656c79;
   --zi-accent: #00198a;
   --zi-accent-hover: #001170;
   --zi-accent-soft: #e8eefc;
@@ -121,6 +122,22 @@
   color-scheme: dark;
 }
 
+/* ── AffectUI Pro bridge tokens ─────────────────────────────── */
+/* Mirrors zcp/console/src/styles/controls.css so AffectUI Pro controls read
+   the shared ZCP Instrument tokens automatically in Paper and Carbon. */
+:root {
+  --aui-border: var(--zi-line);
+  --aui-border-strong: var(--zi-line-control);
+  --aui-danger: var(--zi-danger);
+  --aui-focus: var(--zi-focus);
+  --aui-font: var(--zi-font-sans);
+  --aui-ink: var(--zi-ink);
+  --aui-muted: var(--zi-ink-muted);
+  --aui-placeholder: var(--zi-ink-faint);
+  --aui-radius: var(--zi-radius-md);
+  --aui-surface: var(--zi-surface);
+}
+
 /* ── Fluid layout widths ────────────────────────────────────── */
 /* Page widths grow with the screen instead of stopping at a fixed cap, so a
    wide monitor is not left with empty bands. Each is a clamp: a floor for
@@ -133,5 +150,5 @@
      keep a readable measure in custom.css, while tables, code and diagrams
      use the full canvas. */
   --zi-content-max: clamp(52.5rem, 76vw, 100rem);
-  --zi-reading-max: clamp(75ch, 65%, 104ch);
+  --zi-reading-max: 45rem;
 }

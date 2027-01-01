@@ -1,7 +1,7 @@
 ---
 title: Notes de version ZCP Core v2.0.0
 description:
-  Portail de documentation unifié, explorateur d’API interactif Scalar autonome, assistant IA Zxtra,
+  Portail de documentation unifié, explorateur d’API interactif Scalar autonome, assistant IA Zstra,
   serveur MCP de documentation en lecture seule et regroupement OpenAPI 3.1 par service.
 ---
 
@@ -23,7 +23,7 @@ ZCP Core v2.0.0 unifie la documentation client et l’expérience développeur s
   ([PowerDNS derrière `dnsdist`, Unbound interne et exception Cloudflare](/fr/architecture/dns-and-edge/))
   ainsi que les [frontières d’authentification](/fr/architecture/security-and-auth/).
 - Les pages de présentation de produits intègrent des liens directs **Ouvrir dans la console** et
-  une barre d’accès rapide uniforme couvrant Console, CLI, API, Terraform, SDK et IA (Zxtra et MCP).
+  une barre d’accès rapide uniforme couvrant Console, CLI, API, Terraform, SDK et IA (Zstra et MCP).
 - Les signets existants vers `/docs/en/...` et `/docs/fr/...` redirigent directement vers les pages
   canoniques correspondantes.
 
@@ -40,9 +40,9 @@ ZCP Core v2.0.0 unifie la documentation client et l’expérience développeur s
 - Des vérifications automatisées garantissent qu’aucune route `/v1/staff/*`, `/v1/internal/*` ni
   aucun webhook n’apparaît dans le contrat client publié.
 
-### Assistant IA Zxtra et serveur MCP de documentation en lecture seule
+### Assistant IA Zstra et serveur MCP de documentation en lecture seule
 
-- **Demander à Zxtra** est intégré dans l’en-tête, la table des matières, la page d’accueil et
+- **Demander à Zstra** est intégré dans l’en-tête, la table des matières, la page d’accueil et
   l’explorateur d’API autonome pour répondre aux questions sur la documentation et les routes en
   anglais et en français avec des citations cliquables.
 - Un serveur MCP de documentation en lecture seule est offert à `https://docs.zcp.zsoftly.ca/mcp`

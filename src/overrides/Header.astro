@@ -1,13 +1,12 @@
 ---
-// Mirrors Starlight's Header: site title, the documentation nav, search,
-// language, theme and one primary button to the console. Below Starlight's
-// 50rem breakpoint only the title and search stay here, and the nav,
-// language, theme and console move into the mobile menu (MobileMenuFooter).
-// Pages with a sidebar show that menu at the foot of Starlight's sidebar.
-// Splash pages, such as the home page, have no sidebar, so the header opens
-// the same menu in its own popover.
+// Modern minimal 56px developer docs header:
+// Left: official ZCP wordmark (light/dark) + 1px hairline divider + mono "Docs" label.
+// Center: 6 concise links (Getting started, Products, API, Architecture, Tutorials, Changelog).
+// Right: compact Search well, AffectButton secondary Ask Zstra trigger (with ⌘I hint),
+// compact AffectUI Pro EN | FR segmented control, compact version selector, 32x32 Hugeicons
+// theme toggle, and AffectButton primary Console button.
+// Mobile (< 50rem): wordmark + search icon + Ask Zstra icon + menu button with zero overflow.
 import config from 'virtual:starlight/user-config';
-import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { Icon } from '@astrojs/starlight/components';
@@ -25,8 +24,19 @@ import {
 
 const shouldRenderSearch =
   config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
-const { hasSidebar, siteTitleHref } = Astro.locals.starlightRoute;
-const localePrefix = localePathPrefix(Astro.locals.starlightRoute.locale);
+const { hasSidebar, siteTitleHref, locale } = Astro.locals.starlightRoute;
+const localePrefix = localePathPrefix(locale);
+const isFrench = locale === 'fr';
+const rawPath = Astro.url.pathname || '/';
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const unprefixedPath =
+  normalizedPath === '/fr/'
+    ? '/'
+    : normalizedPath.startsWith('/fr/')
+      ? normalizedPath.slice(3)
+      : normalizedPath;
+const enHref = unprefixedPath;
+const frHref = unprefixedPath === '/' ? '/fr/' : `/fr${unprefixedPath}`;
 const docsLinks = docsNavLinks.map((link) => ({
   label: Astro.locals.t(link.labelKey),
   href: docsNavHref(link, localePrefix),
@@ -37,11 +47,30 @@ const docsLinks = docsNavLinks.map((link) => ({
 
 <div class="header sl-flex">
   <div class="title-wrapper sl-flex">
-    <a href={siteTitleHref} class="site-title sl-flex">
-      <img src="/zcp-icon.svg" alt="" width="28" height="28" aria-hidden="true" />
-      <span translate="no">ZSoftly Cloud Platform</span>
+    <a
+      href={siteTitleHref}
+      class="site-title sl-flex"
+      aria-label={Astro.locals.t('zs.sidebar.home')}
+    >
+      <img
+        class="site-wordmark site-wordmark--light"
+        src="/zcp-wordmark-color.svg"
+        alt="ZCP"
+        width="68"
+        height="24"
+      />
+      <img
+        class="site-wordmark site-wordmark--dark"
+        src="/zcp-wordmark-reversed-alt.svg"
+        alt=""
+        width="68"
+        height="24"
+      />
+      <span class="site-divider" aria-hidden="true"></span>
+      <span class="site-docs-tag" translate="no">Docs</span>
     </a>
   </div>
+
   <nav
     class="header-docs-nav sl-hidden md:sl-flex print:hidden"
     aria-label={Astro.locals.t('zs.header.docsNav')}
@@ -60,159 +89,108 @@ const docsLinks = docsNavLinks.map((link) => ({
       )
     }
   </nav>
-  <div class="header-search sl-flex print:hidden">
-    {shouldRenderSearch && <Search {...Astro.props} />}
-  </div>
-  <div class="sl-hidden md:sl-flex print:hidden right-group">
-    {
-      /* The native select carries the correct per-page URLs, including fallbacks
-        for pages with no translation. The script upgrades it into a menu and
-        leaves the select in place when it cannot. */
-    }
-    <div class="lang-menu" id="lang-menu" data-label={Astro.locals.t('zs.header.languageNav')}>
-      <LanguageSelect {...Astro.props} />
+
+  <div class="header-actions sl-flex print:hidden">
+    <div class="header-search sl-flex">
+      {shouldRenderSearch && <Search {...Astro.props} />}
     </div>
-    <VersionSelect />
-    <ThemeSelect {...Astro.props} />
+
     <button
       type="button"
-      class="header-zxtra"
-      data-header-ask-zxtra
-      aria-label={Astro.locals.t('zs.zxtra.askAria')}
+      class="header-zstra"
+      data-header-ask-zstra
+      aria-controls="zstra-panel"
+      aria-expanded="false"
+      aria-label={Astro.locals.t('zs.zstra.askAria')}
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+      <img
+        class="header-zstra__mark header-zstra__mark--light"
+        src="/zcp-mark-color.svg"
+        alt=""
+        width="16"
+        height="16"
         aria-hidden="true"
-      >
-        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
-      </svg>
-      <span>{Astro.locals.t('zs.zxtra.askButton')}</span>
+      />
+      <img
+        class="header-zstra__mark header-zstra__mark--dark"
+        src="/zcp-mark-reversed.svg"
+        alt=""
+        width="16"
+        height="16"
+        aria-hidden="true"
+      />
+      <span class="header-zstra__label">{Astro.locals.t('zs.zstra.askButton')}</span>
+      <kbd class="header-zstra__kbd" data-zstra-kbd aria-hidden="true">⌘I</kbd>
     </button>
-    <a class="header-console" href={CONSOLE_URL} target="_blank" rel="noopener noreferrer">
-      {Astro.locals.t('zs.header.openConsole')}
-    </a>
-  </div>
-  {
-    !hasSidebar && (
-      <>
-        <button
-          type="button"
-          popovertarget="zs-splash-menu"
-          class="splash-menu-button sl-flex md:sl-hidden print:hidden"
+
+    <div class="sl-hidden md:sl-flex right-group">
+      <nav class="segmented segmentedCompact" aria-label={Astro.locals.t('zs.header.languageNav')}>
+        <a
+          href={enHref}
+          hreflang="en"
+          lang="en"
+          aria-label="English"
+          aria-current={!isFrench ? 'true' : undefined}
         >
-          <Icon name="bars" class="open-menu" />
-          <Icon name="close" class="close-menu" />
-          <span class="sr-only">{Astro.locals.t('menuButton.accessibleLabel')}</span>
-        </button>
-        <div id="zs-splash-menu" popover class="splash-menu md:sl-hidden">
-          <MobileMenuFooter />
-        </div>
-      </>
-    )
-  }
+          EN
+        </a>
+        <a
+          href={frHref}
+          hreflang="fr-CA"
+          lang="fr-CA"
+          aria-label="Français"
+          aria-current={isFrench ? 'true' : undefined}
+        >
+          FR
+        </a>
+      </nav>
+      <VersionSelect compact />
+      <ThemeSelect {...Astro.props} />
+      <a class="header-console" href={CONSOLE_URL} target="_blank" rel="noopener noreferrer">
+        {Astro.locals.t('zs.header.consoleShort')}
+      </a>
+    </div>
+
+    {
+      !hasSidebar && (
+        <>
+          <button
+            type="button"
+            popovertarget="zs-splash-menu"
+            class="splash-menu-button sl-flex md:sl-hidden print:hidden"
+          >
+            <Icon name="bars" class="open-menu" />
+            <Icon name="close" class="close-menu" />
+            <span class="sr-only">{Astro.locals.t('menuButton.accessibleLabel')}</span>
+          </button>
+          <div id="zs-splash-menu" popover class="splash-menu md:sl-hidden">
+            <MobileMenuFooter />
+          </div>
+        </>
+      )
+    }
+  </div>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-header-ask-zxtra]').forEach((btn) => {
-    if (btn.dataset.zxtraBound === '1') return;
-    btn.dataset.zxtraBound = '1';
-    btn.addEventListener('click', () => {
-      window.dispatchEvent(new CustomEvent('zcp:open-zxtra'));
-    });
+  const isMacPlatform = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent);
+  document.querySelectorAll<HTMLElement>('[data-zstra-kbd]').forEach((el) => {
+    el.textContent = isMacPlatform ? '⌘I' : 'Ctrl+I';
   });
 
-  // Upgrade the native language select into a small menu. The select already
-  // holds the correct target URL for this page in each locale, including the
-  // fallback when a page has no translation, so the options are the source of
-  // truth rather than a path built by hand. If this never runs, the select
-  // stays and remains fully usable.
-  const langMenu = document.getElementById('lang-menu');
-  const langSelect = langMenu?.querySelector('select');
-
-  if (langMenu && langSelect && langSelect.options.length > 0) {
-    const current = langSelect.options[langSelect.selectedIndex];
-
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'lang-trigger';
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-controls', 'lang-panel');
-    trigger.append(current?.textContent ?? '');
-    trigger.insertAdjacentHTML(
-      'beforeend',
-      '<svg class="lang-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>'
-    );
-
-    const panel = document.createElement('nav');
-    panel.id = 'lang-panel';
-    panel.className = 'lang-panel';
-    panel.setAttribute('aria-label', langMenu.dataset.label ?? 'Language');
-
-    for (const option of Array.from(langSelect.options)) {
-      const item = document.createElement('a');
-      item.className = 'lang-item';
-      item.href = option.value;
-      item.textContent = option.textContent;
-      if (option === current) item.setAttribute('aria-current', 'true');
-      panel.append(item);
-    }
-
-    const dropdown = document.createElement('div');
-    dropdown.className = 'lang-dropdown';
-    dropdown.append(panel);
-
-    langMenu.append(trigger, dropdown);
-    langMenu.setAttribute('data-enhanced', '');
-
-    // Hover and focus open the menu in CSS. This keeps aria-expanded honest and
-    // closes the menu on Escape. The menu stays open under :focus-within, so
-    // data-dismissed overrides it until the pointer or focus leaves.
-    const sync = () => {
-      const open =
-        !langMenu.hasAttribute('data-dismissed') &&
-        (langMenu.matches(':hover') || langMenu.contains(document.activeElement));
-      trigger.setAttribute('aria-expanded', String(open));
-    };
-
-    const release = () => {
-      langMenu.removeAttribute('data-dismissed');
-      sync();
-    };
-
-    for (const event of ['mouseenter', 'mouseleave', 'focusin', 'focusout'] as const) {
-      langMenu.addEventListener(event, () => window.setTimeout(sync, 0));
-    }
-
-    langMenu.addEventListener('mouseenter', release);
-    langMenu.addEventListener('mouseleave', release);
-    langMenu.addEventListener('pointerdown', release);
-    langMenu.addEventListener('focusout', (event) => {
-      if (!langMenu.contains(event.relatedTarget as Node | null)) release();
+  document.querySelectorAll<HTMLButtonElement>('[data-header-ask-zstra]').forEach((btn) => {
+    if (btn.dataset.zstraBound === '1') return;
+    btn.dataset.zstraBound = '1';
+    btn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('zcp:open-zstra'));
     });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      const focused = langMenu.contains(document.activeElement);
-      if (!focused && !langMenu.matches(':hover')) return;
-      langMenu.setAttribute('data-dismissed', '');
-      if (focused) trigger.focus();
-      sync();
-    });
-  }
+  });
 </script>
 
 <style>
   @layer starlight.core {
     .header {
-      gap: var(--sl-nav-gap);
+      gap: 0.75rem;
       justify-content: space-between;
       align-items: center;
       height: 100%;
@@ -220,73 +198,79 @@ const docsLinks = docsNavLinks.map((link) => ({
 
     .title-wrapper {
       flex-shrink: 0;
-      overflow: clip;
-      padding: 0.25rem;
-      margin: -0.25rem;
       min-width: 0;
     }
 
     .site-title {
       align-items: center;
-      color: var(--sl-color-text-accent);
-      flex-shrink: 0;
       gap: 0.625rem;
       text-decoration: none;
       white-space: nowrap;
+      padding: 0.25rem 0;
     }
 
-    .site-title img {
+    .site-wordmark {
+      display: block;
       flex-shrink: 0;
-      height: 1.75rem;
+      height: 1.5rem;
+      width: auto;
       max-width: none;
-      width: 1.75rem;
     }
 
-    .site-title span {
-      font-size: var(--sl-text-sm);
-      font-weight: 600;
-      letter-spacing: -0.01em;
+    .site-wordmark--dark,
+    :global(:root[data-theme='dark']) .site-wordmark--light {
+      display: none;
     }
 
-    .right-group {
-      align-items: center;
+    :global(:root[data-theme='dark']) .site-wordmark--dark {
+      display: block;
+    }
+
+    .site-divider {
+      display: block;
       flex-shrink: 0;
-      gap: var(--zi-space-2);
+      width: 1px;
+      height: 1rem;
+      background-color: var(--zi-line-strong);
     }
 
-    /* The nav takes the free space. Where the labels in the active language do
-       not fit next to the controls, it scrolls sideways inside its own box,
-       so the header keeps its height and every link stays reachable. Keyboard
-       focus scrolls the focused link into view. */
+    .site-docs-tag {
+      font-family: var(--zi-font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--zi-ink-muted);
+    }
+
     .header-docs-nav {
       align-items: center;
-      flex: 1 1 auto;
-      gap: var(--zi-space-1);
+      flex: 0 1 auto;
+      gap: 0.125rem;
       min-inline-size: 0;
-      overflow-x: auto;
-      padding: 0.25rem;
-      margin: -0.25rem;
-      scrollbar-width: none;
-    }
-
-    .header-docs-nav::-webkit-scrollbar {
-      display: none;
     }
 
     .header-docs-nav a {
       border-radius: var(--zi-radius-md);
-      color: var(--zi-ink);
+      color: var(--zi-ink-muted);
       font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 0.3rem 0.375rem;
+      font-weight: 500;
+      line-height: 1.25;
+      padding: 0.375rem 0.5rem;
       text-decoration: none;
-      transition: color var(--zi-transition);
+      transition:
+        color var(--zi-transition),
+        background-color var(--zi-transition);
       white-space: nowrap;
     }
 
-    .header-docs-nav a:hover,
+    .header-docs-nav a:hover {
+      color: var(--zi-ink);
+      background-color: var(--zi-surface-raised);
+    }
+
     .header-docs-nav a[aria-current] {
       color: var(--zi-accent);
+      font-weight: 500;
     }
 
     .header-docs-nav a:focus-visible {
@@ -295,64 +279,131 @@ const docsLinks = docsNavLinks.map((link) => ({
       outline-offset: -2px;
     }
 
-    .header-search {
-      flex: 0 1 10.5rem;
-      justify-content: flex-end;
-      min-inline-size: 2.5rem;
+    .header-actions {
+      align-items: center;
+      flex-shrink: 0;
+      gap: 0.375rem;
+      margin-inline-start: auto;
     }
 
-    /* Secondary button: Ask Zxtra trigger in the header. */
-    .header-zxtra {
+    .header-search {
+      flex: 0 0 auto;
       align-items: center;
-      background-color: var(--zi-surface);
+    }
+
+    .right-group {
+      align-items: center;
+      flex-shrink: 0;
+      gap: 0.375rem;
+    }
+
+    /* Secondary AffectButton: Ask Zstra trigger */
+    .header-zstra {
+      align-items: center;
+      background: var(--zi-surface);
       border: 1px solid var(--zi-line-control);
       border-radius: var(--zi-radius-md);
       color: var(--zi-ink);
       cursor: pointer;
       display: inline-flex;
       font-family: inherit;
-      font-size: var(--sl-text-sm);
+      font-size: 0.8125rem;
       font-weight: 600;
       gap: 0.375rem;
-      height: 2.25rem;
-      padding-inline: 0.75rem;
+      height: 2rem;
+      line-height: 1;
+      padding-inline: 0.625rem;
       transition:
-        background-color var(--zi-transition),
-        border-color var(--zi-transition),
-        color var(--zi-transition);
+        background 160ms ease,
+        box-shadow 160ms ease,
+        transform 120ms ease;
       white-space: nowrap;
     }
 
-    .header-zxtra:hover {
-      background-color: var(--zi-surface-raised);
+    .header-zstra:hover {
+      background: var(--zi-surface-raised);
+      color: var(--zi-ink);
+    }
+
+    .header-zstra:active {
+      transform: scale(0.97);
+    }
+
+    .header-zstra[aria-expanded='true'] {
+      background-color: var(--zi-accent-soft);
       border-color: var(--zi-accent);
       color: var(--zi-accent);
     }
 
-    .header-zxtra:focus-visible {
+    .header-zstra:focus-visible {
       outline: 2px solid var(--zi-focus);
       outline-offset: 2px;
     }
 
-    /* Primary button: the one accent fill in the header. */
+    .header-zstra__mark {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .header-zstra__mark--dark,
+    :global(:root[data-theme='dark']) .header-zstra__mark--light {
+      display: none;
+    }
+
+    :global(:root[data-theme='dark']) .header-zstra__mark--dark {
+      display: block;
+    }
+
+    .header-zstra__kbd {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      height: 1.125rem;
+      padding: 0 0.3rem;
+      border: 1px solid var(--zi-line);
+      border-radius: var(--zi-radius-sm);
+      background: var(--zi-surface-raised);
+      color: var(--zi-ink-faint);
+      font: 500 0.6875rem/1 var(--zi-font-mono);
+    }
+
+    @media (min-width: 75rem) {
+      .header-zstra__kbd {
+        display: inline-flex;
+      }
+    }
+
+    /* Primary AffectButton: Console CTA */
     .header-console {
       align-items: center;
-      background-color: var(--zi-accent);
+      background: var(--zi-accent);
+      border: 1px solid var(--zi-accent);
       border-radius: var(--zi-radius-md);
       color: var(--zi-on-accent);
       display: inline-flex;
-      font-size: var(--sl-text-sm);
+      font-size: 0.8125rem;
       font-weight: 600;
-      height: 2.25rem;
-      padding-inline: 0.875rem;
+      height: 2rem;
+      line-height: 1;
+      padding-inline: 0.75rem;
       text-decoration: none;
-      transition: background-color var(--zi-transition);
+      transition:
+        background 160ms ease,
+        box-shadow 160ms ease,
+        transform 120ms ease;
       white-space: nowrap;
     }
 
     .header-console:hover {
-      background-color: var(--zi-accent-hover);
+      background: var(--zi-accent-hover);
+      border-color: var(--zi-accent-hover);
       color: var(--zi-on-accent);
+    }
+
+    .header-console:active {
+      transform: scale(0.97);
     }
 
     .header-console:focus-visible {
@@ -360,20 +411,57 @@ const docsLinks = docsNavLinks.map((link) => ({
       outline-offset: 2px;
     }
 
-    /* Menu for splash pages below 50rem. It matches Starlight's sidebar menu
-       button and opens a full-width panel under the header. */
+    /* Compact mobile header (< 50rem): wordmark + search icon + Ask Zstra icon + menu */
+    @media (max-width: 49.999rem) {
+      .site-wordmark {
+        height: 1.375rem;
+      }
+
+      .header-zstra {
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .header-zstra__label,
+      .header-zstra__kbd {
+        display: none;
+      }
+    }
+
+    /* Tablet width (50rem to 66rem): tighten nav padding so all 6 links never wrap */
+    @media (min-width: 50rem) and (max-width: 65.999rem) {
+      .header {
+        gap: 0.5rem;
+      }
+
+      .header-docs-nav a {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.35rem;
+      }
+
+      .header-zstra {
+        padding-inline: 0.45rem;
+      }
+
+      .header-zstra__label {
+        display: none;
+      }
+    }
+
     .splash-menu-button {
       align-items: center;
       background-color: var(--zi-surface);
-      border: 1px solid var(--zi-line-control);
+      border: 1px solid var(--zi-line);
       border-radius: var(--zi-radius-md);
       color: var(--zi-ink);
       cursor: pointer;
       flex-shrink: 0;
-      height: var(--sl-menu-button-size, 2.5rem);
+      height: 2.25rem;
       justify-content: center;
-      padding: 0.5rem;
-      width: var(--sl-menu-button-size, 2.5rem);
+      padding: 0.375rem;
+      width: 2.25rem;
     }
 
     .splash-menu-button:has(~ :popover-open) {
@@ -412,161 +500,65 @@ const docsLinks = docsNavLinks.map((link) => ({
       margin-top: 0;
     }
 
-    @media (max-width: 49.999rem) {
-      .header-search {
-        margin-inline-start: auto;
-      }
-    }
-
-    .lang-menu {
+    /* AffectUI Pro compact EN | FR Segmented Control (console-shell.module.css) */
+    .segmented {
       align-items: center;
-      display: flex;
-      position: relative;
-    }
-
-    /* The language trigger and panel are built by the script, so they carry no
-       scoped class. These rules address them globally; the root stays scoped. */
-    .lang-menu[data-enhanced] :global(starlight-lang-select) {
-      display: none;
-    }
-
-    .lang-menu :global(.lang-dropdown) {
-      inset-block-start: 100%;
-      inset-inline-end: 0;
-      opacity: 0;
-      padding-block-start: 0.5rem;
-      position: absolute;
-      transition:
-        opacity 120ms ease,
-        visibility 0s linear 120ms;
-      visibility: hidden;
-      z-index: 20;
-    }
-
-    .lang-menu:hover :global(.lang-dropdown),
-    .lang-menu:focus-within :global(.lang-dropdown) {
-      opacity: 1;
-      transition-delay: 0s;
-      visibility: visible;
-    }
-
-    .lang-menu[data-dismissed] :global(.lang-dropdown) {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .lang-menu :global(.lang-panel) {
-      background: var(--zi-surface);
-      border: 1px solid var(--zi-line);
-      border-radius: var(--zi-radius-lg);
-      box-shadow: var(--zi-shadow-pop);
-      display: grid;
-      gap: 0.125rem;
-      min-inline-size: 9rem;
-      padding: var(--zi-space-2);
-    }
-
-    .lang-menu :global(.lang-item) {
-      border-radius: var(--zi-radius-md);
-      color: var(--sl-color-white);
-      font-size: var(--sl-text-sm);
-      font-weight: 500;
-      padding: 0.5rem 0.65rem;
-      text-decoration: none;
-      transition: background-color 120ms ease;
-    }
-
-    .lang-menu :global(.lang-item:hover),
-    .lang-menu :global(.lang-item:focus-visible) {
       background: var(--zi-surface-raised);
+      border: 1px solid var(--zi-line);
+      border-radius: 0.6rem;
+      display: inline-flex;
+      padding: 0.15rem;
     }
 
-    .lang-menu :global(.lang-item[aria-current='true']) {
-      color: var(--sl-color-text-accent);
-      font-weight: 600;
-    }
-
-    .lang-menu :global(.lang-trigger) {
+    .segmented a {
       align-items: center;
       background: transparent;
       border: 0;
-      border-radius: var(--zi-radius-md);
-      color: var(--sl-color-text);
+      border-radius: 0.45rem;
+      color: var(--zi-ink-muted);
       cursor: pointer;
-      display: flex;
-      font-family: inherit;
-      font-size: var(--sl-text-sm);
+      display: inline-flex;
+      font: inherit;
+      font-size: 0.8125rem;
       font-weight: 600;
-      gap: 0.3rem;
-      padding: 0.35rem 0.5rem;
-      transition: color 120ms ease;
-      white-space: nowrap;
-    }
-
-    .lang-menu:hover :global(.lang-trigger),
-    .lang-menu:focus-within :global(.lang-trigger) {
-      color: var(--sl-color-text-accent);
-    }
-
-    .lang-menu :global(.lang-chevron) {
-      block-size: 0.75rem;
-      inline-size: 0.75rem;
-      opacity: 0.5;
+      justify-content: center;
+      line-height: 1;
+      min-height: 1.625rem;
+      min-width: 2.25rem;
+      padding: 0.2rem 0.6rem;
+      text-decoration: none;
       transition:
-        opacity 120ms ease,
-        transform 120ms ease;
+        background-color var(--zi-transition),
+        color var(--zi-transition);
     }
 
-    .lang-menu:hover :global(.lang-chevron),
-    .lang-menu:focus-within :global(.lang-chevron) {
-      opacity: 0.85;
-      transform: rotate(180deg);
+    .segmented a:hover {
+      color: var(--zi-ink);
+    }
+
+    .segmented a[aria-current='true'] {
+      background: var(--zi-surface);
+      box-shadow: 0 0 0 1px var(--zi-line-strong);
+      color: var(--zi-ink);
+      font-weight: 600;
+      border-radius: 0.45rem;
+    }
+
+    .segmented a:focus-visible {
+      outline: 2px solid var(--zi-focus);
+      outline-offset: 1px;
+    }
+
+    .segmentedCompact a {
+      min-width: 2.125rem;
+      padding-inline: 0.45rem;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .lang-menu :global(.lang-dropdown),
-      .lang-menu :global(.lang-chevron),
-      .lang-menu :global(.lang-item) {
-        transition: none;
-      }
-
-      .lang-menu:hover :global(.lang-chevron),
-      .lang-menu:focus-within :global(.lang-chevron) {
-        transform: none;
-      }
-    }
-
-    /* Six links rarely fit next to the controls, so wherever the nav shows
-       it fades its trailing edge to show that more links sit past it. When
-       the links fit, the nav grows into the free space and the fade lands
-       on empty space. */
-    @media (min-width: 50rem) {
-      .header-docs-nav {
-        -webkit-mask-image: linear-gradient(
-          to right,
-          var(--zi-ink) calc(100% - 1.5rem),
-          transparent
-        );
-        mask-image: linear-gradient(to right, var(--zi-ink) calc(100% - 1.5rem), transparent);
-        mask-repeat: no-repeat;
-        mask-size: 100% 100%;
-      }
-    }
-
-    /* Between Starlight's 50rem breakpoint and a wide window the nav and the
-       controls share the bar, so the title drops its wordmark. The search
-       trigger switches to its icon-only form at the same width (Search.astro). */
-    @media (min-width: 50rem) and (max-width: 79.999rem) {
-      .site-title {
-        gap: 0;
-      }
-
-      .site-title span {
-        display: none;
-      }
-
-      .header-search {
-        flex: 0 0 auto;
+      .header-zstra,
+      .header-console,
+      .segmented a {
+        transition-duration: 1ms;
       }
     }
   }

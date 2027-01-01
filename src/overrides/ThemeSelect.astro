@@ -4,46 +4,48 @@
 ---
 
 <starlight-theme-toggle>
-  <button type="button" class="theme-toggle-btn" aria-label="Toggle dark/light mode">
-    <!-- Moon: visible in light mode — click to go dark -->
+  <button
+    type="button"
+    class="theme-toggle-btn"
+    aria-label="Toggle dark/light mode"
+    aria-pressed="false"
+  >
+    <!-- Hugeicons Moon02Icon: visible in light mode — click to go dark -->
     <svg
       class="theme-icon moon"
       xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
+      width="19"
+      height="19"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
       aria-hidden="true"
     >
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      <path
+        d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.7"></path>
     </svg>
-    <!-- Sun: visible in dark mode — click to go light -->
+    <!-- Hugeicons Sun03Icon: visible in dark mode — click to go light -->
     <svg
       class="theme-icon sun"
       xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
+      width="19"
+      height="19"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      <path
+        d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"
+        stroke="currentColor"
+        stroke-width="1.7"></path>
+      <path
+        d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-width="1.7"></path>
     </svg>
   </button>
 </starlight-theme-toggle>
@@ -79,11 +81,13 @@
   }
 
   class StarlightThemeToggle extends HTMLElement {
+    private btn: HTMLButtonElement | null;
     private moon: HTMLElement | null;
     private sun: HTMLElement | null;
 
     constructor() {
       super();
+      this.btn = this.querySelector<HTMLButtonElement>('button');
       this.moon = this.querySelector<HTMLElement>('.moon');
       this.sun = this.querySelector<HTMLElement>('.sun');
 
@@ -98,7 +102,7 @@
         attributeFilter: ['data-theme'],
       });
 
-      this.querySelector('button')?.addEventListener('click', () => {
+      this.btn?.addEventListener('click', () => {
         const next: Theme = getActiveTheme() === 'dark' ? 'light' : 'dark';
         applyTheme(next);
         this.syncIcons(next);
@@ -106,8 +110,10 @@
     }
 
     syncIcons(theme: Theme) {
-      if (this.moon) this.moon.style.display = theme === 'dark' ? 'none' : 'block';
-      if (this.sun) this.sun.style.display = theme === 'dark' ? 'block' : 'none';
+      const isDark = theme === 'dark';
+      if (this.btn) this.btn.setAttribute('aria-pressed', String(isDark));
+      if (this.moon) this.moon.style.display = isDark ? 'none' : 'block';
+      if (this.sun) this.sun.style.display = isDark ? 'block' : 'none';
     }
   }
 
@@ -116,25 +122,32 @@
 
 <style>
   .theme-toggle-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
+    min-height: 2rem;
+    min-width: 2rem;
     padding: 0;
-    border: none;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
     background: transparent;
+    color: var(--zi-ink);
     cursor: pointer;
-    color: var(--zi-ink-muted);
-    border-radius: var(--zi-radius-md);
     transition:
-      color var(--zi-transition),
-      background-color var(--zi-transition);
+      background-color var(--zi-transition),
+      border-color var(--zi-transition),
+      color var(--zi-transition);
   }
 
   .theme-toggle-btn:hover {
+    background: var(--zi-surface-raised);
+    border-color: var(--zi-line);
     color: var(--zi-ink);
-    background-color: var(--zi-surface);
+  }
+
+  .theme-toggle-btn:focus-visible {
+    outline: 2px solid var(--zi-focus);
+    outline-offset: 2px;
   }
 
   .theme-icon {

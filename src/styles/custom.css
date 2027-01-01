@@ -49,15 +49,15 @@
   --sl-font-mono: var(--zi-font-mono);
 
   /* Type scale: display-2 for the page h1, heading-2 and heading-3 for
-     sections, body 16/27, code 14. */
+     sections, body 16px / 1.65 line-height, code 14px. */
   --sl-text-h1: 1.875rem;
   --sl-text-h2: 1.375rem;
   --sl-text-h3: 1.0625rem;
   --sl-text-h4: 1rem;
   --sl-text-h5: 1rem;
   --sl-text-code: 0.875rem;
-  --sl-line-height: 1.6875;
-  --sl-line-height-headings: 1.3;
+  --sl-line-height: 1.65;
+  --sl-line-height-headings: 1.25;
 }
 
 /* ── Top bars and header offsets ────────────────────────────── */
@@ -82,25 +82,20 @@
   --zs-notice-height: 0rem;
 }
 
-@media (min-width: 50rem) {
-  :root {
-    --sl-nav-height: calc(4rem + var(--sl-announcement-height));
-  }
-}
-
-/* Shift the fixed header down by the bar height, and keep its ORIGINAL height.
-   Starlight sets .header height to --sl-nav-height; since we bumped that var to
-   make room for the bar, we subtract the bar back out here so the header doesn't
-   grow downward and cover the first sidebar item. */
+/* 56px translucent header with crisp hairline and zero shadow across breakpoints. */
 .page > header.header {
   top: var(--sl-announcement-height) !important;
   height: calc(var(--sl-nav-height) - var(--sl-announcement-height)) !important;
+  background-color: color-mix(in srgb, var(--zi-surface) 88%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--zi-line);
+  box-shadow: none !important;
 }
 
 @media (max-width: 49.999rem) {
   :root {
-    --sl-menu-button-size: 2.5rem;
+    --sl-menu-button-size: 2.25rem;
   }
 
   /* Starlight 0.42 renders the toggle as .sl-menu-button (a popover trigger). */
@@ -111,7 +106,7 @@
     );
     align-items: center;
     background-color: var(--zi-surface);
-    border: 1px solid var(--zi-line-control);
+    border: 1px solid var(--zi-line);
     border-radius: var(--zi-radius-md);
     box-shadow: none;
     color: var(--zi-ink);
@@ -188,21 +183,24 @@ body {
 .content-panel h1 {
   color: var(--zi-ink);
   font-weight: 600;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .content-panel h1#_top {
-  letter-spacing: -0.015em;
-  line-height: 2.375rem;
+  letter-spacing: -0.025em;
+  line-height: 2.25rem;
 }
 
 .sl-markdown-content h2 {
-  line-height: 1.875rem;
+  letter-spacing: -0.025em;
+  line-height: 1.75rem;
   margin-top: var(--zi-space-8);
 }
 
 .sl-markdown-content h3 {
-  line-height: 1.625rem;
+  letter-spacing: -0.02em;
+  line-height: 1.5rem;
 }
 
 .sl-markdown-content :is(h3, h4, h5, h6) {
@@ -260,7 +258,7 @@ body {
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
   border-bottom: 1px solid var(--zi-line);
   color: var(--zi-ink);
-  padding: var(--zi-space-2) var(--zi-space-4);
+  padding: 0.625rem var(--zi-space-4);
 }
 
 .sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
