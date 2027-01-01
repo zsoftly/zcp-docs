@@ -15,6 +15,10 @@ const isV1 = isV1Path(Astro.url.pathname);
 
 <Default {...Astro.props} />
 
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/zcp-favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/zcp-favicon-180.png" />
+
 <meta name="zcp-doc-version" content={isV1 ? 'v1' : 'current'} />
 {isPagefindDisabled && <meta name="zcp-pagefind" content="false" />}
 {isV1 && <meta name="robots" content="noindex, follow" />}

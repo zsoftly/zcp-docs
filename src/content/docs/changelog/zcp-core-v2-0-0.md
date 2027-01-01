@@ -1,7 +1,7 @@
 ---
 title: ZCP Core v2.0.0 Release Notes
 description:
-  Unified documentation portal, standalone Scalar Interactive API Explorer, Zxtra AI documentation
+  Unified documentation portal, standalone Scalar Interactive API Explorer, Zstra AI documentation
   assistant, read-only Docs MCP, and clean OpenAPI 3.1 service grouping.
 ---
 
@@ -24,7 +24,7 @@ ZCP Core v2.0.0 unifies the customer documentation and developer experience arou
   ([PowerDNS behind `dnsdist` vs internal Unbound vs external Cloudflare](/architecture/dns-and-edge/)),
   and [authentication boundaries](/architecture/security-and-auth/).
 - Product overview pages include direct **Open in Console** deep links and consistent quick-access
-  strips covering Console, CLI, API, Terraform, SDK, and AI (Zxtra and MCP).
+  strips covering Console, CLI, API, Terraform, SDK, and AI (Zstra and MCP).
 - Existing bookmarks to `/docs/en/...` and `/docs/fr/...` redirect directly to their canonical
   Starlight documentation pages.
 
@@ -40,9 +40,9 @@ ZCP Core v2.0.0 unifies the customer documentation and developer experience arou
 - Automated checks confirm zero `/v1/staff/*`, `/v1/internal/*`, or webhook routes enter the
   published customer contract.
 
-### Zxtra AI Assistant and Read-Only Documentation MCP
+### Zstra AI Assistant and Read-Only Documentation MCP
 
-- **Ask Zxtra** is integrated across the header, table of contents, homepage, and standalone API
+- **Ask Zstra** is integrated across the header, table of contents, homepage, and standalone API
   explorer to answer documentation and endpoint questions in English and French with clickable
   citations.
 - A read-only documentation MCP server is published at `https://docs.zcp.zsoftly.ca/mcp` with no

@@ -1,22 +1,22 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "ZSoftly Cloud Platform Customer API",
+    "title": "ZSoftly Cloud API",
     "version": "2.0.0",
-    "description": "Authoritative OpenAPI 3.1.0 specification for the ZSoftly Cloud Platform (ZCP) Core customer and public APIs. Authenticate with an interactive OIDC bearer session (`session`) or, for approved read-only GET routes, a scoped Personal API Token (`personalApiToken`). Operations marked with `x-requires-recent-mfa: true` require fresh second-factor verification. Public endpoints under `/v1/public/*` require no credentials. Staff, publisher-review, internal, webhook, workload, and probe routes are excluded by design (see `openapi/exclusions.json`)."
+    "description": "Use the ZSoftly Cloud API to inspect and manage your ZSoftly Cloud Platform (ZCP) resources over HTTPS at `https://api.zcp.zsoftly.ca`.\n\n**Authentication**\n- **Public routes (`/v1/public/*`)** require no credentials.\n- **Personal API tokens (`zcp_pat_*`)** provide scoped, read-only access for scripts and automation via `Authorization: Bearer <token>`.\n- **Console sessions** provide full account access, with recent two-factor verification required for sensitive security and billing actions.\n\n**Quick Start**\n\nCheck public platform settings without authentication:\n\n```bash\ncurl -sS https://api.zcp.zsoftly.ca/v1/public/settings\n```\n\nList your accounts using a Personal API Token:\n\n```bash\ncurl -sS https://api.zcp.zsoftly.ca/v1/accounts \\\n  -H \"Authorization: Bearer $ZCP_API_TOKEN\"\n```"
   },
   "servers": [
     {
       "url": "https://api.zcp.zsoftly.ca",
-      "description": "Production API (primary)"
+      "description": "Production API"
     },
     {
       "url": "https://console.zcp.zsoftly.ca",
-      "description": "Production Console origin"
+      "description": "Production Console"
     },
     {
       "url": "https://cloud.zsoftly.ca/api",
-      "description": "Production (legacy alias, retained)"
+      "description": "Production (legacy alias)"
     }
   ],
   "security": [
@@ -27,139 +27,139 @@
   "tags": [
     {
       "name": "Accounts",
-      "description": "Personal and organization accounts, activation state, regional service availability, account cleanup, closure, recovery, root ownership, and saved console workflows."
-    },
-    {
-      "name": "Members",
-      "description": "Organization memberships, invitations, custom IAM roles and policies, authenticator status checks, and organization authentication and SSO policies."
+      "description": "Manage personal and organization accounts, activation status, regional availability, ownership, closure, and recovery."
     },
     {
       "name": "API Tokens",
-      "description": "Scoped read-only personal API tokens (`zcp_pat_*`) and legacy personal API token management."
+      "description": "Create and revoke scoped read-only personal API tokens (`zcp_pat_*`) for scripts and automation."
     },
     {
       "name": "Profile",
-      "description": "Authenticated user preferences, terms registration, console welcome status, marketing consent, and root transfer consents."
+      "description": "Manage your user profile, preferences, terms acceptance, marketing consent, and ownership transfers."
+    },
+    {
+      "name": "Members",
+      "description": "Manage organization members, invitations, custom roles and permissions, two-factor verification, and single sign-on policies."
     },
     {
       "name": "Compute",
-      "description": "Virtual machine instances, destroy requests, expunge, reinstall, plan codes, and account-scoped cloud resources and actions."
+      "description": "Create, inspect, reinstall, and remove virtual machine instances and account compute resources."
     },
     {
       "name": "Networking",
-      "description": "Network resource relationship maps and deferred isolated network deletions."
+      "description": "Inspect network topology maps and manage isolated network lifecycle actions."
     },
     {
       "name": "Object Storage",
-      "description": "S3-compatible object storage classes, account-wide access keys, and scoped S3 identities."
+      "description": "View S3-compatible storage classes and manage account access keys and scoped S3 identities."
     },
     {
       "name": "Kubernetes",
-      "description": "Managed Kubernetes clusters, worker pools, kubeconfig issuance, cluster upgrades, credential rotation, and cluster options."
+      "description": "Create and manage Kubernetes clusters, worker pools, kubeconfig access, upgrades, and credential rotation."
     },
     {
       "name": "Containers",
-      "description": "Container Apps, Container Jobs, schedules, runtime logs, metrics, and private Container Registry repositories, artifacts, vulnerability scans, and robot tokens."
+      "description": "Deploy Container Apps and Container Jobs, view logs and metrics, and manage private Container Registry repositories, scans, and robot tokens."
     },
     {
       "name": "Databases",
-      "description": "Managed Databases provisioning, lifecycle controls, backups, point-in-time recovery, connection metadata, credential rotation, metrics, and usage."
+      "description": "Provision and manage databases, backups, point-in-time recovery, connection details, credential rotation, and metrics."
     },
     {
       "name": "DNS",
-      "description": "Public, private, and forwarding DNS zones, record sets, BIND zone import/export, DNSSEC, query logs, failover health checks, external forwarding servers, and reverse DNS (PTR)."
+      "description": "Manage public, private, and forwarding DNS zones, records, DNSSEC, query logs, health checks, and reverse DNS (PTR)."
     },
     {
       "name": "Domains",
-      "description": "Domain availability search, quotes, registration, inbound transfers, renewals, WHOIS contacts and privacy, nameservers, transfer locks, and DNSSEC binding."
+      "description": "Search, register, transfer, and renew domains, and manage WHOIS privacy, nameservers, transfer locks, and DNSSEC."
     },
     {
       "name": "Certificates",
-      "description": "Managed (ACME) and imported TLS certificates, service attachments, re-imports, and Certificate Manager configuration."
+      "description": "Issue managed TLS certificates, import custom certificates, attach them to services, and configure Certificate Manager."
     },
     {
       "name": "KMS",
-      "description": "Key Management Service transit encryption keys, encrypt/decrypt operations, key rotation, access policies, and deletion schedules."
+      "description": "Create and rotate encryption keys, encrypt and decrypt data, and manage key access policies and deletion schedules."
     },
     {
       "name": "Secrets",
-      "description": "Secrets Manager secret storage, versioning, decrypted value reveal, member and workload access grants, automatic rotation, and deletion schedules."
+      "description": "Store and version secrets, control member and workload access, configure automatic rotation, and schedule deletions."
     },
     {
       "name": "Parameters",
-      "description": "Parameter Store hierarchical configuration parameters, secure strings, versions, tags, and access policies."
+      "description": "Store hierarchical configuration values and secure strings with versioning, tags, and access policies."
     },
     {
       "name": "Tags",
-      "description": "Resource tagging, tag-based search, bulk tag updates, and account or organization tag policies."
+      "description": "Tag cloud resources, search by tag, apply bulk updates, and manage account or organization tag policies."
     },
     {
       "name": "Native Access",
-      "description": "CloudStack native tenant provisioning, native API key pairs, and adopted legacy user keys."
+      "description": "Manage native cloud access, API key pairs, and migrated user keys."
     },
     {
       "name": "Billing",
-      "description": "Billing status, invoices, payment methods, Stripe setup intents, prepaid wallet, coupons, tax addresses, bank wire payments, Free Plan activation, and standalone billing requests."
+      "description": "View billing status and invoices, manage payment methods, prepaid wallet balances, coupons, tax details, wire payments, and Free Plan activation."
     },
     {
       "name": "Usage",
-      "description": "Account usage records, grouped rated usage summaries, and CSV or JSON usage exports."
+      "description": "View account usage records, grouped usage summaries, and CSV or JSON exports."
     },
     {
       "name": "Costs",
-      "description": "Cost Explorer time-series breakdowns, filter dimensions, monthly invoice-line cost statements, and organization cost rollups."
+      "description": "Explore cost breakdowns over time, filter dimensions, monthly statements, and organization-wide cost rollups."
     },
     {
       "name": "Budgets",
-      "description": "Monthly spend budgets and budget alert history."
+      "description": "Create monthly spend budgets and review budget alert history."
     },
     {
       "name": "Pricing",
-      "description": "Named pricing catalogues, offering and Free Plan eligibility checks, zone capacity checks, and saved cost estimates."
+      "description": "Browse pricing catalogues, check plan eligibility and regional capacity, and save cost estimates."
     },
     {
       "name": "Savings",
-      "description": "Automated cost optimization and savings recommendations."
+      "description": "Review automated cost optimization and savings recommendations."
     },
     {
       "name": "Orders",
-      "description": "Customer service orders, instance launch tracking, and order cancellation."
+      "description": "Track service orders, monitor provisioning progress, and cancel eligible orders."
     },
     {
       "name": "Requests",
-      "description": "Customer service requests for quota changes, cancellations, and support plan changes."
+      "description": "Submit and track requests for quota increases, service cancellations, and support plan changes."
     },
     {
       "name": "Marketplace",
-      "description": "Authenticated Marketplace catalogue and listing details."
+      "description": "Browse the Marketplace catalogue and view application listing details."
     },
     {
       "name": "Store",
-      "description": "Authenticated Store catalogue and service offers."
+      "description": "Browse the Store catalogue and view available service offers."
     },
     {
       "name": "Publisher",
-      "description": "Marketplace publisher registration, categories, and draft listing authoring and review submission."
+      "description": "Register as a Marketplace publisher, create draft listings, and submit listings for review."
     },
     {
       "name": "Support",
-      "description": "Customer support departments, support tickets, and ticket replies."
+      "description": "Open support tickets, browse support departments, and reply to active conversations."
     },
     {
       "name": "Notifications",
-      "description": "In-app notifications, read state management, and user notification preferences."
+      "description": "Read account notifications, mark items as read, and update notification preferences."
     },
     {
       "name": "Audit",
-      "description": "Merged cloud and Core account activity feeds, audit event queries, and audit exports."
+      "description": "Inspect account activity feeds, query audit logs, and export audit events."
     },
     {
       "name": "Operations",
-      "description": "Cross-service in-progress operational status for an account."
+      "description": "Track in-progress background operations across services in your account."
     },
     {
       "name": "Public",
-      "description": "Unauthenticated public discovery endpoints for platform settings, sign-up CAPTCHA verification, domain search and pricing, and public Marketplace and Store catalogues."
+      "description": "Public endpoints that require no authentication, including platform settings, domain search and pricing, and public Marketplace and Store catalogues."
     }
   ],
   "paths": {
@@ -34472,13 +34472,13 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT",
-        "description": "Interactive customer OIDC bearer session."
+        "description": "Console session bearer token for full account access."
       },
       "personalApiToken": {
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "zcp_pat",
-        "description": "Scoped read-only personal API token permitted on approved GET routes."
+        "description": "Scoped read-only Personal API Token (`zcp_pat_*`) for supported GET endpoints."
       }
     },
     "schemas": {

@@ -103,10 +103,11 @@ export const docsNavLinks: DocsNavLink[] = [
       '/private-cloud/',
       '/cloud-storage/',
       '/software/',
+      '/troubleshooting/',
     ],
   },
   {
-    labelKey: 'zs.header.developers',
+    labelKey: 'zs.header.api',
     path: '/public-cloud/api/reference/',
     sections: ['/public-cloud/api/', '/public-cloud/cli/'],
   },
@@ -116,12 +117,7 @@ export const docsNavLinks: DocsNavLink[] = [
     sections: ['/architecture/'],
   },
   { labelKey: 'zs.header.tutorials', path: '/tutorials/', sections: ['/tutorials/'] },
-  {
-    labelKey: 'zs.header.troubleshooting',
-    path: '/troubleshooting/',
-    sections: ['/troubleshooting/'],
-  },
-  { labelKey: 'zs.header.releaseNotes', path: '/changelog/', sections: ['/changelog/'] },
+  { labelKey: 'zs.header.changelog', path: '/changelog/', sections: ['/changelog/'] },
 ];
 
 export function isExternalNavLink(link: DocsNavLink): link is DocsNavExternalLink {

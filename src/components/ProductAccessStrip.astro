@@ -6,7 +6,7 @@ interface AccessItem {
   href?: string;
   external?: boolean;
   status?: string;
-  zxtraPrompt?: string;
+  zstraPrompt?: string;
 }
 
 interface Props {
@@ -24,8 +24,8 @@ interface Props {
   terraformPath?: string | null;
   /** SDK availability status or guide path. */
   sdkStatus?: 'available' | 'api-generated' | 'console-only';
-  /** Suggested prompt when clicking Ask Zxtra on this product hub. */
-  zxtraPrompt?: string;
+  /** Suggested prompt when clicking Ask Zstra on this product hub. */
+  zstraPrompt?: string;
 }
 
 const {
@@ -36,7 +36,7 @@ const {
   apiTag,
   terraformPath = '/public-cloud/api/terraform-opentofu/',
   sdkStatus = 'api-generated',
-  zxtraPrompt,
+  zstraPrompt,
 } = Astro.props;
 
 const locale = Astro.locals.starlightRoute?.locale;
@@ -104,10 +104,10 @@ const items: AccessItem[] = [
         status: 'Forge / OpenAPI',
       },
   {
-    label: isFrench ? 'IA (Zxtra et MCP)' : 'AI (Zxtra & MCP)',
-    status: isFrench ? 'Demander à Zxtra' : 'Ask Zxtra',
-    zxtraPrompt:
-      zxtraPrompt ??
+    label: isFrench ? 'IA (Zstra et MCP)' : 'AI (Zstra & MCP)',
+    status: isFrench ? 'Demander à Zstra' : 'Ask Zstra',
+    zstraPrompt:
+      zstraPrompt ??
       (isFrench
         ? `Explique comment démarrer avec cette page de la documentation ZCP.`
         : `Explain how to get started with this ZCP service.`),
@@ -123,12 +123,12 @@ const items: AccessItem[] = [
   <div class="zs-access-strip__grid">
     {
       items.map((item) =>
-        item.zxtraPrompt ? (
+        item.zstraPrompt ? (
           <button
             type="button"
             class="zs-access-strip__item zs-access-strip__item--interactive"
-            data-access-ask-zxtra
-            data-zxtra-prompt={item.zxtraPrompt}
+            data-access-ask-zstra
+            data-zstra-prompt={item.zstraPrompt}
           >
             <span class="zs-access-strip__label">{item.label}</span>
             <span class="zs-access-strip__value">{item.status}</span>
@@ -174,13 +174,13 @@ const items: AccessItem[] = [
 </section>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-access-ask-zxtra]').forEach((btn) => {
-    if (btn.dataset.zxtraBound === '1') return;
-    btn.dataset.zxtraBound = '1';
+  document.querySelectorAll<HTMLButtonElement>('[data-access-ask-zstra]').forEach((btn) => {
+    if (btn.dataset.zstraBound === '1') return;
+    btn.dataset.zstraBound = '1';
     btn.addEventListener('click', () => {
-      const prompt = btn.dataset.zxtraPrompt;
+      const prompt = btn.dataset.zstraPrompt;
       window.dispatchEvent(
-        new CustomEvent('zcp:open-zxtra', {
+        new CustomEvent('zcp:open-zstra', {
           detail: prompt ? { prompt } : {},
         })
       );

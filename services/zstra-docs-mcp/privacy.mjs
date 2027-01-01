@@ -1,5 +1,5 @@
 /**
- * Privacy and sensitive-input guards for Zxtra and the read-only Docs MCP server.
+ * Privacy and sensitive-input guards for Zstra and the read-only Docs MCP server.
  *
  * Rejects secrets and credentials before processing or logging, and masks free-text
  * email addresses and IP addresses before forwarding text to any external LLM provider.
@@ -8,7 +8,7 @@
 const SENSITIVE_PATTERNS = [
   {
     code: 'zcp_token',
-    pattern: /\bzcp_(?:pat|sat)_[A-Za-z0-9._-]*/i,
+    pattern: /\bzcp_(?:pat|sat)_[A-Za-z0-9._-]{8,}/i,
   },
   {
     code: 'private_key',
@@ -17,7 +17,7 @@ const SENSITIVE_PATTERNS = [
   {
     code: 'bearer_token',
     pattern:
-      /\bBearer\s+(?!(?:token|tokens|auth|authentication|header|headers|scheme|format|example|placeholder)\b)[A-Za-z0-9._~+/=-]{6,}/i,
+      /\bBearer\s+(?!(?:token|tokens|auth|authentication|header|headers|scheme|format|example|placeholder|your[_-]?token|zcp_pat_?\.\.\.)\b)(?!\$[A-Z0-9_]+\b)[A-Za-z0-9._~+/=-]{8,}/i,
   },
   {
     code: 'aws_access_key',
@@ -106,11 +106,11 @@ export function sensitiveRefusalMessage(lang) {
   if (lang === 'fr') {
     return (
       'Votre message semble contenir un jeton API, un mot de passe ou une clé privée. ' +
-      'Retirez tout secret avant de poser votre question à Zxtra.'
+      'Retirez tout secret avant de poser votre question à Zstra.'
     );
   }
   return (
     'Your message appears to contain an API token, credential, or private key. ' +
-    'Remove all secrets before asking Zxtra.'
+    'Remove all secrets before asking Zstra.'
   );
 }

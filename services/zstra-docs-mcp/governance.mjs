@@ -156,7 +156,7 @@ export class DailyBudgetGuard {
    * @returns {{ allowed: boolean, code?: string, message?: string }}
    */
   check(providerName, now = Date.now()) {
-    if (providerName === 'grounded') {
+    if (providerName === 'retrieval' || providerName === 'grounded') {
       return { allowed: true };
     }
     this.rolloverIfNeeded(now);
@@ -190,7 +190,7 @@ export class DailyBudgetGuard {
    * @returns {{ costUsd: number, totalSpentUsd: number, circuitOpen: boolean }}
    */
   record(providerName, usage = {}, now = Date.now()) {
-    if (providerName === 'grounded') {
+    if (providerName === 'retrieval' || providerName === 'grounded') {
       return { costUsd: 0, totalSpentUsd: this.spentUsd, circuitOpen: false };
     }
     this.rolloverIfNeeded(now);
@@ -221,7 +221,7 @@ export class DailyBudgetGuard {
 }
 
 /**
- * Validates and normalizes an `/api/zxtra/ask` request payload.
+ * Validates and normalizes an `/api/zstra/ask` request payload.
  *
  * @param {unknown} raw
  * @returns {{
@@ -470,7 +470,7 @@ function validateEndpointContext(raw) {
 }
 
 /**
- * Validates an `/api/zxtra/feedback` request payload.
+ * Validates an `/api/zstra/feedback` request payload.
  *
  * @param {unknown} raw
  * @returns {{ ok: true, value: { path: string, lang: 'en' | 'fr', helpful: boolean, comment: string } } | { ok: false, status: number, code: string, message: string }}

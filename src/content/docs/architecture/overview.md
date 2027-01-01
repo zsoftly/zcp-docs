@@ -18,7 +18,7 @@ ZCP exposes four primary customer-facing hostnames under `zcp.zsoftly.ca`:
 | ------------------------ | ------------------------------------------------------------------------------ |
 | `console.zcp.zsoftly.ca` | Web console for account, compute, networking, storage, DNS, and billing        |
 | `api.zcp.zsoftly.ca`     | Primary HTTPS API endpoint serving `/v1/*` routes and Interactive API Explorer |
-| `docs.zcp.zsoftly.ca`    | Unified documentation portal, Zxtra assistant, and read-only Docs MCP          |
+| `docs.zcp.zsoftly.ca`    | Unified documentation portal, Zstra assistant, and read-only Docs MCP          |
 | `id.zcp.zsoftly.ca`      | Keycloak OpenID Connect (OIDC) identity provider for interactive logins        |
 
 Legacy aliases such as `cloud.zsoftly.ca` and `cloud.zsoftly.ca/api` remain active for existing
@@ -73,7 +73,7 @@ documentation SaaS:
 | `https://docs.zcp.zsoftly.ca/mcp`                         | Read-only documentation MCP server (no auth required)   |
 | `https://api.zcp.zsoftly.ca/v1/openapi.json`              | Machine-readable customer OpenAPI 3.1 specification     |
 
-**Zxtra** provides grounded documentation assistance inside the portal, inside the standalone API
+**Zstra** provides grounded documentation assistance inside the portal, inside the standalone API
 explorer, and over the read-only `/mcp` endpoint. Documentation assistance never asks for customer
 infrastructure credentials and stays separate from any authenticated customer API MCP server.
 

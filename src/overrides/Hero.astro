@@ -30,21 +30,23 @@ const t = Astro.locals.t;
       <kbd class="zs-hero__kbd" data-zs-search-kbd>⌘K</kbd>
     </button>
     <button type="button" class="zs-hero__ask" data-zs-hero-ask>
-      <svg
+      <img
+        class="zs-hero__mark zs-hero__mark--light"
+        src="/zcp-mark-color.svg"
+        alt=""
         width="18"
         height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
         aria-hidden="true"
-      >
-        <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
-        <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
-      </svg>
-      {t('zs.zxtra.askButton')}
+      />
+      <img
+        class="zs-hero__mark zs-hero__mark--dark"
+        src="/zcp-mark-reversed.svg"
+        alt=""
+        width="18"
+        height="18"
+        aria-hidden="true"
+      />
+      {t('zs.zstra.askButton')}
     </button>
   </div>
 </section>
@@ -54,7 +56,7 @@ const t = Astro.locals.t;
     document.querySelector<HTMLButtonElement>('[data-zs-search-open]')?.click();
   });
   document.querySelector('[data-zs-hero-ask]')?.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('zcp:open-zxtra'));
+    window.dispatchEvent(new CustomEvent('zcp:open-zstra'));
   });
 </script>
 
@@ -79,7 +81,7 @@ const t = Astro.locals.t;
     font-size: clamp(1.875rem, 4vw, 2.75rem);
     font-weight: 600;
     line-height: 1.12;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--zi-ink);
     margin: 0;
     border: none;
@@ -142,10 +144,24 @@ const t = Astro.locals.t;
   .zs-hero__ask {
     background: var(--zi-surface-raised);
     color: var(--zi-ink);
-    font-weight: 600;
+    font-weight: 500;
   }
   .zs-hero__ask:hover {
+    border-color: var(--zi-line-strong);
     background: var(--zi-surface-sunken);
+  }
+  .zs-hero__mark {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .zs-hero__mark--dark,
+  :global(:root[data-theme='dark']) .zs-hero__mark--light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .zs-hero__mark--dark {
+    display: block;
   }
 
   .zs-hero__search:focus-visible,

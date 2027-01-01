@@ -178,6 +178,9 @@ export const renderMarkdown = (content, baseUrl) => {
     summary: clean(content.querySelector('p')?.textContent ?? ''),
     hasHeading: /^# /m.test(markdownWithTokens),
     markdown,
-    title: document.title.replace(/\s*\|\s*(?:ZSoftly Docs|Documentation ZSoftly)$/, ''),
+    title: document.title.replace(
+      /\s*\|\s*(?:ZCP Docs|Documentation ZCP|ZSoftly Docs|Documentation ZSoftly)$/,
+      ''
+    ),
   };
 };

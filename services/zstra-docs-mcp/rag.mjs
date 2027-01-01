@@ -1,18 +1,87 @@
 /**
- * Retrieval-augmented generation orchestrator for Zxtra.
+ * Retrieval-augmented generation orchestrator for Zstra.
  *
  * Combines BM25 documentation retrieval, customer OpenAPI lookup, endpoint-context
- * resolution, grounding threshold verification, citation formatting, contextual
- * follow-up suggestions, and streaming synthesis through the configured provider.
+ * resolution, strict API relevance gating, grounding threshold verification, citation
+ * formatting, contextual follow-up suggestions, and synthesis through the configured provider.
  */
 
 import crypto from 'node:crypto';
+import { tokenize } from './index.mjs';
 import { ProviderRequestError } from './providers.mjs';
 
 const MIN_DOC_SCORE = 1.0;
 const MIN_DOC_MATCHED_RATIO = 0.33;
-const MIN_API_SCORE = 1.4;
-const MIN_API_MATCHED_RATIO = 0.45;
+const MIN_API_SCORE = 2.2;
+const MIN_API_MATCHED_RATIO = 0.5;
+
+const API_INTENT_PATTERN =
+  /\b(?:api|apis|endpoint|endpoints|route|routes|rest|openapi|swagger|curl|sdk|sdks|http|https|get|post|put|patch|delete|token|tokens|pat|zcp_pat|bearer|auth|authenticate|authentication|header|headers|webhook|status\s+code|rate\s+limit|pagination|operationid|\/v1\/|jeton|jetons|point\s+de\s+terminaison|points\s+de\s+terminaison|authentifier|authentification|en-t[eê]te|requ[eê]te|requ[eê]tes)\b/i;
+
+const GENERIC_API_TERMS = new Set([
+  'api',
+  'apis',
+  'endpoint',
+  'endpoints',
+  'route',
+  'routes',
+  'rest',
+  'openapi',
+  'curl',
+  'sdk',
+  'http',
+  'https',
+  'get',
+  'post',
+  'put',
+  'patch',
+  'delete',
+  'request',
+  'requests',
+  'call',
+  'zcp',
+  'v1',
+  'cloud',
+  'zsoftly',
+  'list',
+  'create',
+  'update',
+  'requete',
+  'requetes',
+]);
+
+/**
+ * Checks whether the user query explicitly asks about API operations, tokens, curl, SDKs, or HTTP routes.
+ *
+ * @param {string} question
+ * @returns {boolean}
+ */
+export function isApiIntentQuery(question) {
+  if (typeof question !== 'string' || !question.trim()) return false;
+  return API_INTENT_PATTERN.test(question);
+}
+
+function apiOpMatchesQuerySubject(op, question) {
+  const lowerQ = question.toLowerCase();
+  if (
+    lowerQ.includes(String(op.operationId || '').toLowerCase()) ||
+    lowerQ.includes(String(op.path || '').toLowerCase())
+  ) {
+    return true;
+  }
+
+  const subjectTokens = Array.from(
+    new Set(tokenize(question).filter((t) => t.length >= 3 && !GENERIC_API_TERMS.has(t)))
+  );
+  if (subjectTokens.length === 0) return true;
+
+  const opTokens = new Set(
+    tokenize(
+      `${op.operationId} ${op.service} ${op.path} ${op.summary} ${(op.tags || []).join(' ')}`
+    )
+  );
+  return subjectTokens.some((token) => opTokens.has(token));
+}
 
 /**
  * Evaluates whether retrieved documentation and API hits are strong enough to ground an answer.
@@ -85,7 +154,7 @@ export function buildCitations(docHits, apiHits, resolvedEndpoint = null) {
     pushApiCitation(resolvedEndpoint);
   }
 
-  for (const hit of docHits.slice(0, 4)) {
+  for (const hit of docHits.slice(0, 3)) {
     const url = String(hit.url || hit.route || '');
     if (!url || seenUrls.has(url)) continue;
     seenUrls.add(url);
@@ -99,6 +168,7 @@ export function buildCitations(docHits, apiHits, resolvedEndpoint = null) {
   }
 
   for (const op of apiHits.slice(0, 2)) {
+    if (citations.length >= 3) break;
     pushApiCitation(op);
   }
 
@@ -126,17 +196,7 @@ export function buildFollowupQuestions({
 }) {
   const isFr = lang === 'fr';
   if (!grounded) {
-    return isFr
-      ? [
-          'Comment créer ma première machine virtuelle sur ZCP ?',
-          'Comment authentifier mes requêtes API avec un jeton PAT ?',
-          'Quels services sont couverts par la référence API ZCP ?',
-        ]
-      : [
-          'How do I deploy my first VM on ZCP?',
-          'How do I authenticate API requests with a personal API token?',
-          'Which services are covered in the ZCP API reference?',
-        ];
+    return [];
   }
 
   /** @type {string[]} */
@@ -154,25 +214,25 @@ export function buildFollowupQuestions({
     const service = String(resolvedEndpoint.service || 'ZCP');
     add(
       isFr
-        ? `Quelles permissions, jetons ou exigences MFA s’appliquent à ${opLabel} ?`
-        : `What authentication, permissions, or MFA requirements apply to ${opLabel}?`
+        ? `Quelles permissions ou exigences MFA s’appliquent à ${opLabel} ?`
+        : `What permissions or MFA requirements apply to ${opLabel}?`
     );
     add(
       isFr
-        ? `Quels codes d’erreur et paramètres dois-je gérer avec ${opLabel} ?`
-        : `What error codes and parameters should I handle for ${opLabel}?`
+        ? `Quels codes d’erreur dois-je gérer avec ${opLabel} ?`
+        : `What error codes and parameters apply to ${opLabel}?`
     );
     if (docHits[0]) {
       add(
         isFr
-          ? `Quelles bonnes pratiques couvre le guide ${docHits[0].title} ?`
-          : `What workflows are covered in the ${docHits[0].title} guide?`
+          ? `Quelles étapes couvre le guide ${docHits[0].title} ?`
+          : `What steps are covered in the ${docHits[0].title} guide?`
       );
     } else {
       add(
         isFr
-          ? `Quelles autres opérations ${service} sont disponibles dans l’API ZCP ?`
-          : `What other ${service} operations are available in the ZCP API?`
+          ? `Quelles autres opérations ${service} existent dans l’API ?`
+          : `What other ${service} endpoints are available in the API?`
       );
     }
     return suggestions.slice(0, 3);
@@ -184,8 +244,8 @@ export function buildFollowupQuestions({
       if (heading && heading !== primaryDoc.heading && heading !== primaryDoc.title) {
         add(
           isFr
-            ? `Peux-tu détailler la section « ${heading} » dans ${primaryDoc.title} ?`
-            : `Can you explain "${heading}" in ${primaryDoc.title}?`
+            ? `Comment fonctionne « ${heading} » dans ${primaryDoc.title} ?`
+            : `How does "${heading}" work in ${primaryDoc.title}?`
         );
         if (suggestions.length >= 1) break;
       }
@@ -201,15 +261,7 @@ export function buildFollowupQuestions({
     add(
       isFr
         ? `Quelle authentification est requise pour ${op.method} ${op.path} ?`
-        : `What authentication and parameters does ${op.method} ${op.path} require?`
-    );
-  }
-
-  if (suggestions.length < 2) {
-    add(
-      isFr
-        ? 'Quels exemples CLI ou API sont disponibles pour ce service ?'
-        : 'What CLI or API examples are available for this service?'
+        : `What authentication does ${op.method} ${op.path} require?`
     );
   }
 
@@ -217,7 +269,7 @@ export function buildFollowupQuestions({
 }
 
 /**
- * Executes a streaming Zxtra ask request, invoking `emit(eventName, payload)` for each SSE event.
+ * Executes a Zstra ask request, invoking `emit(eventName, payload)` for each SSE event.
  *
  * @param {{
  *   index: import('./index.mjs').DocsKnowledgeIndex,
@@ -235,8 +287,8 @@ export function buildFollowupQuestions({
  *   signal?: AbortSignal,
  * }} options
  */
-export async function runZxtraAsk({ index, provider, budgetGuard, request, emit, signal }) {
-  const requestId = `zxtra_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
+export async function runZstraAsk({ index, provider, budgetGuard, request, emit, signal }) {
+  const requestId = `zstra_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
   const { question, pagePath, lang, version, history, endpointContext = null } = request;
 
   const resolvedEndpoint = version === 'v1' ? null : resolveEndpointContext(index, endpointContext);
@@ -244,6 +296,8 @@ export async function runZxtraAsk({ index, provider, budgetGuard, request, emit,
   emit('start', {
     requestId,
     provider: provider.name,
+    mode: provider.mode,
+    llmConnected: Boolean(provider.llmConnected),
     lang,
     version,
     ...(resolvedEndpoint
@@ -302,14 +356,18 @@ export async function runZxtraAsk({ index, provider, budgetGuard, request, emit,
       .slice(0, 5);
   }
 
-  const searchedApiHits =
-    version === 'v1'
-      ? []
-      : index.searchApiOperations({
-          query: question,
-          service: endpointContext?.tag && !resolvedEndpoint ? endpointContext.tag : undefined,
-          limit: 3,
-        });
+  // Strict API endpoint relevance gating: only look up API operations when Scalar passed
+  // an explicit endpointContext OR the question explicitly asks about API/endpoints/tokens/curl/SDK.
+  const shouldLookupApi =
+    version !== 'v1' && (Boolean(resolvedEndpoint) || isApiIntentQuery(question));
+
+  const searchedApiHits = shouldLookupApi
+    ? index.searchApiOperations({
+        query: question,
+        service: endpointContext?.tag && !resolvedEndpoint ? endpointContext.tag : undefined,
+        limit: 3,
+      })
+    : [];
 
   const apiHits = [];
   if (resolvedEndpoint) {
@@ -322,7 +380,13 @@ export async function runZxtraAsk({ index, provider, budgetGuard, request, emit,
   }
   for (const op of searchedApiHits) {
     if (resolvedEndpoint && op.operationId === resolvedEndpoint.operationId) continue;
-    apiHits.push(op);
+    if (
+      op.score >= MIN_API_SCORE &&
+      op.matchedRatio >= MIN_API_MATCHED_RATIO &&
+      apiOpMatchesQuerySubject(op, question)
+    ) {
+      apiHits.push(op);
+    }
   }
 
   const grounded = Boolean(resolvedEndpoint) || isGroundedRetrieval(docHits, apiHits);
@@ -333,13 +397,7 @@ export async function runZxtraAsk({ index, provider, budgetGuard, request, emit,
           : hit.score >= MIN_DOC_SCORE * 0.65 && hit.matchedRatio >= 0.25
       )
     : [];
-  const relevantApiHits = grounded
-    ? apiHits
-        .filter(
-          (hit) => hit.exactMatch || (hit.score >= MIN_API_SCORE * 0.7 && hit.matchedRatio >= 0.3)
-        )
-        .slice(0, 3)
-    : [];
+  const relevantApiHits = grounded ? apiHits.slice(0, 3) : [];
 
   const citations = grounded
     ? buildCitations(relevantDocHits, relevantApiHits, resolvedEndpoint)

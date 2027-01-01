@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113.38 40" width="113.38" height="40" role="img" aria-label="ZCP">
+  <title>ZCP wordmark, colour. Use on light surfaces.</title>
+  <rect width="40" height="40" rx="8" fill="#00198a"/>
+  <path d="m7 13.5 13-6 13 6-13 6-13-6Z" fill="#fff" fill-opacity=".98"/>
+  <path d="m7 19.5 13 6 13-6v5.5l-13 6-13-6v-5.5Z" fill="#9fd8ff"/>
+  <path d="M0 0L6.5 17.5 18.5 8 15.5 28.5 44 23 23 42 36 57 3 79 3 100-3 100-3 79-36 57-23 42-44 23-15.5 28.5-18.5 8-6.5 17.5Z" fill="#ff0000" transform="translate(30.7 21.5) scale(.036)"/>
+  <path d="m7 26 13 6 13-6v5.5l-13 6-13-6V26Z" fill="#5b8cff"/>
+  <path d="m20 13.5 13-6v5.5l-13 6v-5.5Z" fill="#dae5fa"/>
+  <g transform="translate(52 7.6) scale(0.24800)" fill="#00198a">
+      <path d="M0 0 L72 0 L72 18.5 L26 81.5 L72 81.5 L72 100 L0 100 L0 81.5 L46 18.5 L0 18.5 Z"/>
+      <g transform="translate(78 0)"><path d="M81.04 8.31 C59.63 -6.51 30.4 -3.13 13.03 16.16 C-4.34 35.45 -4.34 64.55 13.03 83.84 C30.4 103.13 59.63 106.51 81.04 91.69 L66.9 77.56 C54.62 85.96 38.64 83.2 29.24 71.07 C19.85 58.94 19.85 41.06 29.24 28.93 C38.64 16.8 54.62 14.04 66.9 22.44 Z"/></g>
+      <g transform="translate(185.5 0)"><path d="M0 100 L0 0 L28.52 0 C47.01 0 62 13.43 62 30 C62 46.57 47.01 60 28.52 60 L21.5 60 L21.5 100 Z M21.5 18.5 L21.5 41.5 L28.52 41.5 C34.75 41.5 39.8 36.35 39.8 30 C39.8 23.65 34.75 18.5 28.52 18.5 Z"/></g>
+  </g>
+</svg>

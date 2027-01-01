@@ -18,7 +18,7 @@ ZCP expose quatre noms d’hôte principaux pour les clients sous `zcp.zsoftly.c
 | ------------------------ | ------------------------------------------------------------------------------ |
 | `console.zcp.zsoftly.ca` | Console Web pour les comptes, le calcul, le réseau, le stockage et le DNS      |
 | `api.zcp.zsoftly.ca`     | Point de terminaison HTTPS principal (`/v1/*`) et explorateur d’API interactif |
-| `docs.zcp.zsoftly.ca`    | Portail unifié, assistant Zxtra et serveur MCP en lecture seule                |
+| `docs.zcp.zsoftly.ca`    | Portail unifié, assistant Zstra et serveur MCP en lecture seule                |
 | `id.zcp.zsoftly.ca`      | Fournisseur d’identité Keycloak OpenID Connect (OIDC)                          |
 
 Les anciens alias comme `cloud.zsoftly.ca` et `cloud.zsoftly.ca/api` restent actifs pour les signets
@@ -72,7 +72,7 @@ tiers ni plateforme documentaire payante :
 | `https://docs.zcp.zsoftly.ca/mcp`                            | Serveur MCP de documentation en lecture seule (sans jeton) |
 | `https://api.zcp.zsoftly.ca/v1/openapi.json`                 | Spécification OpenAPI 3.1 lisible par machine              |
 
-**Zxtra** fournit une assistance documentaire sourcée dans le portail, dans l’explorateur d’API
+**Zstra** fournit une assistance documentaire sourcée dans le portail, dans l’explorateur d’API
 autonome et via le point de terminaison `/mcp` en lecture seule. L’assistance documentaire ne
 demande jamais d’identifiants d’infrastructure client et reste distincte d’un serveur MCP d’API
 client authentifié.

@@ -3,7 +3,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import {
-  chunkMarkdownForZxtra,
+  chunkMarkdownForZstra,
   isExcludedFromAiIndex,
   markdownFile,
   outputFileForRequest,
@@ -156,7 +156,7 @@ test('excludes V1 archives, pagefind-disabled stubs, and Hub changelogs from AI 
   assert.equal(isExcludedFromAiIndex('/changelog/zcp-core-v2-0-0/', '<main></main>'), false);
 });
 
-test('classifies routes into canonical IA pillars and chunks Markdown for Zxtra', () => {
+test('classifies routes into canonical IA pillars and chunks Markdown for Zstra', () => {
   assert.equal(sectionFor('/public-cloud/getting-started/quickstart/'), 'Getting Started');
   assert.equal(sectionFor('/public-cloud/compute/'), 'Products');
   assert.equal(sectionFor('/public-cloud/api/reference/'), 'Developers & API');
@@ -174,14 +174,22 @@ test('classifies routes into canonical IA pillars and chunks Markdown for Zxtra'
     '',
     'Use the CLI:',
     '',
+    '| Plan | vCPU |',
+    '| --- | --- |',
+    '| c2.medium | 2 |',
+    '',
     '```bash',
     'zcp instance list',
     '```',
   ].join('\n');
-  const parsed = chunkMarkdownForZxtra(md, 'Compute');
+  const parsed = chunkMarkdownForZstra(md, 'Compute');
   assert.deepEqual(parsed.headings, ['Create Instance']);
   assert.equal(parsed.chunks.length, 2);
   assert.equal(parsed.chunks[0].heading, 'Compute');
   assert.equal(parsed.chunks[1].heading, 'Create Instance');
+  assert.match(
+    parsed.chunks[1].text,
+    /\| Plan \| vCPU \|\n\| --- \| --- \|\n\| c2\.medium \| 2 \|/
+  );
   assert.deepEqual(parsed.chunks[1].codeBlocks, ['```bash\nzcp instance list\n```']);
 });

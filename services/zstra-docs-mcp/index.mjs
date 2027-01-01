@@ -244,11 +244,11 @@ export function isRestrictedApiOperation(apiPath, operation = {}) {
  */
 export function loadIndexFromDisk(options = {}) {
   const indexPath =
-    options.indexPath || process.env.ZXTRA_INDEX_PATH || '/srv-index/zxtra-index.json';
+    options.indexPath || process.env.ZSTRA_INDEX_PATH || '/srv-index/zstra-index.json';
   const openapiPath =
-    options.openapiPath || process.env.ZXTRA_OPENAPI_PATH || '/srv-index/customer.openapi.json';
+    options.openapiPath || process.env.ZSTRA_OPENAPI_PATH || '/srv-index/customer.openapi.json';
   const llmsTxtPath =
-    options.llmsTxtPath || process.env.ZXTRA_LLMS_TXT_PATH || '/srv-index/llms.txt';
+    options.llmsTxtPath || process.env.ZSTRA_LLMS_TXT_PATH || '/srv-index/llms.txt';
 
   let rawDocs = [];
   if (indexPath && existsSync(indexPath)) {
@@ -349,7 +349,7 @@ export class DocsKnowledgeIndex {
     const pagePath = params?.pagePath ? normalizeRoute(params.pagePath) : null;
     const limit = clampInt(params?.limit, 1, 12, 5);
 
-    const queryTokens = uniqueTokens(tokenize(query));
+    const queryTokens = expandQueryTokens(uniqueTokens(tokenize(query)), query);
     if (queryTokens.length === 0) return [];
 
     const scorePool = (targetLang, langMultiplier) => {
@@ -377,6 +377,10 @@ export class DocsKnowledgeIndex {
           score *= 1.35;
         }
 
+        // Keep individual Marketplace app pages and specific third-party tutorials from
+        // hijacking general platform questions unless the user named that app or topic.
+        score *= coreDocsRankingFactor(doc, lowerQuery);
+
         // Contextual boost for the page or section the reader is currently viewing
         if (pagePath && base.matchedTerms > 0) {
           if (doc.route === pagePath) {
@@ -387,6 +391,8 @@ export class DocsKnowledgeIndex {
         }
 
         const bestChunk = pickBestChunk(doc, queryTokens);
+        const combinedChunk = enrichShortIntroChunk(doc, bestChunk);
+        const markdownBody = buildMarkdownBody(combinedChunk.text || doc.description, 1100);
         scored.push({
           route: doc.route,
           url: doc.url,
@@ -398,9 +404,10 @@ export class DocsKnowledgeIndex {
           score: Number(score.toFixed(4)),
           matchedTerms: base.matchedTerms,
           matchedRatio: Number((base.matchedTerms / queryTokens.length).toFixed(3)),
-          heading: bestChunk.heading || doc.title,
-          excerpt: buildExcerpt(bestChunk.text || doc.description, queryTokens, 360),
-          codeBlocks: bestChunk.codeBlocks.slice(0, 2),
+          heading: combinedChunk.heading || doc.title,
+          excerpt: buildExcerpt(combinedChunk.text || doc.description, queryTokens, 240),
+          markdownBody,
+          codeBlocks: combinedChunk.codeBlocks.slice(0, 2),
           doc,
         });
       }
@@ -967,12 +974,12 @@ function pickBestChunk(doc, queryTokens) {
   let bestScore = -1;
 
   for (const chunk of doc.chunks) {
-    const tokens = new Set(
-      tokenize(`${chunk.heading} ${chunk.text} ${chunk.codeBlocks.join(' ')}`)
-    );
+    const headingTokens = new Set(tokenize(chunk.heading));
+    const bodyTokens = new Set(tokenize(`${chunk.text} ${chunk.codeBlocks.join(' ')}`));
     let score = 0;
     for (const q of queryTokens) {
-      if (tokens.has(q)) score += 1;
+      if (headingTokens.has(q)) score += 1.5;
+      if (bodyTokens.has(q)) score += 1;
     }
     if (chunk.codeBlocks.length > 0 && score > 0) score += 0.25;
     if (score > bestScore) {
@@ -983,29 +990,226 @@ function pickBestChunk(doc, queryTokens) {
   return best;
 }
 
-function buildExcerpt(text, queryTokens, maxLength) {
-  const cleaned = String(text || '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (cleaned.length <= maxLength) return cleaned;
+/**
+ * If the chosen chunk is only a brief one-sentence intro with no code block, append the
+ * following substantive section chunk so the answer stays complete and actionable.
+ */
+function enrichShortIntroChunk(doc, chunk) {
+  const text = String(chunk?.text || '').trim();
+  if (text.length >= 160 || (chunk?.codeBlocks?.length || 0) > 0) return chunk;
+  const idx = doc.chunks.indexOf(chunk);
+  if (idx !== 0 || doc.chunks.length < 2) return chunk;
+  const next = doc.chunks[1];
+  if (!next || !next.text) return chunk;
+  const combinedHeading = next.heading && next.heading !== doc.title ? next.heading : chunk.heading;
+  return {
+    heading: combinedHeading,
+    text: text ? `${text}\n\n${next.text}` : next.text,
+    codeBlocks: next.codeBlocks || [],
+  };
+}
 
-  const lower = cleaned
+function expandQueryTokens(tokens, rawQuery) {
+  const expanded = new Set(tokens);
+  const lower = String(rawQuery || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
-  let firstPos = -1;
-  for (const token of queryTokens) {
-    const idx = lower.indexOf(token);
-    if (idx !== -1 && (firstPos === -1 || idx < firstPos)) {
-      firstPos = idx;
+
+  if (/\bvirtual\s+machines?\b|\bmachines?\s+virtuelles?\b/.test(lower)) {
+    expanded.add('vm');
+    expanded.add('instance');
+  }
+  if (/\bpat\b|\bpersonal\s+api\s+tokens?\b|\bjetons?\s+pat\b/.test(lower)) {
+    expanded.add('authentication');
+    expanded.add('token');
+    expanded.add('bearer');
+  }
+  return Array.from(expanded);
+}
+
+function coreDocsRankingFactor(doc, lowerQuery) {
+  const cleanRoute = doc.route.replace(/^\/fr/, '');
+
+  if (
+    cleanRoute.startsWith('/public-cloud/marketplace/') &&
+    cleanRoute !== '/public-cloud/marketplace/'
+  ) {
+    if (lowerQuery.includes('marketplace')) return 1.0;
+    const slug = cleanRoute.split('/').filter(Boolean).pop() || '';
+    const titleLower = doc.title.toLowerCase();
+    if (
+      (slug && (lowerQuery.includes(slug.replace(/-/g, ' ')) || lowerQuery.includes(slug))) ||
+      (titleLower && lowerQuery.includes(titleLower))
+    ) {
+      return 1.0;
+    }
+    return 0.72;
+  }
+
+  if (cleanRoute.startsWith('/tutorials/') && cleanRoute !== '/tutorials/') {
+    if (lowerQuery.includes('tutorial') || lowerQuery.includes('tutoriel')) return 1.0;
+    const slugParts = (cleanRoute.split('/').filter(Boolean).pop() || '')
+      .split('-')
+      .filter(
+        (p) =>
+          p.length >= 4 &&
+          !['deploy', 'with', 'from', 'your', 'install', 'setup', 'manage'].includes(p)
+      );
+    if (slugParts.some((part) => lowerQuery.includes(part))) return 1.0;
+    return 0.82;
+  }
+
+  if (
+    cleanRoute === '/public-cloud/getting-started/quickstart/' ||
+    cleanRoute === '/public-cloud/compute/create-instance/' ||
+    cleanRoute === '/public-cloud/api/authentication/' ||
+    cleanRoute === '/public-cloud/storage/object-storage/s3-usage/'
+  ) {
+    return 1.2;
+  }
+
+  return 1.0;
+}
+
+/**
+ * Splits a Markdown chunk into intact blocks (paragraphs, lists, pipe tables, blockquotes)
+ * and keeps complete blocks up to `maxLength` characters without flattening table newlines
+ * or chopping mid-word.
+ *
+ * @param {string} text
+ * @param {number} maxLength
+ * @returns {string}
+ */
+function buildMarkdownBody(text, maxLength) {
+  const normalized = String(text || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (!normalized) return '';
+  if (normalized.length <= maxLength) return normalized;
+
+  const blocks = normalized.split(/\n\n+/);
+  const kept = [];
+  let total = 0;
+
+  for (const rawBlock of blocks) {
+    const block = rawBlock.trim();
+    if (!block) continue;
+
+    // Never slice a Markdown table mid-row
+    const isTable = /^\|.+\|\s*\n\|\s*[-:| ]+\|/m.test(block);
+    const addition = (kept.length > 0 ? 2 : 0) + block.length;
+
+    if (total + addition <= maxLength) {
+      kept.push(block);
+      total += addition;
+      continue;
+    }
+
+    // Always include at least the first intact block if nothing has been kept yet
+    if (kept.length === 0) {
+      if (isTable) {
+        const rows = block.split('\n');
+        // Keep header + separator + as many full rows as fit (minimum 1 data row)
+        const tableLines = rows.slice(0, 2);
+        let len = tableLines.join('\n').length;
+        for (let r = 2; r < rows.length; r += 1) {
+          if (tableLines.length > 2 && len + 1 + rows[r].length > maxLength) break;
+          tableLines.push(rows[r]);
+          len += 1 + rows[r].length;
+        }
+        kept.push(tableLines.join('\n'));
+      } else {
+        kept.push(trimToSentenceOrWord(block, maxLength));
+      }
+    }
+    break;
+  }
+
+  return kept.join('\n\n').trim();
+}
+
+/**
+ * Builds a clean single-paragraph plain summary for citation cards and MCP previews.
+ * Prefers prose paragraphs over pipe tables and breaks cleanly at sentence/word boundaries.
+ *
+ * @param {string} text
+ * @param {string[]} queryTokens
+ * @param {number} maxLength
+ * @returns {string}
+ */
+function buildExcerpt(text, queryTokens, maxLength) {
+  const blocks = String(text || '')
+    .replace(/\r\n/g, '\n')
+    .split(/\n\n+/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  // Pick the best non-table prose block first so citations never show flattened pipe strings
+  const proseBlocks = blocks.filter((b) => !/^\|.+\|\s*\n\|\s*[-:| ]+\|/m.test(b));
+  const candidates = proseBlocks.length > 0 ? proseBlocks : blocks;
+
+  let chosen = candidates[0] || '';
+  if (candidates.length > 1 && queryTokens.length > 0) {
+    let bestHits = -1;
+    for (const block of candidates) {
+      const lower = block
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+      let hits = 0;
+      for (const token of queryTokens) {
+        if (lower.includes(token)) hits += 1;
+      }
+      if (hits > bestHits) {
+        bestHits = hits;
+        chosen = block;
+      }
     }
   }
 
-  const start = firstPos > 60 ? Math.max(0, firstPos - 60) : 0;
-  let snippet = cleaned.slice(start, start + maxLength).trim();
-  if (start > 0) snippet = `...${snippet}`;
-  if (start + maxLength < cleaned.length) snippet = `${snippet}...`;
-  return snippet;
+  // If only a table block exists, turn table rows into concise comma-separated text
+  const plain = /^\|.+\|\s*\n\|\s*[-:| ]+\|/m.test(chosen)
+    ? chosen
+        .split('\n')
+        .filter((line) => !/^\|\s*[-:| ]+\|$/.test(line.trim()))
+        .map((line) =>
+          line
+            .replace(/^\||\|$/g, '')
+            .split('|')
+            .map((cell) => cell.trim())
+            .filter(Boolean)
+            .join(': ')
+        )
+        .join('; ')
+    : chosen
+        .replace(/^[-*]\s+/gm, '')
+        .replace(/^\d+\.\s+/gm, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+  return trimToSentenceOrWord(plain, maxLength);
+}
+
+function trimToSentenceOrWord(text, maxLength) {
+  const cleaned = String(text || '').trim();
+  if (cleaned.length <= maxLength) return cleaned;
+
+  const slice = cleaned.slice(0, maxLength);
+  // Prefer ending at a complete sentence boundary
+  const sentenceEnd = Math.max(
+    slice.lastIndexOf('. '),
+    slice.lastIndexOf('? '),
+    slice.lastIndexOf('! ')
+  );
+  if (sentenceEnd >= Math.floor(maxLength * 0.55)) {
+    return slice.slice(0, sentenceEnd + 1).trim();
+  }
+  // Otherwise break cleanly at the last whitespace boundary (never mid-word)
+  const wordEnd = slice.lastIndexOf(' ');
+  const cut = wordEnd >= Math.floor(maxLength * 0.5) ? slice.slice(0, wordEnd) : slice;
+  return `${cut.replace(/[,;:\s-]+$/, '').trim()}…`;
 }
 
 function renderDocMarkdown(doc) {

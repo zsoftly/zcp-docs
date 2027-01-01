@@ -363,10 +363,10 @@ export const homeTools: HomeTool[] = [
     path: 'architecture/overview/',
   },
   {
-    glyph: 'AI',
-    title: { en: 'Ask Zxtra', fr: 'Demander à Zxtra' },
+    glyph: 'Z',
+    title: { en: 'Ask Zstra', fr: 'Demander à Zstra' },
     desc: {
-      en: 'Get grounded answers with citations from current ZCP docs, or connect via MCP.',
+      en: 'Search grounded answers with citations from current ZCP docs, or connect via MCP.',
       fr: 'Obtenez des réponses sourcées de la documentation ZCP courante ou connectez-vous via MCP.',
     },
   },
