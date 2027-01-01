@@ -17,7 +17,7 @@ import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro'
 <ProductAccessStrip
   consoleRoute="#/domains"
   consoleLabel="Domains"
-  cliPath="/public-cloud/dns/cli/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="domains"
   terraformPath={null}
@@ -133,11 +133,12 @@ The console shows **Nameserver delegation is verified.** when public DNS returns
 
 ### Cloudflare Registrar Exception
 
-ZCP hosted DNS runs on ZSoftly's own authoritative DNS infrastructure (PowerDNS behind `dnsdist`),
-not Cloudflare. If your domain is registered at **Cloudflare Registrar**, Cloudflare does not allow
-custom name servers at the domain apex. Delegate a subdomain (for example `app.example.ca`) using
-`NS` records pointing to `ns1.zsoftly.ca` and `ns2.zsoftly.ca`, or transfer the domain to another
-registrar. See [DNS and Edge Architecture](/architecture/dns-and-edge/).
+ZCP hosted DNS runs on ZSoftly's own authoritative DNS infrastructure (`ns1.zsoftly.ca` and
+`ns2.zsoftly.ca`), independent of Cloudflare. If your domain is registered at **Cloudflare
+Registrar**, Cloudflare does not allow custom name servers at the domain apex. Delegate a subdomain
+(for example `app.example.ca`) using `NS` records pointing to `ns1.zsoftly.ca` and `ns2.zsoftly.ca`,
+or transfer the domain to another registrar. See
+[DNS and Edge Architecture](/architecture/dns-and-edge/).
 
 ## Renew a Domain
 
@@ -201,12 +202,34 @@ period**, **Suspended**, **Transferred away**, **Deleted** or **Waiting for dele
 
 ## Read Domains With the API
 
-A personal API token can read domains, their contacts, name servers, renewal state and prices. To
-register, transfer or change a domain, sign in to the console. For the API routes, see the
-[ZSoftly Cloud API Reference](/public-cloud/api/reference/).
+A personal API token (`zcp_pat_*`) with the `domains` read scope can read domains, contacts, name
+servers, renewal state, and pricing (`GET` only). Registration, transfers, and updates require a
+Console Session JWT and recent MFA (`900s`) for sensitive changes. Explore all 35 operations in the
+[Interactive API Explorer: Domains](https://api.zcp.zsoftly.ca/v1/docs#tag/domains).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List domains in the account with a read-only PAT (domains scope)
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/domains"
+```
+
+## Troubleshooting
+
+- **Domain quote expired before checkout**: Re-run the availability or transfer quote step to lock a
+  fresh price before confirming.
+- **`403 recent_auth_required`**: Updating contacts, name servers, transfer lock, WHOIS privacy, or
+  requesting an auth code requires MFA verified within `900s` (15 minutes).
+- **Card required despite account credit**: Domain registrations, transfers, and renewals are
+  third-party purchases charged to your saved card rather than account credit.
+- **`403 token_not_permitted`**: Personal API tokens (`zcp_pat_*`) are read-only (`GET`) and require
+  the `domains` scope.
 
 ## Next Steps
 
 - [DNS Overview](/public-cloud/dns/overview): create the zone that serves your domain.
 - [DNS Records](/public-cloud/dns/records): add the record sets for your website and email.
 - [Billing](/public-cloud/billing): payment cards and invoices.
+- [Interactive API Explorer: Domains](https://api.zcp.zsoftly.ca/v1/docs#tag/domains)

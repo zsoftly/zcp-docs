@@ -15,12 +15,12 @@ registraire. Voyez
 
 ## Champs
 
-| Champ          | Exemple           | Remarques                                       |
-| -------------- | ----------------- | ----------------------------------------------- |
-| Nom            | `dev`             | Le sous-domaine. Jamais `@` ni un nom avec `*`. |
-| Type           | `NS`              |                                                 |
-| TTL (secondes) | `3600`            | De 60 à 86400.                                  |
-| Valeurs        | `ns1.example.com` | Le nom d’hôte d’un serveur de noms par ligne.   |
+| Champ          | Exemple          | Remarques                                       |
+| -------------- | ---------------- | ----------------------------------------------- |
+| Nom            | `dev`            | Le sous-domaine. Jamais `@` ni un nom avec `*`. |
+| Type           | `NS`             |                                                 |
+| TTL (secondes) | `3600`           | De 60 à 86400.                                  |
+| Valeurs        | `ns1.example.ca` | Le nom d’hôte d’un serveur de noms par ligne.   |
 
 ## Déléguer un sous-domaine
 
@@ -30,14 +30,14 @@ registraire. Voyez
 4. Choisissez le **Type** `NS`.
 5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
 6. Entrez les **Valeurs** : le nom d’hôte de chaque serveur de noms sur sa propre ligne, par exemple
-   `ns1.example.com` et `ns2.example.com`.
+   `ns1.example.ca` et `ns2.example.ca`.
 7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 ## Exemple
 
-| Nom   | Type | TTL (secondes) | Valeurs                                |
-| ----- | ---- | -------------- | -------------------------------------- |
-| `dev` | `NS` | `3600`         | `ns1.example.com`<br>`ns2.example.com` |
+| Nom   | Type | TTL (secondes) | Valeurs                              |
+| ----- | ---- | -------------- | ------------------------------------ |
+| `dev` | `NS` | `3600`         | `ns1.example.ca`<br>`ns2.example.ca` |
 
 ## Vérifier
 

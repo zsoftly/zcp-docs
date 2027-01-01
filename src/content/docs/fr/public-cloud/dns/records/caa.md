@@ -11,12 +11,12 @@ Sans enregistrement `CAA`, toute autorité peut émettre un certificat.
 
 ## Champs
 
-| Champ          | Exemple                    | Remarques                                          |
-| -------------- | -------------------------- | -------------------------------------------------- |
-| Nom            | `@`                        | `@` couvre le nom de la zone et ses sous-domaines. |
-| Type           | `CAA`                      |                                                    |
-| TTL (secondes) | `3600`                     | De 60 à 86400.                                     |
-| Valeurs        | `0 issue "ca.example.com"` | Indicateurs, étiquette et valeur entre guillemets. |
+| Champ          | Exemple                   | Remarques                                          |
+| -------------- | ------------------------- | -------------------------------------------------- |
+| Nom            | `@`                       | `@` couvre le nom de la zone et ses sous-domaines. |
+| Type           | `CAA`                     |                                                    |
+| TTL (secondes) | `3600`                    | De 60 à 86400.                                     |
+| Valeurs        | `0 issue "ca.example.ca"` | Indicateurs, étiquette et valeur entre guillemets. |
 
 ## Ajouter un jeu CAA
 
@@ -26,7 +26,7 @@ Sans enregistrement `CAA`, toute autorité peut émettre un certificat.
 4. Choisissez le **Type** `CAA`.
 5. Entrez le **TTL (secondes)**, ou gardez la valeur par défaut.
 6. Entrez les **Valeurs**, une par ligne : les indicateurs, l’étiquette et la valeur entre
-   guillemets droits, par exemple `0 issue "ca.example.com"`.
+   guillemets droits, par exemple `0 issue "ca.example.ca"`.
 7. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 Le modèle d’enregistrements **Let's Encrypt certificates only** ajoute les valeurs `issue` et
@@ -42,9 +42,9 @@ Le modèle d’enregistrements **Let's Encrypt certificates only** ajoute les va
 
 ## Exemple
 
-| Nom | Type  | TTL (secondes) | Valeurs                                                                                                |
-| --- | ----- | -------------- | ------------------------------------------------------------------------------------------------------ |
-| `@` | `CAA` | `3600`         | `0 issue "ca.example.com"`<br>`0 issuewild "ca.example.com"`<br>`0 iodef "mailto:security@example.ca"` |
+| Nom | Type  | TTL (secondes) | Valeurs                                                                                              |
+| --- | ----- | -------------- | ---------------------------------------------------------------------------------------------------- |
+| `@` | `CAA` | `3600`         | `0 issue "ca.example.ca"`<br>`0 issuewild "ca.example.ca"`<br>`0 iodef "mailto:security@example.ca"` |
 
 ## Vérifier
 

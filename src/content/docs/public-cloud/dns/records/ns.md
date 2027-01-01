@@ -14,12 +14,12 @@ your domain at ZCP, set its name servers at the registrar. See
 
 ## Fields
 
-| Field         | Example           | Notes                                   |
-| ------------- | ----------------- | --------------------------------------- |
-| Name          | `dev`             | The subdomain. Never `@` or a `*` name. |
-| Type          | `NS`              |                                         |
-| TTL (seconds) | `3600`            | From 60 to 86400.                       |
-| Values        | `ns1.example.com` | One name server host name per line.     |
+| Field         | Example          | Notes                                   |
+| ------------- | ---------------- | --------------------------------------- |
+| Name          | `dev`            | The subdomain. Never `@` or a `*` name. |
+| Type          | `NS`             |                                         |
+| TTL (seconds) | `3600`           | From 60 to 86400.                       |
+| Values        | `ns1.example.ca` | One name server host name per line.     |
 
 ## Delegate a Subdomain
 
@@ -28,15 +28,15 @@ your domain at ZCP, set its name servers at the registrar. See
 3. Enter the **Name** of the subdomain, for example `dev` for `dev.example.ca`.
 4. Choose the **Type** `NS`.
 5. Enter the **TTL (seconds)**, or keep the default.
-6. Enter the **Values**: each name server's host name on its own line, for example `ns1.example.com`
-   and `ns2.example.com`.
+6. Enter the **Values**: each name server's host name on its own line, for example `ns1.example.ca`
+   and `ns2.example.ca`.
 7. Select **Save record set**.
 
 ## Example
 
-| Name  | Type | TTL (seconds) | Values                                 |
-| ----- | ---- | ------------- | -------------------------------------- |
-| `dev` | `NS` | `3600`        | `ns1.example.com`<br>`ns2.example.com` |
+| Name  | Type | TTL (seconds) | Values                               |
+| ----- | ---- | ------------- | ------------------------------------ |
+| `dev` | `NS` | `3600`        | `ns1.example.ca`<br>`ns2.example.ca` |
 
 ## Verify
 

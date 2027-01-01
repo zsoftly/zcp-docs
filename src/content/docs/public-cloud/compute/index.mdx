@@ -15,10 +15,10 @@ import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro'
 <ProductAccessStrip
   consoleRoute="#/compute"
   consoleLabel="Instances"
-  cliPath="/public-cloud/cli/quickstart/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="compute"
-  terraformPath="/public-cloud/api/terraform-opentofu/"
+  terraformPath={null}
   sdkStatus="api-generated"
   zstraPrompt="How do I create and connect to a virtual machine in ZCP?"
 />
@@ -67,6 +67,40 @@ Open an instance to see its addresses, resource usage, and protection. From its 
 connect, start, stop, reboot, resize, reinstall, and delete it. See
 [Instance Overview](/public-cloud/compute/instance-overview).
 
+## API Workflow
+
+Compute operations in ZCP V2 use the
+[Core v2 Compute API](https://api.zcp.zsoftly.ca/v1/docs#tag/compute) with an interactive Console
+Session JWT (`zcp_pat_*` tokens are read-only and do not cover Compute). Legacy `zcp-cli` and
+`terraform-provider-zcp` target legacy CMP v1 only. For signed native compute automation, see
+[Native Compute API Access](/public-cloud/api/native-access/).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List readable resource kinds and authorized instances
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/resources/instances"
+
+# Read the recorded plan code for an instance
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/instances/$VM_ID/plan-code"
+```
+
+## Troubleshooting
+
+- **Instance fails to launch due to quota**: New accounts start with 4 vCPUs, 8 GB RAM, 2 instances,
+  and 2 public IPs. Request higher quotas under **Account** -> **Limits & requests**
+  ([Account Activity and Limits](/public-cloud/account/activity-and-limits/)).
+- **Cannot connect via SSH or RDP**: Confirm the instance is **Running**, check the public IP
+  firewall rule and port-forwarding rule, and verify the default image username in
+  [Connect via SSH](/public-cloud/compute/connect-ssh/).
+- **`403 token_not_permitted` on Compute API routes**: Compute endpoints require a Console Session
+  JWT, not a `zcp_pat_*` read-only token.
+- **Wrong region selected**: Switch regions (`YOW1` or `YUL1`) in the Console header if an existing
+  instance does not appear.
+
 ## Next Steps
 
 - [Create an instance](/public-cloud/compute/create-instance)
@@ -74,3 +108,4 @@ connect, start, stop, reboot, resize, reinstall, and delete it. See
 - [Register templates and ISOs](/public-cloud/compute/templates-and-isos)
 - [Connect with SSH](/public-cloud/compute/connect-ssh)
 - [Configure instance settings](/public-cloud/compute/settings/networks)
+- [Interactive API Explorer: Compute](https://api.zcp.zsoftly.ca/v1/docs#tag/compute)

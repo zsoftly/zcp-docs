@@ -17,10 +17,10 @@ import ProductAccessStrip from '../../../../../components/ProductAccessStrip.ast
 <ProductAccessStrip
   consoleRoute="#/network"
   consoleLabel="Réseaux"
-  cliPath="/public-cloud/cli/reference/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="networking"
-  terraformPath="/public-cloud/api/terraform-opentofu/"
+  terraformPath={null}
   sdkStatus="api-generated"
   zstraPrompt="Quand utiliser un réseau isolé plutôt qu’un VPC dans ZCP ?"
 />
@@ -59,6 +59,39 @@ Avant le déploiement, déterminez quelles ressources ont besoin d'un accès pub
 rester privées et comment les utilisateurs ou les systèmes externes vont se connecter. Configurez
 ensuite les adresses, les règles et l'accès VPN dans la console.
 
+## Flux API
+
+Inspectez les cartes de relations réseau et les suppressions différées avec
+[l'API Réseautage Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/networking) à l'aide d'une
+session console JWT (les jetons `zcp_pat_*` ne couvrent pas le réseautage; `zcp-cli` et Terraform
+ciblent uniquement CMP v1).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Inspect network resource relationships
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/networks/$NETWORK_ID/map"
+
+# List pending deferred isolated network deletions
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/networks/pending-deletions"
+```
+
+## Dépannage
+
+- **Suppression impossible d'un réseau isolé** : vérifiez `GET .../networks/{networkId}/map` pour
+  confirmer qu'aucune instance, IP publique ou règle d'équilibrage n'est encore attachée, ou
+  planifiez une suppression différée après destruction de la VM.
+- **Trafic entrant bloqué sur une IP publique** : vérifiez à la fois le pare-feu (réseau isolé) ou
+  l'ACL réseau du niveau public (VPC) et la règle de redirection de ports ou d'équilibreur de
+  charge.
+- **Quota d'IP publiques atteint** : vérifiez vos limites sous **Compte** -> **Limites et demandes**
+  ([Activité du compte et limites](/fr/public-cloud/account/activity-and-limits/)).
+- **`403 token_not_permitted`** : l'API Réseautage exige une session console JWT et non un jeton
+  `zcp_pat_*`.
+
 ## Étapes suivantes
 
 - [Vue d'ensemble du réseau](/fr/public-cloud/networking/public-network/overview)
@@ -66,3 +99,4 @@ ensuite les adresses, les règles et l'accès VPN dans la console.
 - [Ajouter un niveau à un VPC](/fr/public-cloud/networking/vpc/add-subnet)
 - [Configurer un équilibreur de charge](/fr/public-cloud/load-balancer)
 - [Configurer un VPN de site à site](/fr/public-cloud/networking/vpc/site-vpn)
+- [Explorateur d'API interactif : Networking](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/networking)

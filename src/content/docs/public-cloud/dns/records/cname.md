@@ -29,10 +29,10 @@ return the target's addresses.
 
 ## Example
 
-| Name   | Type    | TTL (seconds) | Values              |
-| ------ | ------- | ------------- | ------------------- |
-| `www`  | `CNAME` | `3600`        | `example.ca`        |
-| `shop` | `CNAME` | `3600`        | `shops.example.com` |
+| Name   | Type    | TTL (seconds) | Values             |
+| ------ | ------- | ------------- | ------------------ |
+| `www`  | `CNAME` | `3600`        | `example.ca`       |
+| `shop` | `CNAME` | `3600`        | `shops.example.ca` |
 
 ## Verify
 

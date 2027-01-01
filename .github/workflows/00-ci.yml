@@ -145,7 +145,15 @@ jobs:
 
       - name: '05d: Verify customer OpenAPI contract sync'
         id: openapi-check
-        run: node scripts/sync-openapi.mjs --check
+        run: node scripts/sync-openapi.mjs --check --strict-tags
+
+      - name: '05e: Verify historical and directory redirects'
+        id: redirects-check
+        run: node scripts/check-redirects.mjs
+
+      - name: '05f: Verify versioned documentation integrity'
+        id: doc-versions-check
+        run: node scripts/check-doc-versions.mjs
 
       - name: '06: Build'
         run: pnpm build

@@ -1,0 +1,280 @@
+---
+title: 'Gérer ZCP avec Terraform ou OpenTofu'
+description:
+  Provisionnez un réseau et une machine virtuelle sur la plateforme infonuagique ZSoftly de façon
+  déclarative avec le fournisseur officiel zsoftly/zcp, de l'initialisation à la destruction.
+sidebar:
+  label: 'Gérer ZCP avec Terraform / OpenTofu'
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+:::caution
+
+**Compatibilité API CMP v1 héritée** : `terraform-provider-zcp` (`v1.3.1`, 47 ressources / 14
+sources de données) cible actuellement l'**API CMP v1 héritée** avec un jeton au porteur généré sur
+`https://cloud.zcp.zsoftly.ca` (**Account** -> **API Keys**). Il ne prend pas encore en charge les
+routes Core v2 `/v1/*` ni les jetons personnels `zcp_pat_*`. Consultez
+[Fournisseur Terraform et OpenTofu](/fr/public-cloud/api/terraform-opentofu/).
+
+:::
+
+Partez d'un répertoire vide et obtenez une machine virtuelle gérée comme du code avec le fournisseur
+officiel `zsoftly/zcp`. Le fournisseur est publié sur le
+[registre OpenTofu](https://search.opentofu.org/provider/zsoftly/zcp) et le
+[registre Terraform](https://registry.terraform.io/providers/zsoftly/zcp), avec le même comportement
+dans les deux outils.
+
+À la fin, vous disposez de :
+
+- Le fournisseur installé et authentifié sur votre compte
+- Un réseau et une machine virtuelle définis dans un seul fichier de configuration
+- Le cycle de vie complet sous contrôle : planifier, appliquer, modifier et détruire
+
+Prévoyez environ 15 minutes (principalement le démarrage de la VM).
+
+:::note
+
+Les slugs utilisés dans ce tutoriel (région `yul-1`, projet `default-9`, modèle `ubuntu-2204-lts-4`,
+forfaits) sont des **exemples issus d'un compte**. Les vôtres diffèrent. Utilisez les commandes
+`zcp` indiquées pour récupérer les valeurs exactes de votre compte.
+
+:::
+
+## Avant de commencer
+
+- Un compte ZSoftly Public Cloud ([s'inscrire](/fr/public-cloud/getting-started/account-signup/)).
+- [Terraform](https://developer.hashicorp.com/terraform/install) 1.0 ou plus récent, ou
+  [OpenTofu](https://opentofu.org/docs/intro/install/) 1.6 ou plus récent.
+- Facultatif mais pratique : la [CLI `zcp`](/fr/public-cloud/cli/installation/) pour consulter vos
+  slugs.
+
+## Étape 1 : obtenir un jeton API
+
+Le fournisseur s'authentifie avec un jeton au porteur CMP v1 hérité généré dans
+`https://cloud.zcp.zsoftly.ca` sous **Account** -> **API Keys**. Exportez-le dans votre
+environnement :
+
+```bash
+export ZCP_BEARER_TOKEN="<your-legacy-v1-token>"
+```
+
+Le fournisseur lit cette variable afin que le jeton n'apparaisse jamais dans vos fichiers `.tf` ni
+dans l'état.
+
+## Étape 2 : déclarer le fournisseur
+
+Créez un répertoire vide contenant `main.tf` et déclarez le fournisseur :
+
+```hcl
+terraform {
+  required_providers {
+    zcp = {
+      source  = "zsoftly/zcp"
+      version = "~> 1.3"
+    }
+  }
+}
+
+provider "zcp" {
+  default_project = "default-9"
+}
+```
+
+`default_project` définit le projet par défaut pour les ressources qui n'en précisent pas. Trouvez
+le vôtre avec `zcp project list`.
+
+Initialisez ensuite le répertoire :
+
+<Tabs syncKey="iac-tool">
+
+<TabItem label="OpenTofu">
+
+```bash
+tofu init
+```
+
+</TabItem>
+
+<TabItem label="Terraform">
+
+```bash
+terraform init
+```
+
+</TabItem>
+
+</Tabs>
+
+## Étape 3 : décrire un réseau et une VM
+
+Ajoutez les ressources à `main.tf`. La source de données de région fournit la valeur
+`cloud_provider` aux ressources dépendantes :
+
+```hcl
+data "zcp_region" "yul" {
+  slug = "yul-1"
+}
+
+resource "zcp_network" "app" {
+  name           = "app-network"
+  cloud_provider = data.zcp_region.yul.cloud_provider
+  region         = data.zcp_region.yul.slug
+  network_plan   = "pnet-yul"
+  billing_cycle  = "hourly"
+}
+
+resource "zcp_instance" "web" {
+  name              = "web-01"
+  template          = "ubuntu-2204-lts-4"
+  plan              = "ca2scxs"
+  blockstorage_plan = "b2g2"
+  root_disk_size    = 40
+  billing_cycle     = "hourly"
+  network           = zcp_network.app.id
+  storage_category  = "premium-ssd"
+  cloud_provider    = data.zcp_region.yul.cloud_provider
+  region            = data.zcp_region.yul.slug
+}
+
+output "public_ip" {
+  value = zcp_instance.web.public_ip
+}
+
+output "private_ip" {
+  value = zcp_instance.web.private_ip
+}
+```
+
+Consultez vos slugs avec `zcp region list`, `zcp plan vm`, `zcp plan storage`, `zcp plan network`,
+`zcp template list` et `zcp storage-category list`.
+
+Les forfaits couvrent le processeur et la mémoire seulement. `blockstorage_plan` et `root_disk_size`
+définissent le disque racine en Go (au moins la taille du modèle). Modifier l'un ou l'autre remplace
+la VM.
+
+:::tip
+
+Déclarez le réseau comme une ressource distincte et liez-y l'instance avec `network`. Une ressource
+réseau suivie est détruite proprement avec le reste de votre pile.
+
+:::
+
+:::caution
+
+Un réseau déclaré manuellement démarre sans règle de sortie et bloque le trafic sortant. Ajoutez les
+règles de sortie requises par votre charge de travail :
+
+```hcl
+resource "zcp_egress_rule" "https_out" {
+  network    = zcp_network.app.id
+  protocol   = "tcp"
+  cidr       = "0.0.0.0/0"
+  start_port = "443"
+  end_port   = "443"
+}
+```
+
+Ajoutez tcp/80 et udp/53 si l'instance installe des paquets ou résout des noms. Pour le trafic
+entrant, consultez
+[Sauvegarder Vaultwarden vers le stockage objet avec restic](/fr/tutorials/backup-vaultwarden-restic-object-storage/).
+
+:::
+
+## Étape 4 : planifier et appliquer
+
+<Tabs syncKey="iac-tool">
+
+<TabItem label="OpenTofu">
+
+```bash
+tofu plan
+tofu apply
+```
+
+</TabItem>
+
+<TabItem label="Terraform">
+
+```bash
+terraform plan
+terraform apply
+```
+
+</TabItem>
+
+</Tabs>
+
+Confirmez avec `yes` et attendez que la VM passe à **Running** (environ deux à trois minutes).
+
+```text
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+private_ip = "10.0.0.194"
+public_ip = "23.229.49.88"
+```
+
+## Étape 5 : modifier la configuration
+
+Modifiez `plan` pour une taille supérieure (issue de `zcp plan vm`) et appliquez de nouveau. Le
+fournisseur redimensionne la VM sur place (arrêt, changement de forfait, redémarrage). Les attributs
+marqués **forces replacement** (modèle, région) recréent la VM.
+
+## Étape 6 : importer des ressources existantes
+
+Importez une ressource créée hors Terraform en écrivant son bloc puis en exécutant :
+
+<Tabs syncKey="iac-tool">
+
+<TabItem label="OpenTofu">
+
+```bash
+tofu import zcp_instance.existing <instance-slug>
+```
+
+</TabItem>
+
+<TabItem label="Terraform">
+
+```bash
+terraform import zcp_instance.existing <instance-slug>
+```
+
+</TabItem>
+
+</Tabs>
+
+## Nettoyage
+
+<Tabs syncKey="iac-tool">
+
+<TabItem label="OpenTofu">
+
+```bash
+tofu destroy
+```
+
+</TabItem>
+
+<TabItem label="Terraform">
+
+```bash
+terraform destroy
+```
+
+</TabItem>
+
+</Tabs>
+
+Les deux ressources (la VM puis le réseau et son adresse publique) sont supprimées et cessent d'être
+facturées.
+
+## Prochaines étapes
+
+- Consultez les 47 ressources et 14 sources de données sur le
+  [registre Terraform](https://registry.terraform.io/providers/zsoftly/zcp/latest/docs) ou le
+  [registre OpenTofu](https://search.opentofu.org/provider/zsoftly/zcp).
+- Ajoutez une [clé SSH](/fr/public-cloud/compute/settings/ssh-keys/) à votre configuration.
+- Suivez le [journal des modifications](/fr/changelog/) pour les nouvelles versions du fournisseur.

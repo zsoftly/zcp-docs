@@ -5,7 +5,19 @@ sidebar_position: 3
 
 ## CLI Configuration
 
-The ZCP CLI uses a YAML configuration file to store credential profiles.
+:::caution
+
+**Legacy CMP v1 API compatibility**: `zcp-cli` (`v1.3.1`, 46 commands) and `terraform-provider-zcp`
+(`v1.3.1`, 47 resources / 14 data sources) currently target the **legacy CMP v1 API** using legacy
+bearer tokens from `https://cloud.zcp.zsoftly.ca` (**Account** -> **API Keys**). They do **not** yet
+support Core v2 `/v1/*` endpoints, Core v2 personal API tokens (`zcp_pat_*`), Managed Databases,
+Containers, Domain Registrar, Certificates, KMS, Secrets Manager, Parameter Store, or Core v2
+IAM/Tags. For Core v2 automation, use the [Core v2 REST API](https://api.zcp.zsoftly.ca/v1/docs) or
+the [experimental TypeScript SDK](/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+The ZCP CLI uses a YAML configuration file to store legacy CMP v1 credential profiles.
 
 ### Config file location
 
@@ -21,13 +33,11 @@ The ZCP CLI uses a YAML configuration file to store credential profiles.
 active_profile: default
 profiles:
   - name: default
-    bearer_token: 'your-token-here'
-    api_url: 'https://api.zcp.zsoftly.ca'
+    bearer_token: 'your-legacy-v1-token-here'
     region: 'yow-1'
     project: 'default-9'
-  - name: staging
-    bearer_token: 'staging-token-here'
-    api_url: 'https://api.stg.zcp.zsoftly.ca'
+  - name: stg
+    bearer_token: 'stg-legacy-v1-token-here'
     region: 'yul-1'
     project: 'default-9'
 ```

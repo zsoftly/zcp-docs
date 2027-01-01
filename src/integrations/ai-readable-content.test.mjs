@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import {
   chunkMarkdownForZstra,
   isExcludedFromAiIndex,
+  isZstraV1ArchivePage,
   markdownFile,
   outputFileForRequest,
   sectionFor,
@@ -154,6 +155,19 @@ test('excludes V1 archives, pagefind-disabled stubs, and Hub changelogs from AI 
   assert.equal(isExcludedFromAiIndex('/public-cloud/compute/', '<main></main>'), false);
   assert.equal(isExcludedFromAiIndex('/architecture/dns-and-edge/', '<main></main>'), false);
   assert.equal(isExcludedFromAiIndex('/changelog/zcp-core-v2-0-0/', '<main></main>'), false);
+
+  const v1Html =
+    '<meta name="robots" content="noindex, follow"><main><div class="sl-markdown-content"><h1>Legacy</h1></div></main>';
+  assert.equal(isZstraV1ArchivePage('/v1/public-cloud/compute/', v1Html), true);
+  assert.equal(isZstraV1ArchivePage('/fr/v1/public-cloud/compute/', v1Html), true);
+  assert.equal(isZstraV1ArchivePage('/public-cloud/compute/', v1Html), false);
+  assert.equal(
+    isZstraV1ArchivePage(
+      '/v1/public-cloud/compute/',
+      '<meta http-equiv="refresh" content="0;url=/v1/public-cloud/getting-started/introduction/">'
+    ),
+    false
+  );
 });
 
 test('classifies routes into canonical IA pillars and chunks Markdown for Zstra', () => {

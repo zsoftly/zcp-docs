@@ -155,13 +155,37 @@ ressources qu'elles exploitent.
 
 ## API, CLI et Terraform
 
-Un jeton d'API personnel est en lecture seule. Il peut lire les membres et les invitations ouvertes
-d'une organisation dont vous êtes propriétaire. Il ne peut inviter, modifier ni retirer personne.
-Pour faire ces changements, connectez-vous à la console.
+Un jeton d'API personnel (`zcp_pat_*`) muni de la portée `team` peut lire les membres et les
+invitations ouvertes (`GET /v1/accounts/{accountId}/members` et `/invitations`). Inviter, suspendre
+ou retirer un membre et modifier des rôles ou politiques exigent une session console JWT avec
+validation MFA récente (`900s`).
 
-La CLI ZCP et le fournisseur Terraform de ZSoftly ne fonctionnent pas avec la nouvelle console.
-Consultez
-[Passer à la nouvelle console](/fr/public-cloud/getting-started/new-console/#api-cli-et-terraform).
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List organization members using a read-only PAT (team scope)
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/members"
+
+# List open invitations
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/invitations"
+```
+
+La CLI ZCP et le fournisseur Terraform ciblent CMP v1 hérité et ne gèrent pas IAM Core v2. Explorez
+les 14 opérations dans
+[l'explorateur d'API interactif : Members](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/members).
+
+## Dépannage
+
+- **`403 recent_auth_required` lors d'un changement de rôle ou retrait** : validez de nouveau votre
+  deuxième facteur dans la console (fenêtre `900s` / 15 min) et réessayez.
+- **`403 token_not_permitted`** : vous avez utilisé un jeton `zcp_pat_*` en écriture ou sans la
+  portée `team`.
+- **`404 Not Found` sur `/members` ou `/invitations`** : vérifiez que `{accountId}` correspond à un
+  compte d'organisation (un compte personnel n'a pas d'équipe) et que votre rôle autorise cette
+  lecture.
 
 Pour tous les détails de l'API, consultez la
-[Référence de l’API ZSoftly Cloud](/fr/public-cloud/api/reference/).
+[Référence de l'API ZSoftly Cloud](/fr/public-cloud/api/reference/).

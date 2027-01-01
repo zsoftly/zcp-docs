@@ -15,10 +15,10 @@ import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro'
 <ProductAccessStrip
   consoleRoute="#/storage"
   consoleLabel="Storage"
-  cliPath="/public-cloud/storage/object-storage/cli/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="object-storage"
-  terraformPath="/public-cloud/api/terraform-opentofu/"
+  terraformPath={null}
   sdkStatus="api-generated"
   zstraPrompt="Compare ZCP block storage tiers and S3-compatible object storage."
 />
@@ -48,9 +48,41 @@ choose a block-storage tier.
 Plan snapshots and backups for data that needs recovery. A storage tier does not replace a backup
 plan. Review the recovery needs of each workload before you deploy it.
 
+## API and Direct S3 Workflow
+
+Manage S3 access keys, storage classes, and scoped S3 identities through the
+[Core v2 Object Storage API](https://api.zcp.zsoftly.ca/v1/docs#tag/object-storage) with a Console
+Session JWT (`zcp_pat_*` tokens do not cover Object Storage; legacy `zcp-cli` targets CMP v1 only).
+For direct bucket and object operations, use any S3-compatible client such as the AWS CLI or S3 SDK
+([S3 API Usage](/public-cloud/storage/object-storage/s3-usage/)).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Read available object storage classes and pricing per region
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/object-storage/classes"
+
+# List S3 access keys for the account in a region
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/object-storage/access-keys"
+```
+
+## Troubleshooting
+
+- **Cannot detach or delete a block volume**: Check for active volume snapshots blocking removal
+  ([Detach or Delete Blocked by Snapshot](/troubleshooting/detach-blocked-by-snapshot/)).
+- **`SignatureDoesNotMatch` or `AccessDenied` on S3 requests**: Confirm your client uses the exact
+  regional endpoint, path-style or virtual-hosted setting, and an active key pair from **Storage**
+  -> **Object storage** -> **Access keys**.
+- **`403 token_not_permitted` on Core v2 Object Storage routes**: Use a Console Session JWT rather
+  than a `zcp_pat_*` token.
+
 ## Next Steps
 
 - [Create a block volume](/public-cloud/storage/block-storage/create-volume)
 - [Create an object-storage bucket](/public-cloud/storage/object-storage/create-bucket)
 - [Create a volume snapshot](/public-cloud/storage/block-storage/snapshots)
 - [Manage object-storage access keys](/public-cloud/storage/object-storage/access-keys)
+- [Interactive API Explorer: Object Storage](https://api.zcp.zsoftly.ca/v1/docs#tag/object-storage)

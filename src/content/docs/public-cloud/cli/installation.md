@@ -5,8 +5,20 @@ sidebar_position: 1
 
 ## Installing the ZCP CLI
 
-The ZCP CLI (`zcp`) is the official command-line interface for ZSoftly Public Cloud. It lets you
-manage VMs, networks, storage, Kubernetes, and more from your terminal.
+:::caution
+
+**Legacy CMP v1 API compatibility**: `zcp-cli` (`v1.3.1`, 46 commands) and `terraform-provider-zcp`
+(`v1.3.1`, 47 resources / 14 data sources) currently target the **legacy CMP v1 API** using legacy
+bearer tokens from `https://cloud.zcp.zsoftly.ca` (**Account** -> **API Keys**). They do **not** yet
+support Core v2 `/v1/*` endpoints, Core v2 personal API tokens (`zcp_pat_*`), Managed Databases,
+Containers, Domain Registrar, Certificates, KMS, Secrets Manager, Parameter Store, or Core v2
+IAM/Tags. For Core v2 automation, use the [Core v2 REST API](https://api.zcp.zsoftly.ca/v1/docs) or
+the [experimental TypeScript SDK](/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+The ZCP CLI (`zcp`) is the command-line interface for legacy CMP v1 IaaS resources (VMs, networks,
+storage, Kubernetes, v1 DNS zones) and direct S3 object storage workflows.
 
 **Current version:**
 <a href="https://github.com/zsoftly/zcp-cli/releases/latest"><img src="https://img.shields.io/github/v/release/zsoftly/zcp-cli?style=flat&label=&color=3b82f6" alt="Latest zcp CLI release" style="display: inline-block; vertical-align: middle;" /></a><br />
@@ -44,7 +56,7 @@ zcp version
 irm https://github.com/zsoftly/zcp-cli/releases/latest/download/install.ps1 | iex
 ```
 
-The current release is v1.2.0. See the
+The current release is v1.3.1. See the
 [GitHub releases page](https://github.com/zsoftly/zcp-cli/releases). The release installer upgrades
 an existing installation in place.
 

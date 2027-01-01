@@ -19,8 +19,8 @@ l’adresse à utiliser avec Docker. Copiez-le à partir de la page plutôt que 
 ## Nommer les images
 
 Le point d’accès du registre compte deux parties : l’hôte du registre, puis le projet de votre
-compte après la première barre oblique `/`, comme `registry.example.com/zcp-0123456789abcdef`. Un
-nom d’image ajoute un dépôt et une étiquette au point d’accès :
+compte après la première barre oblique `/`, comme `registry.example.ca/zcp-0123456789abcdef`. Un nom
+d’image ajoute un dépôt et une étiquette au point d’accès :
 
 ```text
 <point d’accès du registre>/<dépôt>:<étiquette>
@@ -123,4 +123,40 @@ et ne fait pas partie des 10 dernières de son dépôt.
 ## Quota de stockage
 
 Par défaut, chaque compte dispose de 10 Gio de stockage de registre par région. **Stockage et
-quotas** affiche votre utilisation. Pour modifier le quota, communiquez avec le soutien.
+quotas** affiche votre utilisation. Pour modifier le quota, soumettez une demande dans
+[Activité du compte et limites](/fr/public-cloud/account/activity-and-limits/) ou ouvrez un
+[billet de soutien](/fr/public-cloud/support/).
+
+## Flux API
+
+Gérez l'espace du registre, les dépôts, les jetons robot, les analyses et la rétention via
+[l'API Conteneurs Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/containers) avec une
+session console JWT (les jetons `zcp_pat_*`, `zcp-cli` et `terraform-provider-zcp` ne couvrent pas
+le registre).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Inspect Container Registry workspace and policy
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/registry"
+
+# Trigger an on-demand vulnerability scan on an image artifact
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/registry/artifacts/$ARTIFACT_ID/scan"
+```
+
+## Dépannage
+
+- **Conteneur refusé en tant que root** : définissez un identifiant numérique non root dans le
+  Dockerfile, par exemple `USER 65532` (`USER app` est refusé).
+- **Erreur de format exécutable au déploiement** : reconstruisez ou extrayez l'image avec
+  `--platform linux/amd64`.
+- **`unauthorized` lors de `docker login` ou `docker push`** : utilisez un jeton d'accès au registre
+  créé sous **Registre de conteneurs** -> **Jetons d'accès** (et non un jeton `zcp_pat_*`) avec
+  l'autorisation **extraction et poussée**.
+- **`403 token_not_permitted` sur les routes `/registry/*`** : utilisez une session console JWT.
+
+Voir aussi : [Conteneurs](/fr/public-cloud/containers/),
+[Explorateur d'API interactif : Containers](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/containers).

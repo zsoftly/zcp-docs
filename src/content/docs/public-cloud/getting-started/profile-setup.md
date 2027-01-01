@@ -1,102 +1,84 @@
 ---
 sidebar_position: 3
 title: Profile Setup
+description:
+  Manage your ZCP V2 user profile, preferences, personal API tokens, notification settings, account
+  limits, and activity logs in console.zcp.zsoftly.ca.
 ---
 
-## Setup User Profile in ZSoftly Public Cloud
-
-The **ZSoftly Public Cloud** user profile setup feature lets you manage your personal information,
-configure payment settings, customize preferences, and monitor your account activity.
+In ZCP V2 (`https://console.zcp.zsoftly.ca`), personal user settings live under **My Profile**,
+while account-wide resources, billing, team access, limits, and audit logs live under **Account**
+and **IAM** for the currently selected Personal or Organization Account.
 
 :::tip
 
-Looking to invite teammates, create roles, enable two-factor authentication, or change your
-password? Those live under [IAM](/public-cloud/iam/overview) (Users, Roles & Permissions, and
-Account Security).
+To invite organization members, manage custom IAM roles and policies, enforce SSO, or configure
+account-wide security, see [IAM Overview](/public-cloud/iam/overview/) and
+[Account Security](/public-cloud/iam/security/).
 
 :::
 
-### Update Your Personal Information
+## Manage My Profile
 
-Keep your personal details up-to-date to ensure that your profile reflects accurate information.
+Sign in at `https://console.zcp.zsoftly.ca` and open **My Profile** from the account menu:
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Personal Details** to update your personal information.
-- Click on **Submit** to save changes.
+- **Profile and preferences**: update your display language (English or Canadian French), theme
+  (Light or Dark mode), time zone, and welcome/terms status (`/v1/me/*`).
+- **Multi-factor authentication (MFA)**: manage your second sign-in factor through the identity
+  provider (`https://id.zcp.zsoftly.ca`). Sensitive actions in ZCP V2 require a verified MFA check
+  within the last 15 minutes (`900s`).
+- **Notification settings**: configure optional in-app and email notifications under **My Profile**
+  -> **Notifications** (`/v1/me/notification-settings`).
+- **Personal API tokens (`zcp_pat_*`)**: create and revoke single-account, read-only personal API
+  tokens under **My Profile** -> **API tokens**.
 
-![Personal Details page in the Profile menu](../../../../assets/profile-setup/profile-setup-personal-details.webp)
+## Personal API Tokens vs Console Session JWTs
 
-### Manage Billing Information
+ZCP V2 enforces a strict boundary between browser sessions and personal API tokens:
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Company Details** and go to **Billing Details**.
-- Add or update the **Billing Address** and **Phone Number**.
-- Click on **Submit** to save changes.
+| Credential                       | Where to Manage                                 | Scope                                                                                                                                         |
+| -------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Console Session JWT (OIDC)       | Interactive sign-in at `console.zcp.zsoftly.ca` | Full read and write access governed by your account RBAC role, with `900s` MFA step-up on sensitive actions                                   |
+| Personal API Token (`zcp_pat_*`) | **My Profile** -> **API tokens**                | Single-account, read-only `GET` access across 6 scopes (`account`, `billing`, `team`, `domains`, `dns`, `certificates`), max 365-day lifetime |
 
-![Billing Details section under Company Details](../../../../assets/profile-setup/profile-setup-billing-details.webp)
+See [API Authentication](/public-cloud/api/authentication/) for step-by-step token creation and
+revocation.
 
-### Customize Account Preferences
+## Account Limits and Quota Increases
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Account Preferences**.
-- Choose between **Light Mode** and **Dark Mode**.
-
-![Account Preferences with Light and Dark mode options](../../../../assets/profile-setup/profile-setup-account-preferences.webp)
-
-### Change Date and Time Settings
-
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Date & Time**.
-- Choose your **Preferred Time Zone** and **Date Time Format**.
-- Click **Submit** to apply the changes.
-
-![Date & Time settings with time zone and date format options](../../../../assets/profile-setup/profile-setup-date-time-settings.webp)
-
-### Set Account Limits
-
-New accounts start with these limits:
+New accounts start with baseline limits to prevent promotional abuse while fitting initial
+deployments:
 
 - **4** vCPUs
 - **8 GB** of memory
 - **2** instances
 - **2** public IP addresses
 
-Starting limits stop abuse of promotional credit and fit most first projects. An account keeps these
-limits until it has a successful payment: a settled invoice, or prepaid credit covering the expected
-usage. After that payment, our team reviews each request for more. Large increases are reviewed one
-by one. Some are temporary. An increase costs nothing. You pay the usual rates for the added
-resources.
+Accounts keep starting limits until the first successful payment (a settled invoice or prepaid
+wallet credit covering expected usage). Quota increases carry no extra fee; you pay standard rates
+for resources you consume.
 
-To view your limits or ask for more:
+To inspect limits or request an increase:
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Account Limit** to view the resource allocation table.
-- Click **Request To Increase** to submit a request for additional resources. Our team handles every
-  request.
+1. Select your target account in `https://console.zcp.zsoftly.ca`.
+2. Open **Account** -> **Limits & requests** (or submit via
+   `POST /v1/accounts/{accountId}/requests`).
+3. Choose **Quota increase**, specify the region (`YOW1` or `YUL1`), requested limit, and workload
+   justification, then submit.
 
-You can also email [support@zsoftly.ca](mailto:support@zsoftly.ca) or use the
-[contact form](https://zsoftly.ca/contact?source=docs&topic=support) with the topic **Help with an
-existing service**. Include your account number and the limits you need. We open a support ticket
-for every request.
+You can also open a [Support Ticket](/public-cloud/support/) in the Console or email
+[support@zsoftly.ca](mailto:support@zsoftly.ca) with your account ID and required limits.
 
-![Account Limit page showing the resource allocation table with the Request To Increase button](../../../../assets/profile-setup/profile-setup-account-limit.webp)
+## Activity Logs and Audit Trails
 
-### Track Activity Logs
+Open **Account** -> **Activity** to inspect merged infrastructure and Core v2 platform audit events
+and export filtered trails as CSV or JSON. See
+[Account Activity, Notifications, and Limits](/public-cloud/account/activity-and-limits/) for API
+endpoints and export options.
 
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Activity Logs** to monitor system actions and changes.
-- Use the search bar to filter logs based on keywords.
+## Billing Information
 
-![Activity Logs with the search filter](../../../../assets/profile-setup/profile-setup-activity-logs.webp)
-
-### Review Login History
-
-- Click your **username** (top-right) to open the **Profile** menu.
-- Select **Login History** to view login records.
-
-![Login History showing recent login records](../../../../assets/profile-setup/profile-setup-login-history.webp)
-
-### Conclusion
-
-Manage your ZSoftly Public Cloud profile to enhance security settings and customize your account to
-meet your needs.
+Account owners and billing administrators manage billing addresses, tax details, payment methods,
+prepaid wallet credit, and invoices under **Billing** in the Console. See
+[Billing Overview](/public-cloud/billing/) and
+[Cost Management](/public-cloud/billing/cost-management/).

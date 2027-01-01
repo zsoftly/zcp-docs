@@ -1,29 +1,38 @@
 ---
-title: Démarrage rapide de l’API
+title: Démarrage rapide de l'API
 sidebar_position: 2
+description:
+  Interrogez l'API ZCP Core v2 sur https://api.zcp.zsoftly.ca avec un jeton d'API personnel
+  (zcp_pat_*), paginez l'utilisation et gérez les erreurs structurées.
 ---
 
-Lisez vos comptes et leur utilisation avec un jeton d’API personnel, en deux requêtes.
+Utilisez un jeton d'API personnel en lecture seule (`zcp_pat_*`) pour lister vos comptes ZCP et lire
+l'utilisation paginée sur `https://api.zcp.zsoftly.ca` en deux requêtes.
 
-## 1. Créer un jeton
+## 1. Créer un jeton d'API personnel
 
-Créez un jeton comme le décrit la page [Authentification](/fr/public-cloud/api/authentication/).
-Pour ce démarrage rapide, choisissez ces droits de lecture : **Compte et activation** et
-**Facturation et utilisation**. Pour lire l’utilisation, vous devez aussi être propriétaire ou
-administrateur de la facturation du compte.
+Créez un jeton selon la procédure
+d'[Authentification de l'API](/fr/public-cloud/api/authentication/) dans
+`https://console.zcp.zsoftly.ca` sous **Mon profil** -> **Jetons d'API**.
 
-## 2. Définir l’adresse et le jeton
+Pour ce guide, sélectionnez deux des 6 portées PAT en lecture seule :
 
-Attribuez à `ZCP_API` l’adresse de l’API (`https://api.zcp.zsoftly.ca`), sans barre oblique finale.
-Copiez le jeton de votre coffre de secrets et collez-le dans `ZCP_TOKEN`. Toutes les routes
-commencent par `/v1`.
+- `account` (**Compte et activation**)
+- `billing` (**Facturation et utilisation**)
+
+Pour lire l'utilisation, votre rôle dans le compte doit être `owner` ou `billing_admin`.
+
+## 2. Définir l'hôte API canonique et le jeton
+
+Attribuez à `ZCP_API` le serveur canonique `https://api.zcp.zsoftly.ca` sans barre oblique finale et
+chargez votre jeton dans `ZCP_TOKEN`. Toutes les routes client commencent par `/v1`.
 
 ```bash
 export ZCP_API="https://api.zcp.zsoftly.ca"
 read -rs ZCP_TOKEN && export ZCP_TOKEN
 ```
 
-`read -rs` garde le jeton hors de l’historique de votre interpréteur de commandes.
+`read -rs` évite d'enregistrer le secret dans l'historique du terminal.
 
 ## 3. Lister vos comptes
 
@@ -31,7 +40,7 @@ read -rs ZCP_TOKEN && export ZCP_TOKEN
 curl -sS -H "Authorization: Bearer $ZCP_TOKEN" "$ZCP_API/v1/accounts"
 ```
 
-Réponse, `200 OK` :
+Réponse (`200 OK`) :
 
 ```json
 {
@@ -39,7 +48,7 @@ Réponse, `200 OK` :
     {
       "id": "6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b",
       "name": "Exemple inc.",
-      "billingEmail": "facturation@exemple.ca",
+      "billingEmail": "billing@example.ca",
       "role": "owner",
       "kind": "organization"
     }
@@ -47,60 +56,63 @@ Réponse, `200 OK` :
 }
 ```
 
-- `id` est l’identifiant du compte. Toutes les routes d’un compte commencent par
-  `/v1/accounts/{id}`.
-- `role` est votre rôle dans le compte : `owner`, `billing_admin` ou `member`.
-- De nouveaux champs peuvent apparaître. Ignorez ceux que vous ne connaissez pas.
+- `id` est l'identifiant UUID utilisé dans toutes les routes `/v1/accounts/{id}/...`.
+- `role` vaut `owner`, `billing_admin` ou `member`.
+- Ignorez les champs additifs inconnus.
 
-Gardez l’identifiant du compte pour la requête suivante :
+Conservez l'identifiant du compte :
 
 ```bash
 export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
 ```
 
-## 4. Lire l’utilisation du compte
+## 4. Lire l'utilisation paginée
 
 ```bash
 curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
   "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/usage?from=2026-11-01T00:00:00Z&to=2026-12-01T00:00:00Z&limit=100"
 ```
 
-- `from` et `to` sont obligatoires. Ce sont des horodatages ISO 8601 avec fuseau horaire. `to` doit
-  être postérieur à `from` d’au plus 400 jours.
-- `limit` va de 1 à 200. La valeur par défaut est 100.
-- Pour lire la page suivante, envoyez la même requête avec `cursor` égal au `nextCursor` de la
-  réponse précédente. `nextCursor` vaut `null` à la dernière page.
+- `from` et `to` sont des horodatages ISO 8601 avec fuseau horaire (`to` après `from`, maximum 400
+  jours).
+- `limit` accepte `1` à `200` (défaut `100`).
+- Pour la page suivante, passez `nextCursor` dans `cursor` jusqu'à ce que `nextCursor` soit `null`.
+  D'autres routes Core v2 utilisent `page`/`pageSize` ou `after`; consultez
+  [Référence de l'API](/fr/public-cloud/api/reference/).
 
-La réponse est un objet `usage`. Ses `rows` listent l’utilisation par ressource et par période, de
-la plus récente à la plus ancienne. `totals` additionne les lignes tarifées de toute la période, par
-devise. Chaque montant est une chaîne qui contient un nombre entier dans la plus petite unité de la
-devise (les cents pour `CAD`).
+La réponse contient un objet `usage` avec `rows` (du plus récent au plus ancien) et `totals` par
+devise (entiers sous forme de chaînes dans l'unité minimale, soit les cents pour `CAD`).
 
-## 5. Lire les erreurs
+## 5. Gérer les erreurs et les limites de débit
 
-Lisez d’abord le code d’état, puis le `code` du corps de la réponse quand il y en a un. Le `code`
-est stable. Le message peut changer.
+Lisez le code HTTP d'abord, puis le champ `code` (format `CodedApiError`) ou `error` (format plat).
+Appuyez votre logique sur `code` lorsqu'il est présent car le libellé du message peut évoluer.
 
-- `401` avec `{"error": "unauthorized"}` : le jeton est absent, erroné, expiré ou révoqué. Vérifiez
-  l’en-tête `Authorization`.
-- `403` avec le code `token_not_permitted` : le jeton n’est pas autorisé à envoyer cette requête. Un
-  jeton permet seulement de lire les routes couvertes par ses droits de lecture.
-- `404` : le compte n’existe pas, vous n’en êtes pas membre ou votre rôle ne permet pas cette
-  lecture. Utilisez un identifiant tiré de `GET /v1/accounts`.
-- `400` avec `{"error": "invalid usage request"}` : un paramètre de requête n’est pas valide.
-- `502` et `503` : un service ne peut pas répondre pour le moment. Réessayez plus tard, en
-  allongeant le délai entre les essais.
+- `400` (`{"error": "invalid usage request"}`) : paramètre de requête ou charge utile invalide.
+- `401` (`{"error": "unauthorized"}`) : jeton manquant, erroné, expiré ou révoqué.
+- `403` (`code: "token_not_permitted"`) : méthode autre que `GET` ou route hors des portées PAT du
+  jeton. Les écritures exigent une session console JWT.
+- `403` (`code: "recent_auth_required"`) : une action sensible exige une validation MFA de moins de
+  `900s` (15 minutes).
+- `404` : compte introuvable, absence d'appartenance ou rôle insuffisant.
+- `429` : limite de débit du sous-système atteinte. Respectez `Retry-After` et appliquez un délai
+  exponentiel.
+- `502` / `503` : dépendance temporairement indisponible. Réessayez avec délai progressif.
 
 :::caution
 
-Après 20 échecs de vérification du jeton en moins d’une minute, votre adresse IP est bloquée jusqu’à
-une minute après le premier échec. Au lieu de réessayer, corrigez le jeton.
+Après 20 vérifications de jeton échouées en moins d'une minute, votre adresse IP source est bloquée
+pendant une minute. Corrigez le jeton avant de réessayer.
 
 :::
 
 ## Étapes suivantes
 
-- [Référence API](/fr/public-cloud/api/reference/) : l’organisation de l’API, les versions, la
-  pagination et les erreurs.
-- [Lire le DNS avec l’API](/fr/public-cloud/dns/api/) : les zones, les jeux d’enregistrements et le
-  DNS inverse.
+- [Authentification de l'API](/fr/public-cloud/api/authentication/) : hôtes canoniques, 6 portées
+  PAT (41 routes `GET`), MFA et limites de débit.
+- [Référence de l'API](/fr/public-cloud/api/reference/) : les 34 groupes de services et
+  l'explorateur d'API interactif.
+- [SDK et serveurs MCP](/fr/public-cloud/api/sdks-and-mcp/) : SDK TypeScript expérimental, MCP d'API
+  client en lecture seule et MCP de documentation public.
+- [Lire le DNS avec l'API](/fr/public-cloud/dns/api/) : zones, jeux d'enregistrements et DNS
+  inverse.

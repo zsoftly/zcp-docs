@@ -2,7 +2,8 @@
 title: ZSoftly Cloud API Reference
 description:
   Customer API hub for ZSoftly Cloud Platform (ZCP) at https://api.zcp.zsoftly.ca (/v1/*),
-  connecting to the standalone Interactive API Explorer, OpenAPI 3.1 contract, and Docs MCP.
+  connecting to the standalone Interactive API Explorer, OpenAPI 3.1 contract, SDKs, and MCP
+  servers.
 sidebar_position: 3
 ---
 
@@ -13,8 +14,10 @@ import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro'
 <ApiExplorerCta lang="en" />
 
 The ZSoftly Cloud API is a versioned JSON API over HTTPS. Use `https://api.zcp.zsoftly.ca` as the
-primary API server without a trailing slash. Every customer route starts with `/v1` and remains
-path-stable independently of ZCP platform release numbers.
+canonical API server without a trailing slash (Console: `https://console.zcp.zsoftly.ca`, Identity:
+`https://id.zcp.zsoftly.ca`, Docs: `https://docs.zcp.zsoftly.ca`; legacy aliases `cloud.zsoftly.ca`
+and `id.zsoftly.ca` remain retained for compatibility). Every customer route starts with `/v1` and
+remains path-stable independently of ZCP platform release numbers.
 
 <ConsoleDeepLink
   href="https://console.zcp.zsoftly.ca/console/#/profile?section=tokens"
@@ -34,117 +37,452 @@ path-stable independently of ZCP platform release numbers.
 
 ## Service Directory
 
-Jump directly to any of the 34 service groups in the standalone Interactive API Explorer at
+Jump directly to any of the 34 service groups (377 customer operations) in the standalone
+Interactive API Explorer at
 [`https://api.zcp.zsoftly.ca/v1/docs`](https://api.zcp.zsoftly.ca/v1/docs).
 
 ### Account, Identity, and Access
 
-| Service                                                               | Operations | Scope                                                                          |
-| --------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------ |
-| [Accounts](https://api.zcp.zsoftly.ca/v1/docs#tag/accounts)           | 23         | Personal and organization accounts, activation, availability, and lifecycle    |
-| [Members](https://api.zcp.zsoftly.ca/v1/docs#tag/members)             | 14         | Organization memberships, invitations, custom IAM roles, policies, and SSO     |
-| [API Tokens](https://api.zcp.zsoftly.ca/v1/docs#tag/api-tokens)       | 6          | Scoped read-only personal API tokens (`zcp_pat_*`) and token management        |
-| [Profile](https://api.zcp.zsoftly.ca/v1/docs#tag/profile)             | 8          | Authenticated user preferences, terms, welcome status, and transfer consents   |
-| [Native Access](https://api.zcp.zsoftly.ca/v1/docs#tag/native-access) | 8          | CloudStack native tenant provisioning and native API key pairs                 |
-| [Audit](https://api.zcp.zsoftly.ca/v1/docs#tag/audit)                 | 3          | Merged cloud and Core account activity feeds, event queries, and audit exports |
-| [Notifications](https://api.zcp.zsoftly.ca/v1/docs#tag/notifications) | 5          | In-app notifications, read state, and user notification preferences            |
-| [Operations](https://api.zcp.zsoftly.ca/v1/docs#tag/operations)       | 1          | Cross-service in-progress operational status for an account                    |
+<table>
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Operations</th>
+      <th>Scope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/accounts">Accounts</a>
+      </td>
+      <td>23</td>
+      <td>Personal and organization accounts, activation, availability, and lifecycle</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/members">Members</a>
+      </td>
+      <td>14</td>
+      <td>Organization memberships, invitations, custom IAM roles, policies, and SSO</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/api-tokens">API Tokens</a>
+      </td>
+      <td>6</td>
+      <td>
+        Scoped read-only personal API tokens (<code>zcp_pat_*</code>) and token management
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/profile">Profile</a>
+      </td>
+      <td>8</td>
+      <td>Authenticated user preferences, terms, welcome status, and transfer consents</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/native-access">Native Access</a>
+      </td>
+      <td>8</td>
+      <td>Signed native compute API tenant provisioning and HMAC API key pairs</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/audit">Audit</a>
+      </td>
+      <td>3</td>
+      <td>
+        Merged cloud and Core account activity feeds, event queries, and CSV/JSON audit exports
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/notifications">Notifications</a>
+      </td>
+      <td>5</td>
+      <td>In-app notifications, read state, and user notification preferences</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/operations">Operations</a>
+      </td>
+      <td>1</td>
+      <td>Cross-service in-progress operational status for an account</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Infrastructure, Containers, and Data
 
-| Service                                                                 | Operations | Scope                                                                            |
-| ----------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------- |
-| [Compute](https://api.zcp.zsoftly.ca/v1/docs#tag/compute)               | 14         | Virtual machine instances, reinstall, expunge, plans, and cloud actions          |
-| [Networking](https://api.zcp.zsoftly.ca/v1/docs#tag/networking)         | 5          | Network resource relationship maps and deferred isolated network deletions       |
-| [Object Storage](https://api.zcp.zsoftly.ca/v1/docs#tag/object-storage) | 9          | S3-compatible object storage classes, account keys, and scoped S3 identities     |
-| [Kubernetes](https://api.zcp.zsoftly.ca/v1/docs#tag/kubernetes)         | 12         | Managed Kubernetes clusters, worker pools, kubeconfig issuance, and upgrades     |
-| [Containers](https://api.zcp.zsoftly.ca/v1/docs#tag/containers)         | 33         | Container Apps, Container Jobs, schedules, logs, metrics, and Container Registry |
-| [Databases](https://api.zcp.zsoftly.ca/v1/docs#tag/databases)           | 21         | Managed Databases provisioning, backups, PITR, metrics, and credential rotation  |
-| [DNS](https://api.zcp.zsoftly.ca/v1/docs#tag/dns)                       | 41         | Public, private, and forwarding DNS zones, records, DNSSEC, health checks, PTR   |
-| [Domains](https://api.zcp.zsoftly.ca/v1/docs#tag/domains)               | 35         | Domain search, quotes, registration, transfers, renewals, WHOIS, and locks       |
-| [Tags](https://api.zcp.zsoftly.ca/v1/docs#tag/tags)                     | 6          | Resource tagging, tag search, bulk updates, and tag policies                     |
+<table>
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Operations</th>
+      <th>Scope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/compute">Compute</a>
+      </td>
+      <td>14</td>
+      <td>Virtual machine instances, reinstall, expunge, plans, and cloud actions</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/networking">Networking</a>
+      </td>
+      <td>5</td>
+      <td>Network resource relationship maps and deferred isolated network deletions</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/object-storage">Object Storage</a>
+      </td>
+      <td>9</td>
+      <td>S3-compatible object storage classes, account keys, and scoped S3 identities</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/kubernetes">Kubernetes</a>
+      </td>
+      <td>12</td>
+      <td>Managed Kubernetes clusters, worker pools, kubeconfig issuance, and upgrades</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/containers">Containers</a>
+      </td>
+      <td>33</td>
+      <td>Container Apps, Container Jobs, schedules, logs, metrics, and Container Registry</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/databases">Databases</a>
+      </td>
+      <td>21</td>
+      <td>Managed Databases provisioning, backups, PITR, metrics, and credential rotation</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/dns">DNS</a>
+      </td>
+      <td>41</td>
+      <td>Public, private, and forwarding DNS zones, records, DNSSEC, health checks, PTR</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/domains">Domains</a>
+      </td>
+      <td>35</td>
+      <td>Domain search, quotes, registration, transfers, renewals, WHOIS, and locks</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/tags">Tags</a>
+      </td>
+      <td>6</td>
+      <td>Resource tagging, tag search, bulk updates, and tag policies</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Security, Keys, and Configuration
 
-| Service                                                             | Operations | Scope                                                                           |
-| ------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| [Certificates](https://api.zcp.zsoftly.ca/v1/docs#tag/certificates) | 12         | Managed (ACME) and imported TLS certificates and service attachments            |
-| [KMS](https://api.zcp.zsoftly.ca/v1/docs#tag/kms)                   | 13         | Key Management Service transit keys, encrypt/decrypt, rotation, and policies    |
-| [Secrets](https://api.zcp.zsoftly.ca/v1/docs#tag/secrets)           | 13         | Secrets Manager storage, versioning, reveal, access grants, and rotation        |
-| [Parameters](https://api.zcp.zsoftly.ca/v1/docs#tag/parameters)     | 7          | Parameter Store hierarchical parameters, secure strings, versions, and policies |
+<table>
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Operations</th>
+      <th>Scope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/certificates">Certificates</a>
+      </td>
+      <td>12</td>
+      <td>Managed (ACME) and imported TLS certificates and service attachments</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/kms">KMS</a>
+      </td>
+      <td>13</td>
+      <td>Key Management Service transit keys, encrypt/decrypt, rotation, and policies</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/secrets">Secrets</a>
+      </td>
+      <td>13</td>
+      <td>Secrets Manager storage, versioning, reveal, access grants, and rotation</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/parameters">Parameters</a>
+      </td>
+      <td>7</td>
+      <td>Parameter Store hierarchical parameters, secure strings, versions, and policies</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Billing, Commercial, and Catalogues
 
-| Service                                                           | Operations | Scope                                                                            |
-| ----------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------- |
-| [Billing](https://api.zcp.zsoftly.ca/v1/docs#tag/billing)         | 25         | Invoices, payment methods, prepaid wallet, coupons, tax addresses, and Free Plan |
-| [Usage](https://api.zcp.zsoftly.ca/v1/docs#tag/usage)             | 4          | Account usage records, grouped rated summaries, and CSV or JSON exports          |
-| [Costs](https://api.zcp.zsoftly.ca/v1/docs#tag/costs)             | 4          | Cost Explorer time-series breakdowns, dimensions, and organization rollups       |
-| [Budgets](https://api.zcp.zsoftly.ca/v1/docs#tag/budgets)         | 7          | Monthly spend budgets and budget alert history                                   |
-| [Pricing](https://api.zcp.zsoftly.ca/v1/docs#tag/pricing)         | 9          | Pricing catalogues, offering eligibility, zone capacity, and saved estimates     |
-| [Savings](https://api.zcp.zsoftly.ca/v1/docs#tag/savings)         | 4          | Automated cost optimization and savings recommendations                          |
-| [Orders](https://api.zcp.zsoftly.ca/v1/docs#tag/orders)           | 5          | Customer service orders, instance launch tracking, and cancellation              |
-| [Requests](https://api.zcp.zsoftly.ca/v1/docs#tag/requests)       | 3          | Quota changes, cancellations, and support plan requests                          |
-| [Marketplace](https://api.zcp.zsoftly.ca/v1/docs#tag/marketplace) | 4          | Authenticated Marketplace catalogue and listing details                          |
-| [Store](https://api.zcp.zsoftly.ca/v1/docs#tag/store)             | 4          | Authenticated Store catalogue and service offers                                 |
-| [Publisher](https://api.zcp.zsoftly.ca/v1/docs#tag/publisher)     | 8          | Marketplace publisher registration, categories, and draft listing review         |
-| [Support](https://api.zcp.zsoftly.ca/v1/docs#tag/support)         | 5          | Customer support departments, support tickets, and ticket replies                |
-| [Public](https://api.zcp.zsoftly.ca/v1/docs#tag/public)           | 12         | Unauthenticated platform settings, domain search, and public catalogues          |
+<table>
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Operations</th>
+      <th>Scope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/billing">Billing</a>
+      </td>
+      <td>25</td>
+      <td>Invoices, payment methods, prepaid wallet, coupons, tax addresses, and Free Plan</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/usage">Usage</a>
+      </td>
+      <td>4</td>
+      <td>Account usage records, grouped rated summaries, and CSV or JSON exports</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/costs">Costs</a>
+      </td>
+      <td>4</td>
+      <td>Cost Explorer time-series breakdowns, dimensions, and organization rollups</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/budgets">Budgets</a>
+      </td>
+      <td>7</td>
+      <td>Monthly spend budgets and budget alert history</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/pricing">Pricing</a>
+      </td>
+      <td>9</td>
+      <td>Pricing catalogues, offering eligibility, zone capacity, and saved estimates</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/savings">Savings</a>
+      </td>
+      <td>4</td>
+      <td>Automated cost optimization and savings recommendations</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/orders">Orders</a>
+      </td>
+      <td>5</td>
+      <td>Customer service orders, instance launch tracking, and cancellation</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/requests">Requests</a>
+      </td>
+      <td>3</td>
+      <td>Quota changes, cancellations, and support plan requests</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/marketplace">Marketplace</a>
+      </td>
+      <td>4</td>
+      <td>Authenticated Marketplace catalogue and listing details</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/store">Store</a>
+      </td>
+      <td>4</td>
+      <td>Authenticated Store catalogue and service offers</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/publisher">Publisher</a>
+      </td>
+      <td>8</td>
+      <td>Marketplace publisher registration, categories, and draft listing review</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/support">Support</a>
+      </td>
+      <td>5</td>
+      <td>Customer support departments, support tickets, and ticket replies</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://api.zcp.zsoftly.ca/v1/docs#tag/public">Public</a>
+      </td>
+      <td>12</td>
+      <td>Unauthenticated platform settings, domain search, and public catalogues</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Contract, SDKs, and MCP
 
 - **Interactive API Explorer**:
   [`https://api.zcp.zsoftly.ca/v1/docs`](https://api.zcp.zsoftly.ca/v1/docs)
-- **Primary API server**: `https://api.zcp.zsoftly.ca` (paths under `/v1/*`)
+- **Canonical API server**: `https://api.zcp.zsoftly.ca` (paths under `/v1/*`)
 - **OpenAPI 3.1 contract**:
   [`https://api.zcp.zsoftly.ca/v1/openapi.json`](https://api.zcp.zsoftly.ca/v1/openapi.json)
-- **Read-only Documentation MCP**:
-  [`https://docs.zcp.zsoftly.ca/mcp`](https://docs.zcp.zsoftly.ca/mcp) (no credentials required)
-- **Generated SDKs and Customer API MCP**: generated from the published customer OpenAPI 3.1
-  contract so types, endpoints, and docs remain synchronized.
+- **Public Read-Only Documentation MCP**:
+  [`https://docs.zcp.zsoftly.ca/mcp`](https://docs.zcp.zsoftly.ca/mcp) (5 tools, no credentials)
+- **Experimental TypeScript SDK & Customer Read-Only API MCP**: see
+  [SDKs and MCP Servers](/public-cloud/api/sdks-and-mcp/) for Cloudflare Forge 0.5.1 SDK packaging
+  and the 41 read-only PAT MCP tools.
 - **Public contract boundary**: staff, administrative, internal, webhook, and privileged workload
   routes are excluded from the customer OpenAPI contract and all customer tooling.
 
 ```bash
 # Quick check against the live API using a Personal API Token
-curl -H "Authorization: Bearer $ZCP_API_TOKEN" \
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
   https://api.zcp.zsoftly.ca/v1/accounts
 ```
 
 ## Authentication & MFA Matrix
 
-| Endpoint Class                    | Mechanism                       | Access Level                                                                |
-| --------------------------------- | ------------------------------- | --------------------------------------------------------------------------- |
-| Public endpoints (`/v1/public/*`) | None                            | Public catalog and metadata, no credentials required                        |
-| Personal API tokens (`zcp_pat_*`) | `Authorization: Bearer <token>` | Single-account, read-only `GET` on approved routes                          |
-| Interactive console sessions      | Keycloak OIDC bearer session    | Full read/write access governed by account RBAC role                        |
-| Sensitive actions                 | Recent MFA step-up (15 min)     | Required for token creation, DNSSEC/zone deletion, IAM, and domain transfer |
+<table>
+  <thead>
+    <tr>
+      <th>Endpoint Class</th>
+      <th>Mechanism</th>
+      <th>Access Level</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        Public endpoints (<code>{'/v1/public/*'}</code>)
+      </td>
+      <td>None</td>
+      <td>Public catalog and metadata, no credentials required</td>
+    </tr>
+    <tr>
+      <td>
+        Personal API tokens (<code>{'zcp_pat_*'}</code>)
+      </td>
+      <td>
+        <code>Authorization: Bearer &lt;token&gt;</code>
+      </td>
+      <td>
+        Single-account, read-only <code>GET</code> across 41 endpoints in 6 scopes (
+        <code>account</code>, <code>billing</code>, <code>team</code>, <code>domains</code>,{' '}
+        <code>dns</code>, <code>certificates</code>), max 365 days
+      </td>
+    </tr>
+    <tr>
+      <td>Interactive console sessions</td>
+      <td>OIDC session JWT</td>
+      <td>Full read/write access governed by account RBAC role</td>
+    </tr>
+    <tr>
+      <td>Sensitive actions</td>
+      <td>
+        Recent MFA step-up (<code>900s</code> / 15 min)
+      </td>
+      <td>
+        Required for token creation, DNSSEC/zone deletion, IAM, domain transfer, secret reveal, and
+        native keys; returns <code>403 recent_auth_required</code> when expired
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-See [API Authentication](/public-cloud/api/authentication/) for full token permissions, rate limits,
-and revocation steps.
+See [API Authentication](/public-cloud/api/authentication/) for full token permissions, error
+shapes, rate limits, and revocation steps.
 
 ## Route Organization, Versioning, and Pagination
 
 - `/v1/accounts` lists accounts you belong to.
 - `/v1/accounts/{id}/...` scopes resources to one account ID returned by `GET /v1/accounts`.
-- `/v1/me/...` holds interactive user settings (not accessible with `zcp_pat_*` tokens).
+- `/v1/me/...` holds interactive user settings and notifications (not accessible with `zcp_pat_*`).
 - `/v1/public/...` serves unauthenticated public configuration and catalog metadata.
 - **Versioning**: paths stay under `/v1/*`. New optional fields appear additively; ignore unknown
   fields.
-- **Pagination**: usage endpoints accept `limit` and `cursor` (`nextCursor` is `null` on the final
-  page). Resource lists return up to 25 items per page; follow `nextPage`.
+- **Pagination**: depending on the endpoint, lists use `cursor`/`limit` (such as `/usage`),
+  `page`/`pageSize` (resource tables), or `after` (chronological log and audit feeds).
 
-## Error Codes
+## Error Codes and Rate Limits
 
-| Status | Meaning                                                                           |
-| ------ | --------------------------------------------------------------------------------- |
-| `400`  | Invalid request parameter or payload.                                             |
-| `401`  | Missing, invalid, expired, or revoked credential.                                 |
-| `403`  | `token_not_permitted`: route or HTTP method is not permitted for this credential. |
-| `404`  | Account or resource does not exist, or your role does not allow reading it.       |
-| `502`  | Upstream service did not respond. Retry later.                                    |
-| `503`  | Service temporarily unavailable. Retry with exponential backoff.                  |
+Errors return either `CodedApiError` (`{"error": "...", "code": "..."}`) or flat `{"error": "..."}`.
+Parse `code` when present.
+
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>400</code>
+      </td>
+      <td>Invalid request parameter or payload.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>401</code>
+      </td>
+      <td>Missing, invalid, expired, or revoked credential.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>403</code>
+      </td>
+      <td>
+        <code>token_not_permitted</code> (route/method blocked for PAT) or{' '}
+        <code>recent_auth_required</code> (MFA check older than <code>900s</code>).
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>404</code>
+      </td>
+      <td>Account or resource does not exist, or your role does not allow reading it.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>429</code>
+      </td>
+      <td>
+        Subsystem rate limit exceeded (or 20 failed PAT checks/minute IP block). Respect{' '}
+        <code>Retry-After</code> and back off exponentially.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>502</code> / <code>503</code>
+      </td>
+      <td>Upstream service unavailable. Retry with exponential backoff.</td>
+    </tr>
+  </tbody>
+</table>
 
 See also: [API Authentication](/public-cloud/api/authentication/),
 [API Quickstart](/public-cloud/api/quickstart/),
+[SDKs and MCP Servers](/public-cloud/api/sdks-and-mcp/),
+[Native Compute API Access](/public-cloud/api/native-access/),
 [Security and Authentication Architecture](/architecture/security-and-auth/).

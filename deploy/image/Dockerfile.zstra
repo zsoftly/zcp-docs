@@ -14,6 +14,7 @@ COPY services/zstra-docs-mcp/governance.mjs \
      /app/
 
 COPY dist/zstra-index.json /srv-index/zstra-index.json
+COPY dist/llms.txt /srv-index/llms.txt
 COPY public/openapi/customer.openapi.json /srv-index/customer.openapi.json
 
 ENV NODE_ENV=production \
@@ -21,6 +22,7 @@ ENV NODE_ENV=production \
     ZSTRA_PORT=8081 \
     ZSTRA_PROVIDER=retrieval \
     ZSTRA_INDEX_PATH=/srv-index/zstra-index.json \
+    ZSTRA_LLMS_TXT_PATH=/srv-index/llms.txt \
     ZSTRA_OPENAPI_PATH=/srv-index/customer.openapi.json
 
 USER 65532:65532

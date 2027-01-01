@@ -1,103 +1,83 @@
 ---
 sidebar_position: 3
 title: Configuration du profil
+description:
+  Gérez votre profil utilisateur ZCP V2, vos préférences, vos jetons d'API personnels, vos
+  notifications, les limites du compte et les journaux d'activité sur console.zcp.zsoftly.ca.
 ---
 
-## Configurer votre profil utilisateur dans ZSoftly Public Cloud
-
-La configuration du profil utilisateur de **ZSoftly Public Cloud** vous permet de gérer vos
-renseignements personnels, de configurer les paramètres de paiement, de personnaliser vos
-préférences et de suivre l'activité de votre compte.
+Dans ZCP V2 (`https://console.zcp.zsoftly.ca`), vos réglages personnels se trouvent sous **Mon
+profil**, tandis que les ressources, la facturation, l'équipe, les limites et les journaux d'audit
+relèvent de **Compte** et **IAM** pour le compte personnel ou d'organisation sélectionné.
 
 :::tip
 
-Vous voulez inviter des collègues, créer des rôles, activer l'authentification à deux facteurs ou
-changer votre mot de passe? Ces fonctions se trouvent sous [IAM](/fr/public-cloud/iam/overview),
-dans Utilisateurs, Rôles et permissions, et Sécurité du compte.
+Pour inviter des membres dans une organisation, gérer des rôles et politiques IAM, imposer SSO ou
+configurer la sécurité du compte, consultez [Vue d'ensemble IAM](/fr/public-cloud/iam/overview/) et
+[Sécurité du compte](/fr/public-cloud/iam/security/).
 
 :::
 
-### Mettre à jour vos renseignements personnels
+## Gérer Mon profil
 
-Gardez vos renseignements personnels à jour afin que votre profil demeure exact.
+Connectez-vous à `https://console.zcp.zsoftly.ca` et ouvrez **Mon profil** dans le menu de compte :
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Personal Details** pour mettre à jour vos renseignements personnels.
-- Cliquez sur **Soumettre** pour enregistrer les changements.
+- **Profil et préférences** : choisissez la langue d'affichage (français canadien ou anglais), le
+  thème (clair ou sombre), le fuseau horaire et vos préférences (`/v1/me/*`).
+- **Authentification multifacteur (MFA)** : gérez votre deuxième facteur auprès du fournisseur
+  d'identité (`https://id.zcp.zsoftly.ca`). Les actions sensibles dans ZCP V2 exigent une
+  vérification MFA de moins de 15 minutes (`900s`).
+- **Paramètres de notification** : réglez vos alertes intégrées et par courriel sous **Mon profil**
+  -> **Notifications** (`/v1/me/notification-settings`).
+- **Jetons d'API personnels (`zcp_pat_*`)** : créez et révoquez vos jetons en lecture seule liés à
+  un compte sous **Mon profil** -> **Jetons API**.
 
-![Page Renseignements personnels dans le menu Profil](../../../../../assets/profile-setup/profile-setup-personal-details.webp)
+## Jetons d'API personnels et sessions console JWT
 
-### Gérer les renseignements de facturation
+ZCP V2 applique une séparation stricte entre les sessions navigateur et les jetons personnels :
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Personal Details**, puis ouvrez **Billing Details**.
-- Ajoutez ou mettez à jour la **Billing Address** et le **Phone Number**.
-- Cliquez sur **Soumettre** pour enregistrer les changements.
+| Identifiant                         | Où le gérer                                        | Portée                                                                                                                                      |
+| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Session console JWT (OIDC)          | Connexion interactive sur `console.zcp.zsoftly.ca` | Lecture et écriture complètes selon votre rôle RBAC, avec validation MFA `900s` pour les actions sensibles                                  |
+| Jeton d'API personnel (`zcp_pat_*`) | **Mon profil** -> **Jetons API**                   | Lecture seule (`GET`) sur un seul compte et 6 portées (`account`, `billing`, `team`, `domains`, `dns`, `certificates`), durée max 365 jours |
 
-![Section Renseignements de facturation sous Détails de l'entreprise](../../../../../assets/profile-setup/profile-setup-billing-details.webp)
+Consultez [Authentification de l'API](/fr/public-cloud/api/authentication/) pour la création et la
+révocation étape par étape.
 
-### Personnaliser les préférences du compte
+## Limites du compte et demandes de hausse
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Account Preferences**.
-- Choisissez **Light Mode** ou **Dark Mode**.
-
-![Préférences du compte avec les options de mode clair et sombre](../../../../../assets/profile-setup/profile-setup-account-preferences.webp)
-
-### Modifier les paramètres de date et d'heure
-
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Date and Time Settings**.
-- Choisissez votre **Preferred Time Zone** et votre **Date Time Format**.
-- Cliquez sur **Soumettre** pour appliquer les changements.
-
-![Paramètres de date et d'heure avec les options de fuseau horaire et de format de date](../../../../../assets/profile-setup/profile-setup-date-time-settings.webp)
-
-### Définir les limites du compte
-
-Les nouveaux comptes commencent avec ces limites :
+Les nouveaux comptes démarrent avec des limites de base pour prévenir les abus tout en couvrant les
+premiers déploiements :
 
 - **4** vCPU
 - **8 Go** de mémoire
 - **2** instances
 - **2** adresses IP publiques
 
-Les limites de départ empêchent l'abus du crédit promotionnel et suffisent à la plupart des premiers
-projets. Un compte garde ces limites jusqu'à un premier paiement accepté : une facture payée, ou un
-crédit prépayé couvrant l'utilisation prévue. Après ce paiement, notre équipe examine chaque demande
-d'augmentation. Les augmentations importantes sont examinées une à une. Certaines sont temporaires.
-Une augmentation est sans frais. Les ressources ajoutées sont facturées aux tarifs habituels.
+Ces limites restent en place jusqu'au premier paiement réussi (facture réglée ou crédit prépayé
+couvrant l'utilisation prévue). Une hausse de quota est sans frais; seules les ressources utilisées
+sont facturées aux tarifs habituels.
 
-Pour consulter vos limites ou en demander davantage :
+Pour consulter vos limites ou demander une augmentation :
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Account Limit** pour consulter le tableau d'allocation des ressources.
-- Cliquez sur **Request To Increase** pour demander des ressources supplémentaires. Notre équipe
-  traite chaque demande.
+1. Sélectionnez le compte cible dans `https://console.zcp.zsoftly.ca`.
+2. Ouvrez **Compte** -> **Limites et demandes** (ou utilisez
+   `POST /v1/accounts/{accountId}/requests`).
+3. Choisissez **Hausse de quota**, indiquez la région (`YOW1` ou `YUL1`), la limite souhaitée et le
+   besoin, puis soumettez.
 
-Vous pouvez aussi écrire à [support@zsoftly.ca](mailto:support@zsoftly.ca) ou utiliser le
-[formulaire de contact](https://zsoftly.ca/contact?source=docs&topic=support) avec le sujet **Help
-with an existing service**. Indiquez votre numéro de compte et les limites dont vous avez besoin.
-Nous ouvrons un billet de soutien pour chaque demande.
+Vous pouvez aussi ouvrir un [billet de soutien](/fr/public-cloud/support/) dans la console ou écrire
+à [support@zsoftly.ca](mailto:support@zsoftly.ca) avec votre identifiant de compte.
 
-![Page Limite du compte affichant le tableau d'allocation des ressources avec le bouton Demander une augmentation](../../../../../assets/profile-setup/profile-setup-account-limit.webp)
+## Journaux d'activité et pistes d'audit
 
-### Consulter les journaux d'activité
+Ouvrez **Compte** -> **Activité** pour consulter les journaux d'audit fusionnés d'infrastructure et
+Core v2 et exporter les événements filtrés en CSV ou JSON. Consultez
+[Activité du compte, notifications et limites](/fr/public-cloud/account/activity-and-limits/).
 
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Journaux d'activité** pour surveiller les actions et changements du système.
-- Utilisez la barre de recherche pour filtrer les journaux par mots-clés.
+## Renseignements de facturation
 
-![Journaux d'activité avec le filtre de recherche](../../../../../assets/profile-setup/profile-setup-activity-logs.webp)
-
-### Consulter l'historique de connexion
-
-- Cliquez sur votre **nom d'utilisateur** (en haut à droite) pour ouvrir le menu **Profil**.
-- Sélectionnez **Login History** pour consulter les connexions enregistrées.
-
-![Historique de connexion affichant les connexions récentes](../../../../../assets/profile-setup/profile-setup-login-history.webp)
-
-### Conclusion
-
-Gérez votre profil ZSoftly Public Cloud pour renforcer les paramètres de sécurité et personnaliser
-votre compte selon vos besoins.
+Les propriétaires et administrateurs de facturation gèrent l'adresse de facturation, les taxes, les
+modes de paiement, le portefeuille prépayé et les factures sous **Facturation**. Consultez
+[Vue d'ensemble de la facturation](/fr/public-cloud/billing/) et
+[Gestion des coûts](/fr/public-cloud/billing/cost-management/).

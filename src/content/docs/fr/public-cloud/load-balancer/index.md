@@ -68,9 +68,37 @@ Cliquez sur **Supprimer la règle**, puis sur **Confirmer la suppression**.
 
 :::caution
 
-La nouvelle console n'offre pas encore la gestion des équilibreurs de charge avec Terraform.
+Les équilibreurs de charge Core v2 ne prennent pas encore en charge `zcp-cli` ni Terraform.
+Gérez-les dans la console ou inspectez les relations réseau avec l'API Networking Core v2.
 
 :::
 
+## Flux API
+
+Inspectez les relations entre IP publiques, règles d'équilibrage et instances via
+[l'API Networking Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/networking) avec une
+session console JWT (les jetons `zcp_pat_*` ne couvrent pas le réseautage).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Read network resource map (public IPs, load balancer rules, and instances)
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/networks/$NETWORK_ID/map"
+```
+
+## Dépannage
+
+- **Impossible d'ajouter une règle sur une IP publique** : vérifiez que l'adresse n'utilise pas déjà
+  le NAT statique et que le port public n'entre pas en conflit avec une redirection de ports.
+- **Le trafic n'atteint pas les instances** : vérifiez que les instances appartiennent au même
+  réseau isolé ou niveau public VPC, écoutent sur le port privé défini et autorisent ce port dans
+  leur pare-feu système.
+- **Besoin de terminaison TLS** : l'équilibreur réseau transfère TCP/UDP; terminez TLS sur votre
+  mandataire d'application ou associez des [certificats](/fr/public-cloud/security/certificates/)
+  sur les services pris en charge.
+
 Voir aussi : [Créer un réseau isolé](/fr/public-cloud/networking/public-network/create),
-[IP publiques](/fr/public-cloud/networking/public-network/public-ips)
+[IP publiques](/fr/public-cloud/networking/public-network/public-ips),
+[Explorateur d'API interactif : Networking](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/networking)

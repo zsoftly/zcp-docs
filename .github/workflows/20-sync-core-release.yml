@@ -1,0 +1,159 @@
+name: '20: Sync Core OpenAPI Release'
+
+# Triggered by zsoftly/zcp-core releases (`repository_dispatch: [core-release]`) or manually
+# via `workflow_dispatch`. Downloads the released customer OpenAPI 3.1 contract, verifies its
+# optional SHA-256 digest, runs strict sync/validation, tests, build, and opens a PR.
+
+on:
+  repository_dispatch:
+    types: [core-release]
+  workflow_dispatch:
+    inputs:
+      openapi_url:
+        description: 'HTTPS URL to the released customer.openapi.json artifact'
+        required: true
+        type: string
+        default: 'https://api.zcp.zsoftly.ca/v1/openapi.json'
+      release_tag:
+        description: 'ZCP Core release tag (e.g. v2.1.0)'
+        required: true
+        type: string
+      openapi_sha256:
+        description: 'Optional expected SHA-256 hex digest for customer.openapi.json'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: sync-core-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  sync-core-release:
+    name: Sync Core OpenAPI & Open PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENAPI_URL: ${{ github.event.client_payload.openapi_url || inputs.openapi_url || 'https://api.zcp.zsoftly.ca/v1/openapi.json' }}
+      RELEASE_TAG: ${{ github.event.client_payload.release_tag || inputs.release_tag || 'latest' }}
+      OPENAPI_SHA256: ${{ github.event.client_payload.openapi_sha256 || inputs.openapi_sha256 || '' }}
+    steps:
+      - name: '00: Checkout'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: '01: Setup Node.js'
+        uses: ./.github/actions/setup-node
+
+      - name: '02: Download and verify released customer.openapi.json'
+        run: |
+          set -euo pipefail
+          if [[ ! "$OPENAPI_URL" =~ ^https://(api\.zcp\.zsoftly\.ca|dev-api\.zcp\.zsoftly\.ca|qa-api\.zcp\.zsoftly\.ca|github\.com|raw\.githubusercontent\.com|objects\.githubusercontent\.com)/ ]]; then
+            echo "[FAIL] OPENAPI_URL must be an HTTPS URL on an approved ZSoftly or GitHub host: $OPENAPI_URL"
+            exit 1
+          fi
+
+          SPEC_FILE="${RUNNER_TEMP}/customer.openapi.json"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            -o "$SPEC_FILE" "$OPENAPI_URL"
+
+          ACTUAL_SHA="$(sha256sum "$SPEC_FILE" | awk '{print $1}')"
+          echo "[OK] Downloaded customer.openapi.json (sha256: ${ACTUAL_SHA})"
+
+          if [[ -n "$OPENAPI_SHA256" ]]; then
+            EXPECTED_SHA="$(printf '%s' "$OPENAPI_SHA256" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
+            if [[ ! "$EXPECTED_SHA" =~ ^[0-9a-f]{64}$ ]]; then
+              echo "[FAIL] Provided openapi_sha256 is not a valid 64-character SHA-256 hex digest."
+              exit 1
+            fi
+            if [[ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]]; then
+              echo "[FAIL] SHA-256 mismatch: expected ${EXPECTED_SHA}, got ${ACTUAL_SHA}"
+              exit 1
+            fi
+            echo "[OK] SHA-256 checksum verified."
+          fi
+
+      - name: '03: Sync OpenAPI contract with strict tag validation'
+        run: |
+          node scripts/sync-openapi.mjs --source "${RUNNER_TEMP}/customer.openapi.json" --strict-tags
+
+      - name: '04: Check for contract changes'
+        id: diff
+        run: |
+          if git diff --quiet -- public/openapi/customer.openapi.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "[OK] public/openapi/customer.openapi.json is already up to date."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "[INFO] Detected updates in public/openapi/customer.openapi.json."
+          fi
+
+      - name: '05: Install Chromium for Playwright (build-time Mermaid SVG)'
+        if: steps.diff.outputs.changed == 'true'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: '06: Run Zstra, redirect, version, and build checks'
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          node --test services/zstra-docs-mcp/test/*.test.mjs
+          node scripts/check-redirects.mjs
+          node scripts/check-doc-versions.mjs
+          pnpm test:ai-readable
+          pnpm test:reported-links
+          pnpm build
+
+      - name: '07: Open or update pull request'
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SAFE_TAG="$(printf '%s' "$RELEASE_TAG" | tr -cd 'a-zA-Z0-9._-')"
+          BRANCH="chore/sync-core-release-${SAFE_TAG:-latest}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add public/openapi/customer.openapi.json
+          git commit -m "chore(openapi): sync customer contract for core ${SAFE_TAG:-latest}"
+          git push --force-with-lease origin "$BRANCH"
+
+          PR_TITLE="chore(openapi): sync customer OpenAPI for ZCP Core ${SAFE_TAG:-latest}"
+          PR_BODY="$(cat <<EOF
+          ## Objective
+
+          Synchronize \`public/openapi/customer.openapi.json\` with ZCP Core release \`${SAFE_TAG:-latest}\`.
+
+          ## Requirements
+
+          - Download and validate the released customer OpenAPI 3.1 specification (\`--strict-tags\`).
+          - Verify zero staff, internal, or webhook endpoints are exposed.
+          - Verify Zstra tests, redirect integrity, doc version checks, and full Astro build pass.
+
+          ## Acceptance Criteria
+
+          - [x] \`node scripts/sync-openapi.mjs --source ... --strict-tags\` succeeded
+          - [x] \`node --test services/zstra-docs-mcp/test/*.test.mjs\` passed
+          - [x] \`node scripts/check-redirects.mjs\` and \`node scripts/check-doc-versions.mjs\` passed
+          - [x] \`pnpm build\` succeeded
+          - [ ] Reviewer approved and merged
+          EOF
+          )"
+
+          EXISTING_PR="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // ""')"
+          if [[ -n "$EXISTING_PR" ]]; then
+            gh pr edit "$EXISTING_PR" --title "$PR_TITLE" --body "$PR_BODY"
+            echo "[OK] Updated PR #${EXISTING_PR} on branch ${BRANCH}"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body "$PR_BODY"
+            echo "[OK] Created PR from branch ${BRANCH}"
+          fi

@@ -44,3 +44,32 @@ the group, then start it again. The instance must be stopped whenever you change
 ## Delete an Affinity Group
 
 Remove all members first. Then click **Delete group** and **Delete this group**.
+
+## API Workflow
+
+Affinity group resources are managed in the Console and accessible via the
+[Core v2 Compute API](https://api.zcp.zsoftly.ca/v1/docs#tag/compute) using a Console Session JWT
+(`zcp_pat_*` tokens, `zcp-cli`, and `terraform-provider-zcp` do not cover Core v2 affinity groups).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List readable account resource kinds including affinity groups
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/resources"
+```
+
+## Troubleshooting
+
+- **Cannot add or remove an instance**: Stop the instance first; ZCP requires instances to be in the
+  **Stopped** state whenever affinity group membership changes.
+- **Instance fails to start after joining a strict group**: Strict **Host anti-affinity** requires
+  another available hypervisor host, and strict **Host affinity** requires capacity on the shared
+  host. Switch to a non-strict rule or request capacity via
+  [Support Tickets](/public-cloud/support/).
+- **Cannot delete group**: Remove every member instance from the group before selecting **Delete
+  group**.
+
+See also: [Compute Overview](/public-cloud/compute/),
+[Interactive API Explorer: Compute](https://api.zcp.zsoftly.ca/v1/docs#tag/compute).

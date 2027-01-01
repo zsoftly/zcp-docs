@@ -129,8 +129,8 @@
         {
           "id": "classic-kubernetes",
           "name": {
-            "en": "Classic Kubernetes (CloudStack CKS)",
-            "fr": "Kubernetes classique (CloudStack CKS)"
+            "en": "Classic Kubernetes (Legacy)",
+            "fr": "Kubernetes classique (hérité)"
           },
           "yul": "existing",
           "yow": "existing",

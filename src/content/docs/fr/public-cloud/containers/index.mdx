@@ -1,0 +1,216 @@
+---
+title: Conteneurs
+description:
+  Déployez des Container Apps gérées, des Container Jobs planifiés et des images privées sur ZSoftly
+  Cloud Platform (ZCP).
+---
+
+import ConsoleDeepLink from '../../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../../components/ProductAccessStrip.astro';
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/containers"
+  label="Ouvrir Conteneurs dans la console"
+  note="Gérez vos Container Apps, Container Jobs, planifications, journaux, métriques et dépôts du registre privé."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/containers"
+  consoleLabel="Conteneurs"
+  cliPath={null}
+  apiPath="/public-cloud/api/reference/"
+  apiTag="containers"
+  terraformPath={null}
+  sdkStatus="api-generated"
+  zstraPrompt="Comment déployer une Container App et planifier un Container Job sur ZCP ?"
+/>
+
+ZCP Conteneurs exécute vos charges de travail conteneurisées sans gestion de machines virtuelles ni
+de nœuds Kubernetes. Utilisez **Container Apps** pour les services HTTP continus, **Container Jobs**
+pour les tâches par lots et les planifications cron, et le **Registre de conteneurs** intégré pour
+vos images privées.
+
+## Capacités
+
+- **Container Apps** : déployez des images de conteneurs avec variables d'environnement, limites de
+  ressources, domaines personnalisés avec vérification DNS, redéploiement, redémarrage, retour
+  arrière, journaux d'exécution et de compilation, ainsi que métriques processeur et mémoire.
+- **Container Jobs** : lancez des conteneurs ponctuels ou planifiés par cron, consultez les journaux
+  d'exécution, annulez une tâche en cours, relancez une exécution terminée et activez ou désactivez
+  les planifications.
+- **Intégration au registre privé** : téléchargez des images depuis les dépôts privés de votre
+  [Registre de conteneurs](/fr/public-cloud/registry/) grâce aux jetons robot, à l'analyse à la
+  poussée, aux étiquettes immuables et aux politiques de rétention.
+
+## Prérequis et authentification
+
+<table>
+  <thead>
+    <tr>
+      <th>Méthode</th>
+      <th>Opérations prises en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Jeton de session console JWT (OIDC)</td>
+      <td>
+        Toutes les routes Container Apps, Container Jobs, planifications, journaux, métriques et
+        registre
+      </td>
+      <td>
+        Exige une session active sur <code>console.zcp.zsoftly.ca</code> et les permissions RBAC
+        appropriées dans le compte.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Jeton d'API personnel (<code>zcp_pat_*</code>)
+      </td>
+      <td>Non pris en charge</td>
+      <td>
+        Les requêtes vers <code>/v1/accounts/&#123;accountId&#125;/container-apps</code>,{' '}
+        <code>container-jobs</code> et <code>registry</code> renvoient{' '}
+        <code>403 token_not_permitted</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        CLI (<code>zcp-cli</code>) / Terraform
+      </td>
+      <td>Pas encore pris en charge</td>
+      <td>
+        Les outils CLI et Terraform v1 hérités ne couvrent pas Conteneurs Core v2. Utilisez la
+        console ou l'API REST Core v2.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Déployer une Container App
+
+### Dans la console
+
+1. Connectez-vous à `https://console.zcp.zsoftly.ca` et sélectionnez votre compte et votre région.
+2. Ouvrez **Conteneurs** -> **Container Apps** et sélectionnez **Créer une application**.
+3. Choisissez une source d'image (registre public ou votre registre privé ZCP), configurez le
+   processeur, la mémoire, le port et les variables d'environnement, puis validez.
+4. Ouvrez l'onglet **Domaines** pour associer un domaine personnalisé comme `app.example.ca` et
+   vérifier l'enregistrement DNS requis.
+5. Suivez l'avancement sous **Déploiements**, consultez la sortie sous **Journaux** et vérifiez la
+   consommation processeur et mémoire sous **Métriques**.
+
+### Avec l'API Core v2
+
+Chaque route Conteneurs est rattachée à un identifiant de compte retourné par `GET /v1/accounts`.
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List container apps in the account
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps"
+
+# Trigger a redeploy, restart, or rollback
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"redeploy"}' \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps/$APP_ID/deployments"
+
+# Read runtime logs and metrics
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps/$APP_ID/logs"
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps/$APP_ID/metrics"
+```
+
+## Exécuter et planifier des Container Jobs
+
+Utilisez Container Jobs pour les migrations, la génération de rapports et la maintenance récurrente.
+
+```bash
+# List jobs and workspace policy
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs"
+
+# Trigger a manual execution of an existing job
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs/jobs/$JOB_ID/run"
+
+# Read pod logs for a specific execution
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs/executions/$EXECUTION_ID/logs"
+
+# Disable or re-enable a schedule
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs/schedules/$SCHEDULE_ID/disable"
+```
+
+## Points de terminaison clés
+
+Explorez les 33 opérations, les charges utiles et les schémas de réponse dans
+[l'explorateur d'API interactif (Conteneurs)](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/containers).
+
+<table>
+  <thead>
+    <tr>
+      <th>Domaine</th>
+      <th>Points de terminaison</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Container Apps</td>
+      <td>
+        <code>GET/POST /v1/accounts/&#123;accountId&#125;/container-apps</code>,{' '}
+        <code>GET/PATCH/DELETE .../&#123;appId&#125;</code>, <code>.../deployments</code>,{' '}
+        <code>.../domains</code>, <code>.../logs</code>, <code>.../metrics</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Container Jobs</td>
+      <td>
+        <code>GET /v1/accounts/&#123;accountId&#125;/container-jobs</code>,{' '}
+        <code>POST .../jobs</code>, <code>POST .../jobs/&#123;jobId&#125;/run</code>,{' '}
+        <code>GET .../executions/&#123;executionId&#125;/logs</code>,{' '}
+        <code>POST .../schedules/&#123;scheduleId&#125;/enable|disable</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Registre privé</td>
+      <td>
+        <code>GET /v1/accounts/&#123;accountId&#125;/registry</code>,{' '}
+        <code>POST/DELETE .../repositories</code>,{' '}
+        <code>POST .../artifacts/&#123;artifactId&#125;/scan</code>, <code>PUT .../retention</code>,{' '}
+        <code>POST/DELETE .../tokens</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Dépannage
+
+- **`401 unauthorized`** : votre jeton de session OIDC est manquant ou expiré. Reconnectez-vous sur
+  `https://console.zcp.zsoftly.ca`.
+- **`403 token_not_permitted`** : vous avez envoyé un jeton d'API personnel (`zcp_pat_*`). Les
+  routes Conteneurs ne font pas partie des 6 portées en lecture seule des jetons personnels et
+  exigent une session console JWT.
+- **`403 recent_auth_required`** : les opérations sensibles sur l'espace de travail ou les jetons
+  exigent une vérification MFA récente (moins de 15 minutes, soit `900s`). Validez votre deuxième
+  facteur et réessayez.
+- **Domaine personnalisé bloqué en attente de vérification** : vérifiez que l'enregistrement DNS
+  requis est bien publié pour `app.example.ca`, attendez la propagation, puis appelez
+  `PATCH .../domains/{domainId}` ou cliquez sur **Vérifier** dans la console.
+- **Échec de récupération d'une image privée** : confirmez que le dépôt existe dans votre registre,
+  que l'étiquette correspond et que le jeton robot n'a pas été révoqué.
+- **`429 Too Many Requests`** : appliquez un délai progressif et réduisez la fréquence
+  d'interrogation de `/logs` et `/metrics`.
+
+## Prochaines étapes
+
+- [Registre de conteneurs](/fr/public-cloud/registry/)
+- [Certificats](/fr/public-cloud/security/certificates/)
+- [Kubernetes géré](/fr/public-cloud/kubernetes/)
+- [Explorateur d'API interactif : Conteneurs](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/containers)

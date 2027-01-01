@@ -48,3 +48,31 @@ ses groupes.
 
 Retirez d'abord tous les membres. Cliquez ensuite sur **Supprimer le groupe**, puis sur **Supprimer
 ce groupe**.
+
+## Flux API
+
+Les groupes d'affinité se gèrent dans la console et sont accessibles via
+[l'API Compute Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/compute) avec une session
+console JWT (les jetons `zcp_pat_*`, `zcp-cli` et `terraform-provider-zcp` ne couvrent pas les
+groupes d'affinité Core v2).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List readable account resource kinds including affinity groups
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/resources"
+```
+
+## Dépannage
+
+- **Impossible d'ajouter ou de retirer une instance** : arrêtez d'abord l'instance; ZCP exige que
+  l'instance soit à l'état **Arrêtée** lors de toute modification d'affinité.
+- **Échec de démarrage dans un groupe strict** : l'**anti-affinité stricte** exige un autre hôte
+  libre et l'**affinité stricte** exige de la capacité sur l'hôte partagé. Utilisez une règle non
+  stricte ou ouvrez un [billet de soutien](/fr/public-cloud/support/).
+- **Suppression refusée** : retirez tous les membres avant de supprimer le groupe.
+
+Voir aussi : [Vue d'ensemble Calcul](/fr/public-cloud/compute/),
+[Explorateur d'API interactif : Compute](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/compute).

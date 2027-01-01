@@ -17,9 +17,10 @@ import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro'
 <ProductAccessStrip
   consoleRoute="#/dns"
   consoleLabel="DNS Zones"
-  cliPath="/public-cloud/dns/cli/"
-  apiPath="/public-cloud/dns/api/"
-  terraformPath="/public-cloud/api/terraform-opentofu/"
+  cliPath={null}
+  apiPath="/public-cloud/api/reference/"
+  apiTag="dns"
+  terraformPath={null}
   sdkStatus="api-generated"
   zstraPrompt="How do I create a DNS zone on ZCP, verify ownership, and enable DNSSEC?"
 />
@@ -30,7 +31,7 @@ current service status before creating a new zone. Changing the compute region d
 domain's delegation.
 
 ZCP hosts the DNS of your domains on ZSoftly's own authoritative DNS infrastructure
-(`ns1.zsoftly.ca` and `ns2.zsoftly.ca`, operated on PowerDNS behind `dnsdist`, not Cloudflare). See
+(`ns1.zsoftly.ca` and `ns2.zsoftly.ca`, independent of Cloudflare). See
 [DNS and Edge Architecture](/architecture/dns-and-edge/) for the full separation between public
 authoritative DNS, internal split-DNS, and external domains. A **zone** holds the record sets of one
 domain or subdomain, such as `example.ca` or `shop.example.ca`. ZCP answers for the zone once the
@@ -227,12 +228,39 @@ DNS hosting is free. A domain registration, transfer or renewal is a separate pu
 ## Ways to Manage DNS
 
 - **Console**: use it for every step on these pages.
-- **API**: a personal API token can read zones, record sets, DNSSEC and reverse DNS. Changes need a
-  person signed in to the console. See [Read DNS with the API](/public-cloud/dns/api/).
+- **Core v2 API**: a personal API token (`zcp_pat_*`) with the `dns` read scope can read zones,
+  record sets, DNSSEC status, and reverse DNS (`GET` only). Write operations require a Console
+  Session JWT, and zone deletion or DNSSEC changes require recent MFA (`900s`). Explore all 41
+  operations in the [Interactive API Explorer: DNS](https://api.zcp.zsoftly.ca/v1/docs#tag/dns).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List DNS zones using a read-only PAT (dns scope)
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/dns/zones"
+```
+
+## Troubleshooting
+
+- **Zone stuck waiting for verification**: Confirm `_zcp-challenge.example.ca` resolves publicly
+  with `dig TXT _zcp-challenge.example.ca +short`, then select **Verify** within 7 days.
+- **DNSSEC disable blocked**: Wait until the safety period passes after removing DS records at your
+  registrar before retrying.
+- **`403 recent_auth_required`**: Deleting a zone or toggling DNSSEC requires MFA verified within
+  the last 15 minutes (`900s`).
+- **`403 token_not_permitted`**: Personal API tokens (`zcp_pat_*`) are strictly read-only (`GET`)
+  and require the `dns` scope.
+
+See the full [DNS Troubleshooting](/public-cloud/dns/troubleshooting/) guide for detailed error
+messages and fixes.
 
 ## Next Steps
 
 - [Domains](/public-cloud/dns/domains): register, transfer, renew or connect a domain.
 - [DNS Records](/public-cloud/dns/records): record sets and their types.
 - [Worked Examples](/public-cloud/dns/examples): common setups, step by step.
+- [Read DNS with the API](/public-cloud/dns/api/): full read-only API examples.
 - [Troubleshooting](/public-cloud/dns/troubleshooting): console messages and their fixes.
+- [Interactive API Explorer: DNS](https://api.zcp.zsoftly.ca/v1/docs#tag/dns)

@@ -17,9 +17,10 @@ import ProductAccessStrip from '../../../../../components/ProductAccessStrip.ast
 <ProductAccessStrip
   consoleRoute="#/dns"
   consoleLabel="Zones DNS"
-  cliPath="/public-cloud/dns/cli/"
-  apiPath="/public-cloud/dns/api/"
-  terraformPath="/public-cloud/api/terraform-opentofu/"
+  cliPath={null}
+  apiPath="/public-cloud/api/reference/"
+  apiTag="dns"
+  terraformPath={null}
   sdkStatus="api-generated"
   zstraPrompt="Comment créer une zone DNS sur ZCP, vérifier la propriété du domaine et activer DNSSEC ?"
 />
@@ -30,13 +31,12 @@ service à l’échelle du compte. Consultez la
 de créer une zone. Changer la région de calcul ne modifie pas la délégation du domaine.
 
 ZCP héberge le DNS de vos domaines sur l’infrastructure DNS faisant autorité de ZSoftly
-(`ns1.zsoftly.ca` et `ns2.zsoftly.ca`, exploitée sur PowerDNS derrière `dnsdist`, et non sur
-Cloudflare). Consultez [Architecture DNS et périphérie](/fr/architecture/dns-and-edge/) pour la
-séparation complète entre le DNS public faisant autorité, le DNS scindé interne et les domaines
-externes. Une **zone** contient les jeux d’enregistrements d’un domaine ou d’un sous-domaine, comme
-`example.ca` ou `boutique.example.ca`. ZCP répond pour la zone dès que le domaine pointe vers les
-serveurs de noms de ZCP. Vous n’avez besoin ni d’un environnement infonuagique ni d’un serveur pour
-utiliser le DNS.
+(`ns1.zsoftly.ca` et `ns2.zsoftly.ca`, indépendante de Cloudflare). Consultez
+[Architecture DNS et périphérie](/fr/architecture/dns-and-edge/) pour la séparation complète entre
+le DNS public faisant autorité, le DNS scindé interne et les domaines externes. Une **zone**
+contient les jeux d’enregistrements d’un domaine ou d’un sous-domaine, comme `example.ca` ou
+`boutique.example.ca`. ZCP répond pour la zone dès que le domaine pointe vers les serveurs de noms
+de ZCP. Vous n’avez besoin ni d’un environnement infonuagique ni d’un serveur pour utiliser le DNS.
 
 L’hébergement DNS est gratuit. Votre facture indique l’utilisation du DNS sans frais.
 L’enregistrement, le transfert et le renouvellement d’un domaine sont des achats distincts. Voyez
@@ -245,9 +245,34 @@ un achat distinct. Voyez [Domaines](/fr/public-cloud/dns/domains#tarifs).
 ## Façons de gérer le DNS
 
 - **Console** : toutes les étapes décrites sur ces pages.
-- **API** : un jeton d’API personnel peut lire les zones, les jeux d’enregistrements, DNSSEC et le
-  DNS inverse. Pour faire une modification, une personne doit être connectée à la console. Voyez
-  [Lire le DNS avec l’API](/fr/public-cloud/dns/api/).
+- **API Core v2** : un jeton d'API personnel (`zcp_pat_*`) muni de la portée `dns` peut lire les
+  zones, jeux d'enregistrements, l'état DNSSEC et le DNS inverse (`GET` uniquement). Les écritures
+  exigent une session console JWT, et la suppression de zone ou la gestion DNSSEC exige une
+  validation MFA récente (`900s`). Explorez les 41 opérations dans
+  [l'explorateur d'API interactif : DNS](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/dns).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List DNS zones using a read-only PAT (dns scope)
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/dns/zones"
+```
+
+## Dépannage
+
+- **Zone bloquée en attente de vérification** : confirmez que `_zcp-challenge.example.ca` répond
+  publiquement avec `dig TXT _zcp-challenge.example.ca +short`, puis cliquez sur **Vérifier** sous 7
+  jours.
+- **Désactivation DNSSEC refusée** : attendez la fin de la période de sécurité après le retrait des
+  enregistrements DS chez votre registraire.
+- **`403 recent_auth_required`** : supprimer une zone ou modifier DNSSEC exige une validation MFA de
+  moins de 15 minutes (`900s`).
+- **`403 token_not_permitted`** : les jetons `zcp_pat_*` sont strictement en lecture seule (`GET`)
+  et exigent la portée `dns`.
+
+Consultez [Dépannage DNS](/fr/public-cloud/dns/troubleshooting/) pour la liste complète des erreurs.
 
 ## Prochaines étapes
 
@@ -256,4 +281,6 @@ un achat distinct. Voyez [Domaines](/fr/public-cloud/dns/domains#tarifs).
 - [Enregistrements DNS](/fr/public-cloud/dns/records) : les jeux d’enregistrements et leurs types.
 - [Exemples pratiques](/fr/public-cloud/dns/examples) : des configurations courantes, étape par
   étape.
+- [Lire le DNS avec l’API](/fr/public-cloud/dns/api/) : exemples complets en lecture seule.
 - [Dépannage](/fr/public-cloud/dns/troubleshooting) : les messages de la console et leurs solutions.
+- [Explorateur d'API interactif : DNS](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/dns)

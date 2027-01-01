@@ -1,17 +1,30 @@
 ---
 title: Terraform and OpenTofu Provider
-description: Use version 1.3.0 of the ZCP provider for Terraform and CLI profile authentication.
+description:
+  Use version 1.3.1 of the ZCP provider for Terraform and OpenTofu against the legacy CMP v1 API,
+  and review Core v2 automation options.
 ---
 
-The ZCP provider lets Terraform and OpenTofu manage instances, networks, Kubernetes, DNS, storage,
-and related platform resources. The
-[v1.3.0](https://github.com/zsoftly/terraform-provider-zcp/releases/tag/v1.3.0) provider adds CLI
-profile authentication and builds against CLI v1.3.0.
+:::caution
+
+**Legacy CMP v1 API compatibility**: `terraform-provider-zcp` (`v1.3.1`, 47 resources / 14 data
+sources) and `zcp-cli` (`v1.3.1`, 46 commands) currently target the **legacy CMP v1 API** using
+legacy bearer tokens from `https://cloud.zcp.zsoftly.ca` (**Account** -> **API Keys**). They do
+**not** yet support Core v2 `/v1/*` endpoints, Core v2 personal API tokens (`zcp_pat_*`), Managed
+Databases, Containers, Domain Registrar, Certificates, KMS, Secrets Manager, Parameter Store, or
+Core v2 IAM/Tags. For Core v2 automation, use the
+[Core v2 REST API](https://api.zcp.zsoftly.ca/v1/docs) or the
+[experimental TypeScript SDK](/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+The ZCP provider lets Terraform and OpenTofu manage legacy CMP v1 IaaS resources (instances,
+networks, Kubernetes, v1 DNS zones, block/object storage, and related resources). Release `v1.3.1`
+exposes 47 resources and 14 data sources with CLI profile authentication.
 
 ## Install the Provider
 
-Provider v1.3.0 is available from the Terraform Registry. The OpenTofu Registry currently lists
-v1.2.0, so profile authentication requires the Terraform release until OpenTofu lists v1.3.0.
+Provider `v1.3.1` is available from the Terraform Registry and OpenTofu Registry.
 
 ```hcl
 # OpenTofu
@@ -19,7 +32,7 @@ terraform {
   required_providers {
     zcp = {
       source  = "registry.opentofu.org/zsoftly/zcp"
-      version = "~> 1.2.0"
+      version = "~> 1.3.1"
     }
   }
 }
@@ -31,7 +44,7 @@ terraform {
   required_providers {
     zcp = {
       source  = "registry.terraform.io/zsoftly/zcp"
-      version = "~> 1.3.0"
+      version = "~> 1.3.1"
     }
   }
 }
@@ -39,21 +52,22 @@ terraform {
 
 ## Authentication
 
-Set a bearer token outside version control. The provider reads `ZCP_BEARER_TOKEN`, `ZCP_API_URL`,
-and `ZCP_PROJECT` from the environment. `ZCP_API_URL` is optional and defaults to
-`https://api.zcp.zsoftly.ca` (using `/v1` paths). Set it only when using a different API endpoint.
+Generate a legacy bearer token in `https://cloud.zcp.zsoftly.ca` under **Account** -> **API Keys**
+and store it outside version control. Core v2 personal API tokens (`zcp_pat_*`) are not accepted by
+this provider. The provider reads `ZCP_BEARER_TOKEN`, `ZCP_API_URL`, and `ZCP_PROJECT` from the
+environment (`ZCP_API_URL` is optional and defaults to the legacy CMP v1 API endpoint).
 
 ```bash
-export ZCP_BEARER_TOKEN="your-token"
+export ZCP_BEARER_TOKEN="your-legacy-v1-token"
 export ZCP_PROJECT="your-project-slug"
 ```
 
-Provider v1.3.0 also supports a CLI profile. Set `profile` in the provider configuration or
+Provider `v1.3.x` also supports a CLI profile. Set `profile` in the provider configuration or
 `ZCP_PROFILE` in the environment. Without either selector, the provider uses the active CLI profile.
 
 ```hcl
 provider "zcp" {
-  profile = "development"
+  profile = "dev"
 }
 ```
 

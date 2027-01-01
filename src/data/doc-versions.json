@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "defaultVersion": "v2",
+  "versions": [
+    {
+      "id": "v2",
+      "slug": "current",
+      "label": {
+        "en": "V2",
+        "fr": "V2"
+      },
+      "status": "Latest stable",
+      "isDefault": true,
+      "urlPrefix": "",
+      "homePath": "/public-cloud/getting-started/introduction/"
+    },
+    {
+      "id": "v1",
+      "slug": "v1",
+      "label": {
+        "en": "V1 Legacy Archive",
+        "fr": "V1 Archive héritée"
+      },
+      "status": "Unsupported",
+      "isDefault": false,
+      "urlPrefix": "/v1",
+      "homePath": "/v1/public-cloud/getting-started/introduction/",
+      "snapshotConfig": "src/content/versions/v1.json",
+      "sourceRevision": "4d3d1bc5eccea1534bb3bc56cd09c1253c1489ba"
+    }
+  ],
+  "sharedUnversionedSections": [
+    "index",
+    "sitemap",
+    "architecture",
+    "changelog",
+    "community",
+    "private-cloud",
+    "cloud-storage",
+    "software"
+  ],
+  "knownFrTranslationGaps": []
+}
