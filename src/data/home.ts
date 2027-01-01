@@ -45,8 +45,10 @@ export interface HomeTool {
   glyph: string;
   title: Localized;
   desc: Localized;
-  /** Omit for Ask Docs, which opens the dialog instead of a page. */
+  /** Site-relative path for internal docs pages. */
   path?: string;
+  /** Localized absolute URL for external tools (opens in a new tab). */
+  href?: Localized;
 }
 
 export const homePlatforms: HomePlatform[] = [
@@ -314,10 +316,22 @@ export const homeProducts: HomeLink[] = [
 export const homeTools: HomeTool[] = [
   {
     glyph: '{ }',
+    title: { en: 'Interactive API Explorer', fr: "Explorateur d'API interactif" },
+    desc: {
+      en: 'Explore all /v1/* customer operations live in Scalar at api.zcp.zsoftly.ca/v1/docs.',
+      fr: 'Explorez en direct toutes les opérations clients /v1/* dans Scalar sur api.zcp.zsoftly.ca/v1/docs.',
+    },
+    href: {
+      en: 'https://api.zcp.zsoftly.ca/v1/docs',
+      fr: 'https://api.zcp.zsoftly.ca/v1/docs?lang=fr',
+    },
+  },
+  {
+    glyph: 'API',
     title: { en: 'ZSoftly Cloud API Reference', fr: 'Référence de l’API ZSoftly Cloud' },
     desc: {
-      en: 'Interactive OpenAPI 3.1 reference powered by self-hosted Scalar.',
-      fr: 'Référence interactive OpenAPI 3.1 propulsée par Scalar auto-hébergé.',
+      en: 'Authentication matrix, pagination, error codes, MCP, and service directory.',
+      fr: 'Matrice d’authentification, pagination, codes d’erreur, MCP et répertoire des services.',
     },
     path: 'public-cloud/api/reference/',
   },
@@ -350,7 +364,7 @@ export const homeTools: HomeTool[] = [
   },
   {
     glyph: 'AI',
-    title: { en: 'Ask Zstra', fr: 'Demander à Zstra' },
+    title: { en: 'Ask Zxtra', fr: 'Demander à Zxtra' },
     desc: {
       en: 'Get grounded answers with citations from current ZCP docs, or connect via MCP.',
       fr: 'Obtenez des réponses sourcées de la documentation ZCP courante ou connectez-vous via MCP.',

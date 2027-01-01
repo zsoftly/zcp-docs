@@ -144,7 +144,7 @@ export const sectionFor = (route) => {
   return 'Products';
 };
 
-export function chunkMarkdownForZstra(markdown, fallbackHeading) {
+export function chunkMarkdownForZxtra(markdown, fallbackHeading) {
   const lines = markdown.split('\n');
   const headings = [];
   const chunks = [];
@@ -250,7 +250,8 @@ function buildLlmsIndex({ items, site, lang }) {
       '',
       '## Ressources développeurs et IA',
       '',
-      `- [Référence de l’API ZSoftly Cloud (Scalar)](${site}/fr/public-cloud/api/reference/): Explorateur interactif OpenAPI 3.1 pour toutes les routes client /v1/*.`,
+      `- [Référence de l’API ZSoftly Cloud](${site}/fr/public-cloud/api/reference/): Guide de l’API client /v1/*, authentification, pagination et répertoire des services.`,
+      '- [Explorateur d’API interactif (Scalar)](https://api.zcp.zsoftly.ca/v1/docs?lang=fr): Explorateur interactif OpenAPI 3.1 autonome pour toutes les routes client /v1/*.',
       `- [Serveur MCP de documentation (lecture seule)](${site}/mcp): Serveur MCP public en lecture seule pour rechercher et lire la documentation ZCP sans identifiants.`,
       '- [Contrat OpenAPI 3.1 client](https://api.zcp.zsoftly.ca/v1/openapi.json): Spécification JSON faisant autorité pour l’API ZSoftly Cloud.',
       `- [Index anglais (llms.txt)](${site}/llms.txt): Index complet de découverte en anglais.`,
@@ -269,7 +270,8 @@ function buildLlmsIndex({ items, site, lang }) {
     '',
     '## Developer and AI Endpoints',
     '',
-    `- [ZSoftly Cloud API Reference (Scalar)](${site}/public-cloud/api/reference/): Self-hosted interactive OpenAPI 3.1 reference covering all customer /v1/* routes.`,
+    `- [ZSoftly Cloud API Reference](${site}/public-cloud/api/reference/): Customer /v1/* API overview, authentication matrix, pagination, error codes, and service directory.`,
+    '- [Interactive API Explorer (Scalar)](https://api.zcp.zsoftly.ca/v1/docs): Standalone interactive OpenAPI 3.1 explorer covering all customer /v1/* routes.',
     `- [Read-Only Documentation MCP](${site}/mcp): Public read-only Model Context Protocol server for grounded ZCP documentation lookup with no credentials required.`,
     '- [Customer OpenAPI 3.1 Specification](https://api.zcp.zsoftly.ca/v1/openapi.json): Machine-readable OpenAPI 3.1.0 contract.',
     `- [Canadian French Discovery Index (fr-CA)](${site}/fr/llms.txt): French documentation index.`,
@@ -356,11 +358,11 @@ export default function aiReadableContent() {
               .join('\n\n---\n\n')}\n`
           );
 
-          const zstraPages = pages
+          const zxtraPages = pages
             .slice()
             .sort((a, b) => a.route.localeCompare(b.route))
             .map((item) => {
-              const { headings, chunks } = chunkMarkdownForZstra(item.markdown, item.title);
+              const { headings, chunks } = chunkMarkdownForZxtra(item.markdown, item.title);
               return {
                 route: item.route,
                 url: `${site}${item.route}`,
@@ -375,14 +377,14 @@ export default function aiReadableContent() {
             });
 
           await writeFile(
-            path.join(output, 'zstra-index.json'),
+            path.join(output, 'zxtra-index.json'),
             `${JSON.stringify(
               {
                 generatedAt: new Date().toISOString(),
                 site,
                 version: 'current',
-                pageCount: zstraPages.length,
-                pages: zstraPages,
+                pageCount: zxtraPages.length,
+                pages: zxtraPages,
               },
               null,
               2

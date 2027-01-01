@@ -14,12 +14,12 @@ l’infrastructure exploitée par ZSoftly.
 
 ZCP expose quatre noms d’hôte principaux pour les clients sous `zcp.zsoftly.ca` :
 
-| Nom d’hôte               | Rôle                                                                      |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `console.zcp.zsoftly.ca` | Console Web pour les comptes, le calcul, le réseau, le stockage et le DNS |
-| `api.zcp.zsoftly.ca`     | Point de terminaison HTTPS principal servant toutes les routes `/v1/*`    |
-| `docs.zcp.zsoftly.ca`    | Portail unifié, référence API Scalar et serveur MCP en lecture seule      |
-| `id.zcp.zsoftly.ca`      | Fournisseur d’identité Keycloak OpenID Connect (OIDC)                     |
+| Nom d’hôte               | Rôle                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `console.zcp.zsoftly.ca` | Console Web pour les comptes, le calcul, le réseau, le stockage et le DNS      |
+| `api.zcp.zsoftly.ca`     | Point de terminaison HTTPS principal (`/v1/*`) et explorateur d’API interactif |
+| `docs.zcp.zsoftly.ca`    | Portail unifié, assistant Zxtra et serveur MCP en lecture seule                |
+| `id.zcp.zsoftly.ca`      | Fournisseur d’identité Keycloak OpenID Connect (OIDC)                          |
 
 Les anciens alias comme `cloud.zsoftly.ca` et `cloud.zsoftly.ca/api` restent actifs pour les signets
 et intégrations existants. Les nouvelles intégrations doivent utiliser les noms d’hôte canoniques
@@ -42,7 +42,8 @@ pour connaître l’état par région.
 ## Conception axée sur l’API et stabilité `/v1/*`
 
 Le contrat de l’API client est publié en tant que spécification OpenAPI 3.1.0 sur
-`https://api.zcp.zsoftly.ca/v1/openapi.json` et présenté de façon interactive sur
+`https://api.zcp.zsoftly.ca/v1/openapi.json`, présenté de façon interactive dans Scalar sur
+`https://api.zcp.zsoftly.ca/v1/docs?lang=fr` et indexé par service sur
 [/fr/public-cloud/api/reference/](/fr/public-cloud/api/reference/).
 
 - **Stabilité des chemins** : chaque route de l’API client reste sous `/v1/*`, indépendamment du
@@ -64,15 +65,17 @@ tiers ni plateforme documentaire payante :
 | Adresse                                                      | Rôle                                                       |
 | ------------------------------------------------------------ | ---------------------------------------------------------- |
 | `https://docs.zcp.zsoftly.ca/fr/`                            | Portail Astro Starlight en anglais et en français canadien |
-| `https://docs.zcp.zsoftly.ca/fr/public-cloud/api/reference/` | Référence API ZSoftly Cloud propulsée par Scalar           |
+| `https://docs.zcp.zsoftly.ca/fr/public-cloud/api/reference/` | Hub de référence API ZSoftly Cloud et répertoire services  |
+| `https://api.zcp.zsoftly.ca/v1/docs?lang=fr`                 | Explorateur d’API interactif autonome (Scalar)             |
 | `https://docs.zcp.zsoftly.ca/fr/llms.txt`                    | Index de découverte IA en français canadien                |
 | `https://docs.zcp.zsoftly.ca/llms-full.txt`                  | Export Markdown complet de la documentation ZCP courante   |
 | `https://docs.zcp.zsoftly.ca/mcp`                            | Serveur MCP de documentation en lecture seule (sans jeton) |
 | `https://api.zcp.zsoftly.ca/v1/openapi.json`                 | Spécification OpenAPI 3.1 lisible par machine              |
 
-**Zstra** fournit une assistance documentaire sourcée dans le portail et via le point de terminaison
-`/mcp` en lecture seule. L’assistance documentaire ne demande jamais d’identifiants d’infrastructure
-client et reste distincte d’un serveur MCP d’API client authentifié.
+**Zxtra** fournit une assistance documentaire sourcée dans le portail, dans l’explorateur d’API
+autonome et via le point de terminaison `/mcp` en lecture seule. L’assistance documentaire ne
+demande jamais d’identifiants d’infrastructure client et reste distincte d’un serveur MCP d’API
+client authentifié.
 
 ## Prochaines étapes
 
@@ -80,5 +83,6 @@ client et reste distincte d’un serveur MCP d’API client authentifié.
   DNS scindé interne et exceptions de domaines.
 - [Sécurité et authentification](/fr/architecture/security-and-auth/) : Keycloak OIDC, jetons d’API
   personnels, frontières des jetons du personnel et validation MFA.
-- [Référence de l’API ZSoftly Cloud](/fr/public-cloud/api/reference/) : explorer les routes `/v1/*`
-  dans Scalar.
+- [Référence de l’API ZSoftly Cloud](/fr/public-cloud/api/reference/) : consulter
+  l’authentification, les codes d’erreur et lancer l’explorateur d’API interactif sur
+  `https://api.zcp.zsoftly.ca/v1/docs?lang=fr`.

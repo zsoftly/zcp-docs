@@ -61,9 +61,9 @@ accepted on public customer APIs without internal network controls.
 - Build-time checks in `zcp-docs` verify that no staff, internal, or webhook paths or tags enter the
   published customer API reference.
 
-## Documentation and Zstra Privacy Boundary
+## Documentation and Zxtra Privacy Boundary
 
-The documentation portal (`docs.zcp.zsoftly.ca`), its search index, **Ask Zstra**, and the read-only
+The documentation portal (`docs.zcp.zsoftly.ca`), its search index, **Ask Zxtra**, and the read-only
 documentation MCP server (`https://docs.zcp.zsoftly.ca/mcp`) operate solely on public documentation.
 They never require or accept customer API tokens, OIDC session tokens, or account credentials.
 

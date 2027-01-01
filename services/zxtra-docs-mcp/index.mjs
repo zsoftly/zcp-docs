@@ -244,11 +244,11 @@ export function isRestrictedApiOperation(apiPath, operation = {}) {
  */
 export function loadIndexFromDisk(options = {}) {
   const indexPath =
-    options.indexPath || process.env.ZSTRA_INDEX_PATH || '/srv-index/zstra-index.json';
+    options.indexPath || process.env.ZXTRA_INDEX_PATH || '/srv-index/zxtra-index.json';
   const openapiPath =
-    options.openapiPath || process.env.ZSTRA_OPENAPI_PATH || '/srv-index/customer.openapi.json';
+    options.openapiPath || process.env.ZXTRA_OPENAPI_PATH || '/srv-index/customer.openapi.json';
   const llmsTxtPath =
-    options.llmsTxtPath || process.env.ZSTRA_LLMS_TXT_PATH || '/srv-index/llms.txt';
+    options.llmsTxtPath || process.env.ZXTRA_LLMS_TXT_PATH || '/srv-index/llms.txt';
 
   let rawDocs = [];
   if (indexPath && existsSync(indexPath)) {
@@ -562,6 +562,31 @@ export class DocsKnowledgeIndex {
   }
 
   /**
+   * Finds a single customer-facing OpenAPI operation by HTTP method and path.
+   *
+   * @param {string} [method]
+   * @param {string} [apiPath]
+   */
+  findApiOperationByMethodAndPath(method, apiPath) {
+    if (typeof apiPath !== 'string' || !apiPath.trim()) return null;
+    const normalizedMethod = typeof method === 'string' ? method.trim().toUpperCase() : '';
+    const targetPath = normalizeApiPath(apiPath);
+    if (!targetPath) return null;
+
+    if (normalizedMethod) {
+      const exact = this.apiOperations.find(
+        (op) => op.method === normalizedMethod && normalizeApiPath(op.path) === targetPath
+      );
+      if (exact) return exact;
+    }
+
+    if (!normalizedMethod) {
+      return this.apiOperations.find((op) => normalizeApiPath(op.path) === targetPath) || null;
+    }
+    return null;
+  }
+
+  /**
    * Returns sanitized customer OpenAPI JSON string (never includes staff/internal paths).
    *
    * @returns {string}
@@ -699,7 +724,7 @@ function normalizeOpenApi(spec) {
         typeof op.operationId === 'string' && op.operationId.trim()
           ? op.operationId.trim()
           : `${method}_${apiPath.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '')}`;
-      const auth = inferApiAuth(op, spec);
+      const { auth, authSchemes, requiresMfa } = inferApiAuthDetails(op, spec);
       const parameters = Array.isArray(op.parameters)
         ? op.parameters
             .filter((p) => p && typeof p === 'object')
@@ -733,10 +758,12 @@ function normalizeOpenApi(spec) {
           typeof op.summary === 'string' ? op.summary.trim() : `${method.toUpperCase()} ${apiPath}`,
         description: typeof op.description === 'string' ? op.description.trim() : '',
         auth,
+        authSchemes,
+        requiresMfa,
         parameters,
         hasRequestBody: Boolean(op.requestBody),
         responses,
-        referenceUrl: `/public-cloud/api/reference/#tag/${encodeURIComponent(service.toLowerCase())}/${method}${apiPath}`,
+        referenceUrl: `${CANONICAL_API_ORIGIN}/v1/docs#tag/${slugifyTag(service)}/${method}${apiPath}`,
         exampleCurl,
       });
     }
@@ -764,38 +791,73 @@ function inferApiService(apiPath) {
   return candidate.charAt(0).toUpperCase() + candidate.slice(1);
 }
 
-function inferApiAuth(op, spec) {
-  if (typeof op['x-auth-mode'] === 'string' && op['x-auth-mode'].trim()) {
-    return op['x-auth-mode'].trim();
-  }
+function slugifyTag(tag) {
+  return String(tag || 'general')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function normalizeApiPath(rawPath) {
+  const cleaned = String(rawPath || '')
+    .trim()
+    .split(/[?#]/, 1)[0]
+    .replace(/\/{2,}/g, '/');
+  if (!cleaned.startsWith('/')) return '';
+  return cleaned.length > 1 && cleaned.endsWith('/') ? cleaned.slice(0, -1) : cleaned;
+}
+
+function inferApiAuthDetails(op, spec) {
+  const description = typeof op.description === 'string' ? op.description : '';
   const security = Array.isArray(op.security)
     ? op.security
     : Array.isArray(spec.security)
       ? spec.security
       : null;
 
-  if (!security || security.length === 0) return 'public';
   const schemes = new Set();
-  for (const reqObj of security) {
-    if (reqObj && typeof reqObj === 'object') {
-      for (const name of Object.keys(reqObj)) {
-        schemes.add(name.toLowerCase());
+  if (security) {
+    for (const reqObj of security) {
+      if (reqObj && typeof reqObj === 'object') {
+        for (const name of Object.keys(reqObj)) {
+          schemes.add(name);
+        }
       }
     }
   }
-  if (schemes.size === 0) return 'public';
-  if (Array.from(schemes).some((s) => s.includes('mfa'))) return 'mfa';
-  if (
-    Array.from(schemes).some(
-      (s) => s.includes('pat') || s.includes('bearer') || s.includes('token')
-    )
-  ) {
-    return 'pat';
+  const authSchemes = Array.from(schemes);
+  const lowerSchemes = authSchemes.map((s) => s.toLowerCase());
+  const requiresMfa =
+    op['x-mfa-required'] === true ||
+    lowerSchemes.some((s) => s.includes('mfa')) ||
+    /\bmfa\b|step-up|second factor/i.test(description);
+
+  if (typeof op['x-auth-mode'] === 'string' && op['x-auth-mode'].trim()) {
+    return { auth: op['x-auth-mode'].trim(), authSchemes, requiresMfa };
   }
-  if (Array.from(schemes).some((s) => s.includes('session') || s.includes('cookie'))) {
-    return 'session';
+
+  if (!security || security.length === 0 || lowerSchemes.length === 0) {
+    if (/interactive customer session|\(`session`\)/i.test(description)) {
+      return {
+        auth: requiresMfa ? 'session+mfa' : 'session',
+        authSchemes: authSchemes.length > 0 ? authSchemes : ['session'],
+        requiresMfa,
+      };
+    }
+    return { auth: 'public', authSchemes, requiresMfa };
   }
-  return Array.from(schemes).join(',');
+
+  if (lowerSchemes.some((s) => s.includes('mfa'))) {
+    return { auth: 'mfa', authSchemes, requiresMfa: true };
+  }
+  if (lowerSchemes.some((s) => s.includes('pat') || s.includes('bearer') || s.includes('token'))) {
+    return { auth: 'pat', authSchemes, requiresMfa };
+  }
+  if (lowerSchemes.some((s) => s.includes('session') || s.includes('cookie'))) {
+    return { auth: requiresMfa ? 'session+mfa' : 'session', authSchemes, requiresMfa };
+  }
+  return { auth: lowerSchemes.join(','), authSchemes, requiresMfa };
 }
 
 function buildExampleCurl(method, apiPath, auth) {
@@ -817,9 +879,15 @@ function summarizeApiOp(op) {
     method: op.method,
     path: op.path,
     service: op.service,
+    tags: op.tags,
     summary: op.summary,
     description: op.description,
     auth: op.auth,
+    authSchemes: op.authSchemes,
+    requiresMfa: op.requiresMfa,
+    parameters: op.parameters,
+    hasRequestBody: op.hasRequestBody,
+    responses: op.responses,
     referenceUrl: op.referenceUrl,
     exampleCurl: op.exampleCurl,
   };

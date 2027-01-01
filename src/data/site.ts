@@ -19,6 +19,23 @@ export const CONSOLE_URL = `${cloudUrl}/console/`;
 // the plans and how to get an account.
 export const CONSOLE_START_URL = `${CONSOLE_URL}#/welcome`;
 
+export const API_URL = (import.meta.env.PUBLIC_API_URL ?? 'https://api.zcp.zsoftly.ca').replace(
+  /\/+$/,
+  ''
+);
+export const API_EXPLORER_URL = `${API_URL}/v1/docs`;
+export const API_OPENAPI_URL = `${API_URL}/v1/openapi.json`;
+export const DOCS_MCP_URL = 'https://docs.zcp.zsoftly.ca/mcp';
+
+/**
+ * Returns the standalone Scalar Interactive API Explorer URL for a locale and optional tag slug.
+ */
+export function apiExplorerUrl(locale?: string, tagSlug?: string): string {
+  const query = locale === 'fr' ? '?lang=fr' : '';
+  const hash = tagSlug ? `#tag/${tagSlug}` : '';
+  return `${API_EXPLORER_URL}${query}${hash}`;
+}
+
 export const COMMUNITY_SLACK_URL =
   'https://join.slack.com/t/zsoftlycloudp-exg5502/shared_invite/zt-469b56b2b-lG5HB2WnuntgwFG4UwfMew';
 
@@ -50,6 +67,8 @@ export interface DocsNavPathLink extends DocsNavLinkBase {
 
 export interface DocsNavExternalLink extends DocsNavLinkBase {
   href: string;
+  /** Optional French URL when the external destination supports a locale parameter. */
+  frHref?: string;
 }
 
 export type DocsNavLink = DocsNavPathLink | DocsNavExternalLink;
@@ -111,7 +130,10 @@ export function isExternalNavLink(link: DocsNavLink): link is DocsNavExternalLin
 
 /** The href for a header link, with the locale prefix on docs links only. */
 export function docsNavHref(link: DocsNavLink, localePrefix: string): string {
-  return isExternalNavLink(link) ? link.href : `${localePrefix}${link.path}`;
+  if (isExternalNavLink(link)) {
+    return localePrefix === '/fr' && link.frHref ? link.frHref : link.href;
+  }
+  return `${localePrefix}${link.path}`;
 }
 
 /**

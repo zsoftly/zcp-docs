@@ -53,11 +53,11 @@ const docsLinks = docsNavLinks.map((link) => ({
 
   <button
     type="button"
-    class="mobile-zstra"
-    data-mobile-ask-zstra
-    aria-label={Astro.locals.t('zs.zstra.askAria')}
+    class="mobile-zxtra"
+    data-mobile-ask-zxtra
+    aria-label={Astro.locals.t('zs.zxtra.askAria')}
   >
-    {Astro.locals.t('zs.zstra.askButton')}
+    {Astro.locals.t('zs.zxtra.askButton')}
   </button>
 
   <a class="mobile-console" href={CONSOLE_URL} target="_blank" rel="noopener noreferrer">
@@ -66,11 +66,11 @@ const docsLinks = docsNavLinks.map((link) => ({
 </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-mobile-ask-zstra]').forEach((btn) => {
-    if (btn.dataset.zstraBound === '1') return;
-    btn.dataset.zstraBound = '1';
+  document.querySelectorAll<HTMLButtonElement>('[data-mobile-ask-zxtra]').forEach((btn) => {
+    if (btn.dataset.zxtraBound === '1') return;
+    btn.dataset.zxtraBound = '1';
     btn.addEventListener('click', () => {
-      window.dispatchEvent(new CustomEvent('zcp:open-zstra'));
+      window.dispatchEvent(new CustomEvent('zcp:open-zxtra'));
     });
   });
 </script>
@@ -227,7 +227,7 @@ const docsLinks = docsNavLinks.map((link) => ({
     color: var(--zi-accent);
   }
 
-  .mobile-menu-footer button.mobile-zstra {
+  .mobile-menu-footer button.mobile-zxtra {
     align-items: center;
     background-color: var(--zi-surface);
     border: 1px solid var(--zi-line-control);
@@ -247,8 +247,8 @@ const docsLinks = docsNavLinks.map((link) => ({
       color var(--zi-transition);
   }
 
-  .mobile-menu-footer button.mobile-zstra:hover,
-  .mobile-menu-footer button.mobile-zstra:focus-visible {
+  .mobile-menu-footer button.mobile-zxtra:hover,
+  .mobile-menu-footer button.mobile-zxtra:focus-visible {
     background-color: var(--zi-surface-raised);
     border-color: var(--zi-accent);
     color: var(--zi-accent);

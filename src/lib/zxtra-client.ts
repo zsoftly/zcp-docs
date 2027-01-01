@@ -1,34 +1,48 @@
 /**
- * First-party SSE client for Zstra Documentation Assistant (`/api/zstra/*`).
+ * First-party SSE client for Zxtra Documentation Assistant (`/api/zxtra/*`).
  *
  * Enforces strict citation URL allowlisting and incremental Server-Sent Events parsing
  * with AbortController cancellation support.
  */
 
-export type ZstraLang = 'en' | 'fr';
-export type ZstraVersion = 'current' | 'v1';
+export type ZxtraLang = 'en' | 'fr';
+export type ZxtraVersion = 'current' | 'v1';
 
-export interface ZstraHistoryTurn {
+export interface ZxtraHistoryTurn {
   role: 'user' | 'assistant';
   content: string;
 }
 
-export interface ZstraAskRequest {
+export interface ZxtraEndpointContext {
+  operationId?: string;
+  method?: string;
+  path?: string;
+  tag?: string;
+}
+
+export interface ZxtraAskRequest {
   question: string;
   pagePath?: string;
-  lang?: ZstraLang;
-  version?: ZstraVersion;
-  history?: ZstraHistoryTurn[];
+  lang?: ZxtraLang;
+  version?: ZxtraVersion;
+  history?: ZxtraHistoryTurn[];
+  endpointContext?: ZxtraEndpointContext;
 }
 
-export interface ZstraStartEvent {
+export interface ZxtraStartEvent {
   requestId: string;
   provider: string;
-  lang: ZstraLang;
-  version: ZstraVersion;
+  lang: ZxtraLang;
+  version: ZxtraVersion;
+  endpoint?: {
+    operationId: string;
+    method: string;
+    path: string;
+    service: string;
+  };
 }
 
-export interface ZstraCitation {
+export interface ZxtraCitation {
   id: string;
   title: string;
   url: string;
@@ -36,7 +50,7 @@ export interface ZstraCitation {
   excerpt: string;
 }
 
-export interface ZstraDoneEvent {
+export interface ZxtraDoneEvent {
   requestId: string;
   grounded: boolean;
   usage: {
@@ -46,35 +60,35 @@ export interface ZstraDoneEvent {
   };
 }
 
-export interface ZstraErrorEvent {
+export interface ZxtraErrorEvent {
   code: string;
   message: string;
 }
 
-export interface ZstraStatusResponse {
+export interface ZxtraStatusResponse {
   name: string;
   enabled: boolean;
   mode: string;
   provider: string;
-  languages: ZstraLang[];
+  languages: ZxtraLang[];
   mcpEndpoint: string;
   notice: string;
 }
 
-export interface ZstraFeedbackRequest {
+export interface ZxtraFeedbackRequest {
   path: string;
-  lang: ZstraLang;
+  lang: ZxtraLang;
   helpful: boolean;
   comment?: string;
 }
 
-export interface ZstraStreamCallbacks {
-  onStart?: (event: ZstraStartEvent) => void;
-  onCitation?: (citation: ZstraCitation) => void;
+export interface ZxtraStreamCallbacks {
+  onStart?: (event: ZxtraStartEvent) => void;
+  onCitation?: (citation: ZxtraCitation) => void;
   onDelta?: (text: string) => void;
   onFollowups?: (questions: string[]) => void;
-  onDone?: (event: ZstraDoneEvent) => void;
-  onError?: (error: ZstraErrorEvent) => void;
+  onDone?: (event: ZxtraDoneEvent) => void;
+  onError?: (error: ZxtraErrorEvent) => void;
 }
 
 const ALLOWED_CITATION_ORIGINS = new Set<string>([
@@ -174,16 +188,16 @@ export function createEventStreamParser(onEvent: (eventName: string, data: strin
 }
 
 /**
- * Streams an answer from `POST /api/zstra/ask` using typed SSE callbacks.
+ * Streams an answer from `POST /api/zxtra/ask` using typed SSE callbacks.
  */
-export async function askZstra(
-  request: ZstraAskRequest,
-  callbacks: ZstraStreamCallbacks,
+export async function askZxtra(
+  request: ZxtraAskRequest,
+  callbacks: ZxtraStreamCallbacks,
   signal?: AbortSignal
 ): Promise<void> {
   let response: Response;
   try {
-    response = await fetch('/api/zstra/ask', {
+    response = await fetch('/api/zxtra/ask', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -200,8 +214,8 @@ export async function askZstra(
       code: 'network_error',
       message:
         request.lang === 'fr'
-          ? 'Impossible de joindre Zstra pour le moment. Réessayez dans un instant.'
-          : 'Unable to reach Zstra right now. Please try again in a moment.',
+          ? 'Impossible de joindre Zxtra pour le moment. Réessayez dans un instant.'
+          : 'Unable to reach Zxtra right now. Please try again in a moment.',
     });
     return;
   }
@@ -210,10 +224,10 @@ export async function askZstra(
     let code = `http_${response.status}`;
     let message =
       request.lang === 'fr'
-        ? 'Zstra n’a pas pu traiter votre demande.'
-        : 'Zstra could not process your request.';
+        ? 'Zxtra n’a pas pu traiter votre demande.'
+        : 'Zxtra could not process your request.';
     try {
-      const errBody = (await response.json()) as Partial<ZstraErrorEvent>;
+      const errBody = (await response.json()) as Partial<ZxtraErrorEvent>;
       if (typeof errBody.code === 'string' && errBody.code) code = errBody.code;
       if (typeof errBody.message === 'string' && errBody.message) message = errBody.message;
     } catch {
@@ -228,8 +242,8 @@ export async function askZstra(
       code: 'empty_stream',
       message:
         request.lang === 'fr'
-          ? 'Réponse vide reçue de Zstra.'
-          : 'Empty response received from Zstra.',
+          ? 'Réponse vide reçue de Zxtra.'
+          : 'Empty response received from Zxtra.',
     });
     return;
   }
@@ -244,7 +258,7 @@ export async function askZstra(
 
     switch (eventName) {
       case 'start':
-        callbacks.onStart?.(parsed as unknown as ZstraStartEvent);
+        callbacks.onStart?.(parsed as unknown as ZxtraStartEvent);
         break;
       case 'citation': {
         const safeUrl = safeCitationUrl(String(parsed.url ?? ''));
@@ -272,7 +286,7 @@ export async function askZstra(
         }
         break;
       case 'done':
-        callbacks.onDone?.(parsed as unknown as ZstraDoneEvent);
+        callbacks.onDone?.(parsed as unknown as ZxtraDoneEvent);
         break;
       case 'error':
         callbacks.onError?.({
@@ -304,8 +318,8 @@ export async function askZstra(
       code: 'stream_interrupted',
       message:
         request.lang === 'fr'
-          ? 'La connexion avec Zstra a été interrompue.'
-          : 'The connection to Zstra was interrupted.',
+          ? 'La connexion avec Zxtra a été interrompue.'
+          : 'The connection to Zxtra was interrupted.',
     });
   } finally {
     reader.releaseLock();
@@ -313,21 +327,21 @@ export async function askZstra(
 }
 
 /**
- * Submits page or assistant feedback to `POST /api/zstra/feedback`.
+ * Submits page or assistant feedback to `POST /api/zxtra/feedback`.
  */
-export async function submitZstraFeedback(
-  payload: ZstraFeedbackRequest,
+export async function submitZxtraFeedback(
+  payload: ZxtraFeedbackRequest,
   signal?: AbortSignal
-): Promise<{ ok: boolean; error?: ZstraErrorEvent }> {
+): Promise<{ ok: boolean; error?: ZxtraErrorEvent }> {
   try {
-    const res = await fetch('/api/zstra/feedback', {
+    const res = await fetch('/api/zxtra/feedback', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal,
     });
     if (res.ok) return { ok: true };
-    const body = (await res.json().catch(() => ({}))) as Partial<ZstraErrorEvent>;
+    const body = (await res.json().catch(() => ({}))) as Partial<ZxtraErrorEvent>;
     return {
       ok: false,
       error: {
@@ -344,13 +358,13 @@ export async function submitZstraFeedback(
 }
 
 /**
- * Reads Zstra runtime status from `GET /api/zstra/status`.
+ * Reads Zxtra runtime status from `GET /api/zxtra/status`.
  */
-export async function fetchZstraStatus(signal?: AbortSignal): Promise<ZstraStatusResponse | null> {
+export async function fetchZxtraStatus(signal?: AbortSignal): Promise<ZxtraStatusResponse | null> {
   try {
-    const res = await fetch('/api/zstra/status', { signal });
+    const res = await fetch('/api/zxtra/status', { signal });
     if (!res.ok) return null;
-    return (await res.json()) as ZstraStatusResponse;
+    return (await res.json()) as ZxtraStatusResponse;
   } catch {
     return null;
   }

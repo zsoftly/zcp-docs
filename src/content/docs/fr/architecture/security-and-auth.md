@@ -64,9 +64,9 @@ protégés par VPN et isolés des API clients publiques.
 - Des vérifications automatisées dans `zcp-docs` confirment qu’aucun chemin ni aucune étiquette du
   personnel, interne ou webhook n’apparaît dans la référence API client publiée.
 
-## Frontière de confidentialité de la documentation et de Zstra
+## Frontière de confidentialité de la documentation et de Zxtra
 
-Le portail de documentation (`docs.zcp.zsoftly.ca`), son index de recherche, **Demander à Zstra** et
+Le portail de documentation (`docs.zcp.zsoftly.ca`), son index de recherche, **Demander à Zxtra** et
 le serveur MCP de documentation en lecture seule (`https://docs.zcp.zsoftly.ca/mcp`) traitent
 uniquement la documentation publique. Ils ne demandent et n’acceptent jamais de jeton d’API client,
 de jeton de session OIDC ni d’identifiants de compte.

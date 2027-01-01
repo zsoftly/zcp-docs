@@ -26,6 +26,7 @@ const frSidebarLabels = {
   Quickstart: 'Démarrage rapide',
   Configuration: 'Configuration',
   Reference: 'Référence',
+  'Interactive API Explorer': "Explorateur d'API interactif",
   Authentication: 'Authentification',
   'Getting Started': 'Premiers pas',
   Introduction: 'Introduction',
@@ -438,6 +439,10 @@ export default defineConfig({
             { label: 'Quickstart', slug: 'public-cloud/api/quickstart' },
             { label: 'Terraform & OpenTofu', slug: 'public-cloud/api/terraform-opentofu' },
             { label: 'Reference', slug: 'public-cloud/api/reference' },
+            {
+              label: 'Interactive API Explorer',
+              link: 'https://api.zcp.zsoftly.ca/v1/docs',
+            },
           ],
         },
 

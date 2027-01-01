@@ -152,7 +152,7 @@ export function buildNavGroups(sidebar: SidebarEntry[], localePrefix: string): N
   const add = (id: NavGroupId, entry: SidebarEntry) => {
     const items = groups.get(id) ?? [];
     const flat = flatten(entry);
-    items.push(sidebarToTree(flat, iconFor(flat, localePrefix)));
+    items.push(sidebarToTree(flat, iconFor(flat, localePrefix), localePrefix));
     groups.set(id, items);
   };
 

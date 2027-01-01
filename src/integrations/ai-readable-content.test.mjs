@@ -3,7 +3,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import {
-  chunkMarkdownForZstra,
+  chunkMarkdownForZxtra,
   isExcludedFromAiIndex,
   markdownFile,
   outputFileForRequest,
@@ -156,7 +156,7 @@ test('excludes V1 archives, pagefind-disabled stubs, and Hub changelogs from AI 
   assert.equal(isExcludedFromAiIndex('/changelog/zcp-core-v2-0-0/', '<main></main>'), false);
 });
 
-test('classifies routes into canonical IA pillars and chunks Markdown for Zstra', () => {
+test('classifies routes into canonical IA pillars and chunks Markdown for Zxtra', () => {
   assert.equal(sectionFor('/public-cloud/getting-started/quickstart/'), 'Getting Started');
   assert.equal(sectionFor('/public-cloud/compute/'), 'Products');
   assert.equal(sectionFor('/public-cloud/api/reference/'), 'Developers & API');
@@ -178,7 +178,7 @@ test('classifies routes into canonical IA pillars and chunks Markdown for Zstra'
     'zcp instance list',
     '```',
   ].join('\n');
-  const parsed = chunkMarkdownForZstra(md, 'Compute');
+  const parsed = chunkMarkdownForZxtra(md, 'Compute');
   assert.deepEqual(parsed.headings, ['Create Instance']);
   assert.equal(parsed.chunks.length, 2);
   assert.equal(parsed.chunks[0].heading, 'Compute');

@@ -27,13 +27,7 @@ const trackingScript = inlineScript(head, '__zsoftlyApplyPrivacyChoice');
 
 function sourceFiles(dir) {
   return readdirSync(path.join(root, dir), { encoding: 'utf8', recursive: true })
-    .filter(
-      (file) =>
-        /\.(astro|ts|tsx|js|mjs)$/.test(file) &&
-        !file.endsWith('.test.mjs') &&
-        !file.startsWith(`vendor${path.sep}`) &&
-        !file.startsWith('vendor/')
-    )
+    .filter((file) => /\.(astro|ts|tsx|js|mjs)$/.test(file) && !file.endsWith('.test.mjs'))
     .map((file) => path.join(root, dir, file));
 }
 

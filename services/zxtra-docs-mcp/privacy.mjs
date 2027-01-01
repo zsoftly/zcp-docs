@@ -1,5 +1,5 @@
 /**
- * Privacy and sensitive-input guards for Zstra and the read-only Docs MCP server.
+ * Privacy and sensitive-input guards for Zxtra and the read-only Docs MCP server.
  *
  * Rejects secrets and credentials before processing or logging, and masks free-text
  * email addresses and IP addresses before forwarding text to any external LLM provider.
@@ -106,11 +106,11 @@ export function sensitiveRefusalMessage(lang) {
   if (lang === 'fr') {
     return (
       'Votre message semble contenir un jeton API, un mot de passe ou une clé privée. ' +
-      'Retirez tout secret avant de poser votre question à Zstra.'
+      'Retirez tout secret avant de poser votre question à Zxtra.'
     );
   }
   return (
     'Your message appears to contain an API token, credential, or private key. ' +
-    'Remove all secrets before asking Zstra.'
+    'Remove all secrets before asking Zxtra.'
   );
 }

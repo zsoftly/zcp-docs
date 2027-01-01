@@ -85,7 +85,7 @@ const version = isV1 ? 'v1' : 'current';
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 5000);
       try {
-        const response = await fetch('/api/zstra/feedback', {
+        const response = await fetch('/api/zxtra/feedback', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify(payload),

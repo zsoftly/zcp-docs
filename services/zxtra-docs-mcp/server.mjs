@@ -1,5 +1,5 @@
 /**
- * Hardened zero-dependency Node 22 HTTP server for Zstra Docs Assistant + Read-Only Docs MCP.
+ * Hardened zero-dependency Node 22 HTTP server for Zxtra Docs Assistant + Read-Only Docs MCP.
  *
  * Designed to run as a non-root (65532:65532), read-only rootfs sidecar bound to 127.0.0.1:8081
  * behind Caddy on docs.zcp.zsoftly.ca. Zero cookies, zero persistent anonymous user storage.
@@ -9,7 +9,7 @@ import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { loadIndexFromDisk } from './index.mjs';
 import { createProvider } from './providers.mjs';
-import { runZstraAsk } from './rag.mjs';
+import { runZxtraAsk } from './rag.mjs';
 import { getMcpDiscoveryMetadata, handleMcpJsonRpc } from './mcp.mjs';
 import {
   detectSensitiveConversation,
@@ -31,8 +31,77 @@ const BASE_SECURITY_HEADERS = {
   'Referrer-Policy': 'no-referrer',
 };
 
+export const ALLOWED_CORS_ORIGINS = new Set([
+  'https://docs.zcp.zsoftly.ca',
+  'https://dev-docs.zcp.zsoftly.ca',
+  'https://stg-docs.zcp.zsoftly.ca',
+  'https://api.zcp.zsoftly.ca',
+  'https://dev-api.zcp.zsoftly.ca',
+  'https://qa-api.zcp.zsoftly.ca',
+  'https://console.zcp.zsoftly.ca',
+  'https://dev-console.zcp.zsoftly.ca',
+  'https://qa-console.zcp.zsoftly.ca',
+  'https://cloud.zcp.zsoftly.ca',
+]);
+
 /**
- * Creates the Zstra + Read-Only Docs MCP HTTP server.
+ * Checks whether an Origin header matches a verified ZSoftly host or local preview host.
+ *
+ * @param {string | undefined} rawOrigin
+ * @returns {boolean}
+ */
+export function isAllowedCorsOrigin(rawOrigin) {
+  if (typeof rawOrigin !== 'string' || !rawOrigin.trim()) return false;
+  const origin = rawOrigin.trim();
+  if (ALLOWED_CORS_ORIGINS.has(origin)) return true;
+
+  let parsed;
+  try {
+    parsed = new URL(origin);
+  } catch {
+    return false;
+  }
+
+  if (
+    parsed.protocol === 'http:' &&
+    (parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost') &&
+    !parsed.username &&
+    !parsed.password &&
+    parsed.pathname === '/' &&
+    !parsed.search &&
+    !parsed.hash &&
+    parsed.origin === origin
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Builds strict CORS headers for `/api/zxtra/*` routes.
+ * Never emits `*` wildcard; omits `Access-Control-Allow-Origin` for disallowed origins.
+ *
+ * @param {import('node:http').IncomingMessage} req
+ * @returns {Record<string, string>}
+ */
+function buildCorsHeaders(req) {
+  const origin = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+  if (isAllowedCorsOrigin(origin)) {
+    return {
+      Vary: 'Origin',
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    };
+  }
+  return {
+    Vary: 'Origin',
+  };
+}
+
+/**
+ * Creates the Zxtra + Read-Only Docs MCP HTTP server.
  *
  * @param {{
  *   index?: import('./index.mjs').DocsKnowledgeIndex,
@@ -49,27 +118,39 @@ export function createAppServer(options = {}) {
   const rateLimiter =
     options.rateLimiter ||
     new SlidingWindowRateLimiter({
-      rpmLimit: Number(process.env.ZSTRA_RPM_LIMIT || 15),
-      rphLimit: Number(process.env.ZSTRA_RPH_LIMIT || 120),
+      rpmLimit: Number(process.env.ZXTRA_RPM_LIMIT || 15),
+      rphLimit: Number(process.env.ZXTRA_RPH_LIMIT || 120),
     });
   const mcpRateLimiter =
     options.mcpRateLimiter ||
     new SlidingWindowRateLimiter({
-      rpmLimit: Number(process.env.ZSTRA_MCP_RPM_LIMIT || 60),
-      rphLimit: Number(process.env.ZSTRA_MCP_RPH_LIMIT || 600),
+      rpmLimit: Number(process.env.ZXTRA_MCP_RPM_LIMIT || 60),
+      rphLimit: Number(process.env.ZXTRA_MCP_RPH_LIMIT || 600),
     });
   const budgetGuard =
     options.budgetGuard ||
     new DailyBudgetGuard({
-      dailyBudgetUsd: Number(process.env.ZSTRA_DAILY_BUDGET_USD ?? 5.0),
+      dailyBudgetUsd: Number(process.env.ZXTRA_DAILY_BUDGET_USD ?? 5.0),
     });
   const auditLog = options.auditLog || ((line) => process.stdout.write(`${line}\n`));
 
   const server = http.createServer(async (req, res) => {
     const method = (req.method || 'GET').toUpperCase();
     const pathname = parsePathname(req.url || '/');
+    const isZxtraApi = pathname.startsWith('/api/zxtra/');
+    const corsHeaders = isZxtraApi ? buildCorsHeaders(req) : {};
 
     try {
+      if (isZxtraApi && method === 'OPTIONS') {
+        res.writeHead(204, {
+          ...BASE_SECURITY_HEADERS,
+          ...corsHeaders,
+          'Cache-Control': 'no-store',
+        });
+        res.end();
+        return;
+      }
+
       if (pathname === '/healthz') {
         if (method !== 'GET' && method !== 'HEAD') {
           return sendJson(res, 405, { code: 'method_not_allowed', message: 'Use GET.' });
@@ -82,25 +163,40 @@ export function createAppServer(options = {}) {
         });
       }
 
-      if (pathname === '/api/zstra/status') {
+      if (pathname === '/api/zxtra/status') {
         if (method !== 'GET') {
-          return sendJson(res, 405, { code: 'method_not_allowed', message: 'Use GET.' });
+          return sendJson(
+            res,
+            405,
+            { code: 'method_not_allowed', message: 'Use GET.' },
+            corsHeaders
+          );
         }
-        return sendJson(res, 200, {
-          name: 'Zstra',
-          enabled: true,
-          mode: provider.mode,
-          provider: provider.name,
-          languages: ['en', 'fr'],
-          mcpEndpoint: '/mcp',
-          notice:
-            'Answers come from verified ZCP documentation. Do not paste API tokens, passwords, or private keys.',
-        });
+        return sendJson(
+          res,
+          200,
+          {
+            name: 'Zxtra',
+            enabled: true,
+            mode: provider.mode,
+            provider: provider.name,
+            languages: ['en', 'fr'],
+            mcpEndpoint: '/mcp',
+            notice:
+              'Answers come from verified ZCP documentation. Do not paste API tokens, passwords, or private keys.',
+          },
+          corsHeaders
+        );
       }
 
-      if (pathname === '/api/zstra/feedback') {
+      if (pathname === '/api/zxtra/feedback') {
         if (method !== 'POST') {
-          return sendJson(res, 405, { code: 'method_not_allowed', message: 'Use POST.' });
+          return sendJson(
+            res,
+            405,
+            { code: 'method_not_allowed', message: 'Use POST.' },
+            corsHeaders
+          );
         }
         const limit = rateLimiter.consume(`fb:${extractClientIp(req)}`);
         if (!limit.allowed) {
@@ -111,39 +207,54 @@ export function createAppServer(options = {}) {
               code: 'rate_limited',
               message: 'Too many requests. Please wait before trying again.',
             },
-            { 'Retry-After': String(limit.retryAfterSeconds) }
+            { ...corsHeaders, 'Retry-After': String(limit.retryAfterSeconds) }
           );
         }
 
         const parsedBody = await readJsonBody(req);
         if (!parsedBody.ok) {
-          return sendJson(res, parsedBody.status, {
-            code: parsedBody.code,
-            message: parsedBody.message,
-          });
+          return sendJson(
+            res,
+            parsedBody.status,
+            {
+              code: parsedBody.code,
+              message: parsedBody.message,
+            },
+            corsHeaders
+          );
         }
 
         const validated = validateFeedbackPayload(parsedBody.value);
         if (!validated.ok) {
-          return sendJson(res, validated.status, {
-            code: validated.code,
-            message: validated.message,
-          });
+          return sendJson(
+            res,
+            validated.status,
+            {
+              code: validated.code,
+              message: validated.message,
+            },
+            corsHeaders
+          );
         }
 
         const { path: docPath, lang, helpful, comment } = validated.value;
         const secretCheck = detectSensitiveInput(comment);
         if (secretCheck.blocked) {
-          return sendJson(res, 422, {
-            code: 'sensitive_content',
-            message: sensitiveRefusalMessage(lang),
-          });
+          return sendJson(
+            res,
+            422,
+            {
+              code: 'sensitive_content',
+              message: sensitiveRefusalMessage(lang),
+            },
+            corsHeaders
+          );
         }
 
         // Emit structured JSON audit line to stdout with zero PII (no IP, no user-agent, masked comment)
         const auditRecord = {
           ts: new Date().toISOString(),
-          event: 'zstra_feedback',
+          event: 'zxtra_feedback',
           path: docPath,
           lang,
           helpful,
@@ -153,12 +264,17 @@ export function createAppServer(options = {}) {
         };
         auditLog(JSON.stringify(auditRecord));
 
-        return sendJson(res, 200, { ok: true });
+        return sendJson(res, 200, { ok: true }, corsHeaders);
       }
 
-      if (pathname === '/api/zstra/ask') {
+      if (pathname === '/api/zxtra/ask') {
         if (method !== 'POST') {
-          return sendJson(res, 405, { code: 'method_not_allowed', message: 'Use POST.' });
+          return sendJson(
+            res,
+            405,
+            { code: 'method_not_allowed', message: 'Use POST.' },
+            corsHeaders
+          );
         }
 
         const limit = rateLimiter.consume(`ask:${extractClientIp(req)}`);
@@ -170,46 +286,72 @@ export function createAppServer(options = {}) {
               code: 'rate_limited',
               message: 'Too many requests. Please wait before asking again.',
             },
-            { 'Retry-After': String(limit.retryAfterSeconds) }
+            { ...corsHeaders, 'Retry-After': String(limit.retryAfterSeconds) }
           );
         }
 
         const parsedBody = await readJsonBody(req);
         if (!parsedBody.ok) {
-          return sendJson(res, parsedBody.status, {
-            code: parsedBody.code,
-            message: parsedBody.message,
-          });
+          return sendJson(
+            res,
+            parsedBody.status,
+            {
+              code: parsedBody.code,
+              message: parsedBody.message,
+            },
+            corsHeaders
+          );
         }
 
         const validated = validateAskPayload(parsedBody.value);
         if (!validated.ok) {
-          return sendJson(res, validated.status, {
-            code: validated.code,
-            message: validated.message,
-          });
+          return sendJson(
+            res,
+            validated.status,
+            {
+              code: validated.code,
+              message: validated.message,
+            },
+            corsHeaders
+          );
         }
 
         const askRequest = validated.value;
         const sensitive = detectSensitiveConversation(askRequest.question, askRequest.history);
-        if (sensitive.blocked) {
-          return sendJson(res, 422, {
-            code: 'sensitive_content',
-            message: sensitiveRefusalMessage(askRequest.lang),
-          });
+        const endpointSensitive = askRequest.endpointContext
+          ? Object.values(askRequest.endpointContext).some(
+              (val) => typeof val === 'string' && detectSensitiveInput(val).blocked
+            )
+          : false;
+        if (sensitive.blocked || endpointSensitive) {
+          return sendJson(
+            res,
+            422,
+            {
+              code: 'sensitive_content',
+              message: sensitiveRefusalMessage(askRequest.lang),
+            },
+            corsHeaders
+          );
         }
 
         const budgetCheck = budgetGuard.check(provider.name);
         if (!budgetCheck.allowed) {
-          return sendJson(res, 503, {
-            code: budgetCheck.code || 'budget_exceeded',
-            message: budgetCheck.message || 'Assistant temporarily unavailable.',
-          });
+          return sendJson(
+            res,
+            503,
+            {
+              code: budgetCheck.code || 'budget_exceeded',
+              message: budgetCheck.message || 'Assistant temporarily unavailable.',
+            },
+            corsHeaders
+          );
         }
 
         // Open SSE stream
         res.writeHead(200, {
           ...BASE_SECURITY_HEADERS,
+          ...corsHeaders,
           'Content-Type': 'text/event-stream; charset=utf-8',
           'Cache-Control': 'no-cache, no-transform',
           Connection: 'keep-alive',
@@ -226,7 +368,7 @@ export function createAppServer(options = {}) {
           res.write(`event: ${eventName}\ndata: ${JSON.stringify(data)}\n\n`);
         };
 
-        await runZstraAsk({
+        await runZxtraAsk({
           index,
           provider,
           budgetGuard,
@@ -284,13 +426,18 @@ export function createAppServer(options = {}) {
         });
       }
 
-      return sendJson(res, 404, { code: 'not_found', message: 'Endpoint not found.' });
+      return sendJson(res, 404, { code: 'not_found', message: 'Endpoint not found.' }, corsHeaders);
     } catch {
       if (!res.headersSent) {
-        return sendJson(res, 500, {
-          code: 'internal_error',
-          message: 'An unexpected error occurred.',
-        });
+        return sendJson(
+          res,
+          500,
+          {
+            code: 'internal_error',
+            message: 'An unexpected error occurred.',
+          },
+          corsHeaders
+        );
       }
       if (!res.writableEnded) res.end();
     }
@@ -382,25 +529,25 @@ const isDirectExecution =
   process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isDirectExecution) {
-  const host = process.env.ZSTRA_HOST || process.env.HOST || '127.0.0.1';
-  const port = Number(process.env.ZSTRA_PORT || process.env.PORT || 8081);
+  const host = process.env.ZXTRA_HOST || process.env.HOST || '127.0.0.1';
+  const port = Number(process.env.ZXTRA_PORT || process.env.PORT || 8081);
   const server = createAppServer();
 
   server.listen(port, host, () => {
     process.stdout.write(
       `${JSON.stringify({
         ts: new Date().toISOString(),
-        event: 'zstra_server_started',
+        event: 'zxtra_server_started',
         host,
         port,
-        provider: process.env.ZSTRA_PROVIDER || 'grounded',
+        provider: process.env.ZXTRA_PROVIDER || 'grounded',
       })}\n`
     );
   });
 
   const shutdown = (signal) => {
     process.stdout.write(
-      `${JSON.stringify({ ts: new Date().toISOString(), event: 'zstra_server_stopping', signal })}\n`
+      `${JSON.stringify({ ts: new Date().toISOString(), event: 'zxtra_server_stopping', signal })}\n`
     );
     server.close(() => process.exit(0));
     setTimeout(() => process.exit(1), 5000).unref();

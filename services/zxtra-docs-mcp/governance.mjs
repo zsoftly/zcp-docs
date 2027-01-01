@@ -8,6 +8,11 @@ export const MAX_HISTORY_TURNS = 6;
 export const MAX_FEEDBACK_COMMENT_LENGTH = 500;
 export const MAX_BODY_BYTES = 32768;
 
+const ALLOWED_HTTP_METHODS = new Set(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']);
+const MAX_OPERATION_ID_LENGTH = 200;
+const MAX_ENDPOINT_PATH_LENGTH = 256;
+const MAX_ENDPOINT_TAG_LENGTH = 100;
+
 const ONE_MINUTE_MS = 60_000;
 const ONE_HOUR_MS = 3_600_000;
 const MAX_TRACKED_IPS = 10_000;
@@ -216,10 +221,20 @@ export class DailyBudgetGuard {
 }
 
 /**
- * Validates and normalizes an `/api/zstra/ask` request payload.
+ * Validates and normalizes an `/api/zxtra/ask` request payload.
  *
  * @param {unknown} raw
- * @returns {{ ok: true, value: { question: string, pagePath: string, lang: 'en' | 'fr', version: 'current' | 'v1', history: Array<{ role: 'user' | 'assistant', content: string }> } } | { ok: false, status: number, code: string, message: string }}
+ * @returns {{
+ *   ok: true,
+ *   value: {
+ *     question: string,
+ *     pagePath: string,
+ *     lang: 'en' | 'fr',
+ *     version: 'current' | 'v1',
+ *     history: Array<{ role: 'user' | 'assistant', content: string }>,
+ *     endpointContext: { operationId?: string, method?: string, path?: string, tag?: string } | null,
+ *   },
+ * } | { ok: false, status: number, code: string, message: string }}
  */
 export function validateAskPayload(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -319,14 +334,143 @@ export function validateAskPayload(raw) {
     }
   }
 
+  const endpointContextResult = validateEndpointContext(body.endpointContext);
+  if (!endpointContextResult.ok) {
+    return endpointContextResult;
+  }
+
   return {
     ok: true,
-    value: { question, pagePath, lang, version, history },
+    value: {
+      question,
+      pagePath,
+      lang,
+      version,
+      history,
+      endpointContext: endpointContextResult.value,
+    },
   };
 }
 
 /**
- * Validates an `/api/zstra/feedback` request payload.
+ * Validates optional endpointContext sent from the standalone API Reference explorer.
+ *
+ * @param {unknown} raw
+ * @returns {{ ok: true, value: { operationId?: string, method?: string, path?: string, tag?: string } | null } | { ok: false, status: number, code: string, message: string }}
+ */
+function validateEndpointContext(raw) {
+  if (raw === undefined || raw === null) {
+    return { ok: true, value: null };
+  }
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
+    return {
+      ok: false,
+      status: 400,
+      code: 'invalid_endpoint_context',
+      message: 'Field "endpointContext" must be a JSON object.',
+    };
+  }
+
+  const obj = /** @type {Record<string, unknown>} */ (raw);
+  /** @type {{ operationId?: string, method?: string, path?: string, tag?: string }} */
+  const normalized = {};
+
+  if (obj.operationId !== undefined && obj.operationId !== null) {
+    if (typeof obj.operationId !== 'string') {
+      return {
+        ok: false,
+        status: 400,
+        code: 'invalid_endpoint_context',
+        message: 'Field "endpointContext.operationId" must be a string.',
+      };
+    }
+    const operationId = obj.operationId.trim();
+    if (operationId.length > MAX_OPERATION_ID_LENGTH) {
+      return {
+        ok: false,
+        status: 400,
+        code: 'invalid_endpoint_context',
+        message: `Field "endpointContext.operationId" exceeds ${MAX_OPERATION_ID_LENGTH} characters.`,
+      };
+    }
+    if (operationId) normalized.operationId = operationId;
+  }
+
+  if (obj.method !== undefined && obj.method !== null) {
+    if (typeof obj.method !== 'string') {
+      return {
+        ok: false,
+        status: 400,
+        code: 'invalid_endpoint_context',
+        message: 'Field "endpointContext.method" must be a string.',
+      };
+    }
+    const method = obj.method.trim().toUpperCase();
+    if (method) {
+      if (!ALLOWED_HTTP_METHODS.has(method)) {
+        return {
+          ok: false,
+          status: 400,
+          code: 'invalid_endpoint_context',
+          message: 'Field "endpointContext.method" must be a valid HTTP method.',
+        };
+      }
+      normalized.method = method;
+    }
+  }
+
+  if (obj.path !== undefined && obj.path !== null) {
+    if (typeof obj.path !== 'string') {
+      return {
+        ok: false,
+        status: 400,
+        code: 'invalid_endpoint_context',
+        message: 'Field "endpointContext.path" must be a string.',
+      };
+    }
+    const apiPath = obj.path.trim();
+    if (apiPath) {
+      if (!apiPath.startsWith('/') || apiPath.length > MAX_ENDPOINT_PATH_LENGTH) {
+        return {
+          ok: false,
+          status: 400,
+          code: 'invalid_endpoint_context',
+          message: `Field "endpointContext.path" must start with "/" and be at most ${MAX_ENDPOINT_PATH_LENGTH} characters.`,
+        };
+      }
+      normalized.path = apiPath;
+    }
+  }
+
+  if (obj.tag !== undefined && obj.tag !== null) {
+    if (typeof obj.tag !== 'string') {
+      return {
+        ok: false,
+        status: 400,
+        code: 'invalid_endpoint_context',
+        message: 'Field "endpointContext.tag" must be a string.',
+      };
+    }
+    const tag = obj.tag.trim();
+    if (tag.length > MAX_ENDPOINT_TAG_LENGTH) {
+      return {
+        ok: false,
+        status: 400,
+        code: 'invalid_endpoint_context',
+        message: `Field "endpointContext.tag" exceeds ${MAX_ENDPOINT_TAG_LENGTH} characters.`,
+      };
+    }
+    if (tag) normalized.tag = tag;
+  }
+
+  return {
+    ok: true,
+    value: Object.keys(normalized).length > 0 ? normalized : null,
+  };
+}
+
+/**
+ * Validates an `/api/zxtra/feedback` request payload.
  *
  * @param {unknown} raw
  * @returns {{ ok: true, value: { path: string, lang: 'en' | 'fr', helpful: boolean, comment: string } } | { ok: false, status: number, code: string, message: string }}

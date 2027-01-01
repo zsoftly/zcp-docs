@@ -205,14 +205,14 @@ const cursorUrl = assistantUrl('cursor', aiPrompt);
   </div>
 
   <div class="zs-toc-ai">
-    <p class="zs-toc-ai-label">{Astro.locals.t('zs.zstra.tocLabel')}</p>
+    <p class="zs-toc-ai-label">{Astro.locals.t('zs.zxtra.tocLabel')}</p>
 
     <button
       type="button"
-      id="toc-ask-zstra-btn"
-      class="zs-action-btn zs-action-btn--zstra"
+      id="toc-ask-zxtra-btn"
+      class="zs-action-btn zs-action-btn--zxtra"
       data-page-title={entry?.data.title ?? ''}
-      aria-label={Astro.locals.t('zs.zstra.askAria')}
+      aria-label={Astro.locals.t('zs.zxtra.askAria')}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -228,7 +228,7 @@ const cursorUrl = assistantUrl('cursor', aiPrompt);
       >
         <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
       </svg>
-      <span>{Astro.locals.t('zs.zstra.askPage')}</span>
+      <span>{Astro.locals.t('zs.zxtra.askPage')}</span>
     </button>
 
     <p class="zs-toc-ai-label zs-toc-ai-label--sub">{Astro.locals.t('zs.toc.askAi')}</p>
@@ -335,17 +335,17 @@ const cursorUrl = assistantUrl('cursor', aiPrompt);
   // waiting before the fallback kicks in.
   const MARKDOWN_FETCH_TIMEOUT_MS = 8000;
 
-  const zstraTocBtn = document.getElementById('toc-ask-zstra-btn');
-  if (zstraTocBtn) {
-    zstraTocBtn.addEventListener('click', () => {
-      const title = zstraTocBtn.dataset.pageTitle?.trim();
+  const zxtraTocBtn = document.getElementById('toc-ask-zxtra-btn');
+  if (zxtraTocBtn) {
+    zxtraTocBtn.addEventListener('click', () => {
+      const title = zxtraTocBtn.dataset.pageTitle?.trim();
       const isFr = document.documentElement.lang.startsWith('fr');
       const prompt = title
         ? isFr
           ? `Résume les points clés et les étapes pratiques de la page « ${title} ».`
           : `Summarize the key steps and requirements on the "${title}" page.`
         : undefined;
-      window.dispatchEvent(new CustomEvent('zcp:open-zstra', { detail: prompt ? { prompt } : {} }));
+      window.dispatchEvent(new CustomEvent('zcp:open-zxtra', { detail: prompt ? { prompt } : {} }));
     });
   }
 
@@ -657,7 +657,7 @@ const cursorUrl = assistantUrl('cursor', aiPrompt);
     color: var(--zi-ink-faint);
   }
 
-  .zs-action-btn--zstra {
+  .zs-action-btn--zxtra {
     color: var(--zi-accent);
     font-weight: 600;
     border: 1px solid var(--zi-line);
@@ -665,7 +665,7 @@ const cursorUrl = assistantUrl('cursor', aiPrompt);
     margin-bottom: 0.5rem;
   }
 
-  .zs-action-btn--zstra:hover {
+  .zs-action-btn--zxtra:hover {
     border-color: var(--zi-accent);
     background-color: var(--zi-accent-soft);
     color: var(--zi-accent);

@@ -1,12 +1,12 @@
 ---
-import { CONSOLE_URL, localePathPrefix } from '../data/site';
+import { CONSOLE_URL, apiExplorerUrl, localePathPrefix } from '../data/site';
 
 interface AccessItem {
   label: string;
   href?: string;
   external?: boolean;
   status?: string;
-  zstraPrompt?: string;
+  zxtraPrompt?: string;
 }
 
 interface Props {
@@ -16,14 +16,16 @@ interface Props {
   consoleLabel?: string;
   /** Relative CLI guide path without locale prefix, or null if unsupported. */
   cliPath?: string | null;
-  /** Relative API guide or reference anchor without locale prefix. */
+  /** Relative API guide path without locale prefix, or absolute URL. */
   apiPath?: string;
+  /** Optional Scalar service tag slug (for example `compute`, `dns`, `billing`). */
+  apiTag?: string;
   /** Relative Terraform guide path without locale prefix, or null if unsupported. */
   terraformPath?: string | null;
   /** SDK availability status or guide path. */
   sdkStatus?: 'available' | 'api-generated' | 'console-only';
-  /** Suggested prompt when clicking Ask Zstra on this product hub. */
-  zstraPrompt?: string;
+  /** Suggested prompt when clicking Ask Zxtra on this product hub. */
+  zxtraPrompt?: string;
 }
 
 const {
@@ -31,9 +33,10 @@ const {
   consoleLabel,
   cliPath = '/public-cloud/cli/quickstart/',
   apiPath = '/public-cloud/api/reference/',
+  apiTag,
   terraformPath = '/public-cloud/api/terraform-opentofu/',
   sdkStatus = 'api-generated',
-  zstraPrompt,
+  zxtraPrompt,
 } = Astro.props;
 
 const locale = Astro.locals.starlightRoute?.locale;
@@ -47,10 +50,12 @@ const consoleHref = consoleRoute.startsWith('http')
     : `${CONSOLE_URL}#/${consoleRoute.replace(/^\/+/, '')}`;
 
 const localized = (p: string) => `${prefix}${p.startsWith('/') ? p : `/${p}`}`;
+const explorerHref = apiExplorerUrl(isFrench ? 'fr' : 'en', apiTag);
+const useExplorerForApi = Boolean(apiTag) || apiPath === '/public-cloud/api/reference/';
 
 const items: AccessItem[] = [
   {
-    label: isFrench ? 'Console' : 'Console',
+    label: 'Console',
     href: consoleHref,
     external: true,
     status: consoleLabel ?? (isFrench ? 'Ouvrir' : 'Open'),
@@ -65,11 +70,19 @@ const items: AccessItem[] = [
         label: 'CLI',
         status: isFrench ? 'Console seulement' : 'Console only',
       },
-  {
-    label: 'API',
-    href: localized(apiPath),
-    status: 'OpenAPI 3.1',
-  },
+  useExplorerForApi
+    ? {
+        label: 'API',
+        href: explorerHref,
+        external: true,
+        status: isFrench ? "Explorateur d'API interactif" : 'Interactive API Explorer',
+      }
+    : {
+        label: 'API',
+        href: apiPath.startsWith('http') ? apiPath : localized(apiPath),
+        external: apiPath.startsWith('http'),
+        status: 'OpenAPI 3.1',
+      },
   terraformPath
     ? {
         label: 'Terraform',
@@ -91,10 +104,10 @@ const items: AccessItem[] = [
         status: 'Forge / OpenAPI',
       },
   {
-    label: isFrench ? 'IA (Zstra et MCP)' : 'AI (Zstra & MCP)',
-    status: isFrench ? 'Demander à Zstra' : 'Ask Zstra',
-    zstraPrompt:
-      zstraPrompt ??
+    label: isFrench ? 'IA (Zxtra et MCP)' : 'AI (Zxtra & MCP)',
+    status: isFrench ? 'Demander à Zxtra' : 'Ask Zxtra',
+    zxtraPrompt:
+      zxtraPrompt ??
       (isFrench
         ? `Explique comment démarrer avec cette page de la documentation ZCP.`
         : `Explain how to get started with this ZCP service.`),
@@ -110,12 +123,12 @@ const items: AccessItem[] = [
   <div class="zs-access-strip__grid">
     {
       items.map((item) =>
-        item.zstraPrompt ? (
+        item.zxtraPrompt ? (
           <button
             type="button"
             class="zs-access-strip__item zs-access-strip__item--interactive"
-            data-access-ask-zstra
-            data-zstra-prompt={item.zstraPrompt}
+            data-access-ask-zxtra
+            data-zxtra-prompt={item.zxtraPrompt}
           >
             <span class="zs-access-strip__label">{item.label}</span>
             <span class="zs-access-strip__value">{item.status}</span>
@@ -161,13 +174,13 @@ const items: AccessItem[] = [
 </section>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-access-ask-zstra]').forEach((btn) => {
-    if (btn.dataset.zstraBound === '1') return;
-    btn.dataset.zstraBound = '1';
+  document.querySelectorAll<HTMLButtonElement>('[data-access-ask-zxtra]').forEach((btn) => {
+    if (btn.dataset.zxtraBound === '1') return;
+    btn.dataset.zxtraBound = '1';
     btn.addEventListener('click', () => {
-      const prompt = btn.dataset.zstraPrompt;
+      const prompt = btn.dataset.zxtraPrompt;
       window.dispatchEvent(
-        new CustomEvent('zcp:open-zstra', {
+        new CustomEvent('zcp:open-zxtra', {
           detail: prompt ? { prompt } : {},
         })
       );

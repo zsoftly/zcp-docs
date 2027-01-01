@@ -4,5 +4,4 @@ dist
 .docusaurus
 .cache-loader
 tmp
-public/vendor
 public/openapi

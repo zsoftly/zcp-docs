@@ -37,7 +37,7 @@ Throughout these docs:
 | CLI       | [`zcp`](/public-cloud/cli/installation/): scriptable, cross-platform CLI tool                      |
 | API       | Interactive [ZSoftly Cloud API Reference](/public-cloud/api/reference/) (OpenAPI 3.1 on `/v1/*`)   |
 | Terraform | [Terraform and OpenTofu provider](/public-cloud/api/terraform-opentofu/) (`zsoftly/zcp`)           |
-| AI / MCP  | Ask **Zstra** in the portal or connect the read-only docs MCP at `https://docs.zcp.zsoftly.ca/mcp` |
+| AI / MCP  | Ask **Zxtra** in the portal or connect the read-only docs MCP at `https://docs.zcp.zsoftly.ca/mcp` |
 
 ## Get started
 

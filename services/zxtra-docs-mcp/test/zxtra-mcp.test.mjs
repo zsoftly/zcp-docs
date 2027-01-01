@@ -121,10 +121,28 @@ const FIXTURE_OPENAPI = {
         operationId: 'createInstance',
         tags: ['Compute'],
         summary: 'Create a virtual machine instance',
-        description: 'Provisions a new virtual machine in YUL or YOW.',
+        description:
+          'Provisions a new virtual machine in YUL or YOW. Interactive Customer Session (`session`) with MFA step-up required.',
         security: [{ PersonalApiToken: [] }],
+        parameters: [
+          {
+            name: 'accountId',
+            in: 'path',
+            required: true,
+            description: 'Target account identifier.',
+          },
+          {
+            name: 'region',
+            in: 'query',
+            required: false,
+            description: 'Target region code (yul or yow).',
+          },
+        ],
         requestBody: { required: true },
-        responses: { 201: { description: 'Instance created' } },
+        responses: {
+          201: { description: 'Instance created' },
+          403: { description: 'Not permitted' },
+        },
       },
     },
     '/v1/status': {
@@ -317,7 +335,7 @@ describe('Privacy, rate limiting, budget guard, and SSRF validation', () => {
   });
 
   it('rejects unsupported providers with no silent fallback', () => {
-    assert.throws(() => createProvider({ provider: 'unknown_llm' }), /Unsupported ZSTRA_PROVIDER/);
+    assert.throws(() => createProvider({ provider: 'unknown_llm' }), /Unsupported ZXTRA_PROVIDER/);
   });
 });
 
@@ -345,7 +363,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     await new Promise((resolve) => server.close(resolve));
   });
 
-  it('serves /healthz and /api/zstra/status', async () => {
+  it('serves /healthz and /api/zxtra/status', async () => {
     const healthRes = await fetch(`${baseUrl}/healthz`);
     assert.equal(healthRes.status, 200);
     const health = await healthRes.json();
@@ -354,17 +372,165 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(health.apiOpsLoaded, 3);
     assert.equal(health.provider, 'grounded');
 
-    const statusRes = await fetch(`${baseUrl}/api/zstra/status`);
+    const statusRes = await fetch(`${baseUrl}/api/zxtra/status`);
     assert.equal(statusRes.status, 200);
     const status = await statusRes.json();
-    assert.equal(status.name, 'Zstra');
+    assert.equal(status.name, 'Zxtra');
     assert.equal(status.enabled, true);
     assert.deepEqual(status.languages, ['en', 'fr']);
     assert.equal(status.mcpEndpoint, '/mcp');
   });
 
+  it('enforces strict CORS allowlist and 204 OPTIONS preflight on /api/zxtra/*', async () => {
+    // Allowed ZSoftly production API Reference origin
+    const allowedPreflight = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://api.zcp.zsoftly.ca',
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.equal(allowedPreflight.status, 204);
+    assert.equal(
+      allowedPreflight.headers.get('access-control-allow-origin'),
+      'https://api.zcp.zsoftly.ca'
+    );
+    assert.equal(allowedPreflight.headers.get('vary'), 'Origin');
+    assert.equal(
+      allowedPreflight.headers.get('access-control-allow-methods'),
+      'GET, POST, OPTIONS'
+    );
+    assert.equal(allowedPreflight.headers.get('access-control-allow-headers'), 'Content-Type');
+
+    // Allowed local preview origin
+    const localRes = await fetch(`${baseUrl}/api/zxtra/status`, {
+      headers: { Origin: 'http://localhost:4321' },
+    });
+    assert.equal(localRes.status, 200);
+    assert.equal(localRes.headers.get('access-control-allow-origin'), 'http://localhost:4321');
+    assert.equal(localRes.headers.get('vary'), 'Origin');
+
+    // Disallowed third-party origin on preflight & GET must NEVER get ACAO or * wildcard
+    const blockedPreflight = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://evil.example.com',
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.equal(blockedPreflight.status, 204);
+    assert.equal(blockedPreflight.headers.get('access-control-allow-origin'), null);
+    assert.equal(blockedPreflight.headers.get('vary'), 'Origin');
+
+    const spoofedLocal = await fetch(`${baseUrl}/api/zxtra/status`, {
+      headers: { Origin: 'http://localhost.evil.com' },
+    });
+    assert.equal(spoofedLocal.status, 200);
+    assert.equal(spoofedLocal.headers.get('access-control-allow-origin'), null);
+    assert.equal(spoofedLocal.headers.get('vary'), 'Origin');
+  });
+
+  it('streams endpoint-context-aware grounded answers via operationId and method+path', async () => {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://api.zcp.zsoftly.ca',
+      },
+      body: JSON.stringify({
+        question: 'How do I call this endpoint and what parameters does it require?',
+        lang: 'en',
+        endpointContext: {
+          operationId: 'createInstance',
+          method: 'POST',
+          path: '/v1/instances',
+          tag: 'Compute',
+        },
+      }),
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('access-control-allow-origin'), 'https://api.zcp.zsoftly.ca');
+
+    const events = parseSseEvents(await res.text());
+    assert.equal(events[0].event, 'start');
+    assert.equal(events[0].data.endpoint.operationId, 'createInstance');
+
+    const citations = events.filter((e) => e.event === 'citation');
+    assert.ok(citations.length >= 2);
+    assert.equal(citations[0].data.section, 'API Reference');
+    assert.ok(citations[0].data.url.startsWith('https://api.zcp.zsoftly.ca/v1/docs#tag/compute/'));
+    assert.ok(citations.some((c) => c.data.url === '/public-cloud/compute/vms/'));
+
+    const answer = events
+      .filter((e) => e.event === 'delta')
+      .map((e) => e.data.text)
+      .join('');
+    assert.ok(answer.includes('POST /v1/instances'));
+    assert.ok(answer.includes('createInstance'));
+    assert.ok(answer.includes('MFA'));
+    assert.ok(answer.includes('accountId'));
+    assert.ok(answer.includes('curl -X POST "https://api.zcp.zsoftly.ca/v1/instances"'));
+
+    const followups = events.find((e) => e.event === 'followups');
+    assert.ok(followups && followups.data.questions.some((q) => q.includes('POST /v1/instances')));
+
+    const done = events.find((e) => e.event === 'done');
+    assert.equal(done.data.grounded, true);
+
+    // Match by method + path in French without operationId
+    const frRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'Comment appeler cette route ?',
+        lang: 'fr',
+        endpointContext: { method: 'get', path: '/v1/instances' },
+      }),
+    });
+    assert.equal(frRes.status, 200);
+    const frEvents = parseSseEvents(await frRes.text());
+    assert.equal(frEvents[0].data.endpoint.operationId, 'listInstances');
+    const frAnswer = frEvents
+      .filter((e) => e.event === 'delta')
+      .map((e) => e.data.text)
+      .join('');
+    assert.ok(frAnswer.includes('GET /v1/instances'));
+    assert.ok(frAnswer.includes('Authentification et MFA'));
+
+    // Staff/internal endpointContext must never resolve or expose staff operations
+    const staffRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'Explain quantum orbital lasers',
+        lang: 'en',
+        endpointContext: {
+          operationId: 'staffListTenants',
+          method: 'GET',
+          path: '/v1/staff/tenants',
+        },
+      }),
+    });
+    assert.equal(staffRes.status, 200);
+    const staffEvents = parseSseEvents(await staffRes.text());
+    assert.equal(staffEvents[0].data.endpoint, undefined);
+    assert.equal(staffEvents.find((e) => e.event === 'done').data.grounded, false);
+
+    // Invalid endpointContext returns HTTP 400
+    const badCtx = await fetch(`${baseUrl}/api/zxtra/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: 'Help',
+        endpointContext: { method: 'INVALID', path: 'no-leading-slash' },
+      }),
+    });
+    assert.equal(badCtx.status, 400);
+    assert.equal((await badCtx.json()).code, 'invalid_endpoint_context');
+  });
+
   it('streams grounded SSE answer with citations, code snippet, and follow-ups', async () => {
-    const res = await fetch(`${baseUrl}/api/zstra/ask`, {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -405,7 +571,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
   });
 
   it('returns honest grounded=false refusal for out-of-scope questions without inventing features', async () => {
-    const res = await fetch(`${baseUrl}/api/zstra/ask`, {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -429,7 +595,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
   });
 
   it('returns HTTP 422 sensitive_content before processing secrets', async () => {
-    const res = await fetch(`${baseUrl}/api/zstra/ask`, {
+    const res = await fetch(`${baseUrl}/api/zxtra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -443,8 +609,8 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.ok(!JSON.stringify(body).includes('zcp_pat_secret999999'));
   });
 
-  it('validates /api/zstra/feedback, blocks secrets, and emits zero-PII audit log', async () => {
-    const badRes = await fetch(`${baseUrl}/api/zstra/feedback`, {
+  it('validates /api/zxtra/feedback, blocks secrets, and emits zero-PII audit log', async () => {
+    const badRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -456,7 +622,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     });
     assert.equal(badRes.status, 422);
 
-    const tooLongRes = await fetch(`${baseUrl}/api/zstra/feedback`, {
+    const tooLongRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -469,7 +635,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.equal(tooLongRes.status, 400);
 
     const beforeCount = auditLines.length;
-    const okRes = await fetch(`${baseUrl}/api/zstra/feedback`, {
+    const okRes = await fetch(`${baseUrl}/api/zxtra/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '198.51.100.77' },
       body: JSON.stringify({
@@ -483,7 +649,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     assert.deepEqual(await okRes.json(), { ok: true });
     assert.equal(auditLines.length, beforeCount + 1);
     const logged = JSON.parse(auditLines.at(-1));
-    assert.equal(logged.event, 'zstra_feedback');
+    assert.equal(logged.event, 'zxtra_feedback');
     assert.equal(logged.helpful, true);
     assert.ok(!JSON.stringify(logged).includes('user@example.com'));
     assert.ok(!JSON.stringify(logged).includes('198.51.100.77'));
@@ -612,7 +778,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
   });
 
   it('refuses secrets in conversation history with 422 and enforces HTTP 429 rate limits', async () => {
-    const historySecretRes = await fetch(`${baseUrl}/api/zstra/ask`, {
+    const historySecretRes = await fetch(`${baseUrl}/api/zxtra/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -636,7 +802,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     await new Promise((resolve) => limitedServer.listen(0, '127.0.0.1', resolve));
     const limitedPort = limitedServer.address().port;
     try {
-      const first = await fetch(`http://127.0.0.1:${limitedPort}/api/zstra/ask`, {
+      const first = await fetch(`http://127.0.0.1:${limitedPort}/api/zxtra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),
@@ -644,7 +810,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
       assert.equal(first.status, 200);
       await first.text();
 
-      const second = await fetch(`http://127.0.0.1:${limitedPort}/api/zstra/ask`, {
+      const second = await fetch(`http://127.0.0.1:${limitedPort}/api/zxtra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),
@@ -695,7 +861,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     const port = mockServer.address().port;
 
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/api/zstra/ask`, {
+      const res = await fetch(`http://127.0.0.1:${port}/api/zxtra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -745,7 +911,7 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
     await new Promise((resolve) => failServer.listen(0, '127.0.0.1', resolve));
     const failPort = failServer.address().port;
     try {
-      const res = await fetch(`http://127.0.0.1:${failPort}/api/zstra/ask`, {
+      const res = await fetch(`http://127.0.0.1:${failPort}/api/zxtra/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: 'How do I deploy a VM?', lang: 'en' }),

@@ -76,9 +76,9 @@ const docsLinks = docsNavLinks.map((link) => ({
     <ThemeSelect {...Astro.props} />
     <button
       type="button"
-      class="header-zstra"
-      data-header-ask-zstra
-      aria-label={Astro.locals.t('zs.zstra.askAria')}
+      class="header-zxtra"
+      data-header-ask-zxtra
+      aria-label={Astro.locals.t('zs.zxtra.askAria')}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -94,7 +94,7 @@ const docsLinks = docsNavLinks.map((link) => ({
       >
         <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
       </svg>
-      <span>{Astro.locals.t('zs.zstra.askButton')}</span>
+      <span>{Astro.locals.t('zs.zxtra.askButton')}</span>
     </button>
     <a class="header-console" href={CONSOLE_URL} target="_blank" rel="noopener noreferrer">
       {Astro.locals.t('zs.header.openConsole')}
@@ -121,11 +121,11 @@ const docsLinks = docsNavLinks.map((link) => ({
 </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-header-ask-zstra]').forEach((btn) => {
-    if (btn.dataset.zstraBound === '1') return;
-    btn.dataset.zstraBound = '1';
+  document.querySelectorAll<HTMLButtonElement>('[data-header-ask-zxtra]').forEach((btn) => {
+    if (btn.dataset.zxtraBound === '1') return;
+    btn.dataset.zxtraBound = '1';
     btn.addEventListener('click', () => {
-      window.dispatchEvent(new CustomEvent('zcp:open-zstra'));
+      window.dispatchEvent(new CustomEvent('zcp:open-zxtra'));
     });
   });
 
@@ -301,8 +301,8 @@ const docsLinks = docsNavLinks.map((link) => ({
       min-inline-size: 2.5rem;
     }
 
-    /* Secondary button: Ask Zstra trigger in the header. */
-    .header-zstra {
+    /* Secondary button: Ask Zxtra trigger in the header. */
+    .header-zxtra {
       align-items: center;
       background-color: var(--zi-surface);
       border: 1px solid var(--zi-line-control);
@@ -323,13 +323,13 @@ const docsLinks = docsNavLinks.map((link) => ({
       white-space: nowrap;
     }
 
-    .header-zstra:hover {
+    .header-zxtra:hover {
       background-color: var(--zi-surface-raised);
       border-color: var(--zi-accent);
       color: var(--zi-accent);
     }
 
-    .header-zstra:focus-visible {
+    .header-zxtra:focus-visible {
       outline: 2px solid var(--zi-focus);
       outline-offset: 2px;
     }
