@@ -3,7 +3,19 @@ title: CLI & Advanced Features
 sidebar_position: 4
 ---
 
-The `zcp` CLI manages object-storage instances through the ZSoftly control plane and performs bucket
+:::caution
+
+**Legacy CMP v1 API compatibility**: `zcp-cli` (`v1.3.1`, 46 commands) targets the **legacy CMP v1
+API** using legacy bearer tokens from `https://cloud.zcp.zsoftly.ca` (**Account** -> **API Keys**)
+for control-plane lookups, and performs bucket/object operations against the S3 endpoint. It does
+**not** yet support Core v2 `/v1/*` endpoints or Core v2 personal API tokens (`zcp_pat_*`). For Core
+v2 object storage management (`object-storage` keys and scoped identities), use the
+[Core v2 REST API](https://api.zcp.zsoftly.ca/v1/docs#tag/object-storage) or direct S3 tools (`aws`
+CLI / S3 SDKs).
+
+:::
+
+The `zcp` CLI manages object-storage instances through the legacy control plane and performs bucket
 and object operations against the S3 endpoint. Released CLI commands still look up the control-plane
 instance and validate its access-key metadata. Encryption commands also resolve the control-plane
 bucket slug.
@@ -208,7 +220,7 @@ Optional SSE-S3 and service-managed SSE-KMS are available in YUL and YOW for new
 buckets. Prefer bucket defaults for subsequent uploads. Changing or removing a default leaves
 existing objects and versions unchanged.
 
-With CLI v1.3.0, set a bucket default, upload without an encryption override, then verify metadata
+With CLI v1.3.1, set a bucket default, upload without an encryption override, then verify metadata
 and matching downloads. Both SSE-S3 and service-managed SSE-KMS support this workflow. Follow
 [Encrypt Object Storage with the CLI](/tutorials/encrypt-object-storage/) for credentials, commands,
 and cleanup. Set `ZCP_S3_ACCESS_KEY` and `ZCP_S3_SECRET_KEY` to an active key pair for the selected

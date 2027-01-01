@@ -3,7 +3,19 @@ title: CLI Reference
 sidebar_position: 4
 ---
 
-Full command reference for the ZCP CLI.
+:::caution
+
+**Legacy CMP v1 API compatibility**: `zcp-cli` (`v1.3.1`, 46 commands) and `terraform-provider-zcp`
+(`v1.3.1`, 47 resources / 14 data sources) currently target the **legacy CMP v1 API** using legacy
+bearer tokens from `https://cloud.zcp.zsoftly.ca` (**Account** -> **API Keys**). They do **not** yet
+support Core v2 `/v1/*` endpoints, Core v2 personal API tokens (`zcp_pat_*`), Managed Databases,
+Containers, Domain Registrar, Certificates, KMS, Secrets Manager, Parameter Store, or Core v2
+IAM/Tags. For Core v2 automation, use the [Core v2 REST API](https://api.zcp.zsoftly.ca/v1/docs) or
+the [experimental TypeScript SDK](/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+Full command reference for the ZCP CLI (`v1.3.1`, 46 commands).
 
 The source and releases are in the
 [ZCP CLI repository on GitHub](https://github.com/zsoftly/zcp-cli).
@@ -272,4 +284,5 @@ and [Users](/public-cloud/iam/users) for the model and the full permission catal
 | `zcp sub-user unblock <id\|email>` | Unblock a sub-user                                                           |
 | `zcp sub-user delete <id\|email>`  | Delete a sub-user                                                            |
 
-For the full 200+ command listing, see the [GitHub repository](https://github.com/zsoftly/zcp-cli).
+For the complete command reference and flags, see the
+[GitHub repository](https://github.com/zsoftly/zcp-cli).

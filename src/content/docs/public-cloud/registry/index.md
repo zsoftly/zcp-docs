@@ -16,7 +16,7 @@ use with Docker. Copy it from the page rather than typing it.
 ## How Images Are Named
 
 The registry endpoint has two parts: the registry host, and your account's project after the first
-`/`, such as `registry.example.com/zcp-0123456789abcdef`. An image name adds a repository and a tag
+`/`, such as `registry.example.ca/zcp-0123456789abcdef`. An image name adds a repository and a tag
 to the endpoint:
 
 ```text
@@ -114,4 +114,38 @@ repository.
 ## Storage Quota
 
 By default, each account has 10 GiB of registry storage per region. **Storage and quotas** shows how
-much you use. To change the quota, contact support.
+much you use. To change the quota, submit a quota request under
+[Account Activity and Limits](/public-cloud/account/activity-and-limits/) or open a
+[Support Ticket](/public-cloud/support/).
+
+## API Workflow
+
+Manage registry workspaces, repositories, robot tokens, scans, and retention policies through the
+[Core v2 Containers API](https://api.zcp.zsoftly.ca/v1/docs#tag/containers) with a Console Session
+JWT (`zcp_pat_*` tokens, `zcp-cli`, and `terraform-provider-zcp` do not cover Container Registry).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Inspect Container Registry workspace and policy
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/registry"
+
+# Trigger an on-demand vulnerability scan on an image artifact
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/registry/artifacts/$ARTIFACT_ID/scan"
+```
+
+## Troubleshooting
+
+- **Container fails to start as root**: Set a numeric non-root user such as `USER 65532` in your
+  Dockerfile (`USER app` is rejected).
+- **Exec format error on deploy**: Rebuild or re-pull the image with `--platform linux/amd64`.
+- **`unauthorized` during `docker login` or `docker push`**: Use a registry access token created
+  under **Container Registry** -> **Access tokens** (not a `zcp_pat_*` API token) and confirm it has
+  **pull and push** permission.
+- **`403 token_not_permitted` on `/registry/*` API routes**: Use a Console Session JWT.
+
+See also: [Containers](/public-cloud/containers/),
+[Interactive API Explorer: Containers](https://api.zcp.zsoftly.ca/v1/docs#tag/containers).

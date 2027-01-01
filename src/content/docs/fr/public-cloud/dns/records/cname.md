@@ -29,10 +29,10 @@ l’alias et renvoient les adresses de la cible.
 
 ## Exemple
 
-| Nom    | Type    | TTL (secondes) | Valeurs             |
-| ------ | ------- | -------------- | ------------------- |
-| `www`  | `CNAME` | `3600`         | `example.ca`        |
-| `shop` | `CNAME` | `3600`         | `shops.example.com` |
+| Nom    | Type    | TTL (secondes) | Valeurs            |
+| ------ | ------- | -------------- | ------------------ |
+| `www`  | `CNAME` | `3600`         | `example.ca`       |
+| `shop` | `CNAME` | `3600`         | `shops.example.ca` |
 
 ## Vérifier
 

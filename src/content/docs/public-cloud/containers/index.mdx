@@ -1,0 +1,209 @@
+---
+title: Containers
+description:
+  Deploy managed Container Apps, scheduled Container Jobs, and private container images on ZSoftly
+  Cloud Platform (ZCP).
+---
+
+import ConsoleDeepLink from '../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro';
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/containers"
+  label="Open Containers in Console"
+  note="Manage Container Apps, Container Jobs, schedules, logs, metrics, and private registry repositories."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/containers"
+  consoleLabel="Containers"
+  cliPath={null}
+  apiPath="/public-cloud/api/reference/"
+  apiTag="containers"
+  terraformPath={null}
+  sdkStatus="api-generated"
+  zstraPrompt="How do I deploy a Container App and schedule a Container Job in ZCP?"
+/>
+
+ZCP Containers runs containerized workloads without managing virtual machines or Kubernetes nodes.
+Use **Container Apps** for long-running HTTP services, **Container Jobs** for batch runs and cron
+schedules, and the integrated **Container Registry** for private images.
+
+## Capabilities
+
+- **Container Apps**: deploy container images with environment variables, resource limits, custom
+  domains with DNS verification, redeploy/restart/rollback deployments, runtime and build logs, and
+  CPU/memory metrics.
+- **Container Jobs**: run one-off or cron-scheduled batch containers, view pod execution logs,
+  cancel active runs, rerun completed executions, and toggle schedules on or off.
+- **Private Registry integration**: pull images from your account's private
+  [Container Registry](/public-cloud/registry/) repositories using robot tokens, scan-on-push,
+  immutable tags, and artifact retention policies.
+
+## Prerequisites and Authentication
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Supported Operations</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Console Session JWT (OIDC)</td>
+      <td>All Container Apps, Container Jobs, schedules, logs, metrics, and registry endpoints</td>
+      <td>
+        Requires an active session at <code>console.zcp.zsoftly.ca</code> and appropriate account
+        RBAC permissions.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Personal API Token (<code>zcp_pat_*</code>)
+      </td>
+      <td>Not supported</td>
+      <td>
+        Requests to <code>/v1/accounts/&#123;accountId&#125;/container-apps</code>,{' '}
+        <code>container-jobs</code>, and <code>registry</code> return{' '}
+        <code>403 token_not_permitted</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        CLI (<code>zcp-cli</code>) / Terraform
+      </td>
+      <td>Not supported yet</td>
+      <td>
+        Legacy v1 CLI and Terraform tools do not cover Core v2 Containers. Use the Console or Core
+        v2 REST API.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Deploy a Container App
+
+### In the Console
+
+1. Sign in to `https://console.zcp.zsoftly.ca` and select your account and region.
+2. Open **Containers** -> **Container Apps** and select **Create App**.
+3. Choose an image source (public registry or your ZCP private registry), configure CPU, memory,
+   port, and environment variables, then submit.
+4. Open the app's **Domains** tab to attach a custom domain such as `app.example.ca` and verify the
+   required DNS record.
+5. Monitor rollout status under **Deployments**, inspect output under **Logs**, and review CPU and
+   memory usage under **Metrics**.
+
+### With the Core v2 API
+
+Every container endpoint is scoped to an account ID returned by `GET /v1/accounts`.
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List container apps in the account
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps"
+
+# Trigger a redeploy, restart, or rollback
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"redeploy"}' \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps/$APP_ID/deployments"
+
+# Read runtime logs and metrics
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps/$APP_ID/logs"
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-apps/$APP_ID/metrics"
+```
+
+## Run and Schedule Container Jobs
+
+Use Container Jobs for migrations, report generation, and recurring maintenance tasks.
+
+```bash
+# List jobs and workspace policy
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs"
+
+# Trigger a manual execution of an existing job
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs/jobs/$JOB_ID/run"
+
+# Read pod logs for a specific execution
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs/executions/$EXECUTION_ID/logs"
+
+# Disable or re-enable a schedule
+curl -sS -X POST -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/container-jobs/schedules/$SCHEDULE_ID/disable"
+```
+
+## Key API Endpoints
+
+Explore all 33 operations, request payloads, and response schemas in the
+[Interactive API Explorer (Containers)](https://api.zcp.zsoftly.ca/v1/docs#tag/containers).
+
+<table>
+  <thead>
+    <tr>
+      <th>Area</th>
+      <th>Endpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Container Apps</td>
+      <td>
+        <code>GET/POST /v1/accounts/&#123;accountId&#125;/container-apps</code>,{' '}
+        <code>GET/PATCH/DELETE .../&#123;appId&#125;</code>, <code>.../deployments</code>,{' '}
+        <code>.../domains</code>, <code>.../logs</code>, <code>.../metrics</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Container Jobs</td>
+      <td>
+        <code>GET /v1/accounts/&#123;accountId&#125;/container-jobs</code>,{' '}
+        <code>POST .../jobs</code>, <code>POST .../jobs/&#123;jobId&#125;/run</code>,{' '}
+        <code>GET .../executions/&#123;executionId&#125;/logs</code>,{' '}
+        <code>POST .../schedules/&#123;scheduleId&#125;/enable|disable</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Private Registry</td>
+      <td>
+        <code>GET /v1/accounts/&#123;accountId&#125;/registry</code>,{' '}
+        <code>POST/DELETE .../repositories</code>,{' '}
+        <code>POST .../artifacts/&#123;artifactId&#125;/scan</code>, <code>PUT .../retention</code>,{' '}
+        <code>POST/DELETE .../tokens</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Troubleshooting
+
+- **`401 unauthorized`**: Your OIDC session token is missing or expired. Sign in again at
+  `https://console.zcp.zsoftly.ca`.
+- **`403 token_not_permitted`**: You sent a read-only personal API token (`zcp_pat_*`). Containers
+  routes are outside the 6 read-only PAT scopes and require a Console Session JWT.
+- **`403 recent_auth_required`**: Sensitive workspace or token changes require a second-factor check
+  within the last 15 minutes (`900s`). Re-verify MFA and retry.
+- **Custom domain stuck pending verification**: Confirm the required DNS record exists for
+  `app.example.ca`, wait for DNS propagation, then call `PATCH .../domains/{domainId}` or select
+  **Verify** in the Console.
+- **Image pull failure on private images**: Verify that your Container Registry repository exists,
+  the image tag matches, and the robot token has not been revoked.
+- **`429 Too Many Requests`**: Back off exponentially and reduce polling frequency on `/logs` and
+  `/metrics`.
+
+## Next Steps
+
+- [Container Registry](/public-cloud/registry/)
+- [Certificates](/public-cloud/security/certificates/)
+- [Managed Kubernetes](/public-cloud/kubernetes/)
+- [Interactive API Explorer: Containers](https://api.zcp.zsoftly.ca/v1/docs#tag/containers)

@@ -17,10 +17,10 @@ import ProductAccessStrip from '../../../../../components/ProductAccessStrip.ast
 <ProductAccessStrip
   consoleRoute="#/storage"
   consoleLabel="Stockage"
-  cliPath="/public-cloud/storage/object-storage/cli/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="object-storage"
-  terraformPath="/public-cloud/api/terraform-opentofu/"
+  terraformPath={null}
   sdkStatus="api-generated"
   zstraPrompt="Compare les niveaux de stockage bloc et le stockage objet compatible S3 sur ZCP."
 />
@@ -53,9 +53,43 @@ Planifiez des instantanés et des sauvegardes pour les données qui ont besoin d
 niveau de stockage ne remplace pas un plan de sauvegarde. Examinez les besoins de récupération de
 chaque charge de travail avant le déploiement.
 
+## Flux API et accès S3 direct
+
+Gérez les clés d'accès S3, les classes de stockage et les identités S3 à portée limitée avec
+[l'API Stockage objet Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/object-storage) à
+l'aide d'une session console JWT (les jetons `zcp_pat_*` ne couvrent pas le stockage objet; la CLI
+`zcp-cli` cible uniquement CMP v1). Pour les opérations sur les compartiments et objets, utilisez
+tout client compatible S3 comme l'AWS CLI ou un SDK S3
+([Utilisation de l'API S3](/fr/public-cloud/storage/object-storage/s3-usage/)).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Read available object storage classes and pricing per region
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/object-storage/classes"
+
+# List S3 access keys for the account in a region
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/object-storage/access-keys"
+```
+
+## Dépannage
+
+- **Impossible de détacher ou supprimer un volume bloc** : vérifiez si un instantané actif bloque
+  l'opération
+  ([Détachement ou suppression bloqué par un instantané](/fr/troubleshooting/detach-blocked-by-snapshot/)).
+- **`SignatureDoesNotMatch` ou `AccessDenied` sur les requêtes S3** : vérifiez le point de
+  terminaison régional exact et confirmez que votre paire de clés est active sous **Stockage** ->
+  **Stockage d'objets** -> **Clés d'accès**.
+- **`403 token_not_permitted` sur les routes Core v2 Stockage objet** : utilisez une session console
+  JWT plutôt qu'un jeton `zcp_pat_*`.
+
 ## Étapes suivantes
 
 - [Créer un volume bloc](/fr/public-cloud/storage/block-storage/create-volume)
 - [Créer un compartiment de stockage d’objets](/fr/public-cloud/storage/object-storage/create-bucket)
 - [Créer un instantané de volume](/fr/public-cloud/storage/block-storage/snapshots)
 - [Gérer les clés d’accès au stockage d’objets](/fr/public-cloud/storage/object-storage/access-keys)
+- [Explorateur d'API interactif : Object Storage](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/object-storage)

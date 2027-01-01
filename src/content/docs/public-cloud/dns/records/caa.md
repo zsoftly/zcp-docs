@@ -11,12 +11,12 @@ may issue.
 
 ## Fields
 
-| Field         | Example                    | Notes                                        |
-| ------------- | -------------------------- | -------------------------------------------- |
-| Name          | `@`                        | `@` covers the zone name and names below it. |
-| Type          | `CAA`                      |                                              |
-| TTL (seconds) | `3600`                     | From 60 to 86400.                            |
-| Values        | `0 issue "ca.example.com"` | Flags, tag and quoted value, one per line.   |
+| Field         | Example                   | Notes                                        |
+| ------------- | ------------------------- | -------------------------------------------- |
+| Name          | `@`                       | `@` covers the zone name and names below it. |
+| Type          | `CAA`                     |                                              |
+| TTL (seconds) | `3600`                    | From 60 to 86400.                            |
+| Values        | `0 issue "ca.example.ca"` | Flags, tag and quoted value, one per line.   |
 
 ## Add a CAA Record Set
 
@@ -26,7 +26,7 @@ may issue.
 4. Choose the **Type** `CAA`.
 5. Enter the **TTL (seconds)**, or keep the default.
 6. Enter the **Values**, one per line: the flags, the tag and the value in double quotes, for
-   example `0 issue "ca.example.com"`.
+   example `0 issue "ca.example.ca"`.
 7. Select **Save record set**.
 
 The **Let's Encrypt certificates only** record template adds `issue` and `issuewild` values for that
@@ -40,9 +40,9 @@ authority. See [Record Templates](/public-cloud/dns/records#record-templates).
 
 ## Example
 
-| Name | Type  | TTL (seconds) | Values                                                                                                 |
-| ---- | ----- | ------------- | ------------------------------------------------------------------------------------------------------ |
-| `@`  | `CAA` | `3600`        | `0 issue "ca.example.com"`<br>`0 issuewild "ca.example.com"`<br>`0 iodef "mailto:security@example.ca"` |
+| Name | Type  | TTL (seconds) | Values                                                                                               |
+| ---- | ----- | ------------- | ---------------------------------------------------------------------------------------------------- |
+| `@`  | `CAA` | `3600`        | `0 issue "ca.example.ca"`<br>`0 issuewild "ca.example.ca"`<br>`0 iodef "mailto:security@example.ca"` |
 
 ## Verify
 

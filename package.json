@@ -18,10 +18,13 @@
     "test:oneuptime-notices": "node --test src/data/oneuptime-notices.test.mjs",
     "test:tracking": "node --test src/overrides/tracking-script.test.mjs",
     "test:software-guides": "node --test scripts/sync-software-guides.test.mjs",
+    "test:zstra": "node --test services/zstra-docs-mcp/test/*.test.mjs",
     "sync:software-guides": "node scripts/sync-software-guides.mjs",
     "check:software-guides": "node scripts/sync-software-guides.mjs --check",
     "sync:openapi": "node scripts/sync-openapi.mjs",
-    "check:openapi": "node scripts/sync-openapi.mjs --check --strict-tags"
+    "check:openapi": "node scripts/sync-openapi.mjs --check --strict-tags",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:doc-versions": "node scripts/check-doc-versions.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

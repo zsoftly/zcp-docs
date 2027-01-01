@@ -5,14 +5,49 @@ import '../styles/tokens.css';
 import { websiteUrl } from '../data/site';
 
 const links = [
-  { label: 'Getting started', href: '/public-cloud/getting-started/introduction' },
-  { label: 'Tutorials', href: '/tutorials' },
-  { label: 'CLI', href: '/public-cloud/cli/installation' },
-  { label: 'API reference', href: '/public-cloud/api/reference' },
-  { label: 'Changelog', href: '/changelog' },
-  { label: 'Public cloud', href: '/public-cloud/getting-started/introduction' },
-  { label: 'Private cloud', href: '/private-cloud/overview' },
-  { label: 'Contact support', href: 'https://zsoftly.ca/contact' },
+  {
+    label: 'Getting started',
+    frLabel: 'Premiers pas',
+    href: '/public-cloud/getting-started/introduction/',
+    frHref: '/fr/public-cloud/getting-started/introduction/',
+  },
+  { label: 'Tutorials', frLabel: 'Tutoriels', href: '/tutorials/', frHref: '/fr/tutorials/' },
+  {
+    label: 'CLI',
+    frLabel: 'CLI',
+    href: '/public-cloud/cli/installation/',
+    frHref: '/fr/public-cloud/cli/installation/',
+  },
+  {
+    label: 'API reference',
+    frLabel: "Référence d'API",
+    href: '/public-cloud/api/reference/',
+    frHref: '/fr/public-cloud/api/reference/',
+  },
+  {
+    label: 'Changelog',
+    frLabel: 'Journal des modifications',
+    href: '/changelog/',
+    frHref: '/fr/changelog/',
+  },
+  {
+    label: 'Public cloud',
+    frLabel: 'Nuage public',
+    href: '/public-cloud/getting-started/introduction/',
+    frHref: '/fr/public-cloud/getting-started/introduction/',
+  },
+  {
+    label: 'Private cloud',
+    frLabel: 'Nuage privé',
+    href: '/private-cloud/overview/',
+    frHref: '/fr/private-cloud/overview/',
+  },
+  {
+    label: 'Support',
+    frLabel: 'Soutien',
+    href: '/public-cloud/support/',
+    frHref: '/fr/public-cloud/support/',
+  },
 ];
 ---
 
@@ -47,7 +82,13 @@ const links = [
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="ZCP Docs home">
+      <a
+        class="brand"
+        href="/"
+        aria-label="ZCP Docs home"
+        data-i18n-href="/fr/"
+        data-i18n-aria-fr="Accueil de la documentation ZCP"
+      >
         <img
           class="brand-logo brand-logo--light"
           src="/zcp-wordmark-color.svg"
@@ -65,10 +106,18 @@ const links = [
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-label">Docs</span>
       </a>
-      <nav aria-label="Site navigation">
-        <a href="/public-cloud/getting-started/introduction">Public cloud</a>
-        <a href="/private-cloud/overview">Private cloud</a>
-        <a href={websiteUrl}>ZCP website</a>
+      <nav aria-label="Site navigation" data-i18n-aria-fr="Navigation du site">
+        <a
+          href="/public-cloud/getting-started/introduction/"
+          data-i18n-href="/fr/public-cloud/getting-started/introduction/"
+          data-i18n-fr="Nuage public">Public cloud</a
+        >
+        <a
+          href="/private-cloud/overview/"
+          data-i18n-href="/fr/private-cloud/overview/"
+          data-i18n-fr="Nuage privé">Private cloud</a
+        >
+        <a href={websiteUrl} data-i18n-fr="Site Web ZCP">ZCP website</a>
       </nav>
     </header>
 
@@ -76,20 +125,41 @@ const links = [
       <section class="not-found" aria-labelledby="page-title">
         <div class="content">
           <p class="eyebrow">404</p>
-          <h1 id="page-title">Page not found.</h1>
-          <p class="lede">
+          <h1 id="page-title" data-i18n-fr="Page introuvable.">Page not found.</h1>
+          <p
+            class="lede"
+            data-i18n-fr="La page de documentation que vous recherchez n’existe pas ou a été déplacée."
+          >
             The documentation page you were looking for does not exist or has been moved.
           </p>
 
           <div class="actions">
-            <a class="button button-primary" href="/">Back to docs home</a>
-            <a class="button button-secondary" href="/public-cloud/getting-started/introduction"
-              >Start with the guide</a
+            <a
+              class="button button-primary"
+              href="/"
+              data-i18n-href="/fr/"
+              data-i18n-fr="Retour à l’accueil">Back to docs home</a
+            >
+            <a
+              class="button button-secondary"
+              href="/public-cloud/getting-started/introduction/"
+              data-i18n-href="/fr/public-cloud/getting-started/introduction/"
+              data-i18n-fr="Commencer avec le guide">Start with the guide</a
             >
           </div>
 
-          <div class="link-grid" aria-label="Popular documentation links">
-            {links.map((link) => <a href={link.href}>{link.label}</a>)}
+          <div
+            class="link-grid"
+            aria-label="Popular documentation links"
+            data-i18n-aria-fr="Liens populaires de la documentation"
+          >
+            {
+              links.map((link) => (
+                <a href={link.href} data-i18n-href={link.frHref} data-i18n-fr={link.frLabel}>
+                  {link.label}
+                </a>
+              ))
+            }
           </div>
         </div>
       </section>
@@ -99,6 +169,34 @@ const links = [
       <span>© {new Date().getFullYear()} ZSoftly Technologies Inc.</span>
       <a href={websiteUrl}>zsoftly.ca</a>
     </footer>
+
+    <script is:inline>
+      // Switch the standalone 404 page to Canadian French when visitors hit a missing /fr/* route.
+      (function () {
+        var path = window.location.pathname || '/';
+        if (path !== '/fr' && path.indexOf('/fr/') !== 0) return;
+        document.documentElement.lang = 'fr-CA';
+        document.title = 'Page introuvable | Documentation ZCP';
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc) {
+          desc.setAttribute(
+            'content',
+            'La page de documentation que vous recherchez n’existe pas.'
+          );
+        }
+        document.querySelectorAll('[data-i18n-fr]').forEach(function (el) {
+          el.textContent = el.getAttribute('data-i18n-fr') || el.textContent;
+        });
+        document.querySelectorAll('[data-i18n-href]').forEach(function (el) {
+          var target = el.getAttribute('data-i18n-href');
+          if (target) el.setAttribute('href', target);
+        });
+        document.querySelectorAll('[data-i18n-aria-fr]').forEach(function (el) {
+          var label = el.getAttribute('data-i18n-aria-fr');
+          if (label) el.setAttribute('aria-label', label);
+        });
+      })();
+    </script>
   </body>
 </html>
 

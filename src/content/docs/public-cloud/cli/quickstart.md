@@ -5,9 +5,22 @@ sidebar_position: 2
 
 ## CLI Quickstart
 
-Get authenticated and manage your first resource from the terminal.
+:::caution
 
-This quickstart uses CLI v1.2.0. Install or upgrade with the
+**Legacy CMP v1 API compatibility**: `zcp-cli` (`v1.3.1`, 46 commands) and `terraform-provider-zcp`
+(`v1.3.1`, 47 resources / 14 data sources) currently target the **legacy CMP v1 API** using legacy
+bearer tokens from `https://cloud.zcp.zsoftly.ca` (**Account** -> **API Keys**). They do **not** yet
+support Core v2 `/v1/*` endpoints, Core v2 personal API tokens (`zcp_pat_*`), Managed Databases,
+Containers, Domain Registrar, Certificates, KMS, Secrets Manager, Parameter Store, or Core v2
+IAM/Tags. For Core v2 automation, use the [Core v2 REST API](https://api.zcp.zsoftly.ca/v1/docs) or
+the [experimental TypeScript SDK](/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+Get authenticated against the legacy CMP v1 API and manage supported v1 IaaS resources from the
+terminal.
+
+This quickstart uses CLI v1.3.1. Install or upgrade with the
 [installation guide](/public-cloud/cli/installation).
 
 ### Step 1: Authenticate
@@ -19,8 +32,9 @@ zcp profile add
 You'll be prompted for:
 
 - **Profile name** (e.g., `default`)
-- **Bearer token**: get this from the portal under **Profile → API Tokens**
-- **API URL**: `https://api.zcp.zsoftly.ca` (routes use `/v1` paths)
+- **Bearer token**: get this from the legacy CMP v1 portal at `https://cloud.zcp.zsoftly.ca` under
+  **Account** -> **API Keys** (Core v2 `zcp_pat_*` tokens are not accepted by `zcp-cli`)
+- **API URL**: leave the default legacy CMP v1 API URL
 - **Default region** (e.g., `yow-1`) and **default project** (e.g., `default-9`)
 
 The default region and project are saved to the profile and used by every region/project-scoped
@@ -123,9 +137,8 @@ zcp instance list -o json | jq '.[].name'
 ### CI/CD usage
 
 ```bash
-# Use environment variables with no config file
-export ZCP_BEARER_TOKEN="your-token"
-export ZCP_API_URL="https://api.zcp.zsoftly.ca"
+# Use environment variables with no config file (legacy CMP v1 bearer token)
+export ZCP_BEARER_TOKEN="your-legacy-v1-token"
 export ZCP_PROJECT="default"
 
 zcp instance list -o json

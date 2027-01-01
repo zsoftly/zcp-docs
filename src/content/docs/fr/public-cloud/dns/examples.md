@@ -66,12 +66,12 @@ dig +short TXT example.ca
 
 ## Restreindre l’émission de certificats
 
-Autorisez une seule autorité de certification, `ca.example.com`, à émettre des certificats.
+Autorisez une seule autorité de certification, `ca.example.ca`, à émettre des certificats.
 
 1. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
 2. Entrez le **Nom** `@` et choisissez le **Type** `CAA`.
-3. Entrez les **Valeurs** sur deux lignes : `0 issue "ca.example.com"` et
-   `0 issuewild "ca.example.com"`.
+3. Entrez les **Valeurs** sur deux lignes : `0 issue "ca.example.ca"` et
+   `0 issuewild "ca.example.ca"`.
 4. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 ```bash
@@ -85,7 +85,7 @@ Confiez les réponses pour `dev.example.ca` à un autre fournisseur DNS.
 1. Sous **Jeux d’enregistrements**, sélectionnez **Ajouter un jeu d’enregistrements**.
 2. Entrez le **Nom** `dev` et choisissez le **Type** `NS`.
 3. Entrez les serveurs de noms du fournisseur dans **Valeurs**, un par ligne, par exemple
-   `ns1.example.com` et `ns2.example.com`.
+   `ns1.example.ca` et `ns2.example.ca`.
 4. Sélectionnez **Enregistrer le jeu d’enregistrements**.
 
 ```bash

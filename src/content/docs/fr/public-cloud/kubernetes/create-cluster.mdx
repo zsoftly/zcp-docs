@@ -3,6 +3,8 @@ title: Créer une grappe Kubernetes
 sidebar_position: 1
 ---
 
+import { kubernetesLifecycles } from '../../../../../data/kubernetes-versions';
+
 Kubernetes géré sur ZSoftly Public Cloud vous donne une grappe Kubernetes standard, telle que
 publiée par le projet, sans avoir à exploiter vous-même le plan de contrôle. ZSoftly Cloud construit
 le réseau et les nœuds, garde la grappe en marche et remplace les nœuds perdus. Connectez-vous avec
@@ -21,21 +23,65 @@ commencer une migration.
 La console affiche les versions de Kubernetes offertes dans la région actuelle lorsque vous créez
 une grappe. Une grappe garde la version que vous avez choisie et ne peut pas être mise à niveau sur
 place. Pour passer à une version plus récente, déplacez vos charges de travail vers une grappe de
-remplacement lorsqu’elle est disponible. ZCP annonce la fin de vie de chaque version dans un avis de
+remplacement lorsqu'elle est disponible. ZCP annonce la fin de vie de chaque version dans un avis de
 cycle de vie. Utilisez un client `kubectl` de la même version mineure que la grappe. Voir
 [Accès kubectl](/fr/public-cloud/kubernetes/kubectl-access).
 
-| Élément      | Prise en charge                                                  |
-| ------------ | ---------------------------------------------------------------- |
-| Kubernetes   | Versions affichées dans la console lorsque vous créez une grappe |
-| Distribution | Kubernetes standard en amont, sans fork                          |
+<table>
+  <thead>
+    <tr>
+      <th>Élément</th>
+      <th>Prise en charge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Kubernetes</td>
+      <td>Versions affichées dans la console lorsque vous créez une grappe</td>
+    </tr>
+    <tr>
+      <td>Distribution</td>
+      <td>Kubernetes standard en amont, sans fork</td>
+    </tr>
+  </tbody>
+</table>
+
+## Cycle de vie des versions
+
+Le projet Kubernetes prend en charge les versions mineures récentes pendant une période limitée.
+Durant la phase finale de maintenance, il fournit des correctifs critiques de sécurité et de
+dépendances. Après la fin de vie, aucun correctif n'est publié en amont. Consultez le
+[calendrier des versions correctives Kubernetes](https://kubernetes.io/releases/patch-releases/).
+
+<table>
+  <thead>
+    <tr>
+      <th>Version mineure</th>
+      <th>Début du mode maintenance</th>
+      <th>Fin de vie en amont</th>
+    </tr>
+  </thead>
+  <tbody>
+    {kubernetesLifecycles.map((lifecycle) => (
+      <tr>
+        <td>{lifecycle.minor}</td>
+        <td>{lifecycle.maintenanceDate}</td>
+        <td>{lifecycle.eolDate}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Repérez la branche mineure de votre grappe ci-dessus et planifiez la migration vers une version plus
+récente avant la fin de vie en amont. Consultez
+[l'historique des versions Kubernetes](https://kubernetes.io/releases/) pour les anciennes branches.
 
 ## Ce que vous obtenez
 
 - **Plan de contrôle géré** : ZSoftly Cloud exploite le plan de contrôle. Choisissez 1 nœud du plan
   de contrôle, ou 3 pour la haute disponibilité.
 - **Des nœuds de travail ajustables** : choisissez le nombre de nœuds de travail à la création de la
-  grappe, puis changez-le avec **Mettre à l’échelle** sur la page de la grappe.
+  grappe, puis changez-le avec **Mettre à l'échelle** sur la page de la grappe.
 - **Des forfaits avec leurs prix** : chaque forfait de nœud affiche son prix, et le formulaire
   additionne les nœuds et leurs disques racines avant la création de la grappe.
 - **Outils standard** : votre grappe fonctionne avec `kubectl` et Helm. Téléchargez le `kubeconfig`
@@ -50,7 +96,7 @@ inclus dans une nouvelle grappe et ceux que vous installez vous-même.
 Suivez ces étapes si la région sélectionnée offre Kubernetes géré à votre compte. Seul le
 propriétaire du compte peut créer une grappe. Tous les membres du compte voient les grappes.
 
-1. Choisissez la région dans l’en-tête. Consultez la
+1. Choisissez la région dans l'en-tête. Consultez la
    [disponibilité des services par région](/fr/public-cloud/getting-started/regional-service-availability/)
    avant de choisir la destination. La grappe reste dans cette région.
 2. Allez à **Conteneurs → Kubernetes → Grappes**.

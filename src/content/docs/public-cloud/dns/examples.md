@@ -63,11 +63,11 @@ dig +short TXT example.ca
 
 ## Restrict Certificate Issuance
 
-Allow only one certificate authority, `ca.example.com`, to issue certificates.
+Allow only one certificate authority, `ca.example.ca`, to issue certificates.
 
 1. Under **Record sets**, select **Add record set**.
 2. Enter the **Name** `@` and choose the **Type** `CAA`.
-3. Enter the **Values** on two lines: `0 issue "ca.example.com"` and `0 issuewild "ca.example.com"`.
+3. Enter the **Values** on two lines: `0 issue "ca.example.ca"` and `0 issuewild "ca.example.ca"`.
 4. Select **Save record set**.
 
 ```bash
@@ -80,8 +80,8 @@ Let another DNS provider answer for `dev.example.ca`.
 
 1. Under **Record sets**, select **Add record set**.
 2. Enter the **Name** `dev` and choose the **Type** `NS`.
-3. Enter the provider's name servers in **Values**, one per line, for example `ns1.example.com` and
-   `ns2.example.com`.
+3. Enter the provider's name servers in **Values**, one per line, for example `ns1.example.ca` and
+   `ns2.example.ca`.
 4. Select **Save record set**.
 
 ```bash

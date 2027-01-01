@@ -64,9 +64,38 @@ Click **Delete rule**, then **Confirm delete**.
 
 :::caution
 
-The new console does not offer Terraform management of load balancers yet.
+Core v2 load balancers do not support `zcp-cli` or Terraform yet. Manage them in the Console or
+inspect network relationships with the Core v2 Networking API.
 
 :::
 
+## API Workflow
+
+Inspect load balancer and public IP relationships across a network with the
+[Core v2 Networking API](https://api.zcp.zsoftly.ca/v1/docs#tag/networking) using a Console Session
+JWT (`zcp_pat_*` tokens do not cover Networking).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Read network resource map (public IPs, load balancer rules, and instances)
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/networks/$NETWORK_ID/map"
+```
+
+## Troubleshooting
+
+- **Cannot create a load balancer rule on a public IP**: Confirm the public IP does not already have
+  Static NAT enabled and that the chosen public port does not conflict with an existing port
+  forwarding rule.
+- **Traffic does not reach backend instances**: Verify backend instances belong to the same isolated
+  network or public VPC tier, listen on the configured private port, and allow traffic in their OS
+  firewall.
+- **Need TLS termination**: Network load balancers support TCP/UDP forwarding; terminate TLS on your
+  backend proxy or pair managed TLS certificates from
+  [Certificates](/public-cloud/security/certificates/) on supported services.
+
 See also: [Create Isolated Network](/public-cloud/networking/public-network/create),
-[Public IPs](/public-cloud/networking/public-network/public-ips)
+[Public IPs](/public-cloud/networking/public-network/public-ips),
+[Interactive API Explorer: Networking](https://api.zcp.zsoftly.ca/v1/docs#tag/networking)

@@ -61,14 +61,14 @@ instance. Create one in your terminal.
 On macOS and Linux:
 
 ```bash
-ssh-keygen -t ed25519 -C "you@example.com"
+ssh-keygen -t ed25519 -C "you@example.ca"
 ```
 
 Press Enter to accept the default path (`~/.ssh/id_ed25519`), then set a passphrase when prompted.
 On older systems without Ed25519 support, use RSA:
 
 ```bash
-ssh-keygen -t rsa -b 4096 -C "you@example.com"
+ssh-keygen -t rsa -b 4096 -C "you@example.ca"
 ```
 
 On Windows 10 and later, the same `ssh-keygen` command works in PowerShell. The keys land in

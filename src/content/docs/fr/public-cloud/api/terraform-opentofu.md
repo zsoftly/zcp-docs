@@ -1,19 +1,31 @@
 ---
 title: Fournisseur Terraform et OpenTofu
 description:
-  Utilisez la version 1.3.0 du fournisseur ZCP pour Terraform et l’authentification par profil CLI.
+  Utilisez la version 1.3.1 du fournisseur ZCP pour Terraform et OpenTofu sur l'API CMP v1 héritée,
+  et consultez les options d'automatisation Core v2.
 ---
 
-Le fournisseur ZCP permet à Terraform et à OpenTofu de gérer les instances, les réseaux, Kubernetes,
-le DNS, le stockage et les ressources connexes de la plateforme. La version
-[v1.3.0](https://github.com/zsoftly/terraform-provider-zcp/releases/tag/v1.3.0) ajoute
-l’authentification par profil CLI et s’appuie sur la CLI v1.3.0.
+:::caution
+
+**Compatibilité API CMP v1 héritée** : `terraform-provider-zcp` (`v1.3.1`, 47 ressources / 14
+sources de données) et `zcp-cli` (`v1.3.1`, 46 commandes) ciblent actuellement l'**API CMP v1
+héritée** avec des jetons au porteur générés sur `https://cloud.zcp.zsoftly.ca` (**Compte** ->
+**Clés API**). Ils ne prennent **pas** encore en charge les routes Core v2 `/v1/*`, les jetons
+personnels Core v2 (`zcp_pat_*`), les bases de données gérées, Conteneurs, le registraire de
+domaines, Certificats, KMS, Secrets, le magasin de paramètres ni IAM/Étiquettes Core v2. Pour
+l'automatisation Core v2, utilisez l'[API REST Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr)
+ou le [SDK TypeScript expérimental](/fr/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+Le fournisseur ZCP permet à Terraform et à OpenTofu de gérer les ressources IaaS CMP v1 héritées
+(instances, réseaux, Kubernetes, zones DNS v1, stockage bloc et objet et ressources connexes). La
+version `v1.3.1` expose 47 ressources et 14 sources de données avec l'authentification par profil
+CLI.
 
 ## Installer le fournisseur
 
-La version v1.3.0 du fournisseur est publiée dans le registre Terraform. Le registre OpenTofu
-propose actuellement la version v1.2.0, de sorte que l’authentification par profil exige la version
-Terraform tant qu’OpenTofu ne publie pas v1.3.0.
+La version `v1.3.1` du fournisseur est disponible dans les registres Terraform et OpenTofu.
 
 ```hcl
 # OpenTofu
@@ -21,7 +33,7 @@ terraform {
   required_providers {
     zcp = {
       source  = "registry.opentofu.org/zsoftly/zcp"
-      version = "~> 1.2.0"
+      version = "~> 1.3.1"
     }
   }
 }
@@ -33,7 +45,7 @@ terraform {
   required_providers {
     zcp = {
       source  = "registry.terraform.io/zsoftly/zcp"
-      version = "~> 1.3.0"
+      version = "~> 1.3.1"
     }
   }
 }
@@ -41,18 +53,19 @@ terraform {
 
 ## Authentification
 
-Définissez un jeton au porteur hors du contrôle de version. Le fournisseur lit `ZCP_BEARER_TOKEN`,
-`ZCP_API_URL` et `ZCP_PROJECT` dans l’environnement. `ZCP_API_URL` est facultatif et pointe par
-défaut vers `https://api.zcp.zsoftly.ca` (avec les chemins `/v1`). Définissez-le seulement pour
-cibler un autre point de terminaison API.
+Créez un jeton au porteur hérité dans `https://cloud.zcp.zsoftly.ca` sous **Account** -> **API
+Keys** et conservez-le hors du contrôle de version. Les jetons personnels Core v2 (`zcp_pat_*`) ne
+sont pas acceptés par ce fournisseur. Le fournisseur lit `ZCP_BEARER_TOKEN`, `ZCP_API_URL` et
+`ZCP_PROJECT` dans l'environnement (`ZCP_API_URL` est facultatif et pointe par défaut vers l'API CMP
+v1 héritée).
 
 ```bash
-export ZCP_BEARER_TOKEN="your-token"
+export ZCP_BEARER_TOKEN="your-legacy-v1-token"
 export ZCP_PROJECT="your-project-slug"
 ```
 
-Le fournisseur v1.3.0 prend aussi en charge un profil CLI. Définissez `profile` dans le bloc du
-fournisseur ou `ZCP_PROFILE` dans l’environnement. Sans sélecteur explicite, le fournisseur utilise
+Le fournisseur `v1.3.x` prend aussi en charge un profil CLI. Définissez `profile` dans le bloc du
+fournisseur ou `ZCP_PROFILE` dans l'environnement. Sans sélecteur explicite, le fournisseur utilise
 le profil CLI actif.
 
 ```hcl

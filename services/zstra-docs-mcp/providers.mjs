@@ -443,20 +443,22 @@ export function synthesizeGroundedMarkdown(ctx) {
         ? ` — ${primaryDoc.heading}`
         : '';
     const lead = isFr
-      ? `Selon [${primaryDoc.title}](${primaryDoc.url})${headingContext} :`
-      : `From [${primaryDoc.title}](${primaryDoc.url})${headingContext}:`;
+      ? `Selon **[${primaryDoc.title}](${primaryDoc.url})**${headingContext} :`
+      : `From **[${primaryDoc.title}](${primaryDoc.url})**${headingContext}:`;
     sections.push(lead);
 
-    const body = String(
-      primaryDoc.markdownBody || primaryDoc.excerpt || primaryDoc.description || ''
-    ).trim();
+    const body = cleanMarkdownBody(
+      String(primaryDoc.markdownBody || primaryDoc.excerpt || primaryDoc.description || '')
+    );
     if (body) {
       sections.push(body);
     }
 
     if (Array.isArray(primaryDoc.codeBlocks) && primaryDoc.codeBlocks.length > 0) {
       const snippet = String(primaryDoc.codeBlocks[0]).trim();
-      sections.push(snippet.startsWith('```') ? snippet : `\`\`\`\n${snippet}\n\`\`\``);
+      if (snippet && !body.includes(snippet)) {
+        sections.push(snippet.startsWith('```') ? snippet : `\`\`\`\n${snippet}\n\`\`\``);
+      }
     }
 
     const secondaryDocs = docHits.slice(1, 3);
@@ -475,21 +477,52 @@ export function synthesizeGroundedMarkdown(ctx) {
   if (primaryApi) {
     sections.push(isFr ? '### Opérations API associées' : '### Matching API operations');
     const apiLines = apiHits.slice(0, 3).map((op) => {
-      const authLabel = isFr ? `auth : \`${op.auth}\`` : `auth: \`${op.auth}\``;
-      return `- \`${op.method} ${op.path}\` ([${op.operationId}](${op.referenceUrl}), ${authLabel}) — ${op.summary}`;
+      const authSummary = describeCompactApiAuth(op, isFr);
+      const summary = op.summary ? ` — ${op.summary}` : '';
+      return `- \`${op.method} ${op.path}\` ([${op.operationId}](${op.referenceUrl}), ${authSummary})${summary}`;
     });
     sections.push(apiLines.join('\n'));
 
     if (
-      !primaryDoc ||
-      !Array.isArray(primaryDoc.codeBlocks) ||
-      primaryDoc.codeBlocks.length === 0
+      primaryApi.exampleCurl &&
+      (!primaryDoc || !Array.isArray(primaryDoc.codeBlocks) || primaryDoc.codeBlocks.length === 0)
     ) {
       sections.push(`\`\`\`bash\n${primaryApi.exampleCurl}\n\`\`\``);
     }
   }
 
   return sections.filter(Boolean).join('\n\n');
+}
+
+function cleanMarkdownBody(raw) {
+  return String(raw || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/^\s*---+\s*$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function describeCompactApiAuth(op, isFr) {
+  const auth = String(op.auth || 'public').toLowerCase();
+  if (auth === 'public') {
+    return isFr ? 'auth : `public` (aucun jeton requis)' : 'auth: `public` (no token required)';
+  }
+  if (auth === 'pat') {
+    return isFr
+      ? 'auth : `pat` (jeton API personnel ou session)'
+      : 'auth: `pat` (Personal API Token or session)';
+  }
+  if (auth === 'session+mfa' || auth === 'mfa') {
+    return isFr
+      ? 'auth : `session+mfa` (session Console + MFA récent, pas de PAT)'
+      : 'auth: `session+mfa` (Console session + recent MFA, not PAT)';
+  }
+  if (auth === 'session') {
+    return isFr
+      ? 'auth : `session` (session Console uniquement, pas de PAT)'
+      : 'auth: `session` (Console session only, not PAT)';
+  }
+  return isFr ? `auth : \`${op.auth}\`` : `auth: \`${op.auth}\``;
 }
 
 function describeEndpointAuth(op, isFr) {

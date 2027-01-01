@@ -34,3 +34,34 @@ temps réel, afin d'assurer la disponibilité tout en réduisant les coûts.
     (secondes) et **Quiet Time** (secondes).
 15. **Name** : saisissez un nom unique.
 16. **Create** : sélectionnez un cycle de facturation et cliquez sur **Create**.
+
+## Flux API
+
+Surveillez vos ressources de calcul et opérations actives via
+[l'API Compute Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/compute) et
+[l'API Operations](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/operations) avec une session
+console JWT (les jetons `zcp_pat_*` ne couvrent pas la mise à l'échelle automatique; `zcp-cli` et
+Terraform ciblent uniquement CMP v1).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Check in-progress scaling or provisioning operations
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/operations"
+```
+
+## Dépannage
+
+- **Règle d'équilibreur impossible à sélectionner** : la règle cible du
+  [répartiteur de charge](/fr/public-cloud/load-balancer/) ne doit avoir aucune instance attachée
+  manuellement; créez une règle dédiée.
+- **L'extension s'arrête avant le maximum d'instances** : vérifiez vos quotas de vCPU, mémoire et
+  instances dans [Activité du compte et limites](/fr/public-cloud/account/activity-and-limits/).
+- **Oscillations rapides entre montée et descente** : augmentez **Duration** et **Quiet Time** sur
+  les politiques de montée et de descente.
+
+Voir aussi : [Équilibreur de charge](/fr/public-cloud/load-balancer/),
+[Vue d'ensemble Calcul](/fr/public-cloud/compute/),
+[Explorateur d'API interactif : Compute](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/compute).

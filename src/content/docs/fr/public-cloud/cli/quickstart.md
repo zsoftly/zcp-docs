@@ -5,7 +5,23 @@ sidebar_position: 2
 
 ## Démarrage rapide de la CLI
 
-Authentifiez-vous et gérez votre première ressource depuis le terminal.
+:::caution
+
+**Compatibilité API CMP v1 héritée** : `zcp-cli` (`v1.3.1`, 46 commandes) et
+`terraform-provider-zcp` (`v1.3.1`, 47 ressources / 14 sources de données) ciblent actuellement
+l'**API CMP v1 héritée** avec des jetons au porteur générés sur `https://cloud.zcp.zsoftly.ca`
+(**Compte** -> **Clés API**). Ils ne prennent **pas** encore en charge les routes Core v2 `/v1/*`,
+les jetons personnels Core v2 (`zcp_pat_*`), les bases de données gérées, Conteneurs, le registraire
+de domaines, Certificats, KMS, Secrets, le magasin de paramètres ni IAM/Étiquettes Core v2. Pour
+l'automatisation Core v2, utilisez l'[API REST Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr)
+ou le [SDK TypeScript expérimental](/fr/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+Authentifiez-vous sur l'API CMP v1 héritée et gérez vos ressources IaaS v1 depuis le terminal.
+
+Ce démarrage rapide utilise la CLI v1.3.1. Installez ou mettez à niveau avec le
+[guide d'installation](/fr/public-cloud/cli/installation).
 
 ### Étape 1 : S'authentifier
 
@@ -16,8 +32,10 @@ zcp profile add
 Vous serez invité à fournir :
 
 - **Nom du profil** (par exemple, `default`)
-- **Jeton Bearer** : obtenez-le dans le portail sous **Profile → API Tokens**
-- **URL de l’API** : `https://api.zcp.zsoftly.ca` (les routes utilisent les chemins `/v1`)
+- **Jeton Bearer** : obtenez-le dans le portail CMP v1 hérité sur `https://cloud.zcp.zsoftly.ca`
+  sous **Account** -> **API Keys** (les jetons Core v2 `zcp_pat_*` ne sont pas acceptés par
+  `zcp-cli`)
+- **URL de l'API** : conservez l'URL par défaut de l'API CMP v1 héritée
 - **Région par défaut** (par exemple, `yow-1`) et **projet par défaut** (par exemple, `default-9`)
 
 La région et le projet par défaut sont enregistrés dans le profil et utilisés par toutes les
@@ -122,9 +140,8 @@ zcp instance list -o json | jq '.[].name'
 ### Utilisation CI/CD
 
 ```bash
-# Use environment variables — no config file needed
-export ZCP_BEARER_TOKEN="your-token"
-export ZCP_API_URL="https://api.zcp.zsoftly.ca"
+# Use environment variables with no config file (legacy CMP v1 bearer token)
+export ZCP_BEARER_TOKEN="your-legacy-v1-token"
 export ZCP_PROJECT="default"
 
 zcp instance list -o json

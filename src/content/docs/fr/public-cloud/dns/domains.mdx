@@ -17,7 +17,7 @@ import ProductAccessStrip from '../../../../../components/ProductAccessStrip.ast
 <ProductAccessStrip
   consoleRoute="#/domains"
   consoleLabel="Domaines"
-  cliPath="/public-cloud/dns/cli/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="domains"
   terraformPath={null}
@@ -142,11 +142,11 @@ les serveurs de noms de ZCP.
 
 ### Exception Cloudflare Registrar
 
-Le DNS hébergé ZCP repose sur l’infrastructure DNS faisant autorité de ZSoftly (PowerDNS derrière
-`dnsdist`), et non sur Cloudflare. Si votre domaine est enregistré chez **Cloudflare Registrar**,
-Cloudflare n’autorise pas de serveurs de noms personnalisés au sommet du domaine. Déléguez un
-sous-domaine (par exemple `app.example.ca`) avec des enregistrements `NS` vers `ns1.zsoftly.ca` et
-`ns2.zsoftly.ca`, ou transférez le domaine vers un autre registraire. Voir
+Le DNS hébergé ZCP repose sur l’infrastructure DNS faisant autorité de ZSoftly (`ns1.zsoftly.ca` et
+`ns2.zsoftly.ca`), indépendante de Cloudflare. Si votre domaine est enregistré chez **Cloudflare
+Registrar**, Cloudflare n’autorise pas de serveurs de noms personnalisés au sommet du domaine.
+Déléguez un sous-domaine (par exemple `app.example.ca`) avec des enregistrements `NS` vers
+`ns1.zsoftly.ca` et `ns2.zsoftly.ca`, ou transférez le domaine vers un autre registraire. Voir
 [Architecture DNS et périphérie](/fr/architecture/dns-and-edge/).
 
 ## Renouveler un domaine
@@ -215,12 +215,33 @@ titulaire**, **Transfert en attente du registre**, **Vérification requise**, **
 effectuer**, **Expiré**, **Période de rédemption**, **Suspendu**, **Transféré ailleurs**,
 **Supprimé** ou **En attente de délégation**.
 
-## Lire les domaines avec l’API
+## Lire les domaines avec l'API
 
-Un jeton d’API personnel peut lire les domaines, leurs contacts, leurs serveurs de noms, l’état de
-leur renouvellement et leurs prix. L’enregistrement, le transfert et toute autre modification
-exigent qu’une personne soit connectée à la console. Pour connaître les routes de l’API, consultez
-la [Référence de l’API ZSoftly Cloud](/fr/public-cloud/api/reference/).
+Un jeton d'API personnel (`zcp_pat_*`) muni de la portée `domains` peut lire les domaines, leurs
+contacts, leurs serveurs de noms, leur renouvellement et leurs prix (`GET` uniquement).
+L'enregistrement, le transfert et les modifications exigent une session console JWT et une
+validation MFA récente (`900s`) pour les actions sensibles. Explorez les 35 opérations dans
+[l'explorateur d'API interactif : Domains](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/domains).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List domains in the account with a read-only PAT (domains scope)
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/domains"
+```
+
+## Dépannage
+
+- **Devis expiré avant la confirmation** : relancez la recherche ou la demande de devis pour obtenir
+  un prix à jour avant de confirmer.
+- **`403 recent_auth_required`** : modifier les contacts, serveurs de noms, verrouillage, WHOIS ou
+  demander un code d'autorisation exige une validation MFA de moins de `900s` (15 minutes).
+- **Carte requise malgré un crédit de compte** : les commandes de domaines sont des achats tiers
+  facturés sur votre carte enregistrée et non sur le crédit de compte.
+- **`403 token_not_permitted`** : les jetons `zcp_pat_*` sont strictement en lecture seule (`GET`)
+  et exigent la portée `domains`.
 
 ## Prochaines étapes
 
@@ -228,3 +249,4 @@ la [Référence de l’API ZSoftly Cloud](/fr/public-cloud/api/reference/).
 - [Enregistrements DNS](/fr/public-cloud/dns/records) : ajoutez les jeux d’enregistrements de votre
   site Web et de votre courriel.
 - [Facturation](/fr/public-cloud/billing) : cartes de paiement et factures.
+- [Explorateur d'API interactif : Domains](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/domains)

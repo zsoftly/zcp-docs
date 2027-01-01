@@ -6,6 +6,19 @@ description:
   OpenTofu.
 ---
 
+import {
+  changelogFeedEntries,
+  publicationDateAtUtcMidnight,
+} from '../../../../data/changelog-feed';
+
+export const formatFeedDate = (date) =>
+  new Intl.DateTimeFormat('fr-CA', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(publicationDateAtUtcMidnight(date));
+
 L'endroit unique pour suivre les nouveautés de la plateforme infonuagique ZSoftly. Chaque section
 ci-dessous est son propre journal : **plateforme et services**, la **place de marché**, le **CLI
 `zcp`** et le **fournisseur Terraform / OpenTofu**, les plus récentes en premier.
@@ -33,49 +46,8 @@ ci-dessous est son propre journal : **plateforme et services**, la **place de ma
 
 ## Versions récentes
 
-- [ZCP Core v2.0.0 : portail de documentation unifié, explorateur d’API et Zstra](/fr/changelog/#zcp-core-v2.0.0)
-  (1er janvier 2027)
-- [CLI v1.3.0 : sécurité de la sélection des profils et prix d’abonnement](/fr/changelog/#cli-v1.3.0)
-  (5 novembre 2026)
-- [Fournisseur Terraform v1.3.0 : authentification par un profil CLI](/fr/changelog/#terraform-v1.3.0)
-  (5 novembre 2026)
-- [CLI v1.2.0 : chiffrement du stockage objet](/fr/changelog/#cli-v1.2.0) (29 octobre 2026)
-- [Fournisseur Terraform / OpenTofu v1.2.0](/fr/changelog/#terraform-v1.2.0) (29 octobre 2026)
-- [CLI v1.1.0 : planifications d'instantanés de stockage bloc](/fr/changelog/#cli-v1.1.0) (23
-  octobre 2026)
-- [Fournisseur Terraform / OpenTofu v1.1.0](/fr/changelog/#terraform-v1.1.0) (23 octobre 2026)
-- [ZCP Store](/fr/changelog/#zcp-store) (11 octobre 2026)
-- [Mots de passe d'instance plus longs](/fr/changelog/#instance-password-length) (11 octobre 2026)
-- [CLI v1.0.1 : correctifs des routes de cycle de vie et des volumes](/fr/changelog/#cli-v1.0.1) (11
-  octobre 2026)
-- [CLI v1.0.0 : stockage racine séparé et planifications de sauvegarde](/fr/changelog/#cli-v1.0.0)
-  (11 octobre 2026)
-- [Fournisseur Terraform / OpenTofu v1.0.0](/fr/changelog/#terraform-v1.0.0) (11 octobre 2026)
-- [Calcul et stockage vendus séparément](/fr/changelog/#compute-storage-separate) (11 octobre 2026)
-- [CLI v0.0.31 : pagination des règles ACL et mises à jour de sécurité](/fr/changelog/#cli-v0.0.31)
-  (9 octobre 2026)
-- [CLI v0.0.30 : forfaits personnalisés et clés de stockage objet](/fr/changelog/#cli-v0.0.30) (3
-  octobre 2026)
-- [Fournisseur Terraform / OpenTofu v0.2.0](/fr/changelog/#terraform-v0.2.0) (7 septembre 2026)
-- [CLI v0.0.29 : listes de volumes complètes](/fr/changelog/#cli-v0.0.29) (7 septembre 2026)
-- [Jusqu'à 8 sous-réseaux par VPC](/fr/changelog/#vpc-subnet-limit) (7 septembre 2026)
-- [CLI v0.0.28 : correctifs de sécurité et sauvegardes fonctionnelles](/fr/changelog/#cli-v0.0.28)
-  (7 septembre 2026)
-- [Résolution DNS du point de terminaison de stockage objet depuis les VPC](/fr/changelog/#object-storage-vpc-dns-resolution)
-  (6 septembre 2026)
-- [Kubernetes 1.37 est disponible](/fr/changelog/#kubernetes-1.37) (6 septembre 2026)
-- [La facturation postpayée est disponible](/fr/changelog/#postpaid-billing) (1er septembre 2026)
-- [Calcul Intel à Montréal (YUL)](/fr/changelog/#intel-compute-yul) (16 août 2026)
-- [Mises à jour de la plateforme et des services](/fr/changelog/#platform-services) (8 août 2026)
-- [CLI v0.0.26 : correctifs de redirection de ports et de clés SSH](/fr/changelog/#cli-v0.0.26) (19
-  juillet 2026)
-- [CLI v0.0.25 : prise en charge des enregistrements MX](/fr/changelog/#cli-v0.0.25) (18
-  juillet 2026)
-- [CLI v0.0.24 : améliorations du cycle de vie et du SDK](/fr/changelog/#cli-v0.0.24) (16
-  juillet 2026)
-- [CLI v0.0.17 : workflows complets de stockage objet](/fr/changelog/#cli-v0.0.17) (17 juin 2026)
-- [Mises à jour de la place de marché](/fr/changelog/#marketplace) (17 juin 2026)
-- [Fournisseur Terraform et OpenTofu](/fr/changelog/#terraform-opentofu) (10 juin 2026)
+{changelogFeedEntries .filter((entry) => entry.titleFr) .map((entry) => ( <p> <a
+href={`/fr/changelog/#${entry.slug}`}>{entry.titleFr}</a> ({formatFeedDate(entry.pubDate)}) </p> ))}
 
 :::tip
 
@@ -85,11 +57,11 @@ pour l'historique complet au niveau des commits.
 
 :::
 
-## Plateforme et services <!-- changelog-id: platform-services -->
+## Plateforme et services {/* changelog-id: platform-services */}
 
 Mises à jour de la plateforme Public Cloud et des services gérés.
 
-### ZCP Core v2.0.0 (1er janvier 2027) <!-- changelog-id: zcp-core-v2.0.0 -->
+### ZCP Core v2.0.0 (1er janvier 2027) {/* changelog-id: zcp-core-v2.0.0 */}
 
 ZCP Core v2.0.0 unifie le portail de documentation et l’expérience développeur sur
 `docs.zcp.zsoftly.ca`, remplace Swagger UI par l’**Explorateur d’API interactif** autonome propulsé
@@ -102,7 +74,7 @@ catégories de services sans aucune exposition interne ou du personnel. L’anci
 reste archivée sous `/fr/v1/` et exclue de la recherche par défaut et de l’indexation IA. Lisez les
 [notes de version complètes de ZCP Core v2.0.0](/fr/changelog/zcp-core-v2-0-0/).
 
-### ZCP Store (11 octobre 2026) <!-- changelog-id: zcp-store -->
+### ZCP Store (11 octobre 2026) {/* changelog-id: zcp-store */}
 
 La console comporte un onglet **Store** où un compte achète des services, des licences et des
 serveurs dédiés. Les produits du Store sont facturés sur la même facture que vos instances. Ils
@@ -113,9 +85,9 @@ au-dessus de ce montant sont réservés aux comptes postpayés et aux comptes pr
 crédit couvre la commande. Les comptes facturés manuellement les commandent auprès du soutien
 technique. Vous commandez les produits suivants auprès du soutien technique, après un devis :
 services professionnels, services gérés, sauvegarde et reprise après sinistre, sécurité et
-conformité, réseau, formation et licences. Consultez [Store](/public-cloud/store) (en anglais).
+conformité, réseau, formation et licences. Consultez [Boutique](/fr/public-cloud/store/).
 
-### Mots de passe d'instance plus longs (11 octobre 2026) <!-- changelog-id: instance-password-length -->
+### Mots de passe d'instance plus longs (11 octobre 2026) {/* changelog-id: instance-password-length */}
 
 Les nouvelles instances reçoivent un mot de passe de provisionnement aléatoire de seize caractères
 au lieu de six. La réinitialisation du mot de passe d'une instance existante renvoie aussi la forme
@@ -123,7 +95,7 @@ longue. Les instances créées avant cette date gardent leur mot de passe actuel
 réinitialisation. Consultez
 [Se connecter avec SSH](/fr/public-cloud/compute/connect-ssh#où-trouver-le-mot-de-passe).
 
-### Calcul et stockage vendus séparément (11 octobre 2026) <!-- changelog-id: compute-storage-separate -->
+### Calcul et stockage vendus séparément (11 octobre 2026) {/* changelog-id: compute-storage-separate */}
 
 Chaque forfait de VM ne couvre plus que le processeur et la mémoire. Les noms de forfaits portent un
 `c` avant la taille, par exemple `ca2c.m` (2 vCPU, 4 Go, YUL sur `b2.g1`, 24,80 $ par mois). Vous
@@ -148,7 +120,7 @@ jour, définit le disque racine avec `--blockstorage-plan` et `--root-disk-size`
 Terraform et OpenTofu v1.0.0 prend en charge les mêmes sélections nommées de calcul et de stockage
 racine. Consultez [Types d'instances](/fr/public-cloud/compute/instance-types).
 
-### Jusqu'à 8 sous-réseaux par VPC (7 septembre 2026) <!-- changelog-id: vpc-subnet-limit -->
+### Jusqu'à 8 sous-réseaux par VPC (7 septembre 2026) {/* changelog-id: vpc-subnet-limit */}
 
 Chaque VPC prend en charge jusqu'à 8 sous-réseaux, contre 3 auparavant. Les VPC existants obtiennent
 la nouvelle limite sans aucune modification de votre part. Si une charge de travail a besoin de plus
@@ -156,12 +128,12 @@ de 8 sous-réseaux dans un même VPC,
 [communiquez avec le soutien](/fr/troubleshooting#joindre-le-soutien). Nous étudierons la demande.
 Voir [Ajouter un sous-réseau](/fr/public-cloud/networking/vpc/add-subnet).
 
-### Résolution DNS du point de terminaison de stockage objet depuis les VPC (6 septembre 2026) <!-- changelog-id: object-storage-vpc-dns-resolution -->
+### Résolution DNS du point de terminaison de stockage objet depuis les VPC (6 septembre 2026) {/* changelog-id: object-storage-vpc-dns-resolution */}
 
 Configuration DNS corrigée pour les VPC nouvellement créés. Les charges de travail dans ces VPC
 peuvent désormais résoudre le point de terminaison de stockage objet.
 
-### Kubernetes 1.37 est disponible (6 septembre 2026) <!-- changelog-id: kubernetes-1.37 -->
+### Kubernetes 1.37 est disponible (6 septembre 2026) {/* changelog-id: kubernetes-1.37 */}
 
 Les nouvelles grappes gérées peuvent utiliser 1.37.0, la nouvelle version mineure, ou les versions
 correctives actualisées 1.36.4 (la version par défaut), 1.35.8 et 1.34.11. Au moment de la
@@ -173,20 +145,20 @@ une mise à niveau corrective au sein de la même version mineure. Faites-le dep
 régions. Voir [Créer un cluster Kubernetes](/fr/public-cloud/kubernetes/create-cluster) pour la
 liste complète des versions et les informations sur leur cycle de vie.
 
-### La facturation postpayée est disponible (1er septembre 2026) <!-- changelog-id: postpaid-billing -->
+### La facturation postpayée est disponible (1er septembre 2026) {/* changelog-id: postpaid-billing */}
 
 Choisissez le mode Postpayé pendant l'inscription pour les services horaires et mensuels
 admissibles, puis payez les factures avec une carte de crédit enregistrée dans Stripe. Choisissez
 Prépayé ou Postpayé pendant l'inscription. Après la création de votre compte, il reste dans ce mode
 de facturation pendant toute sa durée de vie. Consultez la [facturation](/fr/public-cloud/billing).
 
-### Calcul Intel à Montréal (YUL) <!-- changelog-id: intel-compute-yul -->
+### Calcul Intel à Montréal (YUL) {/* changelog-id: intel-compute-yul */}
 
 Forfaits à usage général `ci2` de 1 à 96 Go de mémoire vive, forfaits optimisés mémoire `cim2` de 8
 à 64 Go, configurations Intel personnalisées et capacité de nœuds Kubernetes sur Intel. Voir
 [Types d'instances](/fr/public-cloud/compute/instance-types).
 
-### SMTP sortant sur le port 25 <!-- changelog-id: smtp-port-25 -->
+### SMTP sortant sur le port 25 {/* changelog-id: smtp-port-25 */}
 
 Le SMTP sortant sur le port 25 est désormais bloqué par défaut sur toutes les instances de calcul
 afin de protéger la réputation d'envoi de la plateforme. Les ports 465 et 587 restent ouverts pour
@@ -205,7 +177,7 @@ Les images Windows Server 2025 sont disponibles pour les instances de calcul.
 
 Les grappes de stockage dédiées à un seul locataire sont disponibles de façon générale.
 
-## Place de marché <!-- changelog-id: marketplace -->
+## Place de marché {/* changelog-id: marketplace */}
 
 Images d'applications en un clic pour les instances de calcul.
 
@@ -218,7 +190,7 @@ Images d'applications en un clic pour les instances de calcul.
 L'outil en ligne de commande officiel de la plateforme. Les entrées ci-dessous reflètent le
 [`CHANGELOG.md`](https://github.com/zsoftly/zcp-cli/blob/main/CHANGELOG.md) du CLI sur GitHub.
 
-### v1.3.0 : 5 novembre 2026 <!-- changelog-id: cli-v1.3.0 -->
+### v1.3.0 : 5 novembre 2026 {/* changelog-id: cli-v1.3.0 */}
 
 **Authentification plus claire et listes d’abonnements fiables.** Consultez la
 [référence du CLI](/fr/public-cloud/cli/reference).
@@ -231,7 +203,7 @@ L'outil en ligne de commande officiel de la plateforme. Les entrées ci-dessous 
   `zcp billing subscriptions inactive` gère les prix renvoyés sous forme de nombres ou de chaînes
   JSON. Les types de prix non valides renvoient une erreur.
 
-### v1.2.0 : 29 octobre 2026 <!-- changelog-id: cli-v1.2.0 -->
+### v1.2.0 : 29 octobre 2026 {/* changelog-id: cli-v1.2.0 */}
 
 **Chiffrement côté serveur facultatif pour le stockage objet.** Consultez la
 [version v1.2.0](https://github.com/zsoftly/zcp-cli/releases/tag/v1.2.0) sur GitHub et la
@@ -267,7 +239,7 @@ le service refuse une copie en une seule requête qui demande le chiffrement. Un
 paramètres de chiffrement n'hérite pas du chiffrement par défaut du compartiment de destination. Le
 CLI ne rechiffre pas les objets existants, et le rechiffrement sur place n'est pas pris en charge.
 
-### v1.1.0 : 23 octobre 2026 <!-- changelog-id: cli-v1.1.0 -->
+### v1.1.0 : 23 octobre 2026 {/* changelog-id: cli-v1.1.0 */}
 
 **Planifications d'instantanés et correctifs DNS et de sécurité.** Consultez les
 [versions du CLI](https://github.com/zsoftly/zcp-cli/releases) sur GitHub et la
@@ -296,7 +268,7 @@ CLI ne rechiffre pas les objets existants, et le rechiffrement sur place n'est p
 - **Les valeurs CAA doivent être entre guillemets.** Utilisez par exemple
   `--content '0 issue "letsencrypt.org"'`.
 
-### v1.0.1 : 11 octobre 2026 <!-- changelog-id: cli-v1.0.1 -->
+### v1.0.1 : 11 octobre 2026 {/* changelog-id: cli-v1.0.1 */}
 
 Consultez la [version v1.0.1](https://github.com/zsoftly/zcp-cli/releases/tag/v1.0.1) sur GitHub.
 
@@ -308,7 +280,7 @@ Consultez la [version v1.0.1](https://github.com/zsoftly/zcp-cli/releases/tag/v1
   `--size` dans `zcp volume create`. Consultez la
   [référence du CLI](/fr/public-cloud/cli/reference).
 
-### v1.0.0 : 11 octobre 2026 <!-- changelog-id: cli-v1.0.0 -->
+### v1.0.0 : 11 octobre 2026 {/* changelog-id: cli-v1.0.0 */}
 
 **Sélections distinctes du calcul et du stockage racine, planifications de sauvegarde de VM et
 listes DNS complètes.** Consultez la
@@ -327,7 +299,7 @@ listes DNS complètes.** Consultez la
 - **Les listes DNS récupèrent toutes les pages signalées.** Un échec de pagination sur une page
   ultérieure renvoie une erreur plutôt qu'une liste partielle.
 
-### v0.0.31 : 9 octobre 2026 <!-- changelog-id: cli-v0.0.31 -->
+### v0.0.31 : 9 octobre 2026 {/* changelog-id: cli-v0.0.31 */}
 
 **Contrôles de pagination des règles ACL et mises à jour de sécurité des dépendances.** Consultez la
 [version v0.0.31](https://github.com/zsoftly/zcp-cli/releases/tag/v0.0.31) sur GitHub.
@@ -341,7 +313,7 @@ listes DNS complètes.** Consultez la
 - **Mises à jour de sécurité des dépendances Go.** Le minimum du langage reste Go 1.26.0. La chaîne
   d'outils sélectionnée est Go 1.26.9 et le CLI met à jour `golang.org/x/net` vers la v0.60.0.
 
-### v0.0.30 : 3 octobre 2026 <!-- changelog-id: cli-v0.0.30 -->
+### v0.0.30 : 3 octobre 2026 {/* changelog-id: cli-v0.0.30 */}
 
 **Forfaits de VM personnalisés, listes de règles d'équilibrage de charge et clés d'accès au stockage
 objet.** Consultez la [version v0.0.30](https://github.com/zsoftly/zcp-cli/releases/tag/v0.0.30) sur
@@ -363,7 +335,7 @@ GitHub.
   les états inconnus s'affichent maintenant correctement. La sortie de débogage masque aussi les
   secrets du stockage objet.
 
-### v0.0.29 : 7 septembre 2026 <!-- changelog-id: cli-v0.0.29 -->
+### v0.0.29 : 7 septembre 2026 {/* changelog-id: cli-v0.0.29 */}
 
 **Listes de volumes complètes et erreurs de quota VPC plus claires.** Consultez la
 [version v0.0.29](https://github.com/zsoftly/zcp-cli/releases/tag/v0.0.29) sur GitHub.
@@ -376,7 +348,7 @@ GitHub.
   vous invite à demander une augmentation de quota au soutien technique. Réexécutez la commande une
   fois l’augmentation appliquée. Consultez la [référence du CLI](/fr/public-cloud/cli/reference).
 
-### v0.0.28 : 7 septembre 2026 <!-- changelog-id: cli-v0.0.28 -->
+### v0.0.28 : 7 septembre 2026 {/* changelog-id: cli-v0.0.28 */}
 
 **Correctifs de sécurité, sauvegardes fonctionnelles et un `instance ssh` qui privilégie l'IP
 publique.** Cette version livre aussi tout ce qui était prêt pour la v0.0.27, jamais publiée. La
@@ -405,7 +377,7 @@ mise à niveau depuis la v0.0.26 récupère donc les deux ensembles de changemen
   passerelle de la région ne prend pas en charge le chiffrement par défaut SSE-S3. `status` et
   `disable` fonctionnent toujours.
 
-### v0.0.26 : 19 juillet 2026 <!-- changelog-id: cli-v0.0.26 -->
+### v0.0.26 : 19 juillet 2026 {/* changelog-id: cli-v0.0.26 */}
 
 **Correctifs pour la redirection de ports et les clés SSH.**
 
@@ -419,7 +391,7 @@ mise à niveau depuis la v0.0.26 récupère donc les deux ensembles de changemen
   auparavant que le slug et rejetait l'identifiant affiché par `ssh-key list`. La suppression d'une
   clé inconnue est maintenant une opération sans effet.
 
-### v0.0.25 : 18 juillet 2026 <!-- changelog-id: cli-v0.0.25 -->
+### v0.0.25 : 18 juillet 2026 {/* changelog-id: cli-v0.0.25 */}
 
 **Les enregistrements `MX` fonctionnent désormais depuis le CLI.** `zcp dns record-create`
 n'envoyait jamais la priorité de l'enregistrement. Chaque création d'un `MX` échouait donc avec une
@@ -432,7 +404,7 @@ affiche un message clair. Voir [Gérer le DNS avec la CLI](/fr/public-cloud/dns/
 zcp dns record-create --domain examplecom --name @ --type MX --content mail.example.com. --priority 10
 ```
 
-### v0.0.24 : 16 juillet 2026 <!-- changelog-id: cli-v0.0.24 -->
+### v0.0.24 : 16 juillet 2026 {/* changelog-id: cli-v0.0.24 */}
 
 **La suppression d'une VM libère maintenant son IP publique.** `instance delete` passe par le même
 flux d'annulation de service que la console. L'adresse attribuée automatiquement est donc libérée au
@@ -557,7 +529,7 @@ comment les fournir.
 - **Les erreurs de validation de l'API** affichent maintenant le détail au niveau du champ (par
   exemple, `public_key: The public key has already been taken.`) au lieu d'un message générique.
 
-### v0.0.17 : 17 juin 2026 <!-- changelog-id: cli-v0.0.17 -->
+### v0.0.17 : 17 juin 2026 {/* changelog-id: cli-v0.0.17 */}
 
 **Stockage objet : l'ensemble des fonctionnalités S3 dans le CLI.** Plusieurs sont disponibles
 uniquement via le CLI (ou un SDK S3) aujourd'hui, pas encore dans l'interface web. Voir le
@@ -710,7 +682,7 @@ arrivé :
   option **`--pager`**, et des **binaires multiplateformes** (Linux/macOS/Windows, amd64/arm64) avec
   des installateurs en une ligne.
 
-## Fournisseur Terraform / OpenTofu <!-- changelog-id: terraform-opentofu -->
+## Fournisseur Terraform / OpenTofu {/* changelog-id: terraform-opentofu */}
 
 Gérez l'infrastructure ZCP comme du code avec le fournisseur officiel, publié sous `zsoftly/zcp` sur
 le [registre OpenTofu](https://search.opentofu.org/provider/zsoftly/zcp) et le
@@ -719,7 +691,7 @@ sur [github.com/zsoftly/terraform-provider-zcp](https://github.com/zsoftly/terra
 La version v1.3.0 est disponible dans le registre Terraform. Le registre OpenTofu liste actuellement
 la v1.2.0.
 
-### v1.3.0 : 5 novembre 2026 <!-- changelog-id: terraform-v1.3.0 -->
+### v1.3.0 : 5 novembre 2026 {/* changelog-id: terraform-v1.3.0 */}
 
 **Authentification par un profil CLI pour Terraform.** Consultez la
 [version v1.3.0](https://github.com/zsoftly/terraform-provider-zcp/releases/tag/v1.3.0) sur GitHub.
@@ -737,7 +709,7 @@ la v1.2.0.
   fournisseur produisent des diagnostics plutôt qu'un repli vers l'environnement ou un profil.
 - **Le fournisseur est compilé avec le CLI `zcp` v1.3.0.**
 
-### v1.2.0 : 29 octobre 2026 <!-- changelog-id: terraform-v1.2.0 -->
+### v1.2.0 : 29 octobre 2026 {/* changelog-id: terraform-v1.2.0 */}
 
 **Chiffrement des compartiments de stockage objet.** Utilisez `zcp_object_storage_bucket_encryption`
 pour gérer comme du code le chiffrement par défaut d'un compartiment de stockage objet. Consultez la
@@ -755,7 +727,7 @@ pour gérer comme du code le chiffrement par défaut d'un compartiment de stocka
   rechiffrement sur place n'est pas pris en charge.
 - **Le fournisseur est compilé avec le CLI `zcp` v1.2.0.**
 
-### v1.1.0 : 23 octobre 2026 <!-- changelog-id: terraform-v1.1.0 -->
+### v1.1.0 : 23 octobre 2026 {/* changelog-id: terraform-v1.1.0 */}
 
 Utilisez `zcp_volume_snapshot_schedule` pour gérer des instantanés récurrents de stockage bloc comme
 du code. Consultez les
@@ -769,7 +741,7 @@ du code. Consultez les
   enregistrée remplace la planification. Supprimez les instantanés conservés avant de supprimer ou
   de remplacer une planification.
 
-### v1.0.0 : 11 octobre 2026 <!-- changelog-id: terraform-v1.0.0 -->
+### v1.0.0 : 11 octobre 2026 {/* changelog-id: terraform-v1.0.0 */}
 
 Consultez la [version v1.0.0](https://github.com/zsoftly/terraform-provider-zcp/releases/tag/v1.0.0)
 et le [guide de mise à niveau](/public-cloud/api/terraform-opentofu/) (en anglais).
@@ -789,7 +761,7 @@ et le [guide de mise à niveau](/public-cloud/api/terraform-opentofu/) (en angla
   et la mise à jour du nom d'une instance passe par un changement de nom d'hôte.** Un changement de
   nom d'hôte peut redémarrer une instance en cours d'exécution ou démarrer une instance arrêtée.
 
-### v0.3.0 : 9 octobre 2026 <!-- changelog-id: terraform-v0.3.0 -->
+### v0.3.0 : 9 octobre 2026 {/* changelog-id: terraform-v0.3.0 */}
 
 **Forfaits de VM personnalisés, clés de stockage objet et correctifs d'état des équilibreurs de
 charge.** Consultez la
@@ -841,7 +813,7 @@ terraform {
 }
 ```
 
-### v0.2.0 : 7 septembre 2026 <!-- changelog-id: terraform-v0.2.0 -->
+### v0.2.0 : 7 septembre 2026 {/* changelog-id: terraform-v0.2.0 */}
 
 **Configuration de stockage objet, réseau d'instances enrichi et recherches de volumes.** Consultez
 la [version v0.2.0](https://github.com/zsoftly/terraform-provider-zcp/releases/tag/v0.2.0) et le

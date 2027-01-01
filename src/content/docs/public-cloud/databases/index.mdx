@@ -20,7 +20,7 @@ import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro'
   apiPath="/public-cloud/api/reference/"
   apiTag="databases"
   terraformPath={null}
-  sdkStatus="console-only"
+  sdkStatus="api-generated"
   zstraPrompt="How do I create and connect to a Managed PostgreSQL or MySQL database on ZCP?"
 />
 
@@ -144,6 +144,38 @@ remainder by bank transfer. ZCP never charges the card on file for invoices.
 
 To see the cost of one database, open it and select the **Usage & pricing** tab.
 
+## API Workflow
+
+Managed Databases exposes 21 operations under the
+[Core v2 Databases API](https://api.zcp.zsoftly.ca/v1/docs#tag/databases) using an interactive
+Console Session JWT (`zcp_pat_*` tokens, `zcp-cli`, and `terraform-provider-zcp` do not cover
+Managed Databases).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List Managed Databases for an account
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/databases"
+
+# Read connection metadata (without revealing password)
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/databases/$DATABASE_ID/connection"
+```
+
+## Troubleshooting
+
+- **Account waiting for approval**: Paid database provisioning requires commercial approval. Check
+  your account status under **Billing** or open a [Support Ticket](/public-cloud/support/).
+- **Connection timed out from your app**: Add your application host's IP or CIDR to the database's
+  **Access** allowlist ([Network Access](/public-cloud/databases/network-access/)) and verify TLS CA
+  certificate verification.
+- **`403 token_not_permitted` or `403 recent_auth_required`**: Database endpoints require a Console
+  Session JWT, and revealing or rotating credentials requires MFA verified within `900s` (15 min).
+- **Quota reached in region**: Submit a quota increase under **Account** -> **Limits & requests**
+  ([Account Activity and Limits](/public-cloud/account/activity-and-limits/)).
+
 ## Next Steps
 
 - [Create a database](/public-cloud/databases/create-database)
@@ -153,3 +185,4 @@ To see the cost of one database, open it and select the **Usage & pricing** tab.
 - [Back up and restore](/public-cloud/databases/backups-restore)
 - [Monitor and manage a database](/public-cloud/databases/manage)
 - [Delete a database](/public-cloud/databases/delete-database)
+- [Interactive API Explorer: Databases](https://api.zcp.zsoftly.ca/v1/docs#tag/databases)

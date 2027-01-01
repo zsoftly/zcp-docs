@@ -1,10 +1,22 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { DocsKnowledgeIndex } from '../index.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DocsKnowledgeIndex, buildExampleCurl, buildQueryConcepts, lightStem } from '../index.mjs';
+import {
+  buildCitations,
+  buildContextualQuery,
+  canonicalizeCitationUrl,
+  isApiIntentQuery,
+} from '../rag.mjs';
 import { createProvider, validateProviderBaseUrl } from '../providers.mjs';
 import { detectSensitiveInput, maskFreeText } from '../privacy.mjs';
 import { DailyBudgetGuard, SlidingWindowRateLimiter } from '../governance.mjs';
 import { createAppServer } from '../server.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REAL_OPENAPI_PATH = path.resolve(HERE, '../../../public/openapi/customer.openapi.json');
 
 const FIXTURE_DOCS = [
   {
@@ -1000,6 +1012,516 @@ describe('HTTP API: healthz, status, SSE ask, feedback, and Read-Only MCP', () =
       assert.ok(errEvent && errEvent.data.code === 'provider_error');
     } finally {
       await new Promise((resolve) => failServer.close(resolve));
+    }
+  });
+});
+
+describe('Zstra retrieval upgrades: real OpenAPI cURL, bilingual synonyms, software demotion, multi-turn, citations, and Anthropic/Gemini adapters', () => {
+  const realOpenApi = JSON.parse(readFileSync(REAL_OPENAPI_PATH, 'utf8'));
+
+  it('builds accurate example cURL across real customer.openapi.json auth modes and request bodies', () => {
+    const patCurl = buildExampleCurl('GET', '/v1/accounts', 'pat', false);
+    assert.ok(patCurl.includes('$ZCP_API_TOKEN'));
+    assert.ok(!patCurl.includes('$ZCP_SESSION_TOKEN'));
+    assert.ok(!patCurl.includes('Content-Type'));
+    assert.ok(!patCurl.includes("-d '{}'"));
+
+    const sessionNoBody = buildExampleCurl('POST', '/v1/accounts/personal', 'session', false);
+    assert.ok(sessionNoBody.includes('$ZCP_SESSION_TOKEN'));
+    assert.ok(!sessionNoBody.includes('$ZCP_API_TOKEN'));
+    assert.match(sessionNoBody, /Console Session JWT/i);
+    assert.ok(!sessionNoBody.includes('Content-Type'));
+    assert.ok(!sessionNoBody.includes("-d '{}'"));
+
+    const sessionMfaBody = buildExampleCurl(
+      'PUT',
+      '/v1/accounts/{accountId}/authentication-policy',
+      'session+mfa',
+      true
+    );
+    assert.ok(sessionMfaBody.includes('$ZCP_SESSION_TOKEN'));
+    assert.ok(!sessionMfaBody.includes('$ZCP_API_TOKEN'));
+    assert.match(sessionMfaBody, /MFA/i);
+    assert.ok(sessionMfaBody.includes('Content-Type: application/json'));
+    assert.ok(sessionMfaBody.includes("-d '{}'"));
+
+    const publicBody = buildExampleCurl('POST', '/v1/public/captcha/verify', 'public', true);
+    assert.ok(!publicBody.includes('Authorization:'));
+    assert.ok(publicBody.includes('Content-Type: application/json'));
+    assert.ok(publicBody.includes("-d '{}'"));
+
+    const realIndex = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: realOpenApi });
+    assert.ok(realIndex.apiOperations.length > 200);
+
+    const patOps = realIndex.apiOperations.filter((op) => op.auth === 'pat');
+    const sessionOps = realIndex.apiOperations.filter((op) => op.auth === 'session');
+    const sessionMfaOps = realIndex.apiOperations.filter((op) => op.auth === 'session+mfa');
+    const publicOps = realIndex.apiOperations.filter((op) => op.auth === 'public');
+
+    assert.ok(patOps.length > 0, 'real OpenAPI should have PAT operations');
+    assert.ok(sessionOps.length > 0, 'real OpenAPI should have session-only operations');
+    assert.ok(sessionMfaOps.length > 0, 'real OpenAPI should have session+mfa operations');
+    assert.ok(publicOps.length > 0, 'real OpenAPI should have public operations');
+
+    for (const op of patOps) {
+      assert.ok(
+        op.exampleCurl.includes('$ZCP_API_TOKEN'),
+        `${op.operationId} should use PAT token`
+      );
+    }
+    for (const op of sessionOps) {
+      assert.ok(
+        op.exampleCurl.includes('$ZCP_SESSION_TOKEN'),
+        `${op.operationId} should use session token`
+      );
+      assert.ok(
+        !op.exampleCurl.includes('$ZCP_API_TOKEN'),
+        `${op.operationId} must not suggest PAT`
+      );
+    }
+    for (const op of sessionMfaOps) {
+      assert.ok(
+        op.exampleCurl.includes('$ZCP_SESSION_TOKEN'),
+        `${op.operationId} should use session token`
+      );
+      assert.match(op.exampleCurl, /MFA/i, `${op.operationId} should note MFA requirement`);
+    }
+    for (const op of publicOps) {
+      assert.ok(
+        !op.exampleCurl.includes('Authorization:'),
+        `${op.operationId} must omit Authorization header`
+      );
+    }
+
+    const postWithoutBody = realIndex.apiOperations.find(
+      (op) => op.method === 'POST' && !op.hasRequestBody
+    );
+    assert.ok(postWithoutBody, 'real OpenAPI should have POST ops without requestBody');
+    assert.ok(!postWithoutBody.exampleCurl.includes('Content-Type'));
+    assert.ok(!postWithoutBody.exampleCurl.includes("-d '{}'"));
+
+    const postWithBody = realIndex.apiOperations.find(
+      (op) => op.method === 'POST' && op.hasRequestBody
+    );
+    assert.ok(postWithBody, 'real OpenAPI should have POST ops with requestBody');
+    assert.ok(postWithBody.exampleCurl.includes('Content-Type: application/json'));
+  });
+
+  it('stems short English cloud plurals and Canadian French inflections without deflating matchedRatio', () => {
+    assert.equal(lightStem('vms'), 'vm');
+    assert.equal(lightStem('ips'), 'ip');
+    assert.equal(lightStem('keys'), 'key');
+    assert.equal(lightStem('tags'), 'tag');
+    assert.equal(lightStem('vpcs'), 'vpc');
+    assert.equal(lightStem('acls'), 'acl');
+    assert.equal(lightStem('reseaux'), 'reseau');
+    assert.equal(lightStem('journaux'), 'journal');
+    assert.equal(lightStem('compartiments'), 'compartiment');
+    assert.equal(lightStem('grappes'), 'grappe');
+    assert.equal(lightStem('cles'), 'cle');
+    assert.equal(lightStem('jetons'), 'jeton');
+    assert.equal(lightStem('factures'), 'facture');
+    assert.equal(lightStem('certificats'), 'certificat');
+
+    // Adding stems/synonyms must keep one canonical concept per query term
+    const concepts = buildQueryConcepts('deploying vms');
+    assert.equal(concepts.length, 2);
+
+    const index = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: realOpenApi });
+    const hits = index.searchDocs({ query: 'vms', lang: 'en' });
+    assert.ok(hits.length > 0);
+    assert.equal(hits[0].route, '/public-cloud/compute/vms/');
+    assert.equal(hits[0].matchedRatio, 1);
+
+    // French queries match English OpenAPI operations via bilingual synonym dictionary
+    const frVmOps = index.searchApiOperations({ query: 'lister machines virtuelles' });
+    assert.ok(
+      frVmOps.some(
+        (op) => op.path.includes('/instances') || op.service.toLowerCase().includes('compute')
+      ),
+      'French VM query should recall English Compute/Instances OpenAPI ops'
+    );
+
+    const frBucketOps = index.searchApiOperations({ query: 'compartiments stockage objet s3' });
+    assert.ok(
+      frBucketOps.some(
+        (op) =>
+          op.path.toLowerCase().includes('bucket') ||
+          op.path.toLowerCase().includes('object-storage') ||
+          op.service.toLowerCase().includes('object')
+      ),
+      'French object storage query should recall English S3/Bucket OpenAPI ops'
+    );
+
+    const frK8sOps = index.searchApiOperations({ query: 'grappe kubernetes' });
+    assert.ok(
+      frK8sOps.some(
+        (op) =>
+          op.path.toLowerCase().includes('kubernetes') ||
+          op.service.toLowerCase().includes('kubernetes')
+      ),
+      'French Kubernetes query should recall English Kubernetes OpenAPI ops'
+    );
+  });
+
+  it('demotes software/ guides for general cloud queries unless a software product is named', () => {
+    const docsWithSoftware = [
+      ...FIXTURE_DOCS,
+      {
+        route: '/software/northstar/users/projects-and-boards/',
+        url: '/software/northstar/users/projects-and-boards/',
+        lang: 'en',
+        version: 'current',
+        section: 'Products',
+        title: 'Projects and Boards',
+        description: 'Manage projects, permissions, and virtual machine tasks in NorthStar.',
+        headings: ['Projects and Boards'],
+        chunks: [
+          {
+            heading: 'Projects and Boards',
+            text: 'Create projects, track virtual machine tasks, and manage team permissions in NorthStar boards.',
+            codeBlocks: [],
+          },
+        ],
+      },
+      {
+        route: '/public-cloud/projects/',
+        url: '/public-cloud/projects/',
+        lang: 'en',
+        version: 'current',
+        section: 'Products',
+        title: 'Projects',
+        description: 'Organize ZCP cloud resources, virtual machines, and permissions by project.',
+        headings: ['Projects'],
+        chunks: [
+          {
+            heading: 'Projects',
+            text: 'Create projects to organize ZCP cloud resources and manage team permissions.',
+            codeBlocks: [],
+          },
+        ],
+      },
+    ];
+
+    const index = new DocsKnowledgeIndex({ docs: docsWithSoftware, openapi: FIXTURE_OPENAPI });
+    const generalHits = index.searchDocs({ query: 'projects team permissions', lang: 'en' });
+    assert.equal(generalHits[0].route, '/public-cloud/projects/');
+
+    const northstarHits = index.searchDocs({
+      query: 'northstar projects boards',
+      lang: 'en',
+    });
+    assert.equal(northstarHits[0].route, '/software/northstar/users/projects-and-boards/');
+  });
+
+  it('tightens API intent gating so ordinary prose does not force API mode', () => {
+    assert.equal(isApiIntentQuery('How do I get started on ZCP?'), false);
+    assert.equal(isApiIntentQuery('How do I delete a database?'), false);
+    assert.equal(isApiIntentQuery('How do I deploy a virtual machine?'), false);
+    assert.equal(isApiIntentQuery('How do I call GET /v1/instances?'), true);
+    assert.equal(isApiIntentQuery('Show me a curl example for buckets'), true);
+    assert.equal(isApiIntentQuery('Why did I get HTTP 403 error?'), true);
+    assert.equal(isApiIntentQuery('How do I use the ZCP SDK or MCP server?'), true);
+    assert.equal(isApiIntentQuery('How do I authenticate with a Personal API Token?'), true);
+  });
+
+  it('blends prior turn context for short/referential follow-up questions in EN and FR', async () => {
+    const docsWithRegions = [
+      ...FIXTURE_DOCS,
+      {
+        route: '/public-cloud/getting-started/regions/',
+        url: '/public-cloud/getting-started/regions/',
+        lang: 'en',
+        version: 'current',
+        section: 'Getting Started',
+        title: 'Regions',
+        description: 'Canadian cloud regions in Montreal (YUL-1) and Ottawa (YOW-1).',
+        headings: ['Montreal (YUL-1)', 'Ottawa (YOW-1)'],
+        chunks: [
+          {
+            heading: 'Ottawa (YOW-1)',
+            text: 'Ottawa (YOW-1) provides virtual machines, block storage, and S3 object storage in Ontario.',
+            codeBlocks: [],
+          },
+        ],
+      },
+    ];
+
+    const enFollowup = buildContextualQuery('What about Ottawa?', [
+      { role: 'user', content: 'Where can I deploy virtual machines in Montreal?' },
+    ]);
+    assert.equal(enFollowup.usedHistory, true);
+    assert.ok(enFollowup.query.includes('virtual'));
+
+    const frFollowup = buildContextualQuery('Et pour Montréal ?', [
+      { role: 'user', content: 'Comment déployer une machine virtuelle à Ottawa ?' },
+    ]);
+    assert.equal(frFollowup.usedHistory, true);
+    assert.ok(frFollowup.query.includes('machine'));
+
+    const standalone = buildContextualQuery(
+      'How do I launch a quantum satellite orbital laser on Mars?',
+      [{ role: 'user', content: 'How do I deploy a VM?' }]
+    );
+    assert.equal(standalone.usedHistory, false);
+
+    // End-to-end follow-up ask over HTTP SSE ("How do I revoke it?" after PAT question)
+    const revIndex = new DocsKnowledgeIndex({ docs: docsWithRegions, openapi: FIXTURE_OPENAPI });
+    const revServer = createAppServer({
+      index: revIndex,
+      provider: createProvider({ provider: 'retrieval' }),
+    });
+    await new Promise((resolve) => revServer.listen(0, '127.0.0.1', resolve));
+    const port = revServer.address().port;
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/api/zstra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question: 'What about Ottawa?',
+          lang: 'en',
+          history: [{ role: 'user', content: 'Where can I deploy virtual machines in Montreal?' }],
+        }),
+      });
+      assert.equal(res.status, 200);
+      const events = parseSseEvents(await res.text());
+      const done = events.find((e) => e.event === 'done');
+      assert.equal(done.data.grounded, true);
+      const citations = events.filter((e) => e.event === 'citation');
+      assert.ok(
+        citations.some((c) => c.data.url === '/public-cloud/getting-started/regions/'),
+        'Follow-up should resolve Regions doc with Ottawa context'
+      );
+    } finally {
+      await new Promise((resolve) => revServer.close(resolve));
+    }
+  });
+
+  it('canonicalizes and deduplicates citations while preserving both doc and API citations up to 5', () => {
+    assert.equal(
+      canonicalizeCitationUrl('/public-cloud/compute/vms'),
+      canonicalizeCitationUrl('https://docs.zcp.zsoftly.ca/public-cloud/compute/vms/')
+    );
+
+    const citations = buildCitations(
+      [
+        {
+          title: 'Doc 1',
+          url: '/public-cloud/compute/vms/',
+          section: 'Products',
+          excerpt: 'One',
+        },
+        {
+          // Duplicate of Doc 1 via absolute URL without trailing slash
+          title: 'Doc 1 Duplicate',
+          url: 'https://docs.zcp.zsoftly.ca/public-cloud/compute/vms',
+          section: 'Products',
+          excerpt: 'Dup',
+        },
+        {
+          title: 'Doc 2',
+          url: '/public-cloud/api/authentication/',
+          section: 'Developers',
+          excerpt: 'Two',
+        },
+        {
+          title: 'Doc 3',
+          url: '/public-cloud/storage/object-storage/',
+          section: 'Products',
+          excerpt: 'Three',
+        },
+      ],
+      [
+        {
+          method: 'GET',
+          path: '/v1/instances',
+          service: 'Compute',
+          summary: 'List instances',
+          referenceUrl: 'https://api.zcp.zsoftly.ca/v1/docs#tag/compute/get/v1/instances',
+        },
+        {
+          method: 'POST',
+          path: '/v1/instances',
+          service: 'Compute',
+          summary: 'Create instance',
+          referenceUrl: 'https://api.zcp.zsoftly.ca/v1/docs#tag/compute/post/v1/instances',
+        },
+      ]
+    );
+
+    assert.equal(citations.length, 5, 'Should emit 3 unique docs + 2 API operations (max 5)');
+    assert.equal(citations.filter((c) => c.section === 'API Reference').length, 2);
+    assert.equal(
+      citations.filter((c) => c.url.includes('/public-cloud/compute/vms')).length,
+      1,
+      'Duplicate doc URL must be deduplicated across relative/absolute forms'
+    );
+  });
+
+  it('serves V1 archive answers when version="v1" is explicitly requested via /api/zstra/ask', async () => {
+    const v1Index = new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI });
+    const v1Server = createAppServer({
+      index: v1Index,
+      provider: createProvider({ provider: 'retrieval' }),
+    });
+    await new Promise((resolve) => v1Server.listen(0, '127.0.0.1', resolve));
+    const port = v1Server.address().port;
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/api/zstra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question: 'How does the legacy cmp wizard work?',
+          lang: 'en',
+          version: 'v1',
+        }),
+      });
+      assert.equal(res.status, 200);
+      const events = parseSseEvents(await res.text());
+      assert.equal(events[0].data.version, 'v1');
+      assert.equal(events.find((e) => e.event === 'done').data.grounded, true);
+      const answer = events
+        .filter((e) => e.event === 'delta')
+        .map((e) => e.data.text)
+        .join('');
+      assert.ok(answer.includes('archived V1 documentation'));
+      assert.ok(answer.includes('Legacy CMP Instances'));
+    } finally {
+      await new Promise((resolve) => v1Server.close(resolve));
+    }
+  });
+
+  it('streams cleanly through mocked anthropic and gemini provider adapters', async () => {
+    // 1. Anthropic adapter
+    const anthropicRequests = [];
+    const anthropicProvider = createProvider({
+      provider: 'anthropic',
+      model: 'claude-3-5-haiku-latest',
+      baseUrl: 'http://anthropic-mock.local:8080',
+      apiKey: 'mock-anthropic-key',
+      allowInternalUrl: true,
+      fetchImpl: async (url, init) => {
+        anthropicRequests.push({
+          url: String(url),
+          headers: init.headers,
+          body: JSON.parse(String(init.body)),
+        });
+        const sse = [
+          'event: message_start\ndata: {"type":"message_start","message":{"usage":{"input_tokens":85}}}\n\n',
+          'event: content_block_delta\ndata: {"type":"content_block_delta","delta":{"type":"text_delta","text":"Deploy VMs via "}}\n\n',
+          'event: content_block_delta\ndata: {"type":"content_block_delta","delta":{"type":"text_delta","text":"[Virtual Machines](/public-cloud/compute/vms/)."}}\n\n',
+          'event: message_delta\ndata: {"type":"message_delta","usage":{"output_tokens":19}}\n\n',
+        ].join('');
+        return new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(new TextEncoder().encode(sse));
+              controller.close();
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'text/event-stream' } }
+        );
+      },
+    });
+    assert.equal(anthropicProvider.name, 'anthropic');
+    assert.equal(anthropicProvider.mode, 'llm');
+    assert.equal(anthropicProvider.llmConnected, true);
+
+    const anthropicServer = createAppServer({
+      index: new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI }),
+      provider: anthropicProvider,
+    });
+    await new Promise((resolve) => anthropicServer.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = anthropicServer.address().port;
+      const res = await fetch(`http://127.0.0.1:${port}/api/zstra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'How do I deploy a virtual machine?', lang: 'en' }),
+      });
+      assert.equal(res.status, 200);
+      const events = parseSseEvents(await res.text());
+      assert.equal(events[0].data.provider, 'anthropic');
+      const answer = events
+        .filter((e) => e.event === 'delta')
+        .map((e) => e.data.text)
+        .join('');
+      assert.equal(answer, 'Deploy VMs via [Virtual Machines](/public-cloud/compute/vms/).');
+      const done = events.find((e) => e.event === 'done');
+      assert.equal(done.data.usage.inputTokens, 85);
+      assert.equal(done.data.usage.outputTokens, 19);
+      assert.equal(anthropicRequests[0].url, 'http://anthropic-mock.local:8080/v1/messages');
+      assert.equal(anthropicRequests[0].headers['x-api-key'], 'mock-anthropic-key');
+    } finally {
+      await new Promise((resolve) => anthropicServer.close(resolve));
+    }
+
+    // 2. Gemini adapter
+    const geminiRequests = [];
+    const geminiProvider = createProvider({
+      provider: 'gemini',
+      model: 'gemini-2.5-flash',
+      baseUrl: 'http://gemini-mock.local:8080',
+      apiKey: 'mock-gemini-key',
+      allowInternalUrl: true,
+      fetchImpl: async (url, init) => {
+        geminiRequests.push({
+          url: String(url),
+          headers: init.headers,
+          body: JSON.parse(String(init.body)),
+        });
+        const sse = [
+          'data: {"candidates":[{"content":{"parts":[{"text":"Use [Object Storage](/public-cloud/storage/object-storage/) "}]}}]}\n\n',
+          'data: {"candidates":[{"content":{"parts":[{"text":"with S3 endpoints."}]}}],"usageMetadata":{"promptTokenCount":92,"candidatesTokenCount":14}}\n\n',
+        ].join('');
+        return new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(new TextEncoder().encode(sse));
+              controller.close();
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'text/event-stream' } }
+        );
+      },
+    });
+    assert.equal(geminiProvider.name, 'gemini');
+    assert.equal(geminiProvider.mode, 'llm');
+    assert.equal(geminiProvider.llmConnected, true);
+
+    const geminiServer = createAppServer({
+      index: new DocsKnowledgeIndex({ docs: FIXTURE_DOCS, openapi: FIXTURE_OPENAPI }),
+      provider: geminiProvider,
+    });
+    await new Promise((resolve) => geminiServer.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = geminiServer.address().port;
+      const res = await fetch(`http://127.0.0.1:${port}/api/zstra/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'How do I configure S3 object storage?', lang: 'en' }),
+      });
+      assert.equal(res.status, 200);
+      const events = parseSseEvents(await res.text());
+      assert.equal(events[0].data.provider, 'gemini');
+      const answer = events
+        .filter((e) => e.event === 'delta')
+        .map((e) => e.data.text)
+        .join('');
+      assert.equal(
+        answer,
+        'Use [Object Storage](/public-cloud/storage/object-storage/) with S3 endpoints.'
+      );
+      const done = events.find((e) => e.event === 'done');
+      assert.equal(done.data.usage.inputTokens, 92);
+      assert.equal(done.data.usage.outputTokens, 14);
+      assert.equal(
+        geminiRequests[0].url,
+        'http://gemini-mock.local:8080/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse'
+      );
+      assert.equal(geminiRequests[0].headers['x-goog-api-key'], 'mock-gemini-key');
+    } finally {
+      await new Promise((resolve) => geminiServer.close(resolve));
     }
   });
 });

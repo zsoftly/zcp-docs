@@ -1,0 +1,403 @@
+---
+title: Boutique
+description:
+  Achetez des forfaits de soutien, des services professionnels, des serveurs dédiés et des licences
+  depuis l'onglet Boutique de la console ZCP. Les produits figurent sur la même facture que vos
+  instances.
+---
+
+import ConsoleDeepLink from '../../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../../components/ProductAccessStrip.astro';
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/store"
+  label="Ouvrir Boutique dans la console"
+  note="Commandez des forfaits de soutien, serveurs dédiés, licences et services professionnels."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/store"
+  consoleLabel="Boutique"
+  cliPath={null}
+  apiPath="/public-cloud/api/reference/"
+  apiTag="store"
+  terraformPath={null}
+  sdkStatus="api-generated"
+  zstraPrompt="Quels forfaits de soutien, serveurs dédiés et services puis-je commander dans la Boutique ZCP ?"
+/>
+
+La Boutique est un onglet de la console ZCP où un compte achète des services et des licences. Tout
+ce que vous y commandez est facturé sur la même facture que vos instances, volumes et autres
+ressources. Les produits de la Boutique relèvent du compte et couvrent l'ensemble du compte.
+
+## Acheter un produit
+
+- Dans le menu de gauche, cliquez sur **Boutique**.
+- Choisissez un onglet de catégorie, par exemple Soutien, Services professionnels ou Serveurs
+  dédiés.
+- Indiquez une quantité lorsque le produit le permet.
+- Cliquez sur le produit et confirmez la commande.
+
+La facturation commence au moment de la commande. Un produit récurrent se renouvelle à chaque cycle
+jusqu'à son annulation. Un produit ponctuel est facturé une seule fois. Vos commandes apparaissent
+sous **Facturation** dans la console, à côté de vos factures et transactions. Voir
+[Facturation](/fr/public-cloud/billing/).
+
+:::note
+
+Annuler un produit récurrent en cours de cycle arrête le renouvellement suivant, sans créditer une
+facture déjà émise.
+
+:::
+
+## Approbation des achats
+
+Tout compte peut acheter directement dans la Boutique les produits de 100 $ CA par mois ou moins et
+les produits ponctuels de 100 $ CA ou moins.
+
+Les produits dépassant 100 $ CA peuvent être achetés directement par les comptes postpayés et par
+les comptes prépayés disposant d'un solde de crédit suffisant. Vous pouvez ajouter du crédit par
+virement bancaire avant de commander.
+
+Les comptes sur facturation manuelle commandent ces produits en ouvrant un billet de soutien. Nous
+confirmons la portée, émettons une facture et ajoutons le produit au compte après réception du
+paiement.
+
+Les serveurs dédiés dépassent ce seuil et suivent ces règles. Ils sont assujettis à la
+disponibilité, exigent un engagement minimal d'un mois et comportent des frais uniques de mise en
+service.
+
+## Produits disponibles aujourd'hui
+
+Les prix sont en CAD et peuvent changer. La console affiche le prix en vigueur au moment de la
+commande. La [page des tarifs](https://zsoftly.ca/pricing) fait foi.
+
+### Soutien
+
+- **Basic Support** : gratuit et inclus avec chaque compte. Soutien par billets 8 h/jour, 5 j/sem au
+  meilleur effort, SLA de disponibilité de 99,5 %.
+- **Pro Support** : 99 $ par mois. Soutien durant les heures ouvrables avec réponse P1 en 4 heures
+  et SLA de disponibilité de 99,9 %.
+
+### Serveurs dédiés (Bare Metal)
+
+L'onglet Serveurs dédiés liste les machines physiques disponibles, facturées mensuellement sur la
+même facture que vos instances (minimum un mois, frais uniques de mise en service affichés à la
+commande).
+
+<table>
+  <caption>Serveurs dédiés avec caractéristiques et tarif mensuel en CAD</caption>
+  <thead>
+    <tr>
+      <th scope="col">Serveur</th>
+      <th scope="col">Cœurs</th>
+      <th scope="col">Mémoire</th>
+      <th scope="col">Stockage</th>
+      <th scope="col">Port</th>
+      <th scope="col">Transfert</th>
+      <th scope="col">CAD / mois</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AMD EPYC 4124P</td>
+      <td>4 x 3,8 GHz / 5,1 GHz</td>
+      <td>32 Go DDR5</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>231 $</td>
+    </tr>
+    <tr>
+      <td>AMD Ryzen 7600X</td>
+      <td>6 x 4,7 GHz / 5,3 GHz</td>
+      <td>64 Go DDR5</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>260 $</td>
+    </tr>
+    <tr>
+      <td>AMD Ryzen 7950X</td>
+      <td>16 x 4,5 GHz / 5,7 GHz</td>
+      <td>64 Go DDR5</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>405 $</td>
+    </tr>
+    <tr>
+      <td>AMD Ryzen 9950X</td>
+      <td>16 x 4,3 GHz / 5,7 GHz</td>
+      <td>64 Go DDR5</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>434 $</td>
+    </tr>
+    <tr>
+      <td>AMD EPYC 7642</td>
+      <td>48 x 2,3 GHz / 3,3 GHz</td>
+      <td>128 Go DDR4</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>550 $</td>
+    </tr>
+    <tr>
+      <td>Intel Xeon Gold 5412U</td>
+      <td>24 x 2,1 GHz / 3,9 GHz</td>
+      <td>64 Go DDR5</td>
+      <td>960 Go U.2</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>623 $</td>
+    </tr>
+    <tr>
+      <td>2x Intel Xeon Silver 4510</td>
+      <td>24 x 2,4 GHz / 4,1 GHz</td>
+      <td>128 Go DDR5</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>840 $</td>
+    </tr>
+    <tr>
+      <td>2x AMD EPYC 7642</td>
+      <td>96 x 2,3 GHz / 3,3 GHz</td>
+      <td>128 Go DDR4</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>840 $</td>
+    </tr>
+    <tr>
+      <td>AMD EPYC 9634</td>
+      <td>84 x 2,25 GHz / 3,7 GHz</td>
+      <td>128 Go DDR5</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>985 $</td>
+    </tr>
+    <tr>
+      <td>AMD EPYC 9554</td>
+      <td>64 x 3,1 GHz / 3,75 GHz</td>
+      <td>128 Go DDR5</td>
+      <td>1 To NVMe</td>
+      <td>1 Gbps</td>
+      <td>100 To/mois</td>
+      <td>1 029 $</td>
+    </tr>
+  </tbody>
+</table>
+
+Les deux plus grands serveurs (2x AMD EPYC 9634 et 2x AMD EPYC 9554) font l'objet d'un devis sur
+demande.
+
+## Produits offerts sur demande
+
+Ces produits peuvent être achetés directement par les comptes admissibles ou sur devis. Ouvrez un
+[billet de soutien](/fr/public-cloud/support/) pour définir la portée avec notre équipe.
+
+<table>
+  <caption>Produits offerts sur demande, regroupés par catégorie</caption>
+  <thead>
+    <tr>
+      <th scope="col">Catégorie</th>
+      <th scope="col">Produit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Services gérés</td>
+      <td>Instance Linux gérée</td>
+    </tr>
+    <tr>
+      <td>Services gérés</td>
+      <td>Instance Windows gérée</td>
+    </tr>
+    <tr>
+      <td>Services gérés</td>
+      <td>Grappe Kubernetes gérée</td>
+    </tr>
+    <tr>
+      <td>Services gérés</td>
+      <td>Exécuteur CI géré</td>
+    </tr>
+    <tr>
+      <td>Services gérés</td>
+      <td>Instance de base de données gérée</td>
+    </tr>
+    <tr>
+      <td>Sauvegarde et reprise</td>
+      <td>Sauvegarde gérée standard</td>
+    </tr>
+    <tr>
+      <td>Sauvegarde et reprise</td>
+      <td>Sauvegarde gérée étendue</td>
+    </tr>
+    <tr>
+      <td>Sauvegarde et reprise</td>
+      <td>Restauration sur demande</td>
+    </tr>
+    <tr>
+      <td>Sauvegarde et reprise</td>
+      <td>Plan de reprise et test de bascule</td>
+    </tr>
+    <tr>
+      <td>Sécurité et conformité</td>
+      <td>Durcissement de référence</td>
+    </tr>
+    <tr>
+      <td>Sécurité et conformité</td>
+      <td>Analyse de vulnérabilités</td>
+    </tr>
+    <tr>
+      <td>Sécurité et conformité</td>
+      <td>Revue trimestrielle de sécurité</td>
+    </tr>
+    <tr>
+      <td>Sécurité et conformité</td>
+      <td>Préparation SOC 2 ou ISO 27001</td>
+    </tr>
+    <tr>
+      <td>Sécurité et conformité</td>
+      <td>Coordination de test d'intrusion</td>
+    </tr>
+    <tr>
+      <td>Sécurité et conformité</td>
+      <td>Audit de sécurité annuel (3 500 $, ponctuel)</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Intégration infonuagique et zone d'atterrissage</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Migration de charge de travail</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Bloc de migration (10 charges)</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Amorçage Infrastructure as Code</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Revue d'architecture</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Bloc de 10 heures de services</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Banque d'heures récurrente</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Atelier architecture et conception (2 500 $, ponctuel)</td>
+    </tr>
+    <tr>
+      <td>Services professionnels</td>
+      <td>Déploiement de pile de surveillance (1 000 $, ponctuel)</td>
+    </tr>
+    <tr>
+      <td>Réseautage</td>
+      <td>Configuration VPN site à site</td>
+    </tr>
+    <tr>
+      <td>Réseautage</td>
+      <td>Zone DNS gérée</td>
+    </tr>
+    <tr>
+      <td>Réseautage</td>
+      <td>Bloc d'IP publiques dédié</td>
+    </tr>
+    <tr>
+      <td>Serveurs dédiés</td>
+      <td>Bare Metal 2x AMD EPYC 9634</td>
+    </tr>
+    <tr>
+      <td>Serveurs dédiés</td>
+      <td>Bare Metal 2x AMD EPYC 9554</td>
+    </tr>
+    <tr>
+      <td>Formation</td>
+      <td>Atelier de prise en main de la plateforme</td>
+    </tr>
+    <tr>
+      <td>Formation</td>
+      <td>Fondamentaux Kubernetes</td>
+    </tr>
+    <tr>
+      <td>Licences et SaaS</td>
+      <td>Licence Windows Server</td>
+    </tr>
+    <tr>
+      <td>Licences et SaaS</td>
+      <td>Licence SQL Server</td>
+    </tr>
+    <tr>
+      <td>Licences et SaaS</td>
+      <td>Abonnement RHEL</td>
+    </tr>
+    <tr>
+      <td>Licences et SaaS</td>
+      <td>Licence cPanel et WHM</td>
+    </tr>
+    <tr>
+      <td>Licences et SaaS</td>
+      <td>Plateforme Dokploy gérée</td>
+    </tr>
+    <tr>
+      <td>Licences et SaaS</td>
+      <td>Surveillance OneUptime</td>
+    </tr>
+  </tbody>
+</table>
+
+## Pour les éditeurs de logiciels
+
+ZSoftly référence des produits tiers dans la Boutique et gère la facturation ainsi que le suivi de
+première ligne. Pour proposer un produit, utilisez le
+[formulaire de contact](https://zsoftly.ca/fr/contact?source=docs&topic=partnership) avec le sujet
+partenariat.
+
+## Flux API
+
+Lisez le catalogue public de la Boutique sans identifiants, ou consultez les offres authentifiées
+avec une session console JWT (les jetons `zcp_pat_*`, `zcp-cli` et Terraform ne passent pas de
+commandes Boutique). Explorez les 4 opérations dans
+[l'explorateur d'API interactif : Store](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/store).
+
+```bash
+# Read the unauthenticated public Store catalogue
+curl -sS "https://api.zcp.zsoftly.ca/v1/public/store/catalogue"
+
+# Read the authenticated Store catalogue for your session
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "https://api.zcp.zsoftly.ca/v1/store/catalogue"
+```
+
+## Dépannage
+
+- **Impossible d'acheter directement un produit au-dessus de 100 $ CA** : ajoutez du crédit prépayé
+  par virement bancaire pour couvrir la commande ou ouvrez un
+  [billet de soutien](/fr/public-cloud/support/) pour demander une facturation préalable ou un mode
+  postpayé.
+- **Commande absente sous Facturation** : vérifiez que vous avez sélectionné le bon compte dans
+  l'en-tête et consultez **Facturation** -> **Mes commandes**
+  (`GET /v1/accounts/{accountId}/orders`).
+- **`403 token_not_permitted` sur `/v1/store/*`** : les routes authentifiées de la Boutique exigent
+  une session console JWT; utilisez `/v1/public/store/catalogue` pour la lecture publique.
+
+## Liens connexes
+
+- [Tarifs](https://zsoftly.ca/pricing) : prix courants de chaque produit ZCP.
+- [Facturation](/fr/public-cloud/billing/) : factures, moyens de paiement, abonnements et
+  transactions.
+- [Explorateur d'API interactif : Store](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/store)

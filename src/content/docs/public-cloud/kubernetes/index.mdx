@@ -15,10 +15,10 @@ import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro'
 <ProductAccessStrip
   consoleRoute="#/kubernetes"
   consoleLabel="Clusters"
-  cliPath="/public-cloud/cli/reference/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="kubernetes"
-  terraformPath="/public-cloud/api/terraform-opentofu/"
+  terraformPath={null}
   sdkStatus="api-generated"
   zstraPrompt="How do I create a Managed Kubernetes cluster and connect with kubectl?"
 />
@@ -32,11 +32,10 @@ family. See [Product Names](/public-cloud/getting-started/product-names).
 
 ## Choose an Engine and Region
 
-The Console no longer creates **Classic Kubernetes (CloudStack CKS)** clusters. Actions on existing
-clusters depend on your account status and permissions. This page describes **Managed Kubernetes**.
-Check the [region reference](/public-cloud/getting-started/regional-service-availability/) before
-creating a Managed cluster. Regional versions and plans appear in the Console when the service is
-offered.
+The Console no longer creates **Classic Kubernetes** clusters. Actions on existing clusters depend
+on your account status and permissions. This page describes **Managed Kubernetes**. Check the
+[region reference](/public-cloud/getting-started/regional-service-availability/) before creating a
+Managed cluster. Regional versions and plans appear in the Console when the service is offered.
 
 ## What a New Cluster Includes
 
@@ -77,8 +76,40 @@ Go to **Containers → Kubernetes → Clusters** and select a cluster name to op
 shows the cluster's state and details. From it you can scale the workers, download the `kubeconfig`
 file to connect with `kubectl`, and delete the cluster.
 
+## API Workflow
+
+Managed Kubernetes exposes 12 operations under the
+[Core v2 Kubernetes API](https://api.zcp.zsoftly.ca/v1/docs#tag/kubernetes) using a Console Session
+JWT (`zcp_pat_*` tokens do not cover Kubernetes; legacy `zcp-cli` and Terraform target CMP v1 only).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List Managed Kubernetes clusters
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/kubernetes/clusters"
+
+# Check available versions, offerings, tiers, and limits
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/kubernetes/options"
+```
+
+## Troubleshooting
+
+- **PersistentVolumeClaims stay `Pending`**: New clusters do not install a storage driver by
+  default; install a compatible CSI driver before creating PVCs.
+- **`kubectl top` fails**: Install `metrics-server` manually before using `kubectl top` or
+  CPU/memory Horizontal Pod Autoscaling.
+- **`403 token_not_permitted` or `403 recent_auth_required`**: Kubernetes endpoints require a
+  Console Session JWT, and revealing kubeconfig or rotating cluster credentials can require MFA
+  within `900s` (15 minutes).
+- **Cluster limit reached**: Accounts allow up to 10 clusters by default. Request more quota under
+  [Account Activity and Limits](/public-cloud/account/activity-and-limits/).
+
 ## Next Steps
 
 - [Create a cluster](/public-cloud/kubernetes/create-cluster)
 - [Review cluster details](/public-cloud/kubernetes/cluster-overview)
 - [Connect with kubectl](/public-cloud/kubernetes/kubectl-access)
+- [Interactive API Explorer: Kubernetes](https://api.zcp.zsoftly.ca/v1/docs#tag/kubernetes)

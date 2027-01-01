@@ -5,6 +5,26 @@ description:
   the ZCP console. Products bill on the same invoice as your instances.
 ---
 
+import ConsoleDeepLink from '../../../../components/ConsoleDeepLink.astro';
+import ProductAccessStrip from '../../../../components/ProductAccessStrip.astro';
+
+<ConsoleDeepLink
+  href="https://console.zcp.zsoftly.ca/console/#/store"
+  label="Open Store in Console"
+  note="Order support plans, bare metal servers, licences, and professional services."
+/>
+
+<ProductAccessStrip
+  consoleRoute="#/store"
+  consoleLabel="Store"
+  cliPath={null}
+  apiPath="/public-cloud/api/reference/"
+  apiTag="store"
+  terraformPath={null}
+  sdkStatus="api-generated"
+  zstraPrompt="What support plans, bare metal servers, and services can I order in the ZCP Store?"
+/>
+
 The Store is a tab in the ZCP console where an account buys services and licences. Everything you
 order there bills on the same invoice as your instances, volumes and other resources. Store products
 are account level. They are not tied to a project, so a support plan or a licence covers the whole
@@ -356,7 +376,34 @@ first-line order handling, and pays the vendor a revenue share on each sale. To 
 reach us through the [contact form](https://zsoftly.ca/contact?source=docs&topic=partnership) with
 the partnership topic selected.
 
+## API Workflow
+
+Read the public Store catalogue without credentials, or inspect account-specific offers with a
+Console Session JWT (`zcp_pat_*` tokens, `zcp-cli`, and Terraform do not place Store orders).
+Explore all 4 operations in the
+[Interactive API Explorer: Store](https://api.zcp.zsoftly.ca/v1/docs#tag/store).
+
+```bash
+# Read the unauthenticated public Store catalogue
+curl -sS "https://api.zcp.zsoftly.ca/v1/public/store/catalogue"
+
+# Read the authenticated Store catalogue for your session
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "https://api.zcp.zsoftly.ca/v1/store/catalogue"
+```
+
+## Troubleshooting
+
+- **Cannot buy a product above CAD 100 directly**: Add prepaid account credit by bank transfer to
+  cover the order, or open a [Support Ticket](/public-cloud/support/) to request invoice-first
+  ordering or postpaid terms.
+- **Order not visible under Billing**: Confirm you selected the same account in the Console header
+  and check **Billing** -> **My orders** (`GET /v1/accounts/{accountId}/orders`).
+- **`403 token_not_permitted` on `/v1/store/*`**: Authenticated Store routes require a Console
+  Session JWT; use `/v1/public/store/catalogue` for unauthenticated catalogue reads.
+
 ## Related
 
 - [Pricing](https://zsoftly.ca/pricing): current prices for every ZCP product.
 - [Billing](/public-cloud/billing/): invoices, payment methods, subscriptions and transactions.
+- [Interactive API Explorer: Store](https://api.zcp.zsoftly.ca/v1/docs#tag/store)

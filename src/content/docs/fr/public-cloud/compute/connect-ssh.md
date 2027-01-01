@@ -68,7 +68,7 @@ fournissez lors de la création d'une instance. Créez-en une dans votre termina
 Sur macOS et Linux :
 
 ```bash
-ssh-keygen -t ed25519 -C "you@example.com"
+ssh-keygen -t ed25519 -C "you@example.ca"
 ```
 
 Appuyez sur Entrée pour accepter le chemin par défaut (`~/.ssh/id_ed25519`), puis définissez une
@@ -76,7 +76,7 @@ phrase secrète lorsque vous y êtes invité. Sur les anciens systèmes qui ne p
 Ed25519, utilisez RSA :
 
 ```bash
-ssh-keygen -t rsa -b 4096 -C "you@example.com"
+ssh-keygen -t rsa -b 4096 -C "you@example.ca"
 ```
 
 Sous Windows 10 et les versions ultérieures, la même commande `ssh-keygen` fonctionne dans

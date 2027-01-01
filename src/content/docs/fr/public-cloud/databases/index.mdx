@@ -21,7 +21,7 @@ import ProductAccessStrip from '../../../../../components/ProductAccessStrip.ast
   apiPath="/public-cloud/api/reference/"
   apiTag="databases"
   terraformPath={null}
-  sdkStatus="console-only"
+  sdkStatus="api-generated"
   zstraPrompt="Comment créer une base PostgreSQL ou MySQL gérée et s’y connecter sur ZCP ?"
 />
 
@@ -150,6 +150,40 @@ les factures.
 
 Pour voir le coût d’une base, ouvrez-la et sélectionnez l’onglet **Utilisation et prix**.
 
+## Flux API
+
+Les bases de données gérées exposent 21 opérations sous
+[l'API Databases Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/databases) avec une session
+console JWT (les jetons `zcp_pat_*`, `zcp-cli` et `terraform-provider-zcp` ne couvrent pas les bases
+de données gérées).
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# List Managed Databases for an account
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/databases"
+
+# Read connection metadata (without revealing password)
+curl -sS -H "Authorization: Bearer $ZCP_SESSION_JWT" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/databases/$DATABASE_ID/connection"
+```
+
+## Dépannage
+
+- **Compte en attente d'approbation** : le provisionnement payant exige l'approbation commerciale.
+  Vérifiez l'état du compte sous **Facturation** ou ouvrez un
+  [billet de soutien](/fr/public-cloud/support/).
+- **Délai de connexion dépassé** : ajoutez l'adresse IP ou la plage CIDR de votre application dans
+  la liste autorisée sous **Accès** ([Accès réseau](/fr/public-cloud/databases/network-access/)) et
+  vérifiez le certificat CA TLS.
+- **`403 token_not_permitted` ou `403 recent_auth_required`** : les routes Databases exigent une
+  session console JWT, et révéler ou faire tourner le mot de passe exige une validation MFA de moins
+  de `900s` (15 min).
+- **Quota régional atteint** : soumettez une demande de hausse sous **Compte** -> **Limites et
+  demandes** ([Activité du compte et limites](/fr/public-cloud/account/activity-and-limits/)).
+
 ## Prochaines étapes
 
 - [Créer une base de données](/fr/public-cloud/databases/create-database)
@@ -159,3 +193,4 @@ Pour voir le coût d’une base, ouvrez-la et sélectionnez l’onglet **Utilisa
 - [Sauvegarder et restaurer](/fr/public-cloud/databases/backups-restore)
 - [Surveiller et gérer une base de données](/fr/public-cloud/databases/manage)
 - [Supprimer une base de données](/fr/public-cloud/databases/delete-database)
+- [Explorateur d'API interactif : Databases](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/databases)

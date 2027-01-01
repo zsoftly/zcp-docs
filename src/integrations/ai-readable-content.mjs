@@ -72,6 +72,18 @@ export const isExcludedFromAiIndex = (route, html = '') => {
   return false;
 };
 
+export const isZstraV1ArchivePage = (route, html = '') => {
+  const isV1Route =
+    route === '/v1/' ||
+    route.startsWith('/v1/') ||
+    route === '/fr/v1/' ||
+    route.startsWith('/fr/v1/');
+  if (!isV1Route) return false;
+  if (hasPagefindDisabled(html)) return false;
+  if (/<meta\b[^>]*http-equiv\s*=\s*["']refresh["']/i.test(html)) return false;
+  return html.includes('<main') && html.includes('sl-markdown-content');
+};
+
 const isIncludedPage = (route, html) =>
   !isExcludedFromAiIndex(route, html) &&
   /<link\b(?=[^>]*\brel\s*=\s*["'][^"']*\balternate\b)(?=[^>]*\btype\s*=\s*["']text\/markdown["'])[^>]*>/i.test(
@@ -132,7 +144,10 @@ const FR_SECTION_LABELS = {
 };
 
 export const sectionFor = (route) => {
-  const unprefixed = route.startsWith('/fr/') ? route.slice(3) : route;
+  const unprefixed = (route.startsWith('/fr/') ? route.slice(3) : route).replace(
+    /^\/v1(?=\/|$)/,
+    ''
+  );
   if (unprefixed.startsWith('/public-cloud/getting-started/')) return 'Getting Started';
   if (unprefixed.startsWith('/public-cloud/api/') || unprefixed.startsWith('/public-cloud/cli/')) {
     return 'Developers & API';
@@ -310,29 +325,49 @@ export default function aiReadableContent() {
             }
           });
           const pages = [];
+          const v1ArchivePages = [];
           for (const file of await listHtml(output)) {
             const html = await readFile(file, 'utf8');
             const route = pagePath(output, file);
-            if (!isIncludedPage(route, html)) continue;
-            if (!html.includes('<main')) {
-              throw new Error(`Public page ${route} has no <main> element to export.`);
+            if (isIncludedPage(route, html)) {
+              if (!html.includes('<main')) {
+                throw new Error(`Public page ${route} has no <main> element to export.`);
+              }
+              if (!html.includes('sl-markdown-content')) {
+                throw new Error(`Public page ${route} has no documentation content to export.`);
+              }
+              const extracted = await extractMarkdown(page, route, new URL(route, site).href);
+              if (!extracted.hasHeading) {
+                extracted.markdown = `# ${extracted.title}\n\n${extracted.markdown}`;
+              }
+              const markdownPath = markdownFile(output, route);
+              await mkdir(path.dirname(markdownPath), { recursive: true });
+              await writeFile(markdownPath, `${extracted.markdown}\n`);
+              pages.push({
+                ...extracted,
+                route,
+                lang: route.startsWith('/fr/') ? 'fr' : 'en',
+                version: 'current',
+                section: sectionFor(route),
+              });
+              continue;
             }
-            if (!html.includes('sl-markdown-content')) {
-              throw new Error(`Public page ${route} has no documentation content to export.`);
+
+            // Index /v1/ and /fr/v1/ archive pages into zstra-index.json tagged `version: 'v1'`
+            // so explicit V1 queries work in Zstra, while keeping V1 excluded from llms.txt and .md exports.
+            if (isZstraV1ArchivePage(route, html)) {
+              const extracted = await extractMarkdown(page, route, new URL(route, site).href);
+              if (!extracted.hasHeading) {
+                extracted.markdown = `# ${extracted.title}\n\n${extracted.markdown}`;
+              }
+              v1ArchivePages.push({
+                ...extracted,
+                route,
+                lang: route.startsWith('/fr/') ? 'fr' : 'en',
+                version: 'v1',
+                section: sectionFor(route),
+              });
             }
-            const extracted = await extractMarkdown(page, route, new URL(route, site).href);
-            if (!extracted.hasHeading) {
-              extracted.markdown = `# ${extracted.title}\n\n${extracted.markdown}`;
-            }
-            const markdownPath = markdownFile(output, route);
-            await mkdir(path.dirname(markdownPath), { recursive: true });
-            await writeFile(markdownPath, `${extracted.markdown}\n`);
-            pages.push({
-              ...extracted,
-              route,
-              lang: route.startsWith('/fr/') ? 'fr' : 'en',
-              section: sectionFor(route),
-            });
           }
 
           const englishPages = pages
@@ -360,8 +395,7 @@ export default function aiReadableContent() {
               .join('\n\n---\n\n')}\n`
           );
 
-          const zstraPages = pages
-            .slice()
+          const zstraPages = [...pages, ...v1ArchivePages]
             .sort((a, b) => a.route.localeCompare(b.route))
             .map((item) => {
               const { headings, chunks } = chunkMarkdownForZstra(item.markdown, item.title);
@@ -369,7 +403,7 @@ export default function aiReadableContent() {
                 route: item.route,
                 url: `${site}${item.route}`,
                 lang: item.lang,
-                version: 'current',
+                version: item.version,
                 section: item.section,
                 title: item.title,
                 description: (item.description || item.summary || '').replace(/\s+/g, ' ').trim(),
@@ -385,7 +419,10 @@ export default function aiReadableContent() {
                 generatedAt: new Date().toISOString(),
                 site,
                 version: 'current',
+                versions: ['current', 'v1'],
                 pageCount: zstraPages.length,
+                currentPageCount: pages.length,
+                v1PageCount: v1ArchivePages.length,
                 pages: zstraPages,
               },
               null,

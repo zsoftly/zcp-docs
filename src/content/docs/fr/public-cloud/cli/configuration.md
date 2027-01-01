@@ -5,7 +5,21 @@ sidebar_position: 3
 
 ## Configuration de la CLI
 
-La CLI ZCP utilise un fichier de configuration YAML pour stocker les profils d'identifiants.
+:::caution
+
+**Compatibilité API CMP v1 héritée** : `zcp-cli` (`v1.3.1`, 46 commandes) et
+`terraform-provider-zcp` (`v1.3.1`, 47 ressources / 14 sources de données) ciblent actuellement
+l'**API CMP v1 héritée** avec des jetons au porteur générés sur `https://cloud.zcp.zsoftly.ca`
+(**Compte** -> **Clés API**). Ils ne prennent **pas** encore en charge les routes Core v2 `/v1/*`,
+les jetons personnels Core v2 (`zcp_pat_*`), les bases de données gérées, Conteneurs, le registraire
+de domaines, Certificats, KMS, Secrets, le magasin de paramètres ni IAM/Étiquettes Core v2. Pour
+l'automatisation Core v2, utilisez l'[API REST Core v2](https://api.zcp.zsoftly.ca/v1/docs?lang=fr)
+ou le [SDK TypeScript expérimental](/fr/public-cloud/api/sdks-and-mcp/).
+
+:::
+
+La CLI ZCP utilise un fichier de configuration YAML pour stocker les profils d'identifiants CMP v1
+hérités.
 
 ### Emplacement du fichier de configuration
 
@@ -21,13 +35,11 @@ La CLI ZCP utilise un fichier de configuration YAML pour stocker les profils d'i
 active_profile: default
 profiles:
   - name: default
-    bearer_token: 'your-token-here'
-    api_url: 'https://api.zcp.zsoftly.ca'
+    bearer_token: 'your-legacy-v1-token-here'
     region: 'yow-1'
     project: 'default-9'
-  - name: staging
-    bearer_token: 'staging-token-here'
-    api_url: 'https://api.stg.zcp.zsoftly.ca'
+  - name: stg
+    bearer_token: 'stg-legacy-v1-token-here'
     region: 'yul-1'
     project: 'default-9'
 ```
@@ -36,11 +48,11 @@ profiles:
 
 **Une région et un projet sont requis pour presque toutes les commandes.** Les ressources et le
 catalogue sont propres à une région/un projet. Fournissez-les avec `--region`/`--project`, les
-variables `ZCP_REGION`/`ZCP_PROJECT`, ou — recommandé — des valeurs par défaut par profil
-enregistrées par `zcp profile add` (qui demande une région et un projet par défaut, comme
-`aws configure`). Seules les commandes de niveau compte sont exemptées : `dns`, `auth`, `profile`,
-`region`, `project`, `cloud-provider`, `currency`, `billing-cycle`, `server`, `support`,
-`dashboard`, `billing`, `product` et `store`.
+variables `ZCP_REGION`/`ZCP_PROJECT`, ou (recommandé) des valeurs par défaut par profil enregistrées
+par `zcp profile add` (qui demande une région et un projet par défaut, comme `aws configure`).
+Seules les commandes de niveau compte sont exemptées : `dns`, `auth`, `profile`, `region`,
+`project`, `cloud-provider`, `currency`, `billing-cycle`, `server`, `support`, `dashboard`,
+`billing`, `product` et `store`.
 
 :::
 

@@ -2,9 +2,10 @@
  * Prebuilt documentation and OpenAPI index loader with BM25 + page-context retrieval.
  *
  * Enforces:
+ * - Per-slice (`lang` + `version`) BM25 corpora so EN, FR, and V1 statistics never pollute each other.
  * - Default exclusion of archived V1 entries unless explicitly requested.
  * - Strict exclusion of staff, internal, and administrative API endpoints.
- * - Bilingual (EN and Canadian FR) tokenization with graceful cross-locale fallback.
+ * - Bilingual (EN and Canadian FR) canonical concept stemming and synonym expansion across docs and OpenAPI.
  */
 
 import { readFileSync, existsSync } from 'node:fs';
@@ -137,14 +138,378 @@ const STOPWORDS = new Set([
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'];
 
 /**
- * Normalizes and tokenizes text for accent-insensitive BM25 search.
- * Preserves technical tokens (flags, paths, identifiers, short acronyms like s3/vm/ip/pat/k8s).
- *
- * @param {string} text
- * @returns {string[]}
+ * Exact short English cloud plurals and Canadian French inflections (accent-stripped)
+ * that a length-gated suffix stripper would otherwise miss or mangle.
  */
-function lightStem(word) {
-  if (word.length < 6 || !/^[a-z]+$/.test(word)) return null;
+const EXACT_STEMS = new Map([
+  // Short English cloud plurals
+  ['vms', 'vm'],
+  ['ips', 'ip'],
+  ['keys', 'key'],
+  ['tags', 'tag'],
+  ['apps', 'app'],
+  ['jobs', 'job'],
+  ['pods', 'pod'],
+  ['acls', 'acl'],
+  ['vpcs', 'vpc'],
+  ['disks', 'disk'],
+  ['roles', 'role'],
+  ['users', 'user'],
+  ['zones', 'zone'],
+  ['nodes', 'node'],
+  ['ports', 'port'],
+  ['plans', 'plan'],
+  ['rules', 'rule'],
+  ['vols', 'vol'],
+  ['dbs', 'db'],
+  ['lbs', 'lb'],
+  ['vpns', 'vpn'],
+  ['isos', 'iso'],
+  ['sdks', 'sdk'],
+  ['apis', 'api'],
+  ['pats', 'pat'],
+  ['logs', 'log'],
+  ['hosts', 'host'],
+  ['teams', 'team'],
+  ['costs', 'cost'],
+  ['tiers', 'tier'],
+  // Canadian French inflections (accent-stripped)
+  ['creer', 'creer'],
+  ['cree', 'creer'],
+  ['crees', 'creer'],
+  ['creez', 'creer'],
+  ['creation', 'creer'],
+  ['creations', 'creer'],
+  ['reseaux', 'reseau'],
+  ['reseautage', 'reseau'],
+  ['journaux', 'journal'],
+  ['sauvegardes', 'sauvegarde'],
+  ['sauvegarder', 'sauvegarde'],
+  ['compartiments', 'compartiment'],
+  ['grappes', 'grappe'],
+  ['cles', 'cle'],
+  ['jetons', 'jeton'],
+  ['factures', 'facture'],
+  ['facturation', 'facture'],
+  ['certificats', 'certificat'],
+  ['bases', 'base'],
+  ['conteneurs', 'conteneur'],
+  ['secrets', 'secret'],
+  ['parametres', 'parametre'],
+  ['instantanes', 'instantane'],
+  ['repartiteurs', 'repartiteur'],
+  ['equilibreurs', 'equilibreur'],
+  ['equipes', 'equipe'],
+  ['couts', 'cout'],
+  ['virements', 'virement'],
+  ['domaines', 'domaine'],
+  ['enregistrements', 'enregistrement'],
+  ['registres', 'registre'],
+  ['disques', 'disque'],
+  ['utilisateurs', 'utilisateur'],
+  ['projets', 'projet'],
+  ['regles', 'regle'],
+  ['autorisations', 'autorisation'],
+  ['etiquettes', 'etiquette'],
+  ['limites', 'limite'],
+  ['quotas', 'quota'],
+  ['machines', 'machine'],
+  ['virtuelles', 'virtuel'],
+  ['virtuelle', 'virtuel'],
+  ['virtuels', 'virtuel'],
+  ['deployer', 'deploy'],
+  ['deployez', 'deploy'],
+  ['deploiement', 'deploy'],
+  ['deploiements', 'deploy'],
+  ['supprimer', 'supprim'],
+  ['suppression', 'supprim'],
+  ['configurer', 'configur'],
+  ['configuration', 'configur'],
+  ['authentifier', 'authentif'],
+  ['authentification', 'authentif'],
+  ['connecter', 'connect'],
+  ['connexion', 'connect'],
+  ['restaurer', 'restaur'],
+  ['restauration', 'restaur'],
+  ['gerer', 'gerer'],
+  ['gestion', 'gerer'],
+  ['revoquer', 'revoqu'],
+  ['revocation', 'revoqu'],
+  ['forfaits', 'forfait'],
+  ['activites', 'activite'],
+  ['niveaux', 'niveau'],
+  ['noeuds', 'noeud'],
+  ['services', 'service'],
+  ['images', 'image'],
+  ['volumes', 'volume'],
+  ['buckets', 'bucket'],
+  ['instances', 'instance'],
+  ['clusters', 'cluster'],
+  ['databases', 'database'],
+  ['containers', 'container'],
+  ['certificates', 'certificate'],
+  ['snapshots', 'snapshot'],
+  ['backups', 'backup'],
+  ['subnets', 'subnet'],
+  ['firewalls', 'firewall'],
+  ['invoices', 'invoice'],
+  ['budgets', 'budget'],
+  ['domains', 'domain'],
+  ['records', 'record'],
+  ['tokens', 'token'],
+  ['permissions', 'permission'],
+  ['projects', 'project'],
+  ['regions', 'region'],
+  ['limits', 'limit'],
+]);
+
+/**
+ * Bilingual EN<->FR domain synonym groups covering all ZCP services.
+ * Applied in both `searchDocs()` and `searchApiOperations()` so French and shorthand
+ * queries recall English OpenAPI operations and bilingual docs cleanly.
+ */
+const DOMAIN_SYNONYM_GROUPS = [
+  // Compute & Virtual Machines
+  ['vm', 'instance', 'virtual machine', 'machine virtuelle', 'compute', 'calcul'],
+  // Personal API Tokens & Auth
+  [
+    'pat',
+    'api token',
+    'personal api token',
+    'zcp_pat',
+    'jeton',
+    'token',
+    'bearer',
+    'authentication',
+    'authentification',
+  ],
+  // Kubernetes
+  ['k8s', 'kubernetes', 'zke', 'cluster', 'grappe', 'kubectl', 'kubeconfig'],
+  // Object Storage / S3
+  ['s3', 'object storage', 'bucket', 'compartiment', 'stockage objet', 'rclone', 'awscli'],
+  // Block Storage & Snapshots
+  ['block storage', 'stockage bloc', 'volume', 'disk', 'disque', 'snapshot', 'instantane', 'nvme'],
+  // Managed Databases
+  ['database', 'postgres', 'postgresql', 'mysql', 'bdd', 'base de donnees', 'db'],
+  // Containers & Registry
+  [
+    'container',
+    'conteneur',
+    'docker',
+    'registry',
+    'registre',
+    'container apps',
+    'container jobs',
+    'oci',
+  ],
+  // Networking
+  ['vpc', 'subnet', 'sous-reseau', 'network', 'reseau'],
+  ['firewall', 'pare-feu', 'acl', 'egress', 'ingress', 'security group'],
+  ['load balancer', 'repartiteur', 'equilibreur', 'lb'],
+  ['vpn', 'ipsec', 'wireguard', 'passerelle vpn'],
+  // IAM, MFA & Team
+  [
+    'iam',
+    'gia',
+    'rbac',
+    'role',
+    'permission',
+    'autorisation',
+    'team',
+    'equipe',
+    'user',
+    'utilisateur',
+  ],
+  ['mfa', '2fa', 'totp', 'two-factor', 'step-up', 'multifacteur'],
+  // Billing & Cost Management
+  [
+    'billing',
+    'facturation',
+    'invoice',
+    'facture',
+    'budget',
+    'cost',
+    'cout',
+    'free plan',
+    'forfait gratuit',
+    'wire',
+    'virement',
+    'credit',
+  ],
+  // DNS & Domains
+  [
+    'dns',
+    'domain',
+    'domaine',
+    'dnssec',
+    'ptr',
+    'reverse dns',
+    'registrar',
+    'zone',
+    'record',
+    'enregistrement',
+  ],
+  // Security, KMS, Secrets, Parameters, Certificates
+  ['kms', 'key management', 'gestion des cles', 'encryption', 'chiffrement', 'cle'],
+  ['secrets', 'secret', 'vault', 'coffre', 'openbao'],
+  ['parameter store', 'parameter', 'parametre', 'ssm'],
+  ['tls', 'ssl', 'certificate', 'certificat', 'acme', 'https'],
+  // Regions
+  ['ottawa', 'yow', 'yow1', 'yow-1'],
+  ['montreal', 'yul', 'yul1', 'yul-1'],
+  // Developer Tools & SDKs
+  ['cli', 'zcp-cli', 'terraform', 'opentofu', 'sdk', 'mcp', 'iac'],
+  // Backups & Restore
+  ['backup', 'sauvegarde', 'restore', 'restauration'],
+  // Tags, Activity, Limits & Support
+  ['tag', 'etiquette', 'label'],
+  ['activity', 'activite', 'audit', 'journal', 'log', 'limit', 'limite', 'quota'],
+  ['support', 'soutien', 'ticket', 'help', 'aide'],
+  // Common action verbs (EN <-> FR) for OpenAPI operation recall
+  ['create', 'creer', 'deploy', 'deployer', 'provision', 'launch'],
+  ['list', 'lister', 'afficher', 'show', 'get'],
+  ['delete', 'supprimer', 'remove', 'destroy'],
+  ['revoke', 'revoquer', 'rotate', 'renouveler'],
+  ['resize', 'redimensionner', 'scale', 'agrandir'],
+];
+
+/**
+ * Maps single normalized tokens and stems to related synonym terms.
+ * Multi-word phrase triggers are checked separately against the normalized raw query.
+ */
+const TOKEN_SYNONYM_MAP = new Map();
+const PHRASE_SYNONYM_RULES = [];
+
+function normalizePlainText(text) {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function addSynonymLink(map, key, targets) {
+  if (!key || STOPWORDS.has(key)) return;
+  let set = map.get(key);
+  if (!set) {
+    set = new Set();
+    map.set(key, set);
+  }
+  for (const target of targets) {
+    if (target && target !== key && !STOPWORDS.has(target)) {
+      set.add(target);
+    }
+  }
+}
+
+for (const group of DOMAIN_SYNONYM_GROUPS) {
+  const expandedTerms = new Set();
+  for (const item of group) {
+    const norm = normalizePlainText(item).trim();
+    if (!norm) continue;
+    if (!norm.includes(' ')) {
+      expandedTerms.add(norm);
+      const stem = lightStem(norm);
+      if (stem) expandedTerms.add(stem);
+    } else {
+      // Also extract informative words from short 2-word phrases like "object storage"
+      for (const part of norm.split(/[\s-]+/)) {
+        if (part.length >= 2 && !STOPWORDS.has(part)) {
+          expandedTerms.add(part);
+          const stem = lightStem(part);
+          if (stem) expandedTerms.add(stem);
+        }
+      }
+    }
+  }
+
+  // Only single-token terms directly trigger the group from single-word lookup;
+  // multi-word phrases trigger via phrase match so generic words like "store" or "free"
+  // never explode into unrelated terms.
+  const singleTokenTargets = [];
+  for (const item of group) {
+    const norm = normalizePlainText(item).trim();
+    if (!norm.includes(' ')) {
+      singleTokenTargets.push(norm);
+      const stem = lightStem(norm);
+      if (stem) singleTokenTargets.push(stem);
+    }
+  }
+
+  for (const item of group) {
+    const norm = normalizePlainText(item).trim();
+    if (!norm) continue;
+    if (norm.includes(' ')) {
+      const escapedWords = norm
+        .split(/\s+/)
+        .map((w) => `${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:s|x)?`)
+        .join('\\s+');
+      PHRASE_SYNONYM_RULES.push({
+        pattern: new RegExp(`\\b${escapedWords}\\b`, 'i'),
+        tokens: Array.from(new Set([...singleTokenTargets, ...expandedTerms])),
+        phraseWords: norm.split(/\s+/).filter((w) => w.length >= 2 && !STOPWORDS.has(w)),
+      });
+    } else {
+      const stem = lightStem(norm);
+      const targets = Array.from(new Set(singleTokenTargets));
+      addSynonymLink(TOKEN_SYNONYM_MAP, norm, targets);
+      if (stem && stem !== norm) {
+        addSynonymLink(TOKEN_SYNONYM_MAP, stem, targets);
+      }
+    }
+  }
+}
+
+const CANONICAL_V2_BOOST_ROUTES = new Set([
+  '/public-cloud/getting-started/quickstart/',
+  '/public-cloud/getting-started/introduction/',
+  '/public-cloud/getting-started/regions/',
+  '/public-cloud/getting-started/regional-service-availability/',
+  '/public-cloud/compute/',
+  '/public-cloud/compute/create-instance/',
+  '/public-cloud/api/authentication/',
+  '/public-cloud/api/quickstart/',
+  '/public-cloud/api/reference/',
+  '/public-cloud/api/sdks-and-mcp/',
+  '/public-cloud/api/native-access/',
+  '/public-cloud/api/terraform-opentofu/',
+  '/public-cloud/cli/quickstart/',
+  '/public-cloud/storage/object-storage/s3-usage/',
+  '/public-cloud/storage/object-storage/create-bucket/',
+  '/public-cloud/storage/block-storage/create-volume/',
+  '/public-cloud/databases/',
+  '/public-cloud/kubernetes/',
+  '/public-cloud/containers/',
+  '/public-cloud/registry/',
+  '/public-cloud/networking/',
+  '/public-cloud/dns/overview/',
+  '/public-cloud/iam/overview/',
+  '/public-cloud/iam/security/',
+  '/public-cloud/billing/',
+  '/public-cloud/billing/cost-management/',
+  '/public-cloud/security/certificates/',
+  '/public-cloud/security/kms/',
+  '/public-cloud/security/secrets/',
+  '/public-cloud/security/parameters/',
+  '/public-cloud/account/tags/',
+  '/public-cloud/account/activity-and-limits/',
+  '/public-cloud/support/',
+]);
+
+const SOFTWARE_PRODUCT_QUERY_PATTERN =
+  /\b(?:northstar|itsm|chat|workspace|crm|hub|meet|zxtra|zsoftly\s+mail|zsoftly\s+calendar|software|logiciels?)\b/i;
+
+/**
+ * Light bilingual stemmer handling short English cloud plurals, Canadian French inflections,
+ * and common English/French morphological suffixes without distorting short acronyms.
+ *
+ * @param {string} word
+ * @returns {string | null}
+ */
+export function lightStem(word) {
+  if (typeof word !== 'string' || word.length < 3 || !/^[a-z]+$/.test(word)) return null;
+  const exact = EXACT_STEMS.get(word);
+  if (exact) return exact !== word ? exact : null;
+  if (word.length < 6) return null;
   const stem = word.replace(
     /(ications|ication|icating|icated|icates|icate|ations|ation|ating|ments|ment|ities|ity|ising|izing|ised|ized|ates|ate|ing|ies|ers|er|ed|es|s)$/,
     ''
@@ -152,12 +517,17 @@ function lightStem(word) {
   return stem.length >= 4 && stem !== word ? stem : null;
 }
 
+/**
+ * Normalizes and tokenizes text for accent-insensitive BM25 indexing.
+ * Preserves technical tokens (flags, paths, identifiers, short acronyms like s3/vm/ip/pat/k8s)
+ * and emits canonical stems alongside surface forms.
+ *
+ * @param {string} text
+ * @returns {string[]}
+ */
 export function tokenize(text) {
   if (typeof text !== 'string' || !text) return [];
-  const normalized = text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+  const normalized = normalizePlainText(text);
 
   const rawTokens = normalized.match(/[a-z0-9][a-z0-9._:/-]*[a-z0-9]|[a-z0-9]{2,}/g) || [];
   const tokens = [];
@@ -181,6 +551,102 @@ export function tokenize(text) {
     }
   }
   return tokens;
+}
+
+/**
+ * Parses a user query into deduplicated canonical concept groups so that adding stems
+ * or bilingual synonyms expands recall without ever deflating `matchedRatio`.
+ *
+ * Each concept tracks:
+ * - `primary`: exact surface token (weight 1.0)
+ * - `stems`: morphological stem(s) (weight 0.92)
+ * - `synonyms`: bilingual / domain synonyms (weight 0.72)
+ *
+ * @param {string} query
+ * @returns {Array<{ key: string, primary: string, stems: string[], synonyms: string[] }>}
+ */
+export function buildQueryConcepts(query) {
+  if (typeof query !== 'string' || !query.trim()) return [];
+  const normalized = normalizePlainText(query);
+  const rawTokens = normalized.match(/[a-z0-9][a-z0-9._:/-]*[a-z0-9]|[a-z0-9]{2,}/g) || [];
+
+  /** @type {Map<string, { key: string, primary: string, stems: Set<string>, synonyms: Set<string> }>} */
+  const concepts = new Map();
+
+  const registerConcept = (token) => {
+    if (!token || token.length < 2 || STOPWORDS.has(token)) return;
+    const stem = lightStem(token);
+    const canonicalKey = stem || token;
+
+    let group = concepts.get(canonicalKey);
+    if (!group) {
+      group = {
+        key: canonicalKey,
+        primary: token,
+        stems: new Set(),
+        synonyms: new Set(),
+      };
+      concepts.set(canonicalKey, group);
+    }
+    if (token !== group.primary) {
+      group.stems.add(token);
+    }
+    if (stem && stem !== group.primary) {
+      group.stems.add(stem);
+    }
+
+    const directSyns = TOKEN_SYNONYM_MAP.get(token);
+    if (directSyns) {
+      for (const syn of directSyns) group.synonyms.add(syn);
+    }
+    if (stem) {
+      const stemSyns = TOKEN_SYNONYM_MAP.get(stem);
+      if (stemSyns) {
+        for (const syn of stemSyns) group.synonyms.add(syn);
+      }
+    }
+  };
+
+  for (const raw of rawTokens) {
+    if (/[._:/-]/.test(raw)) {
+      const parts = raw.split(/[._:/-]+/).filter((p) => p.length >= 2 && !STOPWORDS.has(p));
+      if (parts.length > 0) {
+        for (const part of parts) {
+          registerConcept(part);
+        }
+        // Keep the full compound token as an extra exact variant on the first meaningful part
+        const firstStem = lightStem(parts[0]) || parts[0];
+        const firstGroup = concepts.get(firstStem);
+        if (firstGroup && !STOPWORDS.has(raw)) {
+          firstGroup.stems.add(raw);
+        }
+        continue;
+      }
+    }
+    registerConcept(raw);
+  }
+
+  // Apply multi-word phrase synonym rules to the concepts that participated in the phrase
+  for (const rule of PHRASE_SYNONYM_RULES) {
+    if (!rule.pattern.test(normalized)) continue;
+    for (const word of rule.phraseWords) {
+      const key = lightStem(word) || word;
+      const group = concepts.get(key);
+      if (!group) continue;
+      for (const syn of rule.tokens) {
+        if (syn !== group.primary && !group.stems.has(syn)) {
+          group.synonyms.add(syn);
+        }
+      }
+    }
+  }
+
+  return Array.from(concepts.values()).map((c) => ({
+    key: c.key,
+    primary: c.primary,
+    stems: Array.from(c.stems),
+    synonyms: Array.from(c.synonyms).filter((s) => s !== c.primary && !c.stems.has(s)),
+  }));
 }
 
 /**
@@ -300,16 +766,33 @@ export class DocsKnowledgeIndex {
     this.customLlmsTxt =
       typeof data.llmsTxt === 'string' && data.llmsTxt.trim() ? data.llmsTxt : null;
 
-    this.docIndex = buildBm25Corpus(
-      this.docs.map((doc) => ({
-        item: doc,
-        titleTokens: tokenize(`${doc.title} ${doc.route} ${doc.section}`),
-        headingTokens: tokenize(doc.headings.join(' ')),
-        descTokens: tokenize(doc.description),
-        bodyTokens: tokenize(doc.chunks.map((c) => `${c.heading} ${c.text}`).join(' ')),
-        codeTokens: tokenize(doc.chunks.flatMap((c) => c.codeBlocks).join(' ')),
-      }))
-    );
+    // Build separate per-slice (`lang:version`) BM25 corpora so EN, FR, and V1
+    // document frequency and average document length never distort each other.
+    /** @type {Map<string, ReturnType<typeof buildBm25Corpus>>} */
+    this.docCorpora = new Map();
+    /** @type {Map<string, typeof this.docs>} */
+    const groupedDocs = new Map();
+    for (const doc of this.docs) {
+      const sliceKey = `${doc.lang}:${doc.version}`;
+      const list = groupedDocs.get(sliceKey) || [];
+      list.push(doc);
+      groupedDocs.set(sliceKey, list);
+    }
+    for (const [sliceKey, sliceDocs] of groupedDocs.entries()) {
+      this.docCorpora.set(
+        sliceKey,
+        buildBm25Corpus(
+          sliceDocs.map((doc) => ({
+            item: doc,
+            titleTokens: tokenize(`${doc.title} ${doc.route} ${doc.section}`),
+            headingTokens: tokenize(doc.headings.join(' ')),
+            descTokens: tokenize(doc.description),
+            bodyTokens: tokenize(doc.chunks.map((c) => `${c.heading} ${c.text}`).join(' ')),
+            codeTokens: tokenize(doc.chunks.flatMap((c) => c.codeBlocks).join(' ')),
+          }))
+        )
+      );
+    }
 
     this.apiIndex = buildBm25Corpus(
       this.apiOperations.map((op) => ({
@@ -326,8 +809,9 @@ export class DocsKnowledgeIndex {
   }
 
   /**
-   * Searches documentation pages with BM25, title/heading/page-context boosting,
-   * V1 archive exclusion by default, and graceful cross-locale fallback.
+   * Searches documentation pages with per-slice BM25, canonical concept matching,
+   * title/heading/page-context boosting, V1 archive exclusion by default, and
+   * graceful cross-locale fallback.
    *
    * @param {{
    *   query: string,
@@ -349,36 +833,33 @@ export class DocsKnowledgeIndex {
     const pagePath = params?.pagePath ? normalizeRoute(params.pagePath) : null;
     const limit = clampInt(params?.limit, 1, 12, 5);
 
-    const queryTokens = expandQueryTokens(uniqueTokens(tokenize(query)), query);
-    if (queryTokens.length === 0) return [];
+    const queryConcepts = buildQueryConcepts(query);
+    if (queryConcepts.length === 0) return [];
+    const flatTokens = flattenConceptTerms(queryConcepts);
 
     const scorePool = (targetLang, langMultiplier) => {
-      const scored = [];
-      for (const entry of this.docIndex.entries) {
-        const doc = entry.item;
-        // Strict V1 isolation: exclude v1 unless explicitly requested; when v1 is requested, only v1
-        if (version === 'v1') {
-          if (doc.version !== 'v1') continue;
-        } else if (doc.version === 'v1') {
-          continue;
-        }
+      const corpus = this.docCorpora.get(`${targetLang}:${version}`);
+      if (!corpus || corpus.entries.length === 0) return [];
 
-        if (doc.lang !== targetLang) continue;
+      const scored = [];
+      const lowerQuery = normalizePlainText(query);
+
+      for (const entry of corpus.entries) {
+        const doc = entry.item;
         if (sectionFilter && !doc.section.toLowerCase().includes(sectionFilter)) continue;
 
-        const base = scoreBm25Entry(entry, queryTokens, this.docIndex);
+        const base = scoreBm25Concepts(entry, queryConcepts, corpus);
         if (base.score <= 0) continue;
 
         let score = base.score * langMultiplier;
 
-        // Boost exact phrase match in title or route
-        const lowerQuery = query.toLowerCase();
-        if (doc.title.toLowerCase().includes(lowerQuery)) {
+        // Boost exact phrase match in title
+        if (normalizePlainText(doc.title).includes(lowerQuery)) {
           score *= 1.35;
         }
 
-        // Keep individual Marketplace app pages and specific third-party tutorials from
-        // hijacking general platform questions unless the user named that app or topic.
+        // Keep individual Marketplace app pages, Software product guides, and third-party
+        // tutorials from hijacking core ZCP cloud queries unless explicitly named.
         score *= coreDocsRankingFactor(doc, lowerQuery);
 
         // Contextual boost for the page or section the reader is currently viewing
@@ -390,7 +871,7 @@ export class DocsKnowledgeIndex {
           }
         }
 
-        const bestChunk = pickBestChunk(doc, queryTokens);
+        const bestChunk = pickBestChunk(doc, queryConcepts, corpus, lowerQuery);
         const combinedChunk = enrichShortIntroChunk(doc, bestChunk);
         const markdownBody = buildMarkdownBody(combinedChunk.text || doc.description, 1100);
         scored.push({
@@ -403,9 +884,9 @@ export class DocsKnowledgeIndex {
           version: doc.version,
           score: Number(score.toFixed(4)),
           matchedTerms: base.matchedTerms,
-          matchedRatio: Number((base.matchedTerms / queryTokens.length).toFixed(3)),
+          matchedRatio: Number((base.matchedTerms / queryConcepts.length).toFixed(3)),
           heading: combinedChunk.heading || doc.title,
-          excerpt: buildExcerpt(combinedChunk.text || doc.description, queryTokens, 240),
+          excerpt: buildExcerpt(combinedChunk.text || doc.description, flatTokens, 240),
           markdownBody,
           codeBlocks: combinedChunk.codeBlocks.slice(0, 2),
           doc,
@@ -416,7 +897,9 @@ export class DocsKnowledgeIndex {
     };
 
     const primary = scorePool(lang, 1.0);
-    // Graceful cross-locale fallback when a technical query matches the other locale better
+    // Graceful cross-locale fallback when a technical query has fewer hits in the requested locale.
+    // Keep primary-locale hits ranked ahead of cross-locale fallbacks because each locale uses its
+    // own BM25 corpus (whose IDF scale depends on slice size).
     if (primary.length < limit) {
       const otherLang = lang === 'fr' ? 'en' : 'fr';
       const fallback = scorePool(otherLang, 0.72);
@@ -429,7 +912,6 @@ export class DocsKnowledgeIndex {
         }
         if (primary.length >= limit) break;
       }
-      primary.sort((a, b) => b.score - a.score);
     }
 
     return primary.slice(0, limit);
@@ -508,6 +990,7 @@ export class DocsKnowledgeIndex {
 
   /**
    * Searches customer-facing OpenAPI operations (staff/internal endpoints strictly excluded).
+   * Uses the same bilingual EN<->FR concept and synonym expansion as documentation search.
    *
    * @param {{ query: string, service?: string, auth?: string, limit?: number }} params
    */
@@ -523,34 +1006,34 @@ export class DocsKnowledgeIndex {
         : null;
     const limit = clampInt(params?.limit, 1, 15, 5);
 
-    const queryTokens = uniqueTokens(tokenize(query));
-    if (queryTokens.length === 0 && !serviceFilter && !authFilter) {
+    const queryConcepts = buildQueryConcepts(query);
+    if (queryConcepts.length === 0 && !serviceFilter && !authFilter) {
       return this.apiOperations.slice(0, limit).map(summarizeApiOp);
     }
 
     const scored = [];
+    const lowerQuery = query.toLowerCase();
     for (const entry of this.apiIndex.entries) {
       const op = entry.item;
       if (serviceFilter && !op.service.toLowerCase().includes(serviceFilter)) continue;
       if (authFilter && !op.auth.toLowerCase().includes(authFilter)) continue;
 
-      if (queryTokens.length === 0) {
+      if (queryConcepts.length === 0) {
         scored.push({ ...summarizeApiOp(op), score: 1, matchedRatio: 1 });
         continue;
       }
 
-      const base = scoreBm25Entry(entry, queryTokens, this.apiIndex);
+      const base = scoreBm25Concepts(entry, queryConcepts, this.apiIndex);
       if (base.score <= 0) continue;
 
       let score = base.score;
-      const lowerQuery = query.toLowerCase();
       if (op.operationId.toLowerCase() === lowerQuery) score *= 2.5;
       else if (op.path.toLowerCase().includes(lowerQuery)) score *= 1.5;
 
       scored.push({
         ...summarizeApiOp(op),
         score: Number(score.toFixed(4)),
-        matchedRatio: Number((base.matchedTerms / queryTokens.length).toFixed(3)),
+        matchedRatio: Number((base.matchedTerms / queryConcepts.length).toFixed(3)),
       });
     }
 
@@ -732,6 +1215,7 @@ function normalizeOpenApi(spec) {
           ? op.operationId.trim()
           : `${method}_${apiPath.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '')}`;
       const { auth, authSchemes, requiresMfa } = inferApiAuthDetails(op, spec);
+      const hasRequestBody = Boolean(op.requestBody);
       const parameters = Array.isArray(op.parameters)
         ? op.parameters
             .filter((p) => p && typeof p === 'object')
@@ -753,7 +1237,7 @@ function normalizeOpenApi(spec) {
         }
       }
 
-      const exampleCurl = buildExampleCurl(method.toUpperCase(), apiPath, auth);
+      const exampleCurl = buildExampleCurl(method.toUpperCase(), apiPath, auth, hasRequestBody);
 
       operations.push({
         operationId,
@@ -768,7 +1252,7 @@ function normalizeOpenApi(spec) {
         authSchemes,
         requiresMfa,
         parameters,
-        hasRequestBody: Boolean(op.requestBody),
+        hasRequestBody,
         responses,
         referenceUrl: `${CANONICAL_API_ORIGIN}/v1/docs#tag/${slugifyTag(service)}/${method}${apiPath}`,
         exampleCurl,
@@ -867,17 +1351,50 @@ function inferApiAuthDetails(op, spec) {
   return { auth: lowerSchemes.join(','), authSchemes, requiresMfa };
 }
 
-function buildExampleCurl(method, apiPath, auth) {
+/**
+ * Builds an accurate example cURL command matching the operation's auth scheme and body schema.
+ *
+ * - `pat`: uses `$ZCP_API_TOKEN`
+ * - `session`: uses `$ZCP_SESSION_TOKEN` with a comment noting Console Session JWT (not PAT)
+ * - `session+mfa` / `mfa`: uses `$ZCP_SESSION_TOKEN` with a comment noting Console Session JWT + recent MFA (not PAT)
+ * - `public`: omits the `Authorization` header
+ * - Emits JSON `Content-Type` and `-d '{}'` ONLY when `hasRequestBody === true`
+ *
+ * @param {string} method
+ * @param {string} apiPath
+ * @param {string} auth
+ * @param {boolean} [hasRequestBody]
+ * @returns {string}
+ */
+export function buildExampleCurl(method, apiPath, auth, hasRequestBody = false) {
   const url = `${CANONICAL_API_ORIGIN}${apiPath}`;
-  const lines = [`curl -X ${method} "${url}"`];
-  if (auth !== 'public') {
-    lines.push('  -H "Authorization: Bearer $ZCP_API_TOKEN"');
+  const normalizedAuth = String(auth || 'public').toLowerCase();
+  const commentLines = [];
+  const cmdLines = [`curl -X ${method} "${url}"`];
+
+  if (normalizedAuth === 'pat') {
+    cmdLines.push('  -H "Authorization: Bearer $ZCP_API_TOKEN"');
+  } else if (normalizedAuth === 'session+mfa' || normalizedAuth === 'mfa') {
+    commentLines.push(
+      '# Requires a Console Session JWT ($ZCP_SESSION_TOKEN) with recent MFA step-up — Personal API Tokens (PAT) are not accepted.'
+    );
+    cmdLines.push('  -H "Authorization: Bearer $ZCP_SESSION_TOKEN"');
+  } else if (normalizedAuth === 'session') {
+    commentLines.push(
+      '# Requires a Console Session JWT ($ZCP_SESSION_TOKEN) — Personal API Tokens (PAT) are not accepted.'
+    );
+    cmdLines.push('  -H "Authorization: Bearer $ZCP_SESSION_TOKEN"');
+  } else if (normalizedAuth !== 'public') {
+    cmdLines.push('  -H "Authorization: Bearer $ZCP_SESSION_TOKEN"');
   }
-  if (method === 'POST' || method === 'PUT' || method === 'PATCH') {
-    lines.push('  -H "Content-Type: application/json"');
-    lines.push("  -d '{}'");
+
+  if (hasRequestBody === true) {
+    cmdLines.push('  -H "Content-Type: application/json"');
+    cmdLines.push("  -d '{}'");
   }
-  return lines.join(' \\\n');
+
+  const curlCmd = cmdLines.join(' \\\n');
+  return commentLines.length > 0 ? `${commentLines.join('\n')}\n${curlCmd}` : curlCmd;
 }
 
 function summarizeApiOp(op) {
@@ -940,48 +1457,103 @@ function buildBm25Corpus(rawEntries) {
   return { entries, docFreq, avgLen, totalDocs: Math.max(1, entries.length) };
 }
 
-function scoreBm25Entry(entry, queryTokens, corpus) {
+function termBm25Score(entry, term, corpus, norm) {
   const k1 = 1.5;
+  const tfTitle = entry.titleTf.get(term) || 0;
+  const tfHeading = entry.headingTf.get(term) || 0;
+  const tfDesc = entry.descTf.get(term) || 0;
+  const tfBody = entry.bodyTf.get(term) || 0;
+  const tfCode = entry.codeTf.get(term) || 0;
+
+  const weightedTf = tfTitle * 5.2 + tfHeading * 2.4 + tfDesc * 2.2 + tfBody * 1.0 + tfCode * 1.25;
+  if (weightedTf <= 0) return 0;
+
+  const df = corpus.docFreq.get(term) || 0;
+  const idf = Math.log(1 + (corpus.totalDocs - df + 0.5) / (df + 0.5));
+  return idf * ((weightedTf * (k1 + 1)) / (weightedTf + k1 * norm));
+}
+
+function scoreBm25Concepts(entry, queryConcepts, corpus) {
   const b = 0.75;
   const norm = 1 - b + b * (entry.length / corpus.avgLen);
 
   let score = 0;
   let matchedTerms = 0;
 
-  for (const term of queryTokens) {
-    const tfTitle = entry.titleTf.get(term) || 0;
-    const tfHeading = entry.headingTf.get(term) || 0;
-    const tfDesc = entry.descTf.get(term) || 0;
-    const tfBody = entry.bodyTf.get(term) || 0;
-    const tfCode = entry.codeTf.get(term) || 0;
+  for (const concept of queryConcepts) {
+    let bestConceptScore = termBm25Score(entry, concept.primary, corpus, norm);
 
-    const weightedTf =
-      tfTitle * 5.2 + tfHeading * 2.4 + tfDesc * 2.2 + tfBody * 1.0 + tfCode * 1.25;
+    for (const stem of concept.stems) {
+      const candidate = termBm25Score(entry, stem, corpus, norm) * 0.92;
+      if (candidate > bestConceptScore) bestConceptScore = candidate;
+    }
 
-    if (weightedTf <= 0) continue;
-    matchedTerms += 1;
+    for (const syn of concept.synonyms) {
+      const candidate = termBm25Score(entry, syn, corpus, norm) * 0.72;
+      if (candidate > bestConceptScore) bestConceptScore = candidate;
+    }
 
-    const df = corpus.docFreq.get(term) || 0;
-    const idf = Math.log(1 + (corpus.totalDocs - df + 0.5) / (df + 0.5));
-    score += idf * ((weightedTf * (k1 + 1)) / (weightedTf + k1 * norm));
+    if (bestConceptScore > 0) {
+      matchedTerms += 1;
+      score += bestConceptScore;
+    }
   }
 
   return { score, matchedTerms };
 }
 
-function pickBestChunk(doc, queryTokens) {
+function termIdf(term, corpus) {
+  const df = corpus.docFreq.get(term) || 0;
+  return Math.log(1 + (corpus.totalDocs - df + 0.5) / (df + 0.5));
+}
+
+function pickBestChunk(doc, queryConcepts, corpus, lowerQuery) {
   let best = doc.chunks[0] || { heading: doc.title, text: doc.description, codeBlocks: [] };
   let bestScore = -1;
 
   for (const chunk of doc.chunks) {
+    const headingNorm = normalizePlainText(chunk.heading);
     const headingTokens = new Set(tokenize(chunk.heading));
-    const bodyTokens = new Set(tokenize(`${chunk.text} ${chunk.codeBlocks.join(' ')}`));
+    const bodyTokens = new Set(tokenize(chunk.text));
+    const codeTokens = new Set(tokenize(chunk.codeBlocks.join(' ')));
+
     let score = 0;
-    for (const q of queryTokens) {
-      if (headingTokens.has(q)) score += 1.5;
-      if (bodyTokens.has(q)) score += 1;
+    for (const concept of queryConcepts) {
+      const variants = [
+        { term: concept.primary, weight: 1.0 },
+        ...concept.stems.map((term) => ({ term, weight: 0.92 })),
+        ...concept.synonyms.map((term) => ({ term, weight: 0.72 })),
+      ];
+
+      let bestConceptChunkScore = 0;
+      for (const { term, weight } of variants) {
+        let local = 0;
+        if (headingTokens.has(term)) local += 2.2;
+        if (bodyTokens.has(term)) local += 1.0;
+        if (codeTokens.has(term)) local += 0.65;
+        if (local > 0) {
+          const weighted = local * weight * termIdf(term, corpus);
+          if (weighted > bestConceptChunkScore) bestConceptChunkScore = weighted;
+        }
+      }
+      score += bestConceptChunkScore;
     }
-    if (chunk.codeBlocks.length > 0 && score > 0) score += 0.25;
+
+    // Heading phrase boost when the section title directly matches the query phrase
+    if (lowerQuery && lowerQuery.length >= 4 && headingNorm.includes(lowerQuery)) {
+      score += 2.5;
+    }
+
+    if (chunk.codeBlocks.length > 0 && score > 0) {
+      score += 0.35;
+    }
+
+    // Slightly penalize near-empty stub chunks when a richer section also matches
+    const textLen = String(chunk.text || '').trim().length;
+    if (textLen < 40 && chunk.codeBlocks.length === 0 && score > 0) {
+      score *= 0.85;
+    }
+
     if (score > bestScore) {
       bestScore = score;
       best = chunk;
@@ -991,53 +1563,64 @@ function pickBestChunk(doc, queryTokens) {
 }
 
 /**
- * If the chosen chunk is only a brief one-sentence intro with no code block, append the
- * following substantive section chunk so the answer stays complete and actionable.
+ * If the chosen chunk is only a brief intro or lead-in with no code block, append the
+ * following substantive section chunk while preserving inline code context cleanly.
  */
 function enrichShortIntroChunk(doc, chunk) {
   const text = String(chunk?.text || '').trim();
-  if (text.length >= 160 || (chunk?.codeBlocks?.length || 0) > 0) return chunk;
+  const hasCode = (chunk?.codeBlocks?.length || 0) > 0;
   const idx = doc.chunks.indexOf(chunk);
-  if (idx !== 0 || doc.chunks.length < 2) return chunk;
-  const next = doc.chunks[1];
-  if (!next || !next.text) return chunk;
-  const combinedHeading = next.heading && next.heading !== doc.title ? next.heading : chunk.heading;
+  if (idx < 0 || idx >= doc.chunks.length - 1) return chunk;
+
+  const isShortIntro = idx === 0 && text.length < 220 && !hasCode;
+  const isBriefLeadIn = idx > 0 && text.length < 120 && !hasCode;
+  if (!isShortIntro && !isBriefLeadIn) return chunk;
+
+  const next = doc.chunks[idx + 1];
+  if (!next || (!next.text && (!next.codeBlocks || next.codeBlocks.length === 0))) return chunk;
+
+  const combinedHeading =
+    idx === 0 && next.heading && next.heading !== doc.title ? next.heading : chunk.heading;
+  const nextSection =
+    next.heading && next.heading !== combinedHeading && next.heading !== doc.title
+      ? `#### ${next.heading}\n\n${next.text || ''}`.trim()
+      : next.text || '';
+
   return {
     heading: combinedHeading,
-    text: text ? `${text}\n\n${next.text}` : next.text,
+    text: text && nextSection ? `${text}\n\n${nextSection}` : text || nextSection,
     codeBlocks: next.codeBlocks || [],
   };
 }
 
-function expandQueryTokens(tokens, rawQuery) {
-  const expanded = new Set(tokens);
-  const lower = String(rawQuery || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-
-  if (/\bvirtual\s+machines?\b|\bmachines?\s+virtuelles?\b/.test(lower)) {
-    expanded.add('vm');
-    expanded.add('instance');
+function flattenConceptTerms(queryConcepts) {
+  const terms = new Set();
+  for (const concept of queryConcepts) {
+    terms.add(concept.primary);
+    for (const s of concept.stems) terms.add(s);
+    for (const syn of concept.synonyms) terms.add(syn);
   }
-  if (/\bpat\b|\bpersonal\s+api\s+tokens?\b|\bjetons?\s+pat\b/.test(lower)) {
-    expanded.add('authentication');
-    expanded.add('token');
-    expanded.add('bearer');
-  }
-  return Array.from(expanded);
+  return Array.from(terms);
 }
 
 function coreDocsRankingFactor(doc, lowerQuery) {
   const cleanRoute = doc.route.replace(/^\/fr/, '');
 
+  // Demote ZSoftly Software product guides (NorthStar, ITSM, Chat, Workspace, CRM, Hub)
+  // unless the query explicitly names a software product.
+  if (cleanRoute === '/software/' || cleanRoute.startsWith('/software/')) {
+    if (SOFTWARE_PRODUCT_QUERY_PATTERN.test(lowerQuery)) return 1.0;
+    return 0.68;
+  }
+
   if (
     cleanRoute.startsWith('/public-cloud/marketplace/') &&
-    cleanRoute !== '/public-cloud/marketplace/'
+    cleanRoute !== '/public-cloud/marketplace/' &&
+    cleanRoute !== '/public-cloud/marketplace/publisher/'
   ) {
     if (lowerQuery.includes('marketplace')) return 1.0;
     const slug = cleanRoute.split('/').filter(Boolean).pop() || '';
-    const titleLower = doc.title.toLowerCase();
+    const titleLower = normalizePlainText(doc.title);
     if (
       (slug && (lowerQuery.includes(slug.replace(/-/g, ' ')) || lowerQuery.includes(slug))) ||
       (titleLower && lowerQuery.includes(titleLower))
@@ -1060,12 +1643,7 @@ function coreDocsRankingFactor(doc, lowerQuery) {
     return 0.82;
   }
 
-  if (
-    cleanRoute === '/public-cloud/getting-started/quickstart/' ||
-    cleanRoute === '/public-cloud/compute/create-instance/' ||
-    cleanRoute === '/public-cloud/api/authentication/' ||
-    cleanRoute === '/public-cloud/storage/object-storage/s3-usage/'
-  ) {
+  if (CANONICAL_V2_BOOST_ROUTES.has(cleanRoute)) {
     return 1.2;
   }
 
@@ -1154,10 +1732,7 @@ function buildExcerpt(text, queryTokens, maxLength) {
   if (candidates.length > 1 && queryTokens.length > 0) {
     let bestHits = -1;
     for (const block of candidates) {
-      const lower = block
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase();
+      const lower = normalizePlainText(block);
       let hits = 0;
       for (const token of queryTokens) {
         if (lower.includes(token)) hits += 1;
@@ -1184,6 +1759,7 @@ function buildExcerpt(text, queryTokens, maxLength) {
         )
         .join('; ')
     : chosen
+        .replace(/^#{1,6}\s+/gm, '')
         .replace(/^[-*]\s+/gm, '')
         .replace(/^\d+\.\s+/gm, '')
         .replace(/\s+/g, ' ')
@@ -1232,7 +1808,7 @@ function renderDocMarkdown(doc) {
 }
 
 function inferSection(route) {
-  const clean = route.replace(/^\/fr/, '');
+  const clean = route.replace(/^\/fr/, '').replace(/^\/v1(?=\/|$)/, '');
   if (clean.startsWith('/public-cloud/getting-started/')) return 'Getting Started';
   if (clean.startsWith('/public-cloud/api/') || clean.startsWith('/public-cloud/cli/')) {
     return 'Developers';
@@ -1257,10 +1833,6 @@ function countTerms(tokens) {
     map.set(token, (map.get(token) || 0) + 1);
   }
   return map;
-}
-
-function uniqueTokens(tokens) {
-  return Array.from(new Set(tokens));
 }
 
 function clampInt(value, min, max, fallback) {

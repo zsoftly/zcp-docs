@@ -1,22 +1,31 @@
 /**
  * Retrieval-augmented generation orchestrator for Zstra.
  *
- * Combines BM25 documentation retrieval, customer OpenAPI lookup, endpoint-context
- * resolution, strict API relevance gating, grounding threshold verification, citation
- * formatting, contextual follow-up suggestions, and synthesis through the configured provider.
+ * Combines per-slice BM25 documentation retrieval, lightweight multi-turn follow-up context,
+ * customer OpenAPI lookup, endpoint-context resolution, strict API relevance gating,
+ * grounding threshold verification, canonical citation deduplication, contextual follow-up
+ * suggestions, and synthesis through the configured provider.
  */
 
 import crypto from 'node:crypto';
-import { tokenize } from './index.mjs';
+import { buildQueryConcepts, tokenize } from './index.mjs';
 import { ProviderRequestError } from './providers.mjs';
 
+const CANONICAL_DOCS_ORIGIN = 'https://docs.zcp.zsoftly.ca';
 const MIN_DOC_SCORE = 1.0;
 const MIN_DOC_MATCHED_RATIO = 0.33;
-const MIN_API_SCORE = 2.2;
-const MIN_API_MATCHED_RATIO = 0.5;
+const MIN_API_SCORE = 2.0;
+const MIN_API_MATCHED_RATIO = 0.45;
+const MAX_CITATIONS = 5;
 
-const API_INTENT_PATTERN =
-  /\b(?:api|apis|endpoint|endpoints|route|routes|rest|openapi|swagger|curl|sdk|sdks|http|https|get|post|put|patch|delete|token|tokens|pat|zcp_pat|bearer|auth|authenticate|authentication|header|headers|webhook|status\s+code|rate\s+limit|pagination|operationid|\/v1\/|jeton|jetons|point\s+de\s+terminaison|points\s+de\s+terminaison|authentifier|authentification|en-t[eê]te|requ[eê]te|requ[eê]tes)\b/i;
+const API_INTENT_KEYWORDS_PATTERN =
+  /\b(?:api|apis|endpoint|endpoints|rest\s+api|restful|openapi|swagger|curl|json|bearer|pat|zcp_pat|zcp_sat|sdk|sdks|mcp|webhook|webhooks|operationid|status\s+code|rate\s+limit|pagination|401|403|404|429|500|502|503|http\s+(?:header|headers|status|method|request|response)|personal\s+api\s+token|jeton\s+d['’]api|jeton\s+api|jeton\s+pat|point\s+de\s+terminaison|points\s+de\s+terminaison|requ[eê]te\s+(?:api|http))\b/i;
+
+const API_PATH_OR_VERB_PATTERN =
+  /\/v1\/|\b(?:GET|POST|PUT|PATCH|DELETE)\s+(?:\/|https?:|(?:request|call|method|endpoint|route)\b)/;
+
+const REFERENTIAL_FOLLOWUP_PATTERN =
+  /^(?:what|how)\s+about\b|^(?:and|et)\s+|^(?:same|pareil|meme|même)\b|\b(?:et\s+pour|qu['’]en\s+est-il|comment\s+(?:le|la|les|l['’]))\b|\b(?:it|them|those|these|that\s+one|there|cela|celui|celle)\b/i;
 
 const GENERIC_API_TERMS = new Set([
   'api',
@@ -26,9 +35,14 @@ const GENERIC_API_TERMS = new Set([
   'route',
   'routes',
   'rest',
+  'restful',
   'openapi',
+  'swagger',
   'curl',
+  'json',
   'sdk',
+  'sdks',
+  'mcp',
   'http',
   'https',
   'get',
@@ -44,21 +58,85 @@ const GENERIC_API_TERMS = new Set([
   'cloud',
   'zsoftly',
   'list',
+  'lister',
   'create',
+  'creer',
   'update',
+  'remove',
+  'supprimer',
   'requete',
   'requetes',
+  'show',
+  'afficher',
+  'example',
+  'exemple',
 ]);
 
 /**
- * Checks whether the user query explicitly asks about API operations, tokens, curl, SDKs, or HTTP routes.
+ * Checks whether the user query explicitly asks about API operations, tokens, curl, SDKs,
+ * MCP, status codes, or HTTP paths. Avoids triggering API mode on ordinary prose like
+ * "get started" or "delete a database".
  *
  * @param {string} question
  * @returns {boolean}
  */
 export function isApiIntentQuery(question) {
   if (typeof question !== 'string' || !question.trim()) return false;
-  return API_INTENT_PATTERN.test(question);
+  return API_INTENT_KEYWORDS_PATTERN.test(question) || API_PATH_OR_VERB_PATTERN.test(question);
+}
+
+/**
+ * Builds an optional history-enriched retrieval query for short or referential follow-ups
+ * (e.g., "What about Ottawa?", "How do I revoke it?", "Et pour Montréal ?").
+ *
+ * @param {string} question
+ * @param {Array<{ role: 'user' | 'assistant', content: string }>} [history]
+ * @returns {{ query: string, usedHistory: boolean }}
+ */
+export function buildContextualQuery(question, history = []) {
+  const trimmed = typeof question === 'string' ? question.trim() : '';
+  if (!trimmed || !Array.isArray(history) || history.length === 0) {
+    return { query: trimmed, usedHistory: false };
+  }
+
+  const priorUserTurns = history
+    .filter((turn) => turn && turn.role === 'user' && typeof turn.content === 'string')
+    .map((turn) => turn.content.trim())
+    .filter(Boolean);
+
+  if (priorUserTurns.length === 0) {
+    return { query: trimmed, usedHistory: false };
+  }
+
+  const currentConcepts = buildQueryConcepts(trimmed);
+  const isShort = currentConcepts.length > 0 && currentConcepts.length <= 3;
+  const isReferential = REFERENTIAL_FOLLOWUP_PATTERN.test(trimmed);
+
+  if (!isShort && !isReferential) {
+    return { query: trimmed, usedHistory: false };
+  }
+
+  const currentKeys = new Set(currentConcepts.map((c) => c.key));
+  const carried = [];
+  // Inspect the most recent prior user turns (up to 2) to gather up to 5 context terms
+  for (let i = priorUserTurns.length - 1; i >= Math.max(0, priorUserTurns.length - 2); i -= 1) {
+    const priorConcepts = buildQueryConcepts(priorUserTurns[i]);
+    for (const concept of priorConcepts) {
+      if (currentKeys.has(concept.key) || carried.includes(concept.primary)) continue;
+      carried.push(concept.primary);
+      if (carried.length >= 5) break;
+    }
+    if (carried.length >= 5) break;
+  }
+
+  if (carried.length === 0) {
+    return { query: trimmed, usedHistory: false };
+  }
+
+  return {
+    query: `${trimmed} ${carried.join(' ')}`,
+    usedHistory: true,
+  };
 }
 
 function apiOpMatchesQuerySubject(op, question) {
@@ -70,17 +148,22 @@ function apiOpMatchesQuerySubject(op, question) {
     return true;
   }
 
-  const subjectTokens = Array.from(
-    new Set(tokenize(question).filter((t) => t.length >= 3 && !GENERIC_API_TERMS.has(t)))
+  const concepts = buildQueryConcepts(question).filter(
+    (c) => !GENERIC_API_TERMS.has(c.primary) && !GENERIC_API_TERMS.has(c.key)
   );
-  if (subjectTokens.length === 0) return true;
+  if (concepts.length === 0) return true;
 
   const opTokens = new Set(
     tokenize(
       `${op.operationId} ${op.service} ${op.path} ${op.summary} ${(op.tags || []).join(' ')}`
     )
   );
-  return subjectTokens.some((token) => opTokens.has(token));
+
+  return concepts.some((concept) => {
+    if (opTokens.has(concept.primary)) return true;
+    if (concept.stems.some((s) => opTokens.has(s))) return true;
+    return concept.synonyms.some((syn) => opTokens.has(syn));
+  });
 }
 
 /**
@@ -126,7 +209,74 @@ export function resolveEndpointContext(index, endpointContext) {
 }
 
 /**
+ * Canonicalizes a citation URL for deduplication (normalized origin + trailing slash + hash).
+ *
+ * @param {string} rawUrl
+ * @returns {string}
+ */
+export function canonicalizeCitationUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed, CANONICAL_DOCS_ORIGIN);
+    let pathname = parsed.pathname.replace(/\/{2,}/g, '/');
+    if (pathname !== '/' && !pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) {
+      pathname = `${pathname}/`;
+    }
+    const origin = parsed.origin.toLowerCase();
+    const hash = parsed.hash || '';
+    return `${origin}${pathname}${parsed.search}${hash}`;
+  } catch {
+    return trimmed;
+  }
+}
+
+/**
+ * Merges two scored hit lists using normalized score comparison so a longer auxiliary query
+ * never unfairly overrides a strong primary hit.
+ *
+ * @param {Array<Record<string, any>>} primaryHits
+ * @param {Array<Record<string, any>>} secondaryHits
+ * @param {number} [secondaryWeight]
+ * @param {number} [limit]
+ */
+function mergeNormalizedDocHits(primaryHits, secondaryHits, secondaryWeight = 0.85, limit = 5) {
+  const maxPrimary = primaryHits.reduce((m, h) => Math.max(m, Number(h.score) || 0), 0) || 1;
+  const maxSecondary = secondaryHits.reduce((m, h) => Math.max(m, Number(h.score) || 0), 0) || 1;
+
+  /** @type {Map<string, { hit: Record<string, any>, rank: number }>} */
+  const merged = new Map();
+
+  for (const hit of primaryHits) {
+    const rank = (Number(hit.score) || 0) / maxPrimary;
+    merged.set(hit.route, { hit, rank });
+  }
+
+  for (const hit of secondaryHits) {
+    const rank = ((Number(hit.score) || 0) / maxSecondary) * secondaryWeight;
+    const existing = merged.get(hit.route);
+    if (!existing) {
+      merged.set(hit.route, { hit, rank });
+    } else if (rank > existing.rank) {
+      // Preserve whichever hit had stronger grounding metrics while promoting rank
+      const bestHit =
+        (Number(hit.matchedRatio) || 0) > (Number(existing.hit.matchedRatio) || 0)
+          ? hit
+          : existing.hit;
+      merged.set(hit.route, { hit: bestHit, rank });
+    }
+  }
+
+  return Array.from(merged.values())
+    .sort((a, b) => b.rank - a.rank)
+    .slice(0, limit)
+    .map((entry) => entry.hit);
+}
+
+/**
  * Builds deduplicated source citations from retrieved documentation and OpenAPI hits.
+ * Emits up to 5 citations covering both top doc hits (up to 3) and matched API operations
+ * (up to 2, plus any resolved endpoint) so API citations are never dropped when 3 doc hits exist.
  *
  * @param {Array<Record<string, unknown>>} docHits
  * @param {Array<Record<string, unknown>>} apiHits
@@ -135,12 +285,14 @@ export function resolveEndpointContext(index, endpointContext) {
  */
 export function buildCitations(docHits, apiHits, resolvedEndpoint = null) {
   const citations = [];
-  const seenUrls = new Set();
+  const seenKeys = new Set();
 
   const pushApiCitation = (op) => {
+    if (citations.length >= MAX_CITATIONS) return;
     const url = String(op.referenceUrl || 'https://api.zcp.zsoftly.ca/v1/docs');
-    if (seenUrls.has(url)) return;
-    seenUrls.add(url);
+    const key = canonicalizeCitationUrl(url);
+    if (!key || seenKeys.has(key)) return;
+    seenKeys.add(key);
     citations.push({
       id: `api-${citations.length + 1}`,
       title: `${op.method} ${op.path} (${op.service})`,
@@ -154,22 +306,32 @@ export function buildCitations(docHits, apiHits, resolvedEndpoint = null) {
     pushApiCitation(resolvedEndpoint);
   }
 
-  for (const hit of docHits.slice(0, 3)) {
-    const url = String(hit.url || hit.route || '');
-    if (!url || seenUrls.has(url)) continue;
-    seenUrls.add(url);
+  let docCount = 0;
+  for (const hit of docHits) {
+    if (docCount >= 3 || citations.length >= MAX_CITATIONS) break;
+    const rawUrl = String(hit.url || hit.route || '').trim();
+    if (!rawUrl) continue;
+    const key = canonicalizeCitationUrl(rawUrl);
+    if (!key || seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    docCount += 1;
     citations.push({
       id: `doc-${citations.length + 1}`,
-      title: String(hit.title || url),
-      url,
+      title: String(hit.title || rawUrl),
+      url: rawUrl,
       section: String(hit.section || 'Documentation'),
       excerpt: String(hit.excerpt || hit.description || '').slice(0, 220),
     });
   }
 
-  for (const op of apiHits.slice(0, 2)) {
-    if (citations.length >= 3) break;
+  let apiCount = 0;
+  for (const op of apiHits) {
+    if (apiCount >= 2 || citations.length >= MAX_CITATIONS) break;
+    const beforeLen = citations.length;
     pushApiCitation(op);
+    if (citations.length > beforeLen) {
+      apiCount += 1;
+    }
   }
 
   return citations;
@@ -312,17 +474,9 @@ export async function runZstraAsk({ index, provider, budgetGuard, request, emit,
       : {}),
   });
 
-  // Boost documentation retrieval with endpoint tag and summary terms when endpointContext is present
-  const docQueryParts = [question];
-  if (resolvedEndpoint) {
-    docQueryParts.push(
-      resolvedEndpoint.service,
-      ...(resolvedEndpoint.tags || []),
-      resolvedEndpoint.summary
-    );
-  } else if (endpointContext?.tag) {
-    docQueryParts.push(endpointContext.tag);
-  }
+  // Blend prior turn context when the user asks a short/referential follow-up question
+  const contextual = buildContextualQuery(question, history);
+  const effectiveQuestion = contextual.usedHistory ? contextual.query : question;
 
   const primaryDocHits = index.searchDocs({
     query: question,
@@ -333,7 +487,37 @@ export async function runZstraAsk({ index, provider, budgetGuard, request, emit,
   });
 
   let docHits = primaryDocHits;
+  if (contextual.usedHistory) {
+    const historyDocHits = index.searchDocs({
+      query: effectiveQuestion,
+      lang,
+      version,
+      pagePath,
+      limit: 5,
+    });
+    // When the standalone follow-up had weak/no hits, promote history-contextualized hits
+    const primaryStrong =
+      primaryDocHits[0] &&
+      primaryDocHits[0].score >= MIN_DOC_SCORE &&
+      primaryDocHits[0].matchedRatio >= 0.5;
+    docHits = primaryStrong
+      ? mergeNormalizedDocHits(primaryDocHits, historyDocHits, 0.9, 5)
+      : mergeNormalizedDocHits(historyDocHits, primaryDocHits, 0.85, 5);
+  }
+
+  // Boost documentation retrieval with endpoint tag and summary terms when endpointContext is present
   if (resolvedEndpoint || endpointContext?.tag) {
+    const docQueryParts = [effectiveQuestion];
+    if (resolvedEndpoint) {
+      docQueryParts.push(
+        resolvedEndpoint.service,
+        ...(resolvedEndpoint.tags || []),
+        resolvedEndpoint.summary
+      );
+    } else if (endpointContext?.tag) {
+      docQueryParts.push(endpointContext.tag);
+    }
+
     const contextDocHits = index.searchDocs({
       query: docQueryParts.filter(Boolean).join(' '),
       lang,
@@ -341,29 +525,20 @@ export async function runZstraAsk({ index, provider, budgetGuard, request, emit,
       pagePath,
       limit: 5,
     });
-    const merged = new Map();
-    for (const hit of primaryDocHits) {
-      merged.set(hit.route, hit);
-    }
-    for (const hit of contextDocHits) {
-      const existing = merged.get(hit.route);
-      if (!existing || hit.score > existing.score) {
-        merged.set(hit.route, hit);
-      }
-    }
-    docHits = Array.from(merged.values())
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 5);
+    docHits = mergeNormalizedDocHits(docHits, contextDocHits, 0.85, 5);
   }
 
   // Strict API endpoint relevance gating: only look up API operations when Scalar passed
-  // an explicit endpointContext OR the question explicitly asks about API/endpoints/tokens/curl/SDK.
+  // an explicit endpointContext OR the question (or contextual follow-up) explicitly signals API intent.
   const shouldLookupApi =
-    version !== 'v1' && (Boolean(resolvedEndpoint) || isApiIntentQuery(question));
+    version !== 'v1' &&
+    (Boolean(resolvedEndpoint) ||
+      isApiIntentQuery(question) ||
+      (contextual.usedHistory && isApiIntentQuery(effectiveQuestion)));
 
   const searchedApiHits = shouldLookupApi
     ? index.searchApiOperations({
-        query: question,
+        query: effectiveQuestion,
         service: endpointContext?.tag && !resolvedEndpoint ? endpointContext.tag : undefined,
         limit: 3,
       })
@@ -383,7 +558,7 @@ export async function runZstraAsk({ index, provider, budgetGuard, request, emit,
     if (
       op.score >= MIN_API_SCORE &&
       op.matchedRatio >= MIN_API_MATCHED_RATIO &&
-      apiOpMatchesQuerySubject(op, question)
+      apiOpMatchesQuerySubject(op, effectiveQuestion)
     ) {
       apiHits.push(op);
     }

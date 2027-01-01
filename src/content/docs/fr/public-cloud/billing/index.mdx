@@ -14,7 +14,7 @@ import ProductAccessStrip from '../../../../../components/ProductAccessStrip.ast
 <ProductAccessStrip
   consoleRoute="#/billing"
   consoleLabel="Facturation"
-  cliPath="/public-cloud/cli/reference/"
+  cliPath={null}
   apiPath="/public-cloud/api/reference/"
   apiTag="billing"
   terraformPath={null}
@@ -107,6 +107,39 @@ postpayé. Votre argent, vos crédits et vos abonnements sont transférés comme
 - Le crédit promotionnel non expiré demeure, avec sa date d'expiration d'origine.
 - Les abonnements annuels et mensuels conservent leur durée et leur prix jusqu'à la fin de la
   période déjà payée.
+
+## Flux API
+
+Lisez le statut de facturation, les factures, les moyens de paiement et l'utilisation avec un jeton
+d'API personnel (`zcp_pat_*`) muni de la portée `billing` (rôle `owner` ou `billing_admin` requis).
+Explorez les 25 opérations dans
+[l'explorateur d'API interactif : Billing](https://api.zcp.zsoftly.ca/v1/docs?lang=fr#tag/billing),
+et consultez [Gestion des coûts, budgets et utilisation](/fr/public-cloud/billing/cost-management/)
+pour Cost Explorer, les budgets, les estimations tarifaires et les économies.
+
+```bash
+export ZCP_API="https://api.zcp.zsoftly.ca"
+export ZCP_ACCOUNT="6f1c2a4e-3b5d-4e8f-9a1b-2c3d4e5f6a7b"
+
+# Read billing status and invoices with a read-only PAT (billing scope)
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/billing/status"
+curl -sS -H "Authorization: Bearer $ZCP_TOKEN" \
+  "$ZCP_API/v1/accounts/$ZCP_ACCOUNT/billing/invoices"
+```
+
+## Dépannage
+
+- **Le crédit de compte n'a pas payé un domaine** : le crédit de compte et le forfait gratuit
+  couvrent uniquement les services ZSoftly; les domaines et licences de tiers sont débités sur la
+  carte enregistrée.
+- **Virement signalé sans mise à jour immédiate du solde** : l'équipe rapproche chaque virement avec
+  nos relevés bancaires avant de créditer le compte; vérifiez que la référence de paiement figurait
+  dans la note du virement.
+- **`404 Not Found` sur `/billing/*`** : seuls les rôles `owner` et `billing_admin` peuvent lire la
+  facturation.
+- **`403 token_not_permitted`** : modifier un moyen de paiement, utiliser un coupon ou activer le
+  forfait payant exige une session console JWT.
 
 Pour consulter la version de cette page sur l'ancienne console, choisissez **V1 Archive héritée**
 dans le menu des versions.
